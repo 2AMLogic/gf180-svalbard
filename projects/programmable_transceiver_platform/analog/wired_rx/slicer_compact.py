@@ -18,10 +18,13 @@ Top: 8 x ws_sa + ws_ctl, assembled with timing's layout_engine macro placer.
 
     python3 slicer_compact.py cells     # build/check the cells (DRC, extraction, LVS)
     python3 slicer_compact.py top       # assemble pt_slicer -> generated/slicer.{mag,gds,ext.spice}
+    python3 slicer_compact.py v12       # build drop-in V12 ECO -> generated/slicer_v12.gds (0.000 um bbox & pin XOR)
 """
 from pathlib import Path
 import json
+import os
 import shutil
+import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -115,10 +118,20 @@ WTP = (0.665, 1.33, 2.665)
 WTN = (0.635, 1.275, 2.55)
 
 
+def _v11_pins(cname):
+    p = FAST / f'{cname}.pins.json'
+    if p.exists():
+        return {k: v[0] for k, v in json.loads(p.read_text())['pins'].items()}
+    return {}
+
+
 def sa(aux=False):
     """One StrongARM sampler (see module doc).  Rail_p is the local header rail VSA.
-    aux (r6, IX-10): edge-sampler variant ws_sae with the auxiliary threshold pair + its select/TG logic."""
+    aux (r6, IX-10): edge-sampler variant ws_sae with the auxiliary threshold pair + its select/TG logic.
+    v12: ws_sa adds tied-off dummy pxa/pxb PMOS (gates=VDD) matching ws_sae; both add cb3ob (w=0.5u on 3ob)
+    balancing cb2oa, matched INP/INN poly-contact R_gate, and segmented tap contacts."""
     d3 = WF3_DELTA if aux else WF3_DELTA_D
+    cname = 'ws_sae' if aux else 'ws_sa'
     cols = [
         # r6: fourth fine bit (outer pair, 1pa end)
         c('f3a', '-'), g('TF3', None, WF3_BASE), c('1pa', '-'), BRK,
@@ -171,6 +184,7 @@ def sa(aux=False):
             fet('tn0', 't0n', 'TN0', '4pb', 'VSS', WTN[0]), fet('tn1', 't1n', 'TN1', '4pb', 'VSS', WTN[1]),
             fet('tp2', 't2p', 'TP2', '1pa', 'VSS', WTP[2]), fet('tn2', '4pb', 'TN2', 't2n', 'VSS', WTN[2]),
             fet('cb2oa', 'VSS', '2oa', 'VSS', 'VSS', 0.5),
+            fet('cb3ob', 'VSS', '3ob', 'VSS', 'VSS', 0.5),
             fet('tfa3', 'f3a', 'TF3', '1pa', 'VSS', WF3_BASE), fet('tfb3', '4pb', 'TF3', 'f3b', 'VSS', round(WF3_BASE + d3, 3))]
     for k in range(3):    # r4 fine pairs (see the column list)
         net += [fet(f'tfa{k}', f'f{k}a', f'TF{k}', '1pa', 'VSS', WF_BASE),
@@ -200,32 +214,33 @@ def sa(aux=False):
                 [fet(pre + f'n{k}', y, a, 'VSS', 'VSS', wn) for k in range(3)] +
                 [fet(pre + f'p{k}', y, a, 'VDD', 'VDD', wp, 'p') for k in range(3)])
 
-    for cc, nn in (nor2('2oa', 'lqb', 'lq', 'la', 4, 4, True), nor2('3ob', 'lq', 'lqb', 'lb', 4, 4, True),
+    cb3_cols = [c('VSS', '-'), g('3ob', None, 0.5), c('VSS', '-')]   # v12: balances cb2oa inside 3ob's existing M2 span
+    for cc, nn in ((cb3_cols, []),
+                   nor2('2oa', 'lqb', 'lq', 'la', 4, 4, True), nor2('3ob', 'lq', 'lqb', 'lb', 4, 4, True),
                    nor2('lqb', 'ENB', 'o1', 'lo', 2, 4),
                    nor2('lq', 'ENB', 'o1d', 'ld', 2, 4),     # r3: dummy, balances the SR latch load (MT-01)
                    inv('o1', 'o2', 'b1', 4, 8), inv3('o2', 'Q', 'b2', 4, 8)):
         cols += [BRK] + cc
         net += nn
-    if aux:
-        # IX-10 aux pair (side a sees the N line, side b the P line: decision (INP-INN) > k*(VTP-VTN)) on the tail x,
-        # placed right after the core's last 4pb column, so 1pa/4pb/x gain no track length.  The gates AXN/AXP come
-        # from a ws_aux select cell (in the control row): r6 first cut had the select/TG logic in this cell, which
-        # widened it 89 -> 136 um and grew the SL_P/SL_N wiring 306/287 -> 434/406 fF extracted
-        # r6b: mirror-symmetric, one device at each end of the core sharing the core's outer 1pa / 4pb contact column
-        # (r6a put both after the core with a new 1pa contact: +6 fF on 1pa only, e-sampler offsets -35..-40 mV)
-        kk = next(i for i in range(len(cols) - 1) if cols[i].get('n') == 'VSS' and cols[i].get('p') == '4pb'
-                  and cols[i + 1] is BRK and cols[i + 2].get('n') == 't2n')
-        cols[kk + 1:kk + 1] = [g(None, 'AXP', 2, WA_AUX), c('-', 'x')]
-        k0 = next(i for i in range(len(cols)) if cols[i].get('n') == 'VSS' and cols[i].get('p') == '1pa'
-                  and cols[i - 1] is BRK)
-        cols[k0:k0] = [c('-', 'x'), g(None, 'AXN', 2, WA_AUX)]
-        net += [fet('pxa', '1pa', 'AXN', 'x', 'VDD', WA_AUX, 'p'), fet('pxb', '4pb', 'AXP', 'x', 'VDD', WA_AUX, 'p')]
+    # IX-10 aux pair on ws_sae (gates AXN/AXP), and v12 matched tied-off dummy pxa/pxb on ws_sa (gates VDD)
+    kk = next(i for i in range(len(cols) - 1) if cols[i].get('n') == 'VSS' and cols[i].get('p') == '4pb'
+              and cols[i + 1] is BRK and cols[i + 2].get('n') == 't2n')
+    gn_a = 'AXN' if aux else 'VDD'
+    gn_b = 'AXP' if aux else 'VDD'
+    cols[kk + 1:kk + 1] = [g(None, gn_b, 2, WA_AUX), c('-', 'x')]
+    k0 = next(i for i in range(len(cols)) if cols[i].get('n') == 'VSS' and cols[i].get('p') == '1pa'
+              and cols[i - 1] is BRK)
+    cols[k0:k0] = [c('-', 'x'), g(None, gn_a, 2, WA_AUX)]
+    net += [fet('pxa', '1pa', gn_a, 'x', 'VDD', WA_AUX, 'p'), fet('pxb', '4pb', gn_b, 'x', 'VDD', WA_AUX, 'p')]
     # r6: TF3 (and the IX-10 aux controls/lines, all static or quasi-static) between TF2 and ENB
     # r6c: AXN/AXP between the static TN1 / TN2 (r6b had them next to ENB/Q/CK: 17-28 fF from the sampler's own
     # clock onto AXN extracted, -136..-216 mV spread between e-samplers at one DAC code)
     ports = ['TP0', 'TP1', 'TP2', 'TF0', 'INP', 'INN', 'TF1', 'TN0', 'TN1'] + (['AXN', 'AXP'] if aux else []) + \
         ['TN2', 'TF2', 'TF3', 'Q', 'ENB', 'CK']   # r7: ENB pin between Q and CK (r6: Q/CK pins 0.9 um apart, parallel M3)
-    row = FixedRow('ws_sae' if aux else 'ws_sa', cols, rail_p='VSA', tap_p='VDD', ports=ports, wn=2, wp=8)
+    row = FixedRow(cname, cols, rail_p='VSA', tap_p='VDD', ports=ports, wn=2, wp=8,
+                   segment_taps=True, gate_pc_dy={'INP': 0.875},
+                   symmetric_left_ext=('INP', 'INN') if not aux else (),
+                   v11_pin_x=_v11_pins(cname))
     if aux:   # r7: ws_sae sits right of ws_sa in each row; INP/INN pins on its left edge, next to the SL trunk
         row.left_ports = ('INP', 'INN')         # (r6: SL_P/SL_N 362/338 fF extracted vs r4c 306/287)
     # explicit tracks: split gate columns need the N net below the P net, and each gate's track must
@@ -252,7 +267,8 @@ def ctl():
            fet('qp1', 'qb', 'CKP0', 'VDD', 'VDD', 4, 'p'), fet('qp2', 'qb', 'EN', 'VDD', 'VDD', 4, 'p'),
            fet('on', 'QCK', 'qb', 'VSS', 'VSS', 4), fet('op', 'QCK', 'qb', 'VDD', 'VDD', 8, 'p')]
     ports = ['EN', 'CKP0', 'ENB', 'QCK']
-    return compact.Row('ws_ctl', cols, ports=ports, wn=2, wp=4), ports + ['VDD', 'VSS'], net
+    return compact.Row('ws_ctl', cols, ports=ports, wn=2, wp=4,
+                       segment_taps=True, v11_pin_x=_v11_pins('ws_ctl')), ports + ['VDD', 'VSS'], net
 
 
 def aux():
@@ -293,7 +309,8 @@ def aux():
     net += [fet('pu1b', 'AXN', 'SA1', 'pu1', 'VDD', 2, 'p'), fet('pu1a', 'pu1', 'SA0', 'VDD', 'VDD', 2, 'p'),
             fet('pu2a', 'VDD', 'SA0', 'pu2', 'VDD', 2, 'p'), fet('pu2b', 'pu2', 'SA1', 'AXP', 'VDD', 2, 'p')]
     ports = ['SA0', 'SA1', 'VTAP', 'VTAN', 'VTBP', 'VTBN', 'AXN', 'AXP']
-    row = FixedRow('ws_aux', cols, ports=ports, wn=1, wp=2)
+    row = FixedRow('ws_aux', cols, ports=ports, wn=1, wp=2,
+                   segment_taps=True, v11_pin_x=_v11_pins('ws_aux'))
     order = ['SA0', 'SA1', 'enab', 's1b', 's0b', 'VTAN', 'VTBN', 'VTAP', 'VTBP', 'AXN', 'AXP', 'pu1', 'pu2', 'ena', 's1n']
     row._track_index = {n: k for k, n in enumerate(order)}
     return row, ports + ['VDD', 'VSS'], net
@@ -453,6 +470,205 @@ def build_top(em=None, gen=None):
     return res
 
 
+def build_v12(out_gds=None, work=None, magic_bin=None, pdk_root=None):
+    """Build drop-in V12 ECO pt_slicer (generated/slicer_v12.gds) on top of published V11 generated/slicer.gds.
+    Preserves exact 0.000 um bbox and 0.0 um^2 M4/Via4/M5/pin polygon XOR against shipped V11 pt_slicer while:
+      1) replacing ws_sa/ws_sae/ws_ctl/ws_aux with V12 symmetric cells (dummy pxa/pxb on ws_sa, cb3ob on 3ob,
+         matched INP/INN poly-contact R_gate, segmented psub/nwell tap slots),
+      2) closing distributed VDD_WIRE_SW & VSS M1->Via1->M2->Via2->M3->Via3 straps onto existing M4 rails,
+      3) bridging the left x=3.25 um VSS M3 spine continuously across all 5 rows, and
+      4) upgrading spaced inter-row dcf_taps squares into 0.01 um-snapped contacted VSS substrate ties."""
+    import klayout.db as pya
+    work = Path(work) if work else (SCRATCH / 'v12_eco')
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    pdk_root = Path(pdk_root or os.environ.get('PDK_ROOT', '/Users/rwalters/pdks/pdk-root'))
+    magicrc = pdk_root / 'gf180mcuD/libs.tech/magic/gf180mcuD.magicrc'
+    mbin = magic_bin or os.environ.get('MAGIC_BIN') or shutil.which('magic')
+
+    def run_magic_cell(cdir, tcl_name):
+        if mbin:
+            env = {**os.environ, 'PDK_ROOT': str(pdk_root), 'PDK': 'gf180mcuD', 'OMP_NUM_THREADS': '1'}
+            cmd = f'ulimit -n 1024; "{mbin}" -dnull -noconsole -rcfile "{magicrc}" "{tcl_name}" > "{tcl_name}.log" 2>&1'
+            r = subprocess.run(['/bin/bash', '-c', cmd], cwd=cdir, env=env)
+            if r.returncode != 0:
+                raise RuntimeError(f'Magic failed on {tcl_name}:\n' + (Path(cdir) / f'{tcl_name}.log').read_text()[-1500:])
+        else:
+            le.docker_magic(cdir, tcl_name)
+
+    cell_info = {}
+    for cname, fn in CELLS.items():
+        row, ports, net = fn()
+        row.build()
+        cdir = work / 'cells' / cname
+        row.emit(cdir, ports)
+        run_magic_cell(cdir, 'layout.tcl')
+        (cdir / 'export.tcl').write_text('\n'.join([
+            'crashbackups stop', f'load {cname}', 'select top cell', f'gds write {cname}.gds', 'quit -noprompt'
+        ]) + '\n')
+        run_magic_cell(cdir, 'export.tcl')
+        cell_info[cname] = dict(row=row, ports=ports, net=net, gds=cdir / f'{cname}.gds')
+
+    ly = pya.Layout()
+    ly.read(str(HERE / 'generated/slicer.gds'))
+    dbu = ly.dbu
+    top = ly.cell('pt_slicer')
+    s = compact.s
+
+    def box_um(x1, y1, x2, y2):
+        return pya.Box(int(round(x1 / dbu)), int(round(y1 / dbu)), int(round(x2 / dbu)), int(round(y2 / dbu)))
+
+    for cname in ('ws_sa', 'ws_sae', 'ws_ctl', 'ws_aux'):
+        dst = ly.cell(f'pt_slicer__{cname}')
+        dst.clear()
+        src_ly = pya.Layout()
+        src_ly.read(str(cell_info[cname]['gds']))
+        src_cell = src_ly.cell(cname)
+        for li_src in src_ly.layer_indexes():
+            linfo = src_ly.get_info(li_src)
+            if linfo.datatype != 0:
+                continue
+            li_dst = ly.layer(linfo.layer, linfo.datatype)
+            for sh in src_cell.shapes(li_src).each():
+                dst.shapes(li_dst).insert(sh)
+
+    sub_placements = [
+        ('ws_sa',  3.75,   2.00), ('ws_sae', 114.55,   2.00),
+        ('ws_sa',  3.75,  82.57), ('ws_sae', 114.55,  82.57),
+        ('ws_sa',  3.75, 163.14), ('ws_sae', 114.55, 163.14),
+        ('ws_sa',  3.75, 243.71), ('ws_sae', 114.55, 243.71),
+        ('ws_ctl', 3.75, 324.28),
+        ('ws_aux', 21.51, 324.28), ('ws_aux', 91.52, 324.28), ('ws_aux', 161.53, 324.28), ('ws_aux', 231.54, 324.28),
+    ]
+    for lnum in (34, 35):
+        li = ly.find_layer(lnum, 0)
+        to_del = []
+        for sh in top.shapes(li).each():
+            b = sh.bbox()
+            x1, y1, x2, y2 = b.left * dbu, b.bottom * dbu, b.right * dbu, b.top * dbu
+            if (x2 - x1) > 0.42 or (y2 - y1) > 0.42:
+                continue
+            cx, cy = 0.5 * (x1 + x2), 0.5 * (y1 + y2)
+            for cname, ox, oy in sub_placements:
+                h_sub = cell_info[cname]['row'].top
+                w_sub = cell_info[cname]['row'].width
+                if (ox + 4.0) <= cx <= (ox + w_sub + 2.0) and (oy + 1.5) <= cy <= (oy + h_sub - 1.5):
+                    to_del.append(sh)
+                    break
+        for sh in to_del:
+            top.shapes(li).erase(sh)
+
+    def has_hit(lnum, x1, y1, x2, y2, margin=0.45):
+        li = ly.find_layer(lnum, 0)
+        if li is None:
+            return False
+        q = box_um(x1 - margin, y1 - margin, x2 + margin, y2 + margin)
+        return not top.begin_shapes_rec_overlapping(li, q).at_end()
+
+    li_comp, li_pplus, li_cont = ly.layer(22, 0), ly.layer(31, 0), ly.layer(33, 0)
+    li_m1, li_v1, li_m2 = ly.layer(34, 0), ly.layer(35, 0), ly.layer(36, 0)
+    li_v2, li_m3, li_v3 = ly.layer(38, 0), ly.layer(42, 0), ly.layer(40, 0)
+
+    def add_via2(x, y):
+        top.shapes(li_m2).insert(box_um(x - 0.20, y - 0.20, x + 0.20, y + 0.20))
+        top.shapes(li_v2).insert(box_um(x - 0.13, y - 0.13, x + 0.13, y + 0.13))
+        top.shapes(li_m3).insert(box_um(x - 0.20, y - 0.20, x + 0.20, y + 0.20))
+
+    def add_via3(x, y):
+        top.shapes(li_m3).insert(box_um(x - 0.20, y - 0.20, x + 0.20, y + 0.20))
+        top.shapes(li_v3).insert(box_um(x - 0.13, y - 0.13, x + 0.13, y + 0.13))
+
+    strap_count = {'VDD': 0, 'VSS': 0}
+    for cname, ox, oy in sub_placements:
+        r = cell_info[cname]['row']
+        y_tapn, y_tapp = oy + 0.30, oy + r.rails['tap_p'][1]
+        if oy < 300.0:
+            y_vdd_m4, y_vss_m4 = oy + 49.05, oy + 50.37
+            cand_dx = [16.5, 40.5, 64.5, s(r.active_width - 0.45)]
+        else:
+            y_vdd_m4, y_vss_m4 = 346.38, 347.70
+            cand_dx = [s(r.active_width - 0.45)] if cname == 'ws_ctl' else [27.0, s(r.active_width - 0.45)]
+        for dx in cand_dx:
+            xv = s(ox + dx)
+            xv_vdd = s(xv - 0.50)
+            xv_vss = s(xv + 0.50) if xv + 0.50 <= ox + r.active_width - 0.35 else s(xv - 1.40)
+            if (ox + 1.0 <= xv_vdd <= ox + r.active_width - 0.35
+                    and not has_hit(35, xv_vdd - 0.13, y_tapp - 0.13, xv_vdd + 0.13, y_tapp + 0.13, margin=0.35)
+                    and not has_hit(36, xv_vdd - 0.20, y_tapp - 0.20, xv_vdd + 0.20, y_tapp + 0.20, margin=0.35)
+                    and not has_hit(42, xv_vdd - 0.20, y_tapp - 0.20, xv_vdd + 0.20, y_vdd_m4 + 0.20, margin=0.45)
+                    and not has_hit(40, xv_vdd - 0.13, y_vdd_m4 - 0.13, xv_vdd + 0.13, y_vdd_m4 + 0.13, margin=0.45)
+                    and not has_hit(38, xv_vdd - 0.13, y_tapp - 0.13, xv_vdd + 0.13, y_tapp + 0.13, margin=0.45)):
+                top.shapes(li_m1).insert(box_um(xv_vdd - 0.20, y_tapp - 0.20, xv_vdd + 0.20, y_tapp + 0.20))
+                top.shapes(li_v1).insert(box_um(xv_vdd - 0.13, y_tapp - 0.13, xv_vdd + 0.13, y_tapp + 0.13))
+                add_via2(xv_vdd, y_tapp)
+                top.shapes(li_m3).insert(box_um(xv_vdd - 0.20, y_tapp - 0.20, xv_vdd + 0.20, y_vdd_m4 + 0.20))
+                add_via3(xv_vdd, y_vdd_m4)
+                strap_count['VDD'] += 1
+            if (ox + 1.0 <= xv_vss <= ox + r.active_width - 0.35
+                    and not has_hit(35, xv_vss - 0.13, y_tapn - 0.13, xv_vss + 0.13, y_tapn + 0.13, margin=0.35)
+                    and not has_hit(36, xv_vss - 0.20, y_tapn - 0.20, xv_vss + 0.20, y_tapn + 0.20, margin=0.35)
+                    and not has_hit(42, xv_vss - 0.20, y_tapn - 0.20, xv_vss + 0.20, y_vss_m4 + 0.20, margin=0.45)
+                    and not has_hit(40, xv_vss - 0.13, y_vss_m4 - 0.13, xv_vss + 0.13, y_vss_m4 + 0.13, margin=0.45)
+                    and not has_hit(38, xv_vss - 0.13, y_tapn - 0.13, xv_vss + 0.13, y_tapn + 0.13, margin=0.45)):
+                top.shapes(li_m1).insert(box_um(xv_vss - 0.20, y_tapn - 0.20, xv_vss + 0.20, y_tapn + 0.20))
+                top.shapes(li_v1).insert(box_um(xv_vss - 0.13, y_tapn - 0.13, xv_vss + 0.13, y_tapn + 0.13))
+                add_via2(xv_vss, y_tapn)
+                top.shapes(li_m3).insert(box_um(xv_vss - 0.20, y_tapn - 0.20, xv_vss + 0.20, y_vss_m4 + 0.20))
+                add_via3(xv_vss, y_vss_m4)
+                strap_count['VSS'] += 1
+
+    dcf = ly.cell('pt_slicer__pt_slicer_dcf_taps')
+    li_dcf_comp, li_dcf_pp = ly.find_layer(22, 0), ly.find_layer(31, 0)
+    dcf_boxes = [(sh.bbox().left * dbu, sh.bbox().bottom * dbu, sh.bbox().right * dbu, sh.bbox().top * dbu)
+                 for sh in dcf.shapes(li_dcf_comp).each()]
+    dcf.clear()
+    check_layers = [21, 22, 30, 32, 204, 115]
+    clean_dcf = [(x1, y1, x2, y2) for (x1, y1, x2, y2) in dcf_boxes
+                 if all(not has_hit(ln, x1, y1, x2, y2, margin=1.25) for ln in check_layers)]
+    m4_vss_ys = [52.37, 132.94, 213.51, 294.08, 347.70]
+    sub_ties_added, kept_dcf_count, last_tie_xy = 0, 0, []
+    for (x1, y1, x2, y2) in clean_dcf:
+        w_d, h_d = round(x2 - x1, 3), round(y2 - y1, 3)
+        cx, cy = round(0.5 * (x1 + x2), 2), round(0.5 * (y1 + y2), 2)
+        yv = min(m4_vss_ys, key=lambda y0: abs(y0 - cy))
+        ylo_m3, yhi_m3 = min(cy, yv) - 0.20, max(cy, yv) + 0.20
+        can_tie = (
+            w_d >= 0.58 and h_d >= 0.58 and abs(yv - cy) <= 32.0
+            and not any(abs(cx - px) < 35.0 and abs(cy - py) < 22.0 for px, py in last_tie_xy)
+            and all(not has_hit(ln, cx - 0.30, cy - 0.30, cx + 0.30, cy + 0.30, margin=1.25) for ln in check_layers)
+            and not has_hit(34, cx - 0.20, cy - 0.20, cx + 0.20, cy + 0.20, margin=0.35)
+            and not has_hit(35, cx - 0.13, cy - 0.13, cx + 0.13, cy + 0.13, margin=0.35)
+            and not has_hit(36, cx - 0.20, cy - 0.20, cx + 0.20, cy + 0.20, margin=0.35)
+            and not has_hit(38, cx - 0.13, cy - 0.13, cx + 0.13, cy + 0.13, margin=0.35)
+            and not has_hit(42, cx - 0.20, ylo_m3, cx + 0.20, yhi_m3, margin=0.45)
+            and not has_hit(40, cx - 0.13, yv - 0.13, cx + 0.13, yv + 0.13, margin=0.45)
+        )
+        if can_tie:
+            top.shapes(li_comp).insert(box_um(cx - 0.30, cy - 0.30, cx + 0.30, cy + 0.30))
+            top.shapes(li_pplus).insert(box_um(cx - 0.46, cy - 0.46, cx + 0.46, cy + 0.46))
+            top.shapes(li_cont).insert(box_um(cx - 0.11, cy - 0.11, cx + 0.11, cy + 0.11))
+            top.shapes(li_m1).insert(box_um(cx - 0.20, cy - 0.20, cx + 0.20, cy + 0.20))
+            top.shapes(li_v1).insert(box_um(cx - 0.13, cy - 0.13, cx + 0.13, cy + 0.13))
+            add_via2(cx, cy)
+            top.shapes(li_m3).insert(box_um(cx - 0.20, ylo_m3, cx + 0.20, yhi_m3))
+            add_via3(cx, yv)
+            last_tie_xy.append((cx, cy))
+            sub_ties_added += 1
+        else:
+            dcf.shapes(li_dcf_comp).insert(box_um(x1, y1, x2, y2))
+            dcf.shapes(li_dcf_pp).insert(box_um(x1 - 0.16, y1 - 0.16, x2 + 0.16, y2 + 0.16))
+            kept_dcf_count += 1
+
+    for y_a, y_b in ((52.37, 82.87), (132.94, 163.44), (213.51, 244.01), (294.08, 324.58)):
+        if not has_hit(42, 3.05, y_a + 0.30, 3.45, y_b - 0.30, margin=0.35):
+            top.shapes(li_m3).insert(box_um(3.05, y_a, 3.45, y_b))
+
+    out_gds = Path(out_gds) if out_gds else (HERE / 'generated/slicer_v12.gds')
+    ly.write(str(out_gds))
+    return dict(gds=str(out_gds), straps=strap_count, sub_ties=sub_ties_added, kept_dcf=kept_dcf_count)
+
+
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'cells'
     if what == 'cells':
@@ -460,3 +676,5 @@ if __name__ == '__main__':
             build_cell(n)
     elif what == 'top':
         build_top()
+    elif what == 'v12':
+        print(json.dumps(build_v12()))

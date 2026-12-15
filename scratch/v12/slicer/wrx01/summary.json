@@ -1,0 +1,152 @@
+{
+  "front_end": {
+    "runtime_s": 251.4,
+    "steady_maxdiff_mV": 5.558348961369308,
+    "pad_diff_pp_mV": 842.6631728231713,
+    "rx_diff_pp_mV": 713.4074736517539,
+    "sl_diff_pp_mV": 863.9923749932375,
+    "sl_cm_V": 0.4571331585167419,
+    "sl_offset_mV": 9.547916707716654,
+    "sl_ideal_errors_best": 0,
+    "sl_eye_h_mVppd_best": 241.14739973915522,
+    "sl_best_phase_ui": 0.015625,
+    "sl_open_phases_ui": 0.65625,
+    "open_phases_count": 42,
+    "prep": {
+      "tx_source": "scratch/v9/cross-verification/wired-tx/width/traces.npz",
+      "tx_ui_ps": 417.84519065478605,
+      "seg_prbs_errors": 0,
+      "seam_mV": 4.23948455068468,
+      "far_pp_mV": 797.0249471176794,
+      "rx_in_pp_mV_after_10cm": 778.7748284203795
+    },
+    "hsrx_spef": {
+      "P": {
+        "resistance_sum_ohm": 679.215202,
+        "capacitance_pF": 0.14730899889000001
+      },
+      "N": {
+        "resistance_sum_ohm": 630.3955200000001,
+        "capacitance_pF": 0.11927664900000003
+      }
+    }
+  },
+  "cases": {
+    "v12_out_of_box_trim0": {
+      "case": "v12_out_of_box_trim0",
+      "runtime_s": 7392.6,
+      "rows": 270351,
+      "max_step_ps": 20.0,
+      "available_bits": 2204,
+      "prevote_ppm_vs_line": -467.53,
+      "end_ppm_vs_line": 72.3,
+      "phase_span_ui": 0.2631,
+      "hold_min_after_handover_V": 3.2524,
+      "lock_before_handover_V": 2.9451,
+      "vctrl_handover_V": 1.2067,
+      "vctrl_end_V": 1.2062,
+      "vote_sum_up_mean_V": 3.0731,
+      "vote_sum_dn_mean_V": 0.0852,
+      "trace_sha256": "94148d8e621815dc2a182c26136e94c044ee6552d3aac59afc7f659eccf890e6",
+      "events_sha256": "935f3fb062290dd8b6a664ab1d4e7f0b75309f06f6067a559d8d973bb5230b82",
+      "inputs": {
+        "case": "v12_out_of_box_trim0",
+        "slicer_kind": "v12",
+        "trim_d": "0",
+        "trim_e": "0",
+        "swap_inputs": false,
+        "vsel_mode": "00 (differential wired CDR mode, VCM=0.45 V)",
+        "line_rate_bps": 2400720000.0,
+        "tpwl_start_s": 9.3e-07,
+        "thold_s": 9.5e-07,
+        "tsettle_s": 1.74e-06,
+        "tstop_s": 2.66e-06,
+        "maxstep_s": 2e-11,
+        "ring_source_sha256": "fb6d1fbc82aa83f07d0f3ad6e83ff3a6ad2ab43cad9e58b1ccf1833a44ad268d",
+        "ring_rshunt_note": "Added RSH_CASC a_23087_n20432.t0 VSS 1e10 realizing .option rshunt=1e10 on off-PMOS cascode node for non-XSPICE KLU build",
+        "sha256": {
+          "cdr.rcfix.spice": "94f0adfa79b08433b9f1dfcd648116bd4fd7e9201f9a26368641ec3fafff7910",
+          "pt_pll_ring.rc.spice": "df7c6555c49694ffc73289eaede6c99e5494d20099343dd408f5927aaf33d8f7",
+          "ptrim.ext.spice": "b9db34f5d30f7c848828206700a9b1ad7a762647533164d46676c51e11840796",
+          "slicer_v12.rc.spice": "683fb29499534c63c9305e884ff69b98973ec9d86699d328c2b1449c5369fadb",
+          "tb.cir": "0df5deeaa996dd95f4e87a1764e8e6b8a8266b31713c136acd054a87491f7816"
+        },
+        "fe_npz_sha256": "88404eeb2cb118a8a5d650451c071f52aae1448e3d076444495912c11529f79b"
+      },
+      "direct": {
+        "checked": 2092,
+        "recurrence_errors": 0,
+        "prbs7_mismatches": 0,
+        "ber": 0.0,
+        "best_rotation": 41,
+        "passes_numeric_limits": true
+      },
+      "linear": {
+        "checked": 2092,
+        "recurrence_errors": 0,
+        "prbs7_mismatches": 0,
+        "ber": 0.0,
+        "best_rotation": 41,
+        "passes_numeric_limits": true
+      }
+    },
+    "v11_calibrated_n3_n5": {
+      "case": "v11_calibrated_n3_n5",
+      "runtime_s": 5709.0,
+      "rows": 269776,
+      "max_step_ps": 20.0,
+      "available_bits": 2204,
+      "prevote_ppm_vs_line": -469.2,
+      "end_ppm_vs_line": 32.23,
+      "phase_span_ui": 0.334,
+      "hold_min_after_handover_V": 3.2525,
+      "lock_before_handover_V": 2.9451,
+      "vctrl_handover_V": 1.2067,
+      "vctrl_end_V": 1.2065,
+      "vote_sum_up_mean_V": 3.2537,
+      "vote_sum_dn_mean_V": 0.1391,
+      "trace_sha256": "d4bf2899d349ca65621f6b339c3dad041a6633cdffeeec3f1f44ab55d4d8be84",
+      "events_sha256": "6df050efb6f2d2ad1cda2d84dc814c0aa6720e39953be7cb0fb1c0718918c661",
+      "inputs": {
+        "case": "v11_calibrated_n3_n5",
+        "slicer_kind": "v11",
+        "trim_d": "n3",
+        "trim_e": "n5",
+        "swap_inputs": false,
+        "vsel_mode": "00 (differential wired CDR mode, VCM=0.45 V)",
+        "line_rate_bps": 2400720000.0,
+        "tpwl_start_s": 9.3e-07,
+        "thold_s": 9.5e-07,
+        "tsettle_s": 1.74e-06,
+        "tstop_s": 2.66e-06,
+        "maxstep_s": 2e-11,
+        "ring_source_sha256": "fb6d1fbc82aa83f07d0f3ad6e83ff3a6ad2ab43cad9e58b1ccf1833a44ad268d",
+        "ring_rshunt_note": "Added RSH_CASC a_23087_n20432.t0 VSS 1e10 realizing .option rshunt=1e10 on off-PMOS cascode node for non-XSPICE KLU build",
+        "sha256": {
+          "cdr.rcfix.spice": "94f0adfa79b08433b9f1dfcd648116bd4fd7e9201f9a26368641ec3fafff7910",
+          "pt_pll_ring.rc.spice": "df7c6555c49694ffc73289eaede6c99e5494d20099343dd408f5927aaf33d8f7",
+          "ptrim.ext.spice": "b9db34f5d30f7c848828206700a9b1ad7a762647533164d46676c51e11840796",
+          "slicer.rc.spice": "75e4acfcfc6c72f6104c0a393b20ff95386c80bc6a6b5829d54a9eabed3cde9e",
+          "tb.cir": "97fae8282178c67db808296e0f46e4425708eef332aec919446042b21cc1d6c5"
+        },
+        "fe_npz_sha256": "88404eeb2cb118a8a5d650451c071f52aae1448e3d076444495912c11529f79b"
+      },
+      "direct": {
+        "checked": 2092,
+        "recurrence_errors": 0,
+        "prbs7_mismatches": 0,
+        "ber": 0.0,
+        "best_rotation": 41,
+        "passes_numeric_limits": true
+      },
+      "linear": {
+        "checked": 2092,
+        "recurrence_errors": 0,
+        "prbs7_mismatches": 0,
+        "ber": 0.0,
+        "best_rotation": 41,
+        "passes_numeric_limits": true
+      }
+    }
+  }
+}

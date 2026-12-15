@@ -1,0 +1,23 @@
+{
+  "block": "pt_termination",
+  "gds_sha256": "c19445d732228861833e28e58418ea1f59d1e7002444710e2035721693e49076",
+  "gds_path": "projects/programmable_transceiver_platform/analog/wired_rx/generated/termination.gds",
+  "ext_netlist_path": "projects/programmable_transceiver_platform/analog/wired_rx/generated/termination.ext.spice",
+  "ext_netlist_sha256": "74df8b05a374e3c0ab8691050cd6ac94ef8778498901215ce3ebc8b51ec26985",
+  "requirements_verified": [
+    "WR-DP-RL",
+    "WR-GBE-RL"
+  ],
+  "requirements_audited_not_graduated": {
+    "WR-USB-RL": "With extracted pt_usb_gndsw (cf41bc09, ~1.9 ohm) + 0.30 ohm TERM_VCM route and simultaneous 8.9 mA/leg USB HS common-mode injection, ss 32C 3.15V high-metal reaches 53.29 ohm (> 49.5 ohm +10% limit); kept unverified under USB-02 / USB-03 / WRX-24."
+  },
+  "unchanged_in_v12": true,
+  "role_in_bench": "Extracted pt_termination driving HS_TERM_ENABLE, HS_TERM_TRIM[3:0], HS_TERM_VCM, and HS_VBIAS into pad_hspad across all 138 RX return-loss sweeps plus hs_term_en=0 negative control (1.581 dB FAIL).",
+  "summary": {
+    "wr_dp_rl_min_1_to_270MHz_dB": 23.34,
+    "wr_dp_rl_min_1_to_810MHz_dB": 14.829,
+    "wr_gbe_rl_rx_min_1_to_625MHz_dB": 16.949,
+    "negative_control_hs_term_en_0_dB": 1.581,
+    "pass": true
+  }
+}

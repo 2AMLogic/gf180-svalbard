@@ -1,0 +1,19 @@
+{
+  "block": "pt_ctle",
+  "gds_sha256": "8bddf16d205a75d182e9c9bc978a33ad794910b5424c5ec7a1b9d6bd9deaea2a",
+  "gds_path": "projects/programmable_transceiver_platform/analog/wired_rx/generated/ctle.gds",
+  "rc_netlist_path": "scratch/v6/firstlight-wired/rcx/ctle/pt_ctle.rc.spice",
+  "rc_netlist_sha256": "2962d616a719656e2e96b71cffb520c47c017222167d1785b0e051a9eab04496",
+  "requirements_verified": [
+    "WR-DP-RL",
+    "WR-GBE-RL"
+  ],
+  "unchanged_in_v12": true,
+  "role_in_bench": "Full R+C extracted pt_ctle receiver front-end load connected behind max-SPEF HSRX_P/N and pad_hspad across all 138 AC differential return-loss sweeps.",
+  "summary": {
+    "wr_dp_rl_min_1_to_270MHz_dB": 23.34,
+    "wr_dp_rl_min_1_to_810MHz_dB": 14.829,
+    "wr_gbe_rl_rx_min_1_to_625MHz_dB": 16.949,
+    "pass": true
+  }
+}

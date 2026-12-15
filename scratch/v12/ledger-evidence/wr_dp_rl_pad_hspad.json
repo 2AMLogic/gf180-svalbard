@@ -1,0 +1,1152 @@
+{
+  "block": "pad_hspad",
+  "gds_sha256": "5aeefe39758b34fdf5c4a65106fe59af8ee56cd6394d658bdb1e585cd42f55d7",
+  "gds_path": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/pad_hspad.gds",
+  "requirements_verified": [
+    "WR-DP-RL",
+    "WR-GBE-RL"
+  ],
+  "unchanged_in_v12": true,
+  "verification_script": "scratch/v12/ledger-evidence/verify_wired_rl.py",
+  "verification_script_sha256": "47cad223ee79a200caae6e197a4c2c2f0940e742eb07a5b5c3b3372b07302dad",
+  "model_provenance": {
+    "pad_models": {
+      "low": "ca144452d05f03293a4272c0736f94b0347be8a720f0685c2843d873d1f77a05",
+      "typ": "eadcf8d351683ee62cdd6f096c1cf561785d875a976bd11c8a1a8af59ed5d9be",
+      "high": "a2bc3ec3a87469d07e0fd92cb64dd67c8c75cc9b80ea854fe10ee701e623091e"
+    },
+    "spef_hsrx_max_sha256": "be648599657cef56594bc078f2336100b645db9aa8aed17b52f18e3baa087458",
+    "cob_package_model_sha256": "37c413d36a42e5410364a286c42259622fe507d45e08bbeccfa80cc51ed71dc2"
+  },
+  "summary": {
+    "cases_evaluated": 138,
+    "axes": "23 PVT corners (tt 27C 3.30V + tt/ss/ff/sf/fs x 22/32C x 3.15/3.35V + ss 22/32C 3.50V) x 3 pad-metal bounds (low/typ/high) x 2 reference planes (die, P2 COB board)",
+    "wr_dp_rl_min_1_to_270MHz_dB": 23.34,
+    "wr_dp_rl_limit_1_to_270MHz_dB": 12.0,
+    "wr_dp_rl_min_1_to_810MHz_dB": 14.829,
+    "wr_dp_rl_limit_1_to_810MHz_dB": 10.0,
+    "wr_gbe_rl_rx_min_1_to_625MHz_dB": 16.949,
+    "wr_gbe_rl_limit_1_to_625MHz_dB": 10.0,
+    "all_wr_dp_rl_pass": true,
+    "all_wr_gbe_rl_rx_pass": true,
+    "calibration_standards": {
+      "100_ohm_rl_dB": 115.9635,
+      "300_ohm_rl_dB": 6.0206
+    },
+    "negative_controls": {
+      "hs_term_en_0_board_max_rl_to_810MHz_dB": 1.581
+    }
+  },
+  "rx_rl_corners": {
+    "low": {
+      "typical_27C_3.30V": {
+        "best_code": 6,
+        "rdiff_dc_ohm": 103.647,
+        "die": {
+          "min_1_270MHz_dB": 23.346,
+          "min_1_625MHz_dB": 16.954,
+          "min_1_810MHz_dB": 14.841,
+          "at_1562p5MHz_dB": 10.055
+        },
+        "board": {
+          "min_1_270MHz_dB": 31.126,
+          "min_1_625MHz_dB": 26.621,
+          "min_1_810MHz_dB": 20.584,
+          "at_1562p5MHz_dB": 9.962
+        }
+      },
+      "typical_22C_3.15V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 97.504,
+        "die": {
+          "min_1_270MHz_dB": 23.608,
+          "min_1_625MHz_dB": 17.147,
+          "min_1_810MHz_dB": 15.038,
+          "at_1562p5MHz_dB": 10.295
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.485,
+          "min_1_625MHz_dB": 22.169,
+          "min_1_810MHz_dB": 18.158,
+          "at_1562p5MHz_dB": 9.427
+        }
+      },
+      "typical_22C_3.35V": {
+        "best_code": 6,
+        "rdiff_dc_ohm": 102.462,
+        "die": {
+          "min_1_270MHz_dB": 23.537,
+          "min_1_625MHz_dB": 17.027,
+          "min_1_810MHz_dB": 14.903,
+          "at_1562p5MHz_dB": 10.113
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.549,
+          "min_1_625MHz_dB": 25.752,
+          "min_1_810MHz_dB": 20.159,
+          "at_1562p5MHz_dB": 9.886
+        }
+      },
+      "typical_32C_3.15V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 98.589,
+        "die": {
+          "min_1_270MHz_dB": 23.691,
+          "min_1_625MHz_dB": 17.127,
+          "min_1_810MHz_dB": 15.003,
+          "at_1562p5MHz_dB": 10.239
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.65,
+          "min_1_625MHz_dB": 22.779,
+          "min_1_810MHz_dB": 18.522,
+          "at_1562p5MHz_dB": 9.505
+        }
+      },
+      "typical_32C_3.35V": {
+        "best_code": 6,
+        "rdiff_dc_ohm": 103.529,
+        "die": {
+          "min_1_270MHz_dB": 23.34,
+          "min_1_625MHz_dB": 16.949,
+          "min_1_810MHz_dB": 14.836,
+          "at_1562p5MHz_dB": 10.05
+        },
+        "board": {
+          "min_1_270MHz_dB": 31.109,
+          "min_1_625MHz_dB": 26.634,
+          "min_1_810MHz_dB": 20.589,
+          "at_1562p5MHz_dB": 9.959
+        }
+      },
+      "ss_22C_3.15V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 100.474,
+        "die": {
+          "min_1_270MHz_dB": 23.689,
+          "min_1_625MHz_dB": 17.108,
+          "min_1_810MHz_dB": 15.002,
+          "at_1562p5MHz_dB": 10.194
+        },
+        "board": {
+          "min_1_270MHz_dB": 36.32,
+          "min_1_625MHz_dB": 23.655,
+          "min_1_810MHz_dB": 19.051,
+          "at_1562p5MHz_dB": 9.649
+        }
+      },
+      "ss_22C_3.35V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 97.147,
+        "die": {
+          "min_1_270MHz_dB": 23.585,
+          "min_1_625MHz_dB": 17.155,
+          "min_1_810MHz_dB": 15.073,
+          "at_1562p5MHz_dB": 10.311
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.629,
+          "min_1_625MHz_dB": 22.122,
+          "min_1_810MHz_dB": 18.147,
+          "at_1562p5MHz_dB": 9.446
+        }
+      },
+      "ss_32C_3.15V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 101.771,
+        "die": {
+          "min_1_270MHz_dB": 23.603,
+          "min_1_625MHz_dB": 17.048,
+          "min_1_810MHz_dB": 14.939,
+          "at_1562p5MHz_dB": 10.123
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.727,
+          "min_1_625MHz_dB": 24.504,
+          "min_1_810MHz_dB": 19.519,
+          "at_1562p5MHz_dB": 9.739
+        }
+      },
+      "ss_32C_3.35V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 98.362,
+        "die": {
+          "min_1_270MHz_dB": 23.67,
+          "min_1_625MHz_dB": 17.133,
+          "min_1_810MHz_dB": 15.034,
+          "at_1562p5MHz_dB": 10.247
+        },
+        "board": {
+          "min_1_270MHz_dB": 35.171,
+          "min_1_625MHz_dB": 22.81,
+          "min_1_810MHz_dB": 18.559,
+          "at_1562p5MHz_dB": 9.535
+        }
+      },
+      "ff_22C_3.15V": {
+        "best_code": 5,
+        "rdiff_dc_ohm": 96.808,
+        "die": {
+          "min_1_270MHz_dB": 23.589,
+          "min_1_625MHz_dB": 17.166,
+          "min_1_810MHz_dB": 15.029,
+          "at_1562p5MHz_dB": 10.304
+        },
+        "board": {
+          "min_1_270MHz_dB": 31.643,
+          "min_1_625MHz_dB": 22.002,
+          "min_1_810MHz_dB": 18.059,
+          "at_1562p5MHz_dB": 9.382
+        }
+      },
+      "ff_22C_3.35V": {
+        "best_code": 4,
+        "rdiff_dc_ohm": 103.682,
+        "die": {
+          "min_1_270MHz_dB": 23.364,
+          "min_1_625MHz_dB": 16.97,
+          "min_1_810MHz_dB": 14.829,
+          "at_1562p5MHz_dB": 10.061
+        },
+        "board": {
+          "min_1_270MHz_dB": 30.76,
+          "min_1_625MHz_dB": 27.032,
+          "min_1_810MHz_dB": 20.789,
+          "at_1562p5MHz_dB": 9.993
+        }
+      },
+      "ff_32C_3.15V": {
+        "best_code": 5,
+        "rdiff_dc_ohm": 97.727,
+        "die": {
+          "min_1_270MHz_dB": 23.687,
+          "min_1_625MHz_dB": 17.153,
+          "min_1_810MHz_dB": 15.001,
+          "at_1562p5MHz_dB": 10.256
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.282,
+          "min_1_625MHz_dB": 22.51,
+          "min_1_810MHz_dB": 18.365,
+          "at_1562p5MHz_dB": 9.449
+        }
+      },
+      "ff_32C_3.35V": {
+        "best_code": 5,
+        "rdiff_dc_ohm": 95.52,
+        "die": {
+          "min_1_270MHz_dB": 23.447,
+          "min_1_625MHz_dB": 17.155,
+          "min_1_810MHz_dB": 15.031,
+          "at_1562p5MHz_dB": 10.328
+        },
+        "board": {
+          "min_1_270MHz_dB": 30.35,
+          "min_1_625MHz_dB": 21.56,
+          "min_1_810MHz_dB": 17.784,
+          "at_1562p5MHz_dB": 9.31
+        }
+      },
+      "sf_22C_3.15V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 103.036,
+        "die": {
+          "min_1_270MHz_dB": 23.479,
+          "min_1_625MHz_dB": 17.002,
+          "min_1_810MHz_dB": 14.869,
+          "at_1562p5MHz_dB": 10.066
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.441,
+          "min_1_625MHz_dB": 25.787,
+          "min_1_810MHz_dB": 20.191,
+          "at_1562p5MHz_dB": 9.863
+        }
+      },
+      "sf_22C_3.35V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 99.769,
+        "die": {
+          "min_1_270MHz_dB": 23.743,
+          "min_1_625MHz_dB": 17.127,
+          "min_1_810MHz_dB": 14.984,
+          "at_1562p5MHz_dB": 10.189
+        },
+        "board": {
+          "min_1_270MHz_dB": 36.054,
+          "min_1_625MHz_dB": 23.926,
+          "min_1_810MHz_dB": 19.2,
+          "at_1562p5MHz_dB": 9.666
+        }
+      },
+      "sf_32C_3.15V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 97.843,
+        "die": {
+          "min_1_270MHz_dB": 23.606,
+          "min_1_625MHz_dB": 17.134,
+          "min_1_810MHz_dB": 15.009,
+          "at_1562p5MHz_dB": 10.243
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.212,
+          "min_1_625MHz_dB": 22.388,
+          "min_1_810MHz_dB": 18.306,
+          "at_1562p5MHz_dB": 9.44
+        }
+      },
+      "sf_32C_3.35V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 100.975,
+        "die": {
+          "min_1_270MHz_dB": 23.65,
+          "min_1_625MHz_dB": 17.068,
+          "min_1_810MHz_dB": 14.924,
+          "at_1562p5MHz_dB": 10.122
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.452,
+          "min_1_625MHz_dB": 24.755,
+          "min_1_810MHz_dB": 19.652,
+          "at_1562p5MHz_dB": 9.753
+        }
+      },
+      "fs_22C_3.15V": {
+        "best_code": 6,
+        "rdiff_dc_ohm": 100.966,
+        "die": {
+          "min_1_270MHz_dB": 23.732,
+          "min_1_625MHz_dB": 17.106,
+          "min_1_810MHz_dB": 14.98,
+          "at_1562p5MHz_dB": 10.189
+        },
+        "board": {
+          "min_1_270MHz_dB": 35.505,
+          "min_1_625MHz_dB": 24.211,
+          "min_1_810MHz_dB": 19.344,
+          "at_1562p5MHz_dB": 9.717
+        }
+      },
+      "fs_22C_3.35V": {
+        "best_code": 6,
+        "rdiff_dc_ohm": 98.645,
+        "die": {
+          "min_1_270MHz_dB": 23.763,
+          "min_1_625MHz_dB": 17.163,
+          "min_1_810MHz_dB": 15.042,
+          "at_1562p5MHz_dB": 10.272
+        },
+        "board": {
+          "min_1_270MHz_dB": 35.778,
+          "min_1_625MHz_dB": 23.064,
+          "min_1_810MHz_dB": 18.694,
+          "at_1562p5MHz_dB": 9.576
+        }
+      },
+      "fs_32C_3.15V": {
+        "best_code": 6,
+        "rdiff_dc_ohm": 101.947,
+        "die": {
+          "min_1_270MHz_dB": 23.639,
+          "min_1_625MHz_dB": 17.053,
+          "min_1_810MHz_dB": 14.928,
+          "at_1562p5MHz_dB": 10.133
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.152,
+          "min_1_625MHz_dB": 24.882,
+          "min_1_810MHz_dB": 19.704,
+          "at_1562p5MHz_dB": 9.784
+        }
+      },
+      "fs_32C_3.35V": {
+        "best_code": 6,
+        "rdiff_dc_ohm": 99.575,
+        "die": {
+          "min_1_270MHz_dB": 23.761,
+          "min_1_625MHz_dB": 17.13,
+          "min_1_810MHz_dB": 15.003,
+          "at_1562p5MHz_dB": 10.221
+        },
+        "board": {
+          "min_1_270MHz_dB": 36.452,
+          "min_1_625MHz_dB": 23.635,
+          "min_1_810MHz_dB": 19.021,
+          "at_1562p5MHz_dB": 9.642
+        }
+      },
+      "ss_22C_3.50V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 101.69,
+        "die": {
+          "min_1_270MHz_dB": 23.564,
+          "min_1_625MHz_dB": 17.06,
+          "min_1_810MHz_dB": 14.957,
+          "at_1562p5MHz_dB": 10.142
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.269,
+          "min_1_625MHz_dB": 25.237,
+          "min_1_810MHz_dB": 19.917,
+          "at_1562p5MHz_dB": 9.857
+        }
+      },
+      "ss_32C_3.50V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 102.903,
+        "die": {
+          "min_1_270MHz_dB": 23.359,
+          "min_1_625MHz_dB": 16.978,
+          "min_1_810MHz_dB": 14.883,
+          "at_1562p5MHz_dB": 10.071
+        },
+        "board": {
+          "min_1_270MHz_dB": 31.559,
+          "min_1_625MHz_dB": 26.196,
+          "min_1_810MHz_dB": 20.4,
+          "at_1562p5MHz_dB": 9.941
+        }
+      }
+    },
+    "typ": {
+      "typical_27C_3.30V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 101.752,
+        "die": {
+          "min_1_270MHz_dB": 23.89,
+          "min_1_625MHz_dB": 17.337,
+          "min_1_810MHz_dB": 15.206,
+          "at_1562p5MHz_dB": 10.376
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.73,
+          "min_1_625MHz_dB": 25.085,
+          "min_1_810MHz_dB": 19.91,
+          "at_1562p5MHz_dB": 9.975
+        }
+      },
+      "typical_22C_3.15V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 97.102,
+        "die": {
+          "min_1_270MHz_dB": 23.821,
+          "min_1_625MHz_dB": 17.442,
+          "min_1_810MHz_dB": 15.342,
+          "at_1562p5MHz_dB": 10.574
+        },
+        "board": {
+          "min_1_270MHz_dB": 31.633,
+          "min_1_625MHz_dB": 21.95,
+          "min_1_810MHz_dB": 18.091,
+          "at_1562p5MHz_dB": 9.547
+        }
+      },
+      "typical_22C_3.35V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 100.629,
+        "die": {
+          "min_1_270MHz_dB": 23.998,
+          "min_1_625MHz_dB": 17.392,
+          "min_1_810MHz_dB": 15.257,
+          "at_1562p5MHz_dB": 10.43
+        },
+        "board": {
+          "min_1_270MHz_dB": 35.173,
+          "min_1_625MHz_dB": 24.376,
+          "min_1_810MHz_dB": 19.524,
+          "at_1562p5MHz_dB": 9.897
+        }
+      },
+      "typical_32C_3.15V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 98.125,
+        "die": {
+          "min_1_270MHz_dB": 23.929,
+          "min_1_625MHz_dB": 17.429,
+          "min_1_810MHz_dB": 15.312,
+          "at_1562p5MHz_dB": 10.519
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.42,
+          "min_1_625MHz_dB": 22.511,
+          "min_1_810MHz_dB": 18.436,
+          "at_1562p5MHz_dB": 9.626
+        }
+      },
+      "typical_32C_3.35V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 101.642,
+        "die": {
+          "min_1_270MHz_dB": 23.884,
+          "min_1_625MHz_dB": 17.333,
+          "min_1_810MHz_dB": 15.201,
+          "at_1562p5MHz_dB": 10.37
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.709,
+          "min_1_625MHz_dB": 25.098,
+          "min_1_810MHz_dB": 19.916,
+          "at_1562p5MHz_dB": 9.973
+        }
+      },
+      "ss_22C_3.15V": {
+        "best_code": 10,
+        "rdiff_dc_ohm": 99.916,
+        "die": {
+          "min_1_270MHz_dB": 23.959,
+          "min_1_625MHz_dB": 17.408,
+          "min_1_810MHz_dB": 15.301,
+          "at_1562p5MHz_dB": 10.461
+        },
+        "board": {
+          "min_1_270MHz_dB": 36.696,
+          "min_1_625MHz_dB": 23.321,
+          "min_1_810MHz_dB": 18.938,
+          "at_1562p5MHz_dB": 9.763
+        }
+      },
+      "ss_22C_3.35V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 102.733,
+        "die": {
+          "min_1_270MHz_dB": 23.713,
+          "min_1_625MHz_dB": 17.3,
+          "min_1_810MHz_dB": 15.198,
+          "at_1562p5MHz_dB": 10.343
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.343,
+          "min_1_625MHz_dB": 25.696,
+          "min_1_810MHz_dB": 20.258,
+          "at_1562p5MHz_dB": 10.069
+        }
+      },
+      "ss_32C_3.15V": {
+        "best_code": 10,
+        "rdiff_dc_ohm": 101.15,
+        "die": {
+          "min_1_270MHz_dB": 23.91,
+          "min_1_625MHz_dB": 17.357,
+          "min_1_810MHz_dB": 15.244,
+          "at_1562p5MHz_dB": 10.391
+        },
+        "board": {
+          "min_1_270MHz_dB": 35.525,
+          "min_1_625MHz_dB": 24.102,
+          "min_1_810MHz_dB": 19.386,
+          "at_1562p5MHz_dB": 9.854
+        }
+      },
+      "ss_32C_3.35V": {
+        "best_code": 10,
+        "rdiff_dc_ohm": 97.912,
+        "die": {
+          "min_1_270MHz_dB": 23.902,
+          "min_1_625MHz_dB": 17.425,
+          "min_1_810MHz_dB": 15.329,
+          "at_1562p5MHz_dB": 10.513
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.854,
+          "min_1_625MHz_dB": 22.545,
+          "min_1_810MHz_dB": 18.472,
+          "at_1562p5MHz_dB": 9.648
+        }
+      },
+      "ff_22C_3.15V": {
+        "best_code": 5,
+        "rdiff_dc_ohm": 102.935,
+        "die": {
+          "min_1_270MHz_dB": 23.8,
+          "min_1_625MHz_dB": 17.298,
+          "min_1_810MHz_dB": 15.145,
+          "at_1562p5MHz_dB": 10.332
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.301,
+          "min_1_625MHz_dB": 25.953,
+          "min_1_810MHz_dB": 20.367,
+          "at_1562p5MHz_dB": 10.052
+        }
+      },
+      "ff_22C_3.35V": {
+        "best_code": 5,
+        "rdiff_dc_ohm": 100.8,
+        "die": {
+          "min_1_270MHz_dB": 24.028,
+          "min_1_625MHz_dB": 17.397,
+          "min_1_810MHz_dB": 15.231,
+          "at_1562p5MHz_dB": 10.417
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.743,
+          "min_1_625MHz_dB": 24.681,
+          "min_1_810MHz_dB": 19.695,
+          "at_1562p5MHz_dB": 9.916
+        }
+      },
+      "ff_32C_3.15V": {
+        "best_code": 5,
+        "rdiff_dc_ohm": 103.843,
+        "die": {
+          "min_1_270MHz_dB": 23.62,
+          "min_1_625MHz_dB": 17.226,
+          "min_1_810MHz_dB": 15.084,
+          "at_1562p5MHz_dB": 10.276
+        },
+        "board": {
+          "min_1_270MHz_dB": 31.098,
+          "min_1_625MHz_dB": 26.709,
+          "min_1_810MHz_dB": 20.742,
+          "at_1562p5MHz_dB": 10.116
+        }
+      },
+      "ff_32C_3.35V": {
+        "best_code": 5,
+        "rdiff_dc_ohm": 101.66,
+        "die": {
+          "min_1_270MHz_dB": 23.921,
+          "min_1_625MHz_dB": 17.342,
+          "min_1_810MHz_dB": 15.18,
+          "at_1562p5MHz_dB": 10.365
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.486,
+          "min_1_625MHz_dB": 25.313,
+          "min_1_810MHz_dB": 20.034,
+          "at_1562p5MHz_dB": 9.98
+        }
+      },
+      "sf_22C_3.15V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 102.313,
+        "die": {
+          "min_1_270MHz_dB": 23.847,
+          "min_1_625MHz_dB": 17.334,
+          "min_1_810MHz_dB": 15.194,
+          "at_1562p5MHz_dB": 10.352
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.43,
+          "min_1_625MHz_dB": 25.221,
+          "min_1_810MHz_dB": 20.003,
+          "at_1562p5MHz_dB": 9.984
+        }
+      },
+      "sf_22C_3.35V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 99.234,
+        "die": {
+          "min_1_270MHz_dB": 24.032,
+          "min_1_625MHz_dB": 17.44,
+          "min_1_810MHz_dB": 15.299,
+          "at_1562p5MHz_dB": 10.472
+        },
+        "board": {
+          "min_1_270MHz_dB": 36.542,
+          "min_1_625MHz_dB": 23.55,
+          "min_1_810MHz_dB": 19.07,
+          "at_1562p5MHz_dB": 9.786
+        }
+      },
+      "sf_32C_3.15V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 97.296,
+        "die": {
+          "min_1_270MHz_dB": 23.803,
+          "min_1_625MHz_dB": 17.421,
+          "min_1_810MHz_dB": 15.306,
+          "at_1562p5MHz_dB": 10.519
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.036,
+          "min_1_625MHz_dB": 22.085,
+          "min_1_810MHz_dB": 18.187,
+          "at_1562p5MHz_dB": 9.545
+        }
+      },
+      "sf_32C_3.35V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 100.372,
+        "die": {
+          "min_1_270MHz_dB": 23.976,
+          "min_1_625MHz_dB": 17.39,
+          "min_1_810MHz_dB": 15.244,
+          "at_1562p5MHz_dB": 10.407
+        },
+        "board": {
+          "min_1_270MHz_dB": 35.312,
+          "min_1_625MHz_dB": 24.301,
+          "min_1_810MHz_dB": 19.498,
+          "at_1562p5MHz_dB": 9.873
+        }
+      },
+      "fs_22C_3.15V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 99.215,
+        "die": {
+          "min_1_270MHz_dB": 24.01,
+          "min_1_625MHz_dB": 17.432,
+          "min_1_810MHz_dB": 15.311,
+          "at_1562p5MHz_dB": 10.5
+        },
+        "board": {
+          "min_1_270MHz_dB": 35.584,
+          "min_1_625MHz_dB": 23.099,
+          "min_1_810MHz_dB": 18.789,
+          "at_1562p5MHz_dB": 9.726
+        }
+      },
+      "fs_22C_3.35V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 97.024,
+        "die": {
+          "min_1_270MHz_dB": 23.879,
+          "min_1_625MHz_dB": 17.453,
+          "min_1_810MHz_dB": 15.353,
+          "at_1562p5MHz_dB": 10.578
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.185,
+          "min_1_625MHz_dB": 22.121,
+          "min_1_810MHz_dB": 18.196,
+          "at_1562p5MHz_dB": 9.583
+        }
+      },
+      "fs_32C_3.15V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 100.146,
+        "die": {
+          "min_1_270MHz_dB": 24.004,
+          "min_1_625MHz_dB": 17.397,
+          "min_1_810MHz_dB": 15.27,
+          "at_1562p5MHz_dB": 10.447
+        },
+        "board": {
+          "min_1_270MHz_dB": 36.38,
+          "min_1_625MHz_dB": 23.666,
+          "min_1_810MHz_dB": 19.119,
+          "at_1562p5MHz_dB": 9.795
+        }
+      },
+      "fs_32C_3.35V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 97.904,
+        "die": {
+          "min_1_270MHz_dB": 23.959,
+          "min_1_625MHz_dB": 17.439,
+          "min_1_810MHz_dB": 15.324,
+          "at_1562p5MHz_dB": 10.53
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.798,
+          "min_1_625MHz_dB": 22.613,
+          "min_1_810MHz_dB": 18.496,
+          "at_1562p5MHz_dB": 9.652
+        }
+      },
+      "ss_22C_3.50V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 100.668,
+        "die": {
+          "min_1_270MHz_dB": 23.937,
+          "min_1_625MHz_dB": 17.392,
+          "min_1_810MHz_dB": 15.281,
+          "at_1562p5MHz_dB": 10.428
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.775,
+          "min_1_625MHz_dB": 24.473,
+          "min_1_810MHz_dB": 19.6,
+          "at_1562p5MHz_dB": 9.935
+        }
+      },
+      "ss_32C_3.50V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 101.82,
+        "die": {
+          "min_1_270MHz_dB": 23.788,
+          "min_1_625MHz_dB": 17.322,
+          "min_1_810MHz_dB": 15.215,
+          "at_1562p5MHz_dB": 10.36
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.075,
+          "min_1_625MHz_dB": 25.311,
+          "min_1_810MHz_dB": 20.053,
+          "at_1562p5MHz_dB": 10.022
+        }
+      }
+    },
+    "high": {
+      "typical_27C_3.30V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 98.637,
+        "die": {
+          "min_1_270MHz_dB": 24.374,
+          "min_1_625MHz_dB": 17.85,
+          "min_1_810MHz_dB": 15.729,
+          "at_1562p5MHz_dB": 10.87
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.552,
+          "min_1_625MHz_dB": 22.922,
+          "min_1_810MHz_dB": 18.786,
+          "at_1562p5MHz_dB": 9.919
+        }
+      },
+      "typical_22C_3.15V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 99.989,
+        "die": {
+          "min_1_270MHz_dB": 24.391,
+          "min_1_625MHz_dB": 17.829,
+          "min_1_810MHz_dB": 15.702,
+          "at_1562p5MHz_dB": 10.827
+        },
+        "board": {
+          "min_1_270MHz_dB": 36.449,
+          "min_1_625MHz_dB": 23.499,
+          "min_1_810MHz_dB": 19.137,
+          "at_1562p5MHz_dB": 10.008
+        }
+      },
+      "typical_22C_3.35V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 97.634,
+        "die": {
+          "min_1_270MHz_dB": 24.314,
+          "min_1_625MHz_dB": 17.867,
+          "min_1_810MHz_dB": 15.758,
+          "at_1562p5MHz_dB": 10.917
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.918,
+          "min_1_625MHz_dB": 22.411,
+          "min_1_810MHz_dB": 18.47,
+          "at_1562p5MHz_dB": 9.842
+        }
+      },
+      "typical_32C_3.15V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 100.955,
+        "die": {
+          "min_1_270MHz_dB": 24.341,
+          "min_1_625MHz_dB": 17.784,
+          "min_1_810MHz_dB": 15.653,
+          "at_1562p5MHz_dB": 10.769
+        },
+        "board": {
+          "min_1_270MHz_dB": 35.392,
+          "min_1_625MHz_dB": 24.112,
+          "min_1_810MHz_dB": 19.497,
+          "at_1562p5MHz_dB": 10.086
+        }
+      },
+      "typical_32C_3.35V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 98.541,
+        "die": {
+          "min_1_270MHz_dB": 24.37,
+          "min_1_625MHz_dB": 17.846,
+          "min_1_810MHz_dB": 15.724,
+          "at_1562p5MHz_dB": 10.865
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.585,
+          "min_1_625MHz_dB": 22.933,
+          "min_1_810MHz_dB": 18.792,
+          "at_1562p5MHz_dB": 9.918
+        }
+      },
+      "ss_22C_3.15V": {
+        "best_code": 12,
+        "rdiff_dc_ohm": 98.156,
+        "die": {
+          "min_1_270MHz_dB": 24.224,
+          "min_1_625MHz_dB": 17.848,
+          "min_1_810MHz_dB": 15.763,
+          "at_1562p5MHz_dB": 10.9
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.699,
+          "min_1_625MHz_dB": 22.249,
+          "min_1_810MHz_dB": 18.387,
+          "at_1562p5MHz_dB": 9.825
+        }
+      },
+      "ss_22C_3.35V": {
+        "best_code": 11,
+        "rdiff_dc_ohm": 99.806,
+        "die": {
+          "min_1_270MHz_dB": 24.346,
+          "min_1_625MHz_dB": 17.83,
+          "min_1_810MHz_dB": 15.721,
+          "at_1562p5MHz_dB": 10.819
+        },
+        "board": {
+          "min_1_270MHz_dB": 36.305,
+          "min_1_625MHz_dB": 23.539,
+          "min_1_810MHz_dB": 19.181,
+          "at_1562p5MHz_dB": 10.034
+        }
+      },
+      "ss_32C_3.15V": {
+        "best_code": 12,
+        "rdiff_dc_ohm": 99.278,
+        "die": {
+          "min_1_270MHz_dB": 24.296,
+          "min_1_625MHz_dB": 17.825,
+          "min_1_810MHz_dB": 15.722,
+          "at_1562p5MHz_dB": 10.835
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.762,
+          "min_1_625MHz_dB": 22.877,
+          "min_1_810MHz_dB": 18.778,
+          "at_1562p5MHz_dB": 9.918
+        }
+      },
+      "ss_32C_3.35V": {
+        "best_code": 11,
+        "rdiff_dc_ohm": 100.898,
+        "die": {
+          "min_1_270MHz_dB": 24.273,
+          "min_1_625MHz_dB": 17.777,
+          "min_1_810MHz_dB": 15.663,
+          "at_1562p5MHz_dB": 10.753
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.957,
+          "min_1_625MHz_dB": 24.246,
+          "min_1_810MHz_dB": 19.595,
+          "at_1562p5MHz_dB": 10.124
+        }
+      },
+      "ff_22C_3.15V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 97.926,
+        "die": {
+          "min_1_270MHz_dB": 24.322,
+          "min_1_625MHz_dB": 17.846,
+          "min_1_810MHz_dB": 15.708,
+          "at_1562p5MHz_dB": 10.881
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.919,
+          "min_1_625MHz_dB": 22.491,
+          "min_1_810MHz_dB": 18.512,
+          "at_1562p5MHz_dB": 9.817
+        }
+      },
+      "ff_22C_3.35V": {
+        "best_code": 6,
+        "rdiff_dc_ohm": 102.937,
+        "die": {
+          "min_1_270MHz_dB": 24.081,
+          "min_1_625MHz_dB": 17.679,
+          "min_1_810MHz_dB": 15.538,
+          "at_1562p5MHz_dB": 10.677
+        },
+        "board": {
+          "min_1_270MHz_dB": 31.738,
+          "min_1_625MHz_dB": 26.04,
+          "min_1_810MHz_dB": 20.569,
+          "at_1562p5MHz_dB": 10.319
+        }
+      },
+      "ff_32C_3.15V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 98.75,
+        "die": {
+          "min_1_270MHz_dB": 24.374,
+          "min_1_625MHz_dB": 17.825,
+          "min_1_810MHz_dB": 15.676,
+          "at_1562p5MHz_dB": 10.833
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.411,
+          "min_1_625MHz_dB": 22.964,
+          "min_1_810MHz_dB": 18.803,
+          "at_1562p5MHz_dB": 9.885
+        }
+      },
+      "ff_32C_3.35V": {
+        "best_code": 7,
+        "rdiff_dc_ohm": 96.787,
+        "die": {
+          "min_1_270MHz_dB": 24.226,
+          "min_1_625MHz_dB": 17.842,
+          "min_1_810MHz_dB": 15.715,
+          "at_1562p5MHz_dB": 10.906
+        },
+        "board": {
+          "min_1_270MHz_dB": 31.716,
+          "min_1_625MHz_dB": 22.087,
+          "min_1_810MHz_dB": 18.258,
+          "at_1562p5MHz_dB": 9.746
+        }
+      },
+      "sf_22C_3.15V": {
+        "best_code": 10,
+        "rdiff_dc_ohm": 99.259,
+        "die": {
+          "min_1_270MHz_dB": 24.354,
+          "min_1_625MHz_dB": 17.84,
+          "min_1_810MHz_dB": 15.707,
+          "at_1562p5MHz_dB": 10.833
+        },
+        "board": {
+          "min_1_270MHz_dB": 35.13,
+          "min_1_625MHz_dB": 23.092,
+          "min_1_810MHz_dB": 18.903,
+          "at_1562p5MHz_dB": 9.934
+        }
+      },
+      "sf_22C_3.35V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 102.0,
+        "die": {
+          "min_1_270MHz_dB": 24.19,
+          "min_1_625MHz_dB": 17.743,
+          "min_1_810MHz_dB": 15.609,
+          "at_1562p5MHz_dB": 10.716
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.033,
+          "min_1_625MHz_dB": 25.237,
+          "min_1_810MHz_dB": 20.154,
+          "at_1562p5MHz_dB": 10.245
+        }
+      },
+      "sf_32C_3.15V": {
+        "best_code": 10,
+        "rdiff_dc_ohm": 100.363,
+        "die": {
+          "min_1_270MHz_dB": 24.337,
+          "min_1_625MHz_dB": 17.798,
+          "min_1_810MHz_dB": 15.657,
+          "at_1562p5MHz_dB": 10.768
+        },
+        "board": {
+          "min_1_270MHz_dB": 36.031,
+          "min_1_625MHz_dB": 23.772,
+          "min_1_810MHz_dB": 19.311,
+          "at_1562p5MHz_dB": 10.025
+        }
+      },
+      "sf_32C_3.35V": {
+        "best_code": 10,
+        "rdiff_dc_ohm": 97.505,
+        "die": {
+          "min_1_270MHz_dB": 24.273,
+          "min_1_625MHz_dB": 17.849,
+          "min_1_810MHz_dB": 15.729,
+          "at_1562p5MHz_dB": 10.88
+        },
+        "board": {
+          "min_1_270MHz_dB": 32.933,
+          "min_1_625MHz_dB": 22.42,
+          "min_1_810MHz_dB": 18.486,
+          "at_1562p5MHz_dB": 9.824
+        }
+      },
+      "fs_22C_3.15V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 102.553,
+        "die": {
+          "min_1_270MHz_dB": 24.2,
+          "min_1_625MHz_dB": 17.74,
+          "min_1_810MHz_dB": 15.621,
+          "at_1562p5MHz_dB": 10.73
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.166,
+          "min_1_625MHz_dB": 25.148,
+          "min_1_810MHz_dB": 20.09,
+          "at_1562p5MHz_dB": 10.244
+        }
+      },
+      "fs_22C_3.35V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 100.52,
+        "die": {
+          "min_1_270MHz_dB": 24.382,
+          "min_1_625MHz_dB": 17.824,
+          "min_1_810MHz_dB": 15.699,
+          "at_1562p5MHz_dB": 10.815
+        },
+        "board": {
+          "min_1_270MHz_dB": 35.448,
+          "min_1_625MHz_dB": 24.059,
+          "min_1_810MHz_dB": 19.47,
+          "at_1562p5MHz_dB": 10.106
+        }
+      },
+      "fs_32C_3.15V": {
+        "best_code": 9,
+        "rdiff_dc_ohm": 97.206,
+        "die": {
+          "min_1_270MHz_dB": 24.154,
+          "min_1_625MHz_dB": 17.834,
+          "min_1_810MHz_dB": 15.747,
+          "at_1562p5MHz_dB": 10.927
+        },
+        "board": {
+          "min_1_270MHz_dB": 31.453,
+          "min_1_625MHz_dB": 21.897,
+          "min_1_810MHz_dB": 18.143,
+          "at_1562p5MHz_dB": 9.745
+        }
+      },
+      "fs_32C_3.35V": {
+        "best_code": 8,
+        "rdiff_dc_ohm": 101.337,
+        "die": {
+          "min_1_270MHz_dB": 24.299,
+          "min_1_625MHz_dB": 17.776,
+          "min_1_810MHz_dB": 15.652,
+          "at_1562p5MHz_dB": 10.763
+        },
+        "board": {
+          "min_1_270MHz_dB": 34.304,
+          "min_1_625MHz_dB": 24.608,
+          "min_1_810MHz_dB": 19.785,
+          "at_1562p5MHz_dB": 10.172
+        }
+      },
+      "ss_22C_3.50V": {
+        "best_code": 11,
+        "rdiff_dc_ohm": 97.94,
+        "die": {
+          "min_1_270MHz_dB": 24.319,
+          "min_1_625MHz_dB": 17.866,
+          "min_1_810MHz_dB": 15.771,
+          "at_1562p5MHz_dB": 10.895
+        },
+        "board": {
+          "min_1_270MHz_dB": 33.928,
+          "min_1_625MHz_dB": 22.643,
+          "min_1_810MHz_dB": 18.633,
+          "at_1562p5MHz_dB": 9.9
+        }
+      },
+      "ss_32C_3.50V": {
+        "best_code": 11,
+        "rdiff_dc_ohm": 98.983,
+        "die": {
+          "min_1_270MHz_dB": 24.345,
+          "min_1_625MHz_dB": 17.836,
+          "min_1_810MHz_dB": 15.728,
+          "at_1562p5MHz_dB": 10.834
+        },
+        "board": {
+          "min_1_270MHz_dB": 36.04,
+          "min_1_625MHz_dB": 23.264,
+          "min_1_810MHz_dB": 19.013,
+          "at_1562p5MHz_dB": 9.989
+        }
+      }
+    }
+  }
+}

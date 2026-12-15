@@ -1,0 +1,145 @@
+{
+  "block": "pt_slicer",
+  "v11_shipped_gds_sha256": "6119d79091ae47962ebe8a23fc3f3113ebbc21c8fb049303e4cd2b988c65f1e8",
+  "v12_gds_path": "projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer_v12.gds",
+  "v12_gds_sha256": "accaa4173fda6b9b671a2c1ff39538ecd70b9d0bd73a0d9513874ec5c5a3f10e",
+  "v12_rc_gz_path": "projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer_v12.rc.spice.gz",
+  "v12_rc_gz_sha256": "e4ab580e8eba7c457fbd39d858fa4c765233df6ad58fe1c9485afcc604c3a4f3",
+  "v12_rc_uncompressed_sha256": "683fb29499534c63c9305e884ff69b98973ec9d86699d328c2b1449c5369fadb",
+  "slicer_spice_sha256": "77f6cf42048356c6bd9a52ed232899afd68ab464486351c9c2c62615afe787fa",
+  "footprint_and_pin_parity": {
+    "v11_bbox_um": [
+      1.5,
+      0.0,
+      300.3,
+      367.8
+    ],
+    "v12_bbox_um": [
+      1.5,
+      0.0,
+      300.3,
+      367.8
+    ],
+    "bbox_delta_um": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "m5_pin_count": 114,
+    "pin_polygon_xor_um2": 0.0,
+    "metal4_46_0_xor_um2": 0.0,
+    "via4_41_0_xor_um2": 0.0,
+    "metal5_81_0_xor_um2": 0.0
+  },
+  "drc": {
+    "magic_8_3_678_full_subcells": {
+      "ws_sa": 0,
+      "ws_sae": 0,
+      "ws_ctl": 0,
+      "ws_aux": 0
+    },
+    "magic_8_3_678_full_top": 0,
+    "klayout_gf180mcu_main": 0,
+    "klayout_gf180mcu_antenna": 0,
+    "klayout_chip_halo_20um_main": 0,
+    "klayout_full_chip_swapped_density": 0,
+    "int37_diode_lvpwell": {
+      "diodes": 88,
+      "bare_outside_lvpwell": 0
+    }
+  },
+  "lvs": {
+    "mosfet_count": 792,
+    "antenna_diode_count": 88,
+    "netgen_positive_match": true,
+    "netgen_property_errors": 0,
+    "netgen_seeded_negative_control_match": false,
+    "klayout_gf180mcu_positive_match": true,
+    "klayout_gf180mcu_seeded_negative_control_match": false
+  },
+  "rc_extraction_and_substrate": {
+    "tool": "Magic 8.3.678 extresist (simplify off, threshold 0, minresist 0) + rcext.fixcap",
+    "signal_nets": 388,
+    "nets_with_r": 348,
+    "resistors": 7120,
+    "total_signal_r_ohm": 724924.2,
+    "coupling_c_fF": 5261.2,
+    "ground_c_fF": 4564.1,
+    "sl_p_input_gate_r_ohm_range": [
+      652.6,
+      689.7
+    ],
+    "sl_n_input_gate_r_ohm_range": [
+      651.8,
+      690.9
+    ],
+    "max_sl_p_vs_sl_n_finger_delta_ohm": 1.25,
+    "v11_vss_substrate_max_reff_ohm": 94500.0,
+    "v12_vss_substrate_max_reff_ohm": 1570.0,
+    "v12_active_mos_bulk_median_reff_ohm": 57.7,
+    "power_ground_m3_straps_added": {
+      "VDD": 25,
+      "VSS": 41
+    },
+    "inter_row_contacted_vss_ties_added": 66
+  },
+  "rc_8sampler_offsets_mV": {
+    "tt_tdac": {
+      "d0": 4.95,
+      "e0": 7.08,
+      "d1": 5.2,
+      "e1": 7.32,
+      "d2": 5.44,
+      "e2": 7.57,
+      "d3": 4.69,
+      "e3": 2.83,
+      "mean_d_mV": 5.07,
+      "mean_e_mV": 6.2,
+      "d_vs_e_split_mV": -1.13,
+      "elapsed_s": 85.9
+    },
+    "tt_wrx0": {
+      "d0": 5.65,
+      "e0": 7.27,
+      "d1": 5.4,
+      "e1": 6.53,
+      "d2": 4.64,
+      "e2": 6.77,
+      "d3": 4.88,
+      "e3": 4.52,
+      "mean_d_mV": 5.14,
+      "mean_e_mV": 6.27,
+      "d_vs_e_split_mV": -1.13,
+      "elapsed_s": 156.8
+    },
+    "ss_wrx0": {
+      "d0": 5.3,
+      "e0": 5.46,
+      "d1": 4.57,
+      "e1": 5.68,
+      "d2": 4.82,
+      "e2": 5.93,
+      "d3": 5.05,
+      "e3": 3.19,
+      "mean_d_mV": 4.94,
+      "mean_e_mV": 5.07,
+      "d_vs_e_split_mV": -0.13,
+      "elapsed_s": 153.3
+    },
+    "ff_wrx0": {
+      "d0": 5.04,
+      "e0": 8.17,
+      "d1": 5.28,
+      "e1": 8.42,
+      "d2": 5.05,
+      "e2": 7.67,
+      "d3": 5.78,
+      "e3": 5.41,
+      "mean_d_mV": 5.29,
+      "mean_e_mV": 7.42,
+      "d_vs_e_split_mV": -2.13,
+      "elapsed_s": 156.7
+    }
+  }
+}

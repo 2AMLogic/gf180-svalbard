@@ -1,0 +1,187 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Class pt_slicer (0):  Merged 292 parallel devices.
+Class pt_slicer (1):  Merged 292 parallel devices.
+Subcircuit summary:
+Circuit 1: pt_slicer                       |Circuit 2: pt_slicer                       
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (428->212)                       |pfet_03v3 (428->212)                       
+nfet_03v3 (364->300)                       |nfet_03v3 (364->300)                       
+diode_nd2ps_03v3 (88->76)                  |diode_nd2ps_03v3 (88->76)                  
+Number of devices: 588                     |Number of devices: 588                     
+Number of nets: 389                        |Number of nets: 389                        
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: pt_slicer                       |Circuit 2: pt_slicer                       
+
+---------------------------------------------------------------------------------------
+Net: XSD0.3ob                              |Net: sd0_3ob                               
+  nfet_03v3/2 = 3                          |  pfet_03v3/2 = 2                          
+  nfet_03v3/(1|3) = 2                      |  pfet_03v3/(1|3) = 1                      
+  pfet_03v3/2 = 2                          |  nfet_03v3/2 = 2                          
+  pfet_03v3/(1|3) = 1                      |  nfet_03v3/(1|3) = 2                      
+                                           |                                           
+Net: XSD1.3ob                              |Net: sd1_3ob                               
+  nfet_03v3/(1|3) = 2                      |  pfet_03v3/2 = 2                          
+  pfet_03v3/2 = 2                          |  pfet_03v3/(1|3) = 1                      
+  nfet_03v3/2 = 3                          |  nfet_03v3/2 = 3                          
+  pfet_03v3/(1|3) = 1                      |  nfet_03v3/(1|3) = 2                      
+                                           |                                           
+Net: SL_P                                  |Net: SL_P                                  
+  pfet_03v3/2 = 8                          |  pfet_03v3/2 = 8                          
+                                           |  nfet_03v3/2 = 1                          
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: pt_slicer                       |Circuit 2: pt_slicer                       
+-------------------------------------------|-------------------------------------------
+SL_P                                       |SL_P                                       
+SL_N                                       |SL_N                                       
+VTBN                                       |VTBN                                       
+VTBP                                       |VTBP                                       
+VTAP                                       |VTAP                                       
+VTAN                                       |VTAN                                       
+CKP0                                       |CKP0                                       
+CKP3                                       |CKP3                                       
+CKP5                                       |CKP1 **Mismatch**                          
+CKP7                                       |CKP7                                       
+CKP1                                       |CKP5 **Mismatch**                          
+CKP2                                       |CKP2                                       
+CKP6                                       |CKP6                                       
+CKP4                                       |CKP4                                       
+vsel_e1_1                                  |vsel_e2_1 **Mismatch**                     
+vsel_e0_1                                  |vsel_e1_1 **Mismatch**                     
+vsel_e2_1                                  |vsel_e0_1 **Mismatch**                     
+vsel_e3_1                                  |vsel_e3_1                                  
+slicer_en                                  |slicer_en                                  
+vsel_e3_0                                  |vsel_e3_0                                  
+vsel_e2_0                                  |vsel_e2_0                                  
+vsel_e0_0                                  |vsel_e1_0 **Mismatch**                     
+vsel_e1_0                                  |vsel_e0_0 **Mismatch**                     
+VSS                                        |VSS                                        
+trim_d0_f3                                 |trim_d1_f2 **Mismatch**                    
+trim_d0_f0                                 |trim_d1_f1 **Mismatch**                    
+trim_d0_f2                                 |trim_d1_f0 **Mismatch**                    
+trim_d0_f1                                 |trim_d1_f3 **Mismatch**                    
+trim_d1_f2                                 |trim_d0_f2 **Mismatch**                    
+trim_d1_f1                                 |trim_d0_f1 **Mismatch**                    
+trim_d1_f0                                 |trim_d0_f0 **Mismatch**                    
+trim_d1_f3                                 |trim_d0_f3 **Mismatch**                    
+trim_d2_f1                                 |trim_d2_f2 **Mismatch**                    
+trim_d2_f2                                 |trim_d2_f1 **Mismatch**                    
+trim_d2_f3                                 |trim_d2_f0 **Mismatch**                    
+trim_d2_f0                                 |trim_d2_f3 **Mismatch**                    
+trim_d3_f1                                 |trim_d3_f2 **Mismatch**                    
+trim_d3_f2                                 |trim_d3_f1 **Mismatch**                    
+trim_d3_f0                                 |trim_d3_f0                                 
+trim_d3_f3                                 |trim_d3_f3                                 
+trim_e3_f0                                 |trim_e3_f2 **Mismatch**                    
+trim_e3_f3                                 |trim_e3_f1 **Mismatch**                    
+trim_e3_f1                                 |trim_e3_f0 **Mismatch**                    
+trim_e3_f2                                 |trim_e3_f3 **Mismatch**                    
+trim_e2_f3                                 |trim_e2_f2 **Mismatch**                    
+trim_e1_f2                                 |trim_e2_f1 **Mismatch**                    
+trim_e0_f3                                 |trim_e2_f0 **Mismatch**                    
+trim_e2_f0                                 |trim_e2_f3 **Mismatch**                    
+trim_e1_f1                                 |trim_e1_f2 **Mismatch**                    
+trim_e1_f0                                 |trim_e1_f1 **Mismatch**                    
+trim_e1_f3                                 |trim_e1_f0 **Mismatch**                    
+trim_e0_f1                                 |trim_e1_f3 **Mismatch**                    
+trim_e2_f1                                 |trim_e0_f2 **Mismatch**                    
+trim_e0_f0                                 |trim_e0_f1 **Mismatch**                    
+trim_e0_f2                                 |trim_e0_f0 **Mismatch**                    
+trim_e2_f2                                 |trim_e0_f3 **Mismatch**                    
+trim_e3_n2                                 |trim_e3_n2                                 
+trim_e3_p2                                 |trim_e3_p2                                 
+trim_d3_p2                                 |trim_d3_p2                                 
+trim_d3_n2                                 |trim_d3_n2                                 
+VDD_WIRE_SW                                |VDD_WIRE_SW                                
+QCK                                        |QCK                                        
+trim_e3_n0                                 |trim_e3_n1 **Mismatch**                    
+trim_e3_n1                                 |trim_e3_n0 **Mismatch**                    
+trim_e3_p1                                 |trim_e3_p1                                 
+trim_e3_p0                                 |trim_e3_p0                                 
+trim_d3_p1                                 |trim_d3_p1                                 
+trim_d3_p0                                 |trim_d3_p0                                 
+trim_d3_n1                                 |trim_d3_n1                                 
+trim_d3_n0                                 |trim_d3_n0                                 
+trim_e0_n1                                 |trim_e2_n2 **Mismatch**                    
+trim_e1_n0                                 |trim_e2_n1 **Mismatch**                    
+trim_e2_n2                                 |trim_e2_n0 **Mismatch**                    
+trim_e0_n0                                 |trim_e1_n2 **Mismatch**                    
+trim_e2_n0                                 |trim_e1_n1 **Mismatch**                    
+trim_e0_n2                                 |trim_e1_n0 **Mismatch**                    
+trim_e1_n1                                 |trim_e0_n2 **Mismatch**                    
+trim_e1_n2                                 |trim_e0_n1 **Mismatch**                    
+trim_e2_n1                                 |trim_e0_n0 **Mismatch**                    
+trim_e2_p1                                 |trim_e2_p2 **Mismatch**                    
+trim_e1_p1                                 |trim_e2_p1 **Mismatch**                    
+trim_e0_p2                                 |trim_e2_p0 **Mismatch**                    
+trim_e2_p0                                 |trim_e1_p2 **Mismatch**                    
+trim_e2_p2                                 |trim_e1_p1 **Mismatch**                    
+trim_e0_p1                                 |trim_e1_p0 **Mismatch**                    
+trim_e1_p0                                 |trim_e0_p2 **Mismatch**                    
+trim_e1_p2                                 |trim_e0_p1 **Mismatch**                    
+trim_e0_p0                                 |trim_e0_p0                                 
+trim_d1_p2                                 |trim_d1_p2                                 
+trim_d1_p0                                 |trim_d1_p1 **Mismatch**                    
+trim_d1_p1                                 |trim_d1_p0 **Mismatch**                    
+trim_d0_p0                                 |trim_d0_p2 **Mismatch**                    
+trim_d0_p1                                 |trim_d0_p1                                 
+trim_d0_p2                                 |trim_d0_p0 **Mismatch**                    
+trim_d1_n2                                 |trim_d1_n2                                 
+trim_d1_n1                                 |trim_d1_n1                                 
+trim_d0_n1                                 |trim_d1_n0 **Mismatch**                    
+trim_d0_n0                                 |trim_d0_n2 **Mismatch**                    
+trim_d0_n2                                 |trim_d0_n1 **Mismatch**                    
+trim_d1_n0                                 |trim_d0_n0 **Mismatch**                    
+trim_d2_p2                                 |trim_d2_p2                                 
+trim_d2_p1                                 |trim_d2_p1                                 
+trim_d2_p0                                 |trim_d2_p0                                 
+trim_d2_n1                                 |trim_d2_n2 **Mismatch**                    
+trim_d2_n0                                 |trim_d2_n1 **Mismatch**                    
+trim_d2_n2                                 |trim_d2_n0 **Mismatch**                    
+D2                                         |D2                                         
+E3                                         |E3                                         
+E1                                         |E2 **Mismatch**                            
+E2                                         |E1 **Mismatch**                            
+E0                                         |E0                                         
+D3                                         |D3                                         
+D0                                         |D1 **Mismatch**                            
+D1                                         |D0 **Mismatch**                            
+---------------------------------------------------------------------------------------
+Cell pin lists for pt_slicer and pt_slicer altered to match.
+Device classes pt_slicer and pt_slicer are equivalent.
+
+Final result: Top level cell failed pin matching.
