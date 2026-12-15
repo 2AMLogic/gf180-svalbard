@@ -94,7 +94,17 @@ OTR_FLAG_CODE = 12                                                              
 FCB_TARGET_FIELD = 'debug.freq_count_b.target'
 FLL_ERROR_STATUS = 'status.wired.rx_fll_error'
 RX_FLAGS_STATUS = 'status.wired.rx_flags'
-FLL_LOST_BIT, FLL_DONE_BIT = 6, 7                                                              # rx_flags: {..., fll_lost, fll_done}
+
+
+def status_bit(name, flag):
+    """Bit index of `flag` in a status field whose map `meaning` is '{msb, ..., lsb}' (the map lists the MSB first)."""
+    names = [n.strip() for n in STATUS[name]['meaning'].strip('{}').split(',')]
+    assert len(names) == STATUS[name]['bits'], (name, names)
+    return len(names) - 1 - names.index(flag)
+
+
+FLL_LOST_BIT = status_bit(RX_FLAGS_STATUS, 'fll_lost')                                         # 1
+FLL_DONE_BIT = status_bit(RX_FLAGS_STATUS, 'fll_done')                                         # 0
 HANDOVER_PPM = (-3000.0, 0.0)                                                                  # WRX-01: aim the hand-over slow
 
 
@@ -165,6 +175,8 @@ class GuardedRegs(Regs):
         if ATB1_FIELD in fields:
             check_atb1(self, fields[ATB1_FIELD])
         div = fields.get(CLK_OBS_DIV_FIELD)
+        if div is None and fields.get(CLK_OBS_SOURCE_FIELD):
+            div = self.get(CLK_OBS_DIV_FIELD)     # a live source written alone commits with the divider already in place
         if div is not None and div < CLK_OBS_MIN_DIV:
             raise ClkObsRefused(f'{CLK_OBS_DIV_FIELD} = {div} < {CLK_OBS_MIN_DIV}: the CLK_OBS pad lost edges at code 0 '
                                 f'(INT-04); use code {CLK_OBS_MIN_DIV} or more')
@@ -496,6 +508,9 @@ def aim_slow_handover(r, board, ppm=-1500.0, poll_us=50, timeout_us=5000, log=pr
     if not HANDOVER_PPM[0] <= ppm <= HANDOVER_PPM[1]:
         raise HandoverError(f'FLL hand-over aim {ppm:+.0f} ppm outside {HANDOVER_PPM}: WRX-01 aims the hand-over slow '
                             f'(the loop diverges from +3200 ppm)')
+    if ppm >= 0:
+        raise HandoverError(f'FLL hand-over aim {ppm:+.0f} ppm is not strictly slow: 0 ppm is the edge of the window and '
+                            f'is never aimed; use a negative ppm (the ring must stay slow, WRX-01)')
     exact = nominal * (1 + ppm / 1e6)
     candidates = sorted(c for c in {math.floor(exact), math.ceil(exact)} if 1 <= c <= nominal - 1)
     if not candidates:

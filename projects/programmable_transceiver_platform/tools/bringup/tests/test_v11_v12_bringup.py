@@ -493,6 +493,14 @@ class TestClkObs(unittest.TestCase):
             b.select_clk_obs(r, 14, 1)
         self.assertEqual(spi.log, [])
 
+    def test_source_alone_refused_while_divider_is_below_2(self):
+        r, board, spi = make()
+        with self.assertRaises(b.ClkObsRefused):
+            r.set(**{'debug.clk_obs.source': 14})
+        self.assertEqual(spi.log, [])
+        r.set(**{'debug.clk_obs.source': 0})                       # off is always allowed
+        r.set(**{'debug.clk_obs.divider_log2': 2}); r.set(**{'debug.clk_obs.source': 14})   # divider in place first
+
     def test_select_14_commits_off_between_sources(self):
         r, board, spi = make()
         b.select_clk_obs(r, 10)
@@ -799,7 +807,7 @@ class CdrBoard(FakeBoard):
         if addr == A_RXFLAGS:                 # status.wired.rx_flags sits at 0xF9 [15:8]
             done = self.since_restart >= self.done_after_us
             stale = self.since_restart < self.stale_us      # the previous run's fll_done clears a little after the restart
-            return (((1 << 7) if done or stale else 0) | ((1 << 6) if done and self.lost else 0)) << 8
+            return (((1 << 0) if done or stale else 0) | ((1 << 1) if done and self.lost else 0)) << 8   # {.., fll_lost, fll_done}
         if addr == A_RXFLLERR:
             return self.err & 0x3FFF
         return None
@@ -900,6 +908,17 @@ class TestCdrOtr(unittest.TestCase):
 
 
 class TestFllHandover(unittest.TestCase):
+    def test_rx_flags_bits_follow_the_spec_string(self):
+        self.assertEqual((b.FLL_DONE_BIT, b.FLL_LOST_BIT), (0, 1))
+        self.assertEqual(b.status_bit('status.wired.rx_flags', 'slm_seen'), 7)
+        self.assertTrue(b.STATUS['status.wired.rx_flags']['meaning'].endswith('fll_lost, fll_done}'))
+
+    def test_zero_ppm_is_refused_as_not_strictly_slow(self):
+        r, board, spi = cdr_setup()
+        with self.assertRaisesRegex(b.HandoverError, 'strictly slow'):
+            b.aim_slow_handover(r, board, ppm=0.0)
+        self.assertEqual(spi.log, [])
+
     def test_aims_slow_by_biasing_the_counter_target(self):
         r, board, spi = cdr_setup()
         r.set(**{'cdr.state.state': 2}); r.commit()
