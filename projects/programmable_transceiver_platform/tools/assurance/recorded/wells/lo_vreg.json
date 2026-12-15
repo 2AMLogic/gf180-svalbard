@@ -1,0 +1,115 @@
+{
+ "tool": "audit_whole_die_wells.py",
+ "gds": "/home/ubuntu/GitHub/gf180-svalbard/.loom/worktrees/issue-4/projects/programmable_transceiver_platform/analog/timing/generated/lo_vreg.gds",
+ "top": "pt_lo_vreg",
+ "result": "PASS",
+ "layer_map": {
+  "COMP": [
+   22,
+   0
+  ],
+  "POLY2": [
+   30,
+   0
+  ],
+  "NWELL": [
+   21,
+   0
+  ],
+  "DNWELL": [
+   12,
+   0
+  ],
+  "LVPWELL": [
+   204,
+   0
+  ],
+  "NPLUS": [
+   32,
+   0
+  ],
+  "PPLUS": [
+   31,
+   0
+  ],
+  "CONTACT": [
+   33,
+   0
+  ],
+  "METAL1": [
+   34,
+   0
+  ],
+  "VIA1": [
+   35,
+   0
+  ],
+  "METAL2": [
+   36,
+   0
+  ],
+  "VIA2": [
+   38,
+   0
+  ],
+  "METAL3": [
+   42,
+   0
+  ],
+  "VIA3": [
+   40,
+   0
+  ],
+  "METAL4": [
+   46,
+   0
+  ],
+  "VIA4": [
+   41,
+   0
+  ],
+  "METAL5": [
+   81,
+   0
+  ],
+  "VIA5": [
+   82,
+   0
+  ]
+ },
+ "layer_map_sources": [
+  "integration/signoff/precheck/cup_audit.py:LAYERS",
+  "verification/digital_hardening/decap/gen_decap.py:L",
+  "integration/killers/run_k8.py:KL_SCAN_CODE",
+  "integration/killers/k2_hookir.py:MET/VIA"
+ ],
+ "findings": [],
+ "findings_truncated": 0,
+ "dbu": 0.001,
+ "layers_absent": [
+  "DNWELL"
+ ],
+ "layer_shapes": {
+  "NWELL": 112,
+  "DNWELL": 0,
+  "LVPWELL": 246,
+  "COMP": 390,
+  "NPLUS": 136,
+  "PPLUS": 490,
+  "CONTACT": 177481
+ },
+ "ntap_count": 96494,
+ "ptap_count": 69871,
+ "tubs": {
+  "total": 112,
+  "untapped": 0
+ },
+ "pockets": {
+  "total": 0,
+  "untapped": 0
+ },
+ "coverage_pct": {
+  "NWELL_DNWELL_tubs": 100.0,
+  "iso_LVPWELL_pockets": 100.0
+ }
+}
