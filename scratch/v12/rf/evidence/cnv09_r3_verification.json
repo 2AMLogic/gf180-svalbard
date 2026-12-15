@@ -1,0 +1,632 @@
+{
+  "ac_matrix": [
+    {
+      "ver": "v11_ext",
+      "ch": "i",
+      "en": 1,
+      "mode": "(0,0)",
+      "source": "dac",
+      "core_VV": 5.6e-05,
+      "adc_input_VV": 5.5e-05,
+      "tx_output_VV": 0.004937
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "i",
+      "en": 1,
+      "mode": "(0,1)",
+      "source": "dac",
+      "core_VV": 5.6e-05,
+      "adc_input_VV": 0.0,
+      "tx_output_VV": 0.004942
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "i",
+      "en": 1,
+      "mode": "(1,0)",
+      "source": "dac",
+      "core_VV": 0.99619,
+      "adc_input_VV": 0.048184,
+      "tx_output_VV": 0.992463
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "i",
+      "en": 1,
+      "mode": "(1,1)",
+      "source": "dac",
+      "core_VV": 0.99619,
+      "adc_input_VV": 0.000205,
+      "tx_output_VV": 0.992465
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "i",
+      "en": 1,
+      "mode": "(0,0)",
+      "source": "dac",
+      "core_VV": 0.000104,
+      "adc_input_VV": 6.3e-05,
+      "tx_output_VV": 0.018936
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "i",
+      "en": 1,
+      "mode": "(0,1)",
+      "source": "dac",
+      "core_VV": 0.000104,
+      "adc_input_VV": 1.8e-05,
+      "tx_output_VV": 0.018938
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "i",
+      "en": 1,
+      "mode": "(1,0)",
+      "source": "dac",
+      "core_VV": 0.996092,
+      "adc_input_VV": 0.082958,
+      "tx_output_VV": 1.002823
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "i",
+      "en": 1,
+      "mode": "(1,1)",
+      "source": "dac",
+      "core_VV": 0.996096,
+      "adc_input_VV": 1.003188,
+      "tx_output_VV": 1.003224
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "i",
+      "en": 0,
+      "mode": "(1,1)",
+      "source": "dac",
+      "core_VV": 0.00645,
+      "adc_input_VV": 0.003426,
+      "tx_output_VV": 0.019354
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "i",
+      "en": 1,
+      "mode": "(0,0)",
+      "source": "mix",
+      "core_VV": 0.992024,
+      "adc_input_VV": 0.988468,
+      "tx_output_VV": 0.189027
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "i",
+      "en": 1,
+      "mode": "(0,1)",
+      "source": "mix",
+      "core_VV": 0.992024,
+      "adc_input_VV": 1.000027,
+      "tx_output_VV": 0.189584
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "i",
+      "en": 1,
+      "mode": "(1,0)",
+      "source": "mix",
+      "core_VV": 5e-06,
+      "adc_input_VV": 0.015111,
+      "tx_output_VV": 1e-05
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "i",
+      "en": 1,
+      "mode": "(1,1)",
+      "source": "mix",
+      "core_VV": 6e-06,
+      "adc_input_VV": 0.999991,
+      "tx_output_VV": 0.000222
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "i",
+      "en": 1,
+      "mode": "(0,0)",
+      "source": "mix",
+      "core_VV": 0.991787,
+      "adc_input_VV": 0.998588,
+      "tx_output_VV": 0.204838
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "i",
+      "en": 1,
+      "mode": "(0,1)",
+      "source": "mix",
+      "core_VV": 0.991777,
+      "adc_input_VV": 1.000058,
+      "tx_output_VV": 0.205889
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "i",
+      "en": 1,
+      "mode": "(1,0)",
+      "source": "mix",
+      "core_VV": 1.1e-05,
+      "adc_input_VV": 0.026689,
+      "tx_output_VV": 0.000289
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "i",
+      "en": 1,
+      "mode": "(1,1)",
+      "source": "mix",
+      "core_VV": 1.1e-05,
+      "adc_input_VV": 0.000338,
+      "tx_output_VV": 0.00027
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "i",
+      "en": 0,
+      "mode": "(1,1)",
+      "source": "mix",
+      "core_VV": 0.001471,
+      "adc_input_VV": 0.028211,
+      "tx_output_VV": 0.024955
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "q",
+      "en": 1,
+      "mode": "(0,0)",
+      "source": "dac",
+      "core_VV": 5.6e-05,
+      "adc_input_VV": 5.5e-05,
+      "tx_output_VV": 0.004937
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "q",
+      "en": 1,
+      "mode": "(0,1)",
+      "source": "dac",
+      "core_VV": 5.6e-05,
+      "adc_input_VV": 0.0,
+      "tx_output_VV": 0.004942
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "q",
+      "en": 1,
+      "mode": "(1,0)",
+      "source": "dac",
+      "core_VV": 0.996193,
+      "adc_input_VV": 0.048184,
+      "tx_output_VV": 0.992466
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "q",
+      "en": 1,
+      "mode": "(1,1)",
+      "source": "dac",
+      "core_VV": 0.996193,
+      "adc_input_VV": 0.000205,
+      "tx_output_VV": 0.992468
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "q",
+      "en": 1,
+      "mode": "(0,0)",
+      "source": "dac",
+      "core_VV": 0.000104,
+      "adc_input_VV": 6.3e-05,
+      "tx_output_VV": 0.018936
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "q",
+      "en": 1,
+      "mode": "(0,1)",
+      "source": "dac",
+      "core_VV": 0.000104,
+      "adc_input_VV": 1.8e-05,
+      "tx_output_VV": 0.018938
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "q",
+      "en": 1,
+      "mode": "(1,0)",
+      "source": "dac",
+      "core_VV": 0.996098,
+      "adc_input_VV": 0.082958,
+      "tx_output_VV": 1.002832
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "q",
+      "en": 1,
+      "mode": "(1,1)",
+      "source": "dac",
+      "core_VV": 0.996101,
+      "adc_input_VV": 1.003198,
+      "tx_output_VV": 1.003233
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "q",
+      "en": 0,
+      "mode": "(1,1)",
+      "source": "dac",
+      "core_VV": 0.007264,
+      "adc_input_VV": 0.003426,
+      "tx_output_VV": 0.019349
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "q",
+      "en": 1,
+      "mode": "(0,0)",
+      "source": "mix",
+      "core_VV": 0.992038,
+      "adc_input_VV": 0.988481,
+      "tx_output_VV": 0.189027
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "q",
+      "en": 1,
+      "mode": "(0,1)",
+      "source": "mix",
+      "core_VV": 0.992038,
+      "adc_input_VV": 1.000027,
+      "tx_output_VV": 0.189602
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "q",
+      "en": 1,
+      "mode": "(1,0)",
+      "source": "mix",
+      "core_VV": 5e-06,
+      "adc_input_VV": 0.015111,
+      "tx_output_VV": 1e-05
+    },
+    {
+      "ver": "v11_ext",
+      "ch": "q",
+      "en": 1,
+      "mode": "(1,1)",
+      "source": "mix",
+      "core_VV": 6e-06,
+      "adc_input_VV": 0.999991,
+      "tx_output_VV": 0.000222
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "q",
+      "en": 1,
+      "mode": "(0,0)",
+      "source": "mix",
+      "core_VV": 0.99181,
+      "adc_input_VV": 0.998614,
+      "tx_output_VV": 0.204856
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "q",
+      "en": 1,
+      "mode": "(0,1)",
+      "source": "mix",
+      "core_VV": 0.9918,
+      "adc_input_VV": 1.000058,
+      "tx_output_VV": 0.205909
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "q",
+      "en": 1,
+      "mode": "(1,0)",
+      "source": "mix",
+      "core_VV": 1.1e-05,
+      "adc_input_VV": 0.026689,
+      "tx_output_VV": 0.000289
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "q",
+      "en": 1,
+      "mode": "(1,1)",
+      "source": "mix",
+      "core_VV": 1.1e-05,
+      "adc_input_VV": 0.000338,
+      "tx_output_VV": 0.00027
+    },
+    {
+      "ver": "v12_rcx",
+      "ch": "q",
+      "en": 0,
+      "mode": "(1,1)",
+      "source": "mix",
+      "core_VV": 0.001729,
+      "adc_input_VV": 0.028211,
+      "tx_output_VV": 0.024955
+    }
+  ],
+  "r3_transient": [
+    {
+      "tag": "r3_tt_3.3_tx1_rxd1_plus",
+      "corner": "tt/3.3V",
+      "mode": "(1,1)",
+      "stimulus": "plus",
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        298.79,
+        298.8
+      ],
+      "tx_out_mV": [
+        295.76,
+        300.95
+      ],
+      "adc_pin_mV": [
+        293.34,
+        295.63
+      ],
+      "adc_pin_qi_deg": 88.97,
+      "code_peak": [
+        172.06,
+        183.13
+      ],
+      "code_qi_deg": 87.66,
+      "code_residual_rms_lsb": [
+        12.77,
+        1.12
+      ],
+      "vcm_min_max_V": [
+        -0.19535,
+        1.17352
+      ],
+      "sec": 780.6
+    },
+    {
+      "tag": "r3_tt_3.3_tx1_rxd1_minus",
+      "corner": "tt/3.3V",
+      "mode": "(1,1)",
+      "stimulus": "minus",
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        298.79,
+        298.8
+      ],
+      "tx_out_mV": [
+        295.75,
+        301.05
+      ],
+      "adc_pin_mV": [
+        293.24,
+        295.87
+      ],
+      "adc_pin_qi_deg": -91.14,
+      "code_peak": [
+        182.03,
+        186.66
+      ],
+      "code_qi_deg": -90.52,
+      "code_residual_rms_lsb": [
+        0.75,
+        3.56
+      ],
+      "vcm_min_max_V": [
+        -0.2242,
+        1.17475
+      ],
+      "sec": 780.6
+    },
+    {
+      "tag": "r3_tt_3.3_tx1_rxd1_mute",
+      "corner": "tt/3.3V",
+      "mode": "(1,1)",
+      "stimulus": "mute",
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.0,
+        0.0
+      ],
+      "tx_out_mV": [
+        0.03,
+        0.03
+      ],
+      "adc_pin_mV": [
+        0.05,
+        0.02
+      ],
+      "adc_pin_qi_deg": 17.8,
+      "code_peak": [
+        4.4,
+        0.5
+      ],
+      "code_qi_deg": -10.42,
+      "code_residual_rms_lsb": [
+        1.82,
+        0.5
+      ],
+      "vcm_min_max_V": [
+        -0.16679,
+        1.18087
+      ],
+      "sec": 780.6
+    },
+    {
+      "tag": "r3_ff_3.35_tx1_rxd1_plus",
+      "corner": "ff/3.35V",
+      "mode": "(1,1)",
+      "stimulus": "plus",
+      "failures": [
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        298.84,
+        298.84
+      ],
+      "tx_out_mV": [
+        263.37,
+        233.88
+      ],
+      "adc_pin_mV": [
+        262.4,
+        222.37
+      ],
+      "adc_pin_qi_deg": 87.61,
+      "code_peak": null,
+      "code_qi_deg": null,
+      "code_residual_rms_lsb": null,
+      "vcm_min_max_V": [
+        -0.13107,
+        1.2672
+      ],
+      "sec": 780.6
+    },
+    {
+      "tag": "r3_ss_3.15_tx1_rxd1_plus",
+      "corner": "ss/3.15V",
+      "mode": "(1,1)",
+      "stimulus": "plus",
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        298.54,
+        298.55
+      ],
+      "tx_out_mV": [
+        302.2,
+        303.04
+      ],
+      "adc_pin_mV": [
+        299.19,
+        297.09
+      ],
+      "adc_pin_qi_deg": 88.9,
+      "code_peak": null,
+      "code_qi_deg": null,
+      "code_residual_rms_lsb": null,
+      "vcm_min_max_V": [
+        -0.2327,
+        1.02939
+      ],
+      "sec": 780.6
+    },
+    {
+      "tag": "r3_tt_3.3_tx1_rxd0_plus",
+      "corner": "tt/3.3V",
+      "mode": "(1,0)",
+      "stimulus": "plus",
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        298.79,
+        298.8
+      ],
+      "tx_out_mV": [
+        296.33,
+        300.78
+      ],
+      "adc_pin_mV": [
+        21.76,
+        17.3
+      ],
+      "adc_pin_qi_deg": 83.23,
+      "code_peak": null,
+      "code_qi_deg": null,
+      "code_residual_rms_lsb": null,
+      "vcm_min_max_V": [
+        0.18086,
+        1.18617
+      ],
+      "sec": 780.6
+    }
+  ]
+}

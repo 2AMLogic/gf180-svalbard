@@ -237,9 +237,20 @@ def bbfilter(name):
         I(c, c + '_b')
     N3('en_b', 'dir_tx', 'inj', 'k_inrx')
     N3('en_b', 'dir_tx_b', 'inj', 'k_intx')
-    N3('en_b', 'dir_tx', 'rx_direct', 'k_orx')
+    N3('en_b', 'dir_tx', 'rx_direct', 'k_orx_rx')
     N2('en_b', 'dir_tx_b', 'k_otx')
-    N2('en_b', 'rx_direct_b', 'k_rxd')
+    N2('en_b', 'rx_direct_b', 'k_rxd0')
+    # CNV-09 (V12): restore on-chip R3 self-test loopback when (dir_tx, rx_direct) = (1, 1):
+    #   k_orx = en & ((~dir_tx & ~rx_direct) | (dir_tx & rx_direct)) = en & ~(dir_tx ^ rx_direct)
+    #   k_rxd = en & ~dir_tx & rx_direct
+    s.lines.extend([
+        'XX_CNV09_RI k_rxd0 k_rxd0_b VDD VSS pt_rfrx_inv',
+        'XX_CNV09_DI dir_tx_b dir_tx_loc VDD VSS pt_rfrx_inv',
+        'XX_CNV09_RN k_rxd0_b dir_tx_loc k_rxd VDD VSS pt_rfrx_nor2',
+        'XX_CNV09_LB k_rxd0_b dir_tx_b k_orx_lb VDD VSS pt_rfrx_nor2',
+        'XX_CNV09_ON k_orx_rx k_orx_lb k_orx_b VDD VSS pt_rfrx_nor2',
+        'XX_CNV09_OI k_orx_b k_orx VDD VSS pt_rfrx_inv',
+    ])
     N2('en_b', 'byp_s1', 'k_s1run')
     N2('en_b', 'byp_s1_b', 'k_s1byp')
     N2('en_b', 'byp_s23', 'k_s23run')

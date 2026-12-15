@@ -1,0 +1,23 @@
+{
+  "top": "pt_bbfilter_i",
+  "gds_sha256": "157c104431f9ba221012f63616a532f409d84ac1ccee8f9e592ae0f39e514d31",
+  "rc_spice_gz_sha256": "9689b6b7eee9a6d6b43d3741d2c7031eaffb4785b4606a75544dd18ec2c261e0",
+  "stats": {
+    "signal_nets": 407,
+    "nets_with_r": 74,
+    "resistors": 256,
+    "r_total_ohm": 6452.5,
+    "coupling_pf": 34.469
+  },
+  "fixcap": {
+    "ground_c_before_pf": 20.1,
+    "ground_c_after_pf": 17.518,
+    "ground_c_ref_pf": 17.518,
+    "coupling_pairs_added": 384,
+    "coupling_added_pf": 0.623,
+    "coupling_pairs_without_node": 0,
+    "nets_given_ground_cap": 0
+  },
+  "ground_c_max_rel_err": 1e-06,
+  "ports_match_ref": true
+}

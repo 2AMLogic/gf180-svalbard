@@ -1,10 +1,9 @@
 {
  "block": "bbfilter_q",
- "gds_sha256": "a0b9f9c94f6c7b4c07fab2a610967b330126b285ed3d388694f0d712c35d714b",
+ "gds_sha256": "6a613b53ea113cadd7ee4345bae5b90021203bde9cf08554b110f5d56be99bd3",
  "top": "pt_bbfilter_q",
- "klayout": "KLayout 0.30.9",
- "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
- "variant": "D",
+ "klayout": "KLayout 0.30.12",
+ "variant": "gf180mcuD",
  "run_mode": "deep",
  "clean": true,
  "gds": "bbfilter_q.gds",
