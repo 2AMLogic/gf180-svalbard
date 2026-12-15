@@ -167,9 +167,11 @@ def identify_key_nets(spice_txt: str) -> dict[str, str]:
                 nets["LKB"] = f["gb"]
                 nets["LKB_probe"] = f["g"]
 
-    # 8. V11 ORUD (if present, e.g. in V11 conly): gate of pfet_03v3 w=0.5 l=5.0
+    # 8. V11 ORUD (if present, e.g. in V11 conly): gate of XLD, the
+    #    nfet_03v3 w=0.5 l=2.0 discharge device.  NOT the pfet_03v3 w=0.5
+    #    l=5.0 device: that is V11's XLU, whose gate is ENB (PR #7 review).
     for f in fets:
-        if f["model"] == "pfet_03v3" and f["w"] == 0.5 and f["l"] == 5.0:
+        if f["model"] == "nfet_03v3" and f["w"] == 0.5 and f["l"] == 2.0:
             nets["ORUD"] = f["gb"]
 
     return nets
@@ -342,6 +344,11 @@ extresist all
         if V11_CONLY.exists():
             v11_txt = V11_CONLY.read_text()
             v11_nets = identify_key_nets(v11_txt)
+            # pair_coupling_ff() returns 0.0 for an unresolved net, which
+            # fails open: require every key net to resolve and be distinct.
+            for _k in ("DN", "UP", "ORUD", "ENB"):
+                assert v11_nets.get(_k), f"V11 key net {_k} did not resolve"
+            assert v11_nets["ORUD"] != v11_nets["ENB"], "V11 ORUD resolved to the ENB net"
             v11_cmp = {
                 "v11_conly": str(V11_CONLY.relative_to(ROOT)),
                 "dn_atb_vctrl_ff": pair_coupling_ff(v11_txt, v11_nets.get("DN"), "ATB_VCTRL"),

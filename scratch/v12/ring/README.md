@@ -1,5 +1,9 @@
 # V12 Shared PLL Ring ECO (`pt_pll_ring`): `pt_vfloor` r2 + `pt_lock2`
 
+## Status: STAGED, not published
+
+This ECO is **staged** under `scratch/v12/ring/`. It is **not** published into `analog/timing/generated/pll_ring.{gds,ext,lvs,rc}.spice`, `generated/fast/ct_ring9_kx2.spice`, `integration/release/notes-wired.md` or `spec/risk-register.md`, so `integration/signoff/precheck/blocks.json` and `verification/mod05/wired/pt_pll_ring.json` still consume the v11 macro and neither `pt_wired` nor `pt_rf` is upgraded by this PR. Publication (following the `ec733dea` v11 precedent, with full-chip parity evidence) is a separate step and is gated on closing the `pt_lock2` `HOLD` retention risk in §1.2.
+
 ## Executive Summary
 
 V12 upgrades the shared 8-phase CDR / line-PLL macro `pt_pll_ring` via an in-place surgical GDS layout ECO (`scratch/v12/ring/eco/pll_ring_v12.gds`) starting from V11's `scratch/v11/ring/eco/pll_ring_kx2_vf.gds` (`3b2023c9...`), with 100% schematic-accurate SPICE sources (`analog/timing/vfloor.spice` and `analog/timing/pll_ring.spice`), `0.000 um` outline/pin/M5-strap parity, `0` DRC violations (KLayout foundry FEOL+BEOL, KLayout antenna, Magic `drc(full)`), dual-engine true schematic-vs-layout LVS unique match (Magic+Netgen and KLayout `gf180mcu.lvs`, plus 2 rejected negative controls), full Magic `diag` R+C extraction (`pll_ring_v12.rc.spice.gz`), and 3-corner R+C `ngspice` signoff across both Wired and RF harnesses.
@@ -9,7 +13,8 @@ V12 upgrades the shared 8-phase CDR / line-PLL macro `pt_pll_ring` via an in-pla
 | Artifact | Path | SHA-256 |
 |---|---|---|
 | `pt_vfloor` r2 schematic | `projects/programmable_transceiver_platform/analog/timing/vfloor.spice` | `5a479d6d6bb18702d0c001d9fdadc532d040848c438ee99de8bcc97d95dedf8a` |
-| `pt_pll_ring` v12 schematic | `projects/programmable_transceiver_platform/analog/timing/pll_ring.spice` | `dd78cb7ac7ad2b718d408391ca765bd44018565c907f33b764abcdae7294f9ca` |
+| `pt_pll_ring` v12 schematic | `projects/programmable_transceiver_platform/analog/timing/pll_ring.spice` | `2b8cd43de3a28696383886ca82362aca588461f6f0c42a14abda9b8823cd9672` |
+| *(note)* | `records/lvs.json` `schematic_sha256` | `dd78cb7a...` is the pre-STAGED-header `pll_ring.spice` that was LVS'd; the later change is the `*` comment on line 2 only (no devices/nets), so the LVS result is unaffected. |
 | V12 macro GDS (`pt_pll_ring`) | `scratch/v12/ring/eco/pll_ring_v12.gds` | `119001e55ac6bbe93ccd950c0bcf4999a05d9b2e743bcf3481ba1e66525e4f05` |
 | V12 full R+C netlist (`.gz`) | `scratch/v12/ring/eco/pll_ring_v12.rc.spice.gz` | `efde47f79e12e09f4b7c9e19393541f7bf9282ecaaabd3928c34f02036c67978` |
 | V12 full R+C netlist (raw) | *(uncompressed `pll_ring_v12.rc.spice`, 702,810 B)* | `d8e187d45c3a94b4ed82aaf148d156383652f0fdc4906cdf71be062158536870` |
@@ -35,7 +40,7 @@ V12 upgrades the shared 8-phase CDR / line-PLL macro `pt_pll_ring` via an in-pla
   - `XLUI`, `XLDI` (`pt_t_inv1`) buffer `UP -> LUPB` and `DN -> LDNB` locally without loading sensitive CP gates `UPB`/`DNB`.
   - Non-overlap discharge `(UP & ~DN) | (DN & ~UP)` (`XLD1/XLD1B` + `XLD2/XLD2B` `nfet_03v3 w=1.5u l=1u` + `XLDE` `nfet_03v3 w=2u l=0.28u` gated by `PEN`) completely rejects the `3.1–4.3 ns` PFD anti-backlash reset overlap pulse.
   - `XLU` (`pfet_03v3 w=0.75u l=4u` gated by `PENB`), `~1.12 pF` MOS filter cap (`XLC 4u x 10u` + `XLCB 10u x 10u m=2`), `XLK` (`ENB` reset clamp), CMOS Schmitt trigger (`XLSP1/XLSP2/XLSPF` + `XLSN1/XLSN2/XLSNF` `w=2u l=0.28u`, `V_IL / V_IH ~ 0.90 V / 1.83 V` -> `LKB`), and `XLN` (`pt_t_nor2(LKB, ENB) -> LOCK`).
-  - When `HOLD = 1` (`HOLDS = 1`), `PEN = 0` and `PENB = VDD` tri-state `LK`, retaining `0` when unlocked from `t = 0` and retaining `1` (`< 2 mV` droop over `640 ns`) across post-lock CDR handover.
+  - When `HOLD = 1` (`HOLDS = 1`), `PEN = 0` and `PENB = VDD` tri-state `LK`, retaining `0` when unlocked from `t = 0` and retaining `1` across post-lock CDR handover. **Open risk (Judge finding 1, not closed by this PR):** during `HOLD` both `XLU` (`PENB`) and `XLDE` (`PEN`) are off, so `LK` floats on the ~1.12 pF cap with no DC path. Retention is demonstrated only for the `650 ns` `HOLD` at TT 27 C in `records/lock_controls.json` (`c_postlock_hold1_handover_tt`, `lk_integrator 2.4386 -> 2.4202 V`); it is **not** established for a realistic handover duration or at the 85 C hot corner, where extrapolated leakage could cross `V_IL` (`~0.90 V`) within microseconds. A static hold (keeper `LKB -> LK` or latching `LOCK` on the `HOLDS` edge) or a hot-corner long-`HOLD` simulation is required before this row of the risk register is relaxed.
 
 ---
 
@@ -51,7 +56,7 @@ Built deterministically by `scratch/v12/ring/eco/build_eco_v12.py` and verified 
   - `pt_pll_ring__pt_lock2w` (switching `XLUI`, `XLDI`, `XLD1/1B`, `XLD2/2B`, `XLDE`): `[1.50, 438.00, 33.90, 468.66]` (**strictly west of `x = 52 um`**, `max_x = 33.90 um`). `UP` crosses `x = 60` at `y = 169.64 um` (`29.5 um` below `ATB_VCTRL` bottom `199.14 um`) onto west M5 `x = 36.00 um`; `PEN` rises on west M5 `x = 37.00 um`; dead upper M5 stubs on `DN` (`x = 52.20`, `656.49 -> 465.45 um`) and `UP` (`x = 108.60`, `655.05 -> 203.92 um`) are trimmed.
   - `pt_pll_ring__pt_lock2c` (`XLU`, `1.12 pF` cap, `XLK`): `[121.50, 396.60, 186.78, 418.96]` (**strictly east of `x = 65 um`**, `min_x = 121.50 um`).
   - `pt_pll_ring__pt_lock2s` (CMOS Schmitt trigger + `XLN`): `[121.50, 284.10, 185.30, 303.34]` (**strictly east of `x = 65 um`**, `min_x = 121.50 um`).
-  - **Single `pt_lock2` Crossing of `x = 60.00 um`**: Only the quiet DC integrator node `LK` crosses `ATB_VCTRL` perpendicularly on Metal4 at `y = 461.60 um` (`0.0723 fF` coupling); V11's switching `UP` (`654.83 um`) and `ORUD` (`656.99 um`) crossings over `ATB_VCTRL` are completely removed.
+  - **Single `pt_lock2` Crossing of `x = 60.00 um`**: Only the quiet DC integrator node `LK` crosses `ATB_VCTRL` perpendicularly on Metal4 at `y = 461.60 um` (`0.0723 fF` coupling); the geometric `x = 60` crossings of V11's `UP` (`654.83 um`) and `ORUD` (`656.99 um`) are removed from the `pt_lock2` partition. Note `UP-ATB_VCTRL` coupling is **unchanged** (`1.9478 fF` in both V11 and V12, `records/rcx.json`): `UP` still couples to `ATB_VCTRL` elsewhere (PFD/charge-pump routing), and `check_invariants.py` measures crossings geometrically without net identity, so this is not a claimed `UP` coupling reduction.
 
 ---
 
@@ -67,7 +72,7 @@ Built deterministically by `scratch/v12/ring/eco/build_eco_v12.py` and verified 
 | **KLayout True LVS (`gf180mcu.lvs`)** | `eco/run_lvs.py` -> `records/lvs.json` | **`INFO : Congratulations! Netlists match.`** (`824` leaf devices: `417` PFET, `385` NFET, `2` `ppolyf_u_1k`, `20` `diode_nd2ps_03v3`) |
 | **Seeded Negative Controls (x2)** | `eco/run_lvs.py` -> `records/lvs.json` | Both `neg_wiring` (`XLDE` gate `PEN -> EN`) and `neg_sizing` (`XLU` `L=4u -> 5u`) **REJECTED** by both Netgen and KLayout LVS |
 | **Full Magic `diag` R+C Extraction** | `eco/run_rcx.py` -> `records/rcx.json` | `7,588` resistors (`239/245` routed nets resisted, supplies resisted), `5.810 pF` ground C (`max_rel_err = 3e-6`), `3.731 pF` coupling C, exact 34-port order match |
-| **`TIM-39` `DN-ATB_VCTRL` Coupling** | `eco/run_rcx.py` -> `records/rcx.json` | **`4.7101 fF`** (`<= 7.6 fF` limit; **`-38.7%` reduction** vs V11's `7.6784 fF`; `ORUD-ATB_VCTRL` `1.03 fF -> 0.00 fF`; `LK-ATB_VCTRL` `0.0723 fF`) |
+| **`TIM-39` `DN-ATB_VCTRL` Coupling** | `eco/run_rcx.py` -> `records/rcx.json` | **`4.7101 fF`** (`<= 7.6 fF` limit; **`-38.7%` reduction** vs V11's `7.6784 fF`; `ORUD-ATB_VCTRL` `0.1281 fF -> 0.00 fF` (V11 `ENB-ATB_VCTRL` is a separate net at `1.0296 fF`; an earlier revision mislabelled `ENB` as `ORUD`); `LK-ATB_VCTRL` `0.0723 fF`) |
 
 ---
 
@@ -108,7 +113,7 @@ Co-simulated with `pt_cdr`, `pt_prescale`, `pt_clockmux`, routed SPEF interconne
 ### 4.5 Three Lock-Detector Controls (`records/lock_controls.json`, TT R+C)
 1. **(a) Cycle-Slipping Unlocked (`VCTRL` forced above lock band vs `37.5 MHz` / `600 MHz` target, TT `1.3 us`)**: `LK` peaks at `0.7775 V` (`> 1.05 V` margin below Schmitt `V_IH ~ 1.83 V`) -> **`0.0%` `LOCK` (`rises = []`)**.
 2. **(b) Cold `HOLD = 1` Unlocked (`t = 0..1.3 us`, TT)**: `HOLDS = 2.938 V`, `LK <= 0.1685 V` -> **`0.0%` `LOCK` (`rises = []`)**.
-3. **(c) Post-Lock `HOLD = 1` CDR Handover (`0..950 ns` PFD lock, `950..1600 ns` `HOLD = 1`, TT)**: `LOCK` rises once at `818.26 ns`; after `HOLD = 1` latches `HOLDS = 2.934 V`, `PEN`/`PENB` freeze `LK` at `2.419–2.420 V` and `VCTRL` holds `PH0 = 596.17 MHz` -> **`100.0%` `LOCK` retained (`falls = []`)**.
+3. **(c) Post-Lock `HOLD = 1` CDR Handover (`0..950 ns` PFD lock, `950..1600 ns` `HOLD = 1`, TT)**: `LOCK` rises once at `818.26 ns`; after `HOLD = 1` latches `HOLDS = 2.934 V`, `PEN`/`PENB` freeze `LK` at `2.419–2.420 V` and `VCTRL` holds `PH0 = 596.17 MHz` -> **`100.0%` `LOCK` retained (`falls = []`) over this `650 ns` `HOLD` at TT 27 C only**. Not evidenced for longer `HOLD` or the 85 C corner (see the open risk in §1.2).
 
 ---
 
@@ -125,6 +130,9 @@ Inspecting `analog/timing/generated/pll_ring_core.gds` (`sha256: ff4eaad6...`) a
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+# The scripts default these to the author's workstation; set them for your host:
+export KLAYOUT_BIN=/path/to/klayout NETGEN_BIN=/path/to/netgen MAGIC_BIN=/path/to/magic PDK_ROOT=/path/to/pdk
+# Magic: records were produced with 8.3.678; other versions may differ slightly.
 python3 scratch/v12/ring/eco/build_eco_v12.py
 klayout -b -r scratch/v12/ring/eco/check_invariants.py
 python3 scratch/v12/ring/eco/run_drc.py

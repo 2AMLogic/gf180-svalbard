@@ -150,7 +150,7 @@
       "v11_conly": "scratch/v11/ring/rcx-vf/rcx/pt_pll_ring.conly.spice",
       "dn_atb_vctrl_ff": 7.6784,
       "up_atb_vctrl_ff": 1.9478,
-      "orud_atb_vctrl_ff": 1.0296,
+      "orud_atb_vctrl_ff": 0.1281,
       "enb_atb_vctrl_ff": 1.0296
     },
     "tim39_non_regression_pass": true
