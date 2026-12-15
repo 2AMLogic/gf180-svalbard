@@ -111,16 +111,16 @@
  "digital_tag": "svalbard/librelane-gf180-guarded:2026.11",
  "drc_details": "",
  "sources": {
-  "bbfilter_i.spice": "sha256:895de8ed86157adb26ba8b86430553d712c8783daf1af32266f31d059bf514fd",
-  "netlists.py": "sha256:6f9a5d5b26aeb41d0605c253d5889fb55f6fe933616a2cad17afee1c695fd58c",
+  "bbfilter_i.spice": "sha256:3d788174e13fcedb0cc7a7931c0f503f2a22e7827c0ba2b42179c8b9113cc618",
+  "netlists.py": "sha256:8c789481699ef515bdbe1292845cb989c16e7b07afe736b8dcbc1860fe39e724",
   "rfrx_flow.py": "sha256:a404c5cbee28c3837bc957bead945ec004d8ca115443c82d68c1ce41bc37f518",
-  "bbf_fd.py": "sha256:454515900721d6e7011cec50f8f0259984c1ba202c010ea87547f70c40f7b732",
+  "bbf_fd.py": "sha256:43dbbc25494f946b428dd56d5c81c9948b26e73f862a42f5f08aa1b53fdf6397",
   "bbf_layout.py": "sha256:13899407318e11a77e9eb41d0582b9ce755bfdc737f0659b07cd1ab26640b590"
  },
  "artifacts": {
-  "bbfilter_i.gds": "sha256:d1155d670ba5f344e5a344f9fef3abf38bc0ba95c22bc68a505bb8a94586f8f2",
+  "bbfilter_i.gds": "sha256:157c104431f9ba221012f63616a532f409d84ac1ccee8f9e592ae0f39e514d31",
   "bbfilter_i.mag": "sha256:388b31a9e32f673b8e5edcade6209a9e114eefffcbb35e52189a92ebb13902ae",
-  "bbfilter_i.ext.spice": "sha256:c6911a26d295051a1cb433a7796bd1fc84207197d279d3e5a2fd34f90f390751",
-  "bbfilter_i-lvs.txt": "sha256:7d6ce3d7b9189ff96105b5174c8b70eeab0f5105e5ebf9d299c93ce9d78fd0eb"
+  "bbfilter_i.ext.spice": "sha256:ae3fa09bebc50a6646d944393ad5e53cbe3f782aa6a57fc1359bd3d47fa1e829",
+  "bbfilter_i-lvs.txt": "sha256:3f91086417c53a1293b5fcf8617eec4e975accdd17996a4fb25fbce6d0b70e6d"
  }
 }

@@ -724,9 +724,15 @@ XX18 qt2 qt2_b VDD VSS pt_rfrx_inv
 XX19 qt3 qt3_b VDD VSS pt_rfrx_inv
 XX20 en_b dir_tx inj k_inrx VDD VSS pt_rfrx_nor3
 XX21 en_b dir_tx_b inj k_intx VDD VSS pt_rfrx_nor3
-XX22 en_b dir_tx rx_direct k_orx VDD VSS pt_rfrx_nor3
+XX22 en_b dir_tx rx_direct k_orx_rx VDD VSS pt_rfrx_nor3
 XX23 en_b dir_tx_b k_otx VDD VSS pt_rfrx_nor2
-XX24 en_b rx_direct_b k_rxd VDD VSS pt_rfrx_nor2
+XX24 en_b rx_direct_b k_rxd0 VDD VSS pt_rfrx_nor2
+XX_CNV09_RI k_rxd0 k_rxd0_b VDD VSS pt_rfrx_inv
+XX_CNV09_DI dir_tx_b dir_tx_loc VDD VSS pt_rfrx_inv
+XX_CNV09_RN k_rxd0_b dir_tx_loc k_rxd VDD VSS pt_rfrx_nor2
+XX_CNV09_LB k_rxd0_b dir_tx_b k_orx_lb VDD VSS pt_rfrx_nor2
+XX_CNV09_ON k_orx_rx k_orx_lb k_orx_b VDD VSS pt_rfrx_nor2
+XX_CNV09_OI k_orx_b k_orx VDD VSS pt_rfrx_inv
 XX25 en_b byp_s1 k_s1run VDD VSS pt_rfrx_nor2
 XX26 en_b byp_s1_b k_s1byp VDD VSS pt_rfrx_nor2
 XX27 en_b byp_s23 k_s23run VDD VSS pt_rfrx_nor2

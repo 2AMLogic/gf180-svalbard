@@ -1,0 +1,104 @@
+{
+  "target": "Target 1: LO-05 / XT-08 Local Differential CML-to-CMOS LO Restorer (pt_rxmix_lorst) inside pt_rxmix_i & pt_rxmix_q",
+  "macros": [
+    "pt_rxmix_i",
+    "pt_rxmix_q"
+  ],
+  "bbox_um": [
+    1.1,
+    -17.16,
+    201.48,
+    394.81
+  ],
+  "bbox_diff_um": 0.0,
+  "pin_xor_area_um2": 0.0,
+  "outside_v11_lef_m1_m5_obs_area_um2": 0.0,
+  "drc": {
+    "pt_rxmix_lorst_standalone": {
+      "klayout_main": 0,
+      "klayout_antenna": 0,
+      "magic_drc": 0
+    },
+    "pt_rxmix_i": {
+      "klayout_main": 0,
+      "klayout_antenna": 0,
+      "magic_drc": 0
+    },
+    "pt_rxmix_q": {
+      "klayout_main": 0,
+      "klayout_antenna": 0,
+      "magic_drc": 0
+    },
+    "rxmix_chip_window_v12_14um_halo": {
+      "interior_main": 0,
+      "antenna": 0
+    },
+    "pt_chip_top_rxmix_v12_density": 0,
+    "pt_chip_top_v12_all4_density": 0
+  },
+  "lvs": {
+    "netgen_pt_rxmix_lorst_standalone": "Circuits match uniquely.",
+    "netgen_pt_rxmix_i": "Circuits match uniquely.",
+    "netgen_pt_rxmix_q": "Circuits match uniquely.",
+    "netgen_seeded_bad_control": "FAIL (Top level cell failed pin matching.)",
+    "klayout_pt_rxmix_i": {
+      "matched": true,
+      "pins": 20
+    },
+    "klayout_pt_rxmix_q": {
+      "matched": true,
+      "pins": 20
+    },
+    "klayout_seeded_bad_control": {
+      "matched": false
+    }
+  },
+  "rcx": {
+    "pt_rxmix_i": {
+      "top": "pt_rxmix_i",
+      "gds_sha256": "603d83e550eb5af8d3607893c54be751dcc8d6e4ec1327a6160828108215d094",
+      "rc_spice_gz_sha256": "ddbaae0b505f82c599bc89fff937f052bd8a01a13fcf026a9b9d7689d4f4d9a4",
+      "stats": {
+        "signal_nets": 96,
+        "nets_with_r": 36,
+        "resistors": 2107,
+        "r_total_ohm": 47941.6,
+        "coupling_pf": 5.904
+      },
+      "fixcap": {
+        "ground_c_before_pf": 5.693,
+        "ground_c_after_pf": 0.99,
+        "ground_c_ref_pf": 0.992,
+        "coupling_pairs_added": 171,
+        "coupling_added_pf": 0.597,
+        "coupling_pairs_without_node": 0,
+        "nets_given_ground_cap": 2
+      },
+      "ground_c_max_rel_err": 1e-06,
+      "ports_match_ref": true
+    },
+    "pt_rxmix_q": {
+      "top": "pt_rxmix_q",
+      "gds_sha256": "c65011c0206f6aa95e6f2507c7e7d5899f2d8f77f3720eacbdc4b839e78fa669",
+      "rc_spice_gz_sha256": "7e096baac64cb6260450affc86730ea3e84486d6be1bc462fe2198e025bb4453",
+      "stats": {
+        "signal_nets": 96,
+        "nets_with_r": 36,
+        "resistors": 2107,
+        "r_total_ohm": 47941.6,
+        "coupling_pf": 5.904
+      },
+      "fixcap": {
+        "ground_c_before_pf": 5.693,
+        "ground_c_after_pf": 0.99,
+        "ground_c_ref_pf": 0.992,
+        "coupling_pairs_added": 171,
+        "coupling_added_pf": 0.597,
+        "coupling_pairs_without_node": 0,
+        "nets_given_ground_cap": 2
+      },
+      "ground_c_max_rel_err": 1e-06,
+      "ports_match_ref": true
+    }
+  }
+}

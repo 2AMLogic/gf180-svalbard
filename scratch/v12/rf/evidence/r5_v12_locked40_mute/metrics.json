@@ -1,0 +1,504 @@
+{
+  "adc": {
+    "i": {
+      "rows": [
+        {
+          "clock_ns": 40.15,
+          "code": -8,
+          "bank": "a",
+          "sample_ns": 49.92966802740894,
+          "input_V": 0.008328498178303665,
+          "done_ns": 74.73987588538786,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 65.15,
+          "code": 56,
+          "bank": "b",
+          "sample_ns": 74.95546268621834,
+          "input_V": 0.11126952879955519,
+          "done_ns": 100.08962973360869,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 90.15,
+          "code": 72,
+          "bank": "a",
+          "sample_ns": 99.9319657754692,
+          "input_V": 0.1558851815661551,
+          "done_ns": 127.8753610018355,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 115.15,
+          "code": 56,
+          "bank": "b",
+          "sample_ns": 124.96252043134554,
+          "input_V": 0.11062537530145926,
+          "done_ns": 152.4366068339905,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 140.14999999999998,
+          "code": 62,
+          "bank": "a",
+          "sample_ns": 149.93105157561848,
+          "input_V": 0.11809736784648246,
+          "done_ns": 177.71657035957824,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 165.14999999999998,
+          "code": 54,
+          "bank": "b",
+          "sample_ns": 174.96366432159584,
+          "input_V": 0.11599980101262236,
+          "done_ns": 202.4556636522679,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 190.14999999999998,
+          "code": 48,
+          "bank": "a",
+          "sample_ns": 199.93257391477943,
+          "input_V": 0.10765477526853816,
+          "done_ns": 227.1695837517846,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 215.14999999999998,
+          "code": 56,
+          "bank": "b",
+          "sample_ns": 224.96440854654855,
+          "input_V": 0.10251878266375654,
+          "done_ns": 252.47715383998724,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 240.14999999999998,
+          "code": 56,
+          "bank": "a",
+          "sample_ns": 249.93112346758429,
+          "input_V": 0.11836416360045966,
+          "done_ns": 278.0376825709237,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 265.15000000000003,
+          "code": 50,
+          "bank": "b",
+          "sample_ns": 274.96430485648966,
+          "input_V": 0.11947775925871885,
+          "done_ns": 302.0354388873279,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 290.15,
+          "code": 50,
+          "bank": "a",
+          "sample_ns": 299.9317884024172,
+          "input_V": 0.11496094237570216,
+          "done_ns": 327.356807430849,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 315.15,
+          "code": 50,
+          "bank": "b",
+          "sample_ns": 324.9634949011637,
+          "input_V": 0.1145318306395244,
+          "done_ns": 352.1138565993119,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 340.15,
+          "code": 50,
+          "bank": "a",
+          "sample_ns": 349.9319049791149,
+          "input_V": 0.1145510418348153,
+          "done_ns": 377.3931408189093,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 365.15,
+          "code": null,
+          "bank": "b",
+          "sample_ns": 374.96346393056393,
+          "input_V": 0.11487243301187185
+        },
+        {
+          "clock_ns": 390.15,
+          "code": null
+        }
+      ],
+      "rises": 15,
+      "periods_ns": [
+        25.000000000000007,
+        25.0,
+        25.0,
+        24.99999999999997,
+        25.0,
+        25.0,
+        25.0,
+        25.0,
+        25.000000000000057,
+        24.999999999999943,
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "MHz": 40.0
+    },
+    "q": {
+      "rows": [
+        {
+          "clock_ns": 40.15,
+          "code": -16,
+          "bank": "a",
+          "sample_ns": 49.92966421613231,
+          "input_V": 0.010721145329002315,
+          "done_ns": 74.94147835481866,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 65.15,
+          "code": 32,
+          "bank": "b",
+          "sample_ns": 74.95537950931144,
+          "input_V": 0.06689205884159144,
+          "done_ns": 99.57091692610412,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 90.15,
+          "code": 54,
+          "bank": "a",
+          "sample_ns": 99.92850022110194,
+          "input_V": 0.1235452696816085,
+          "done_ns": 128.1554983880799,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 115.15,
+          "code": 18,
+          "bank": "b",
+          "sample_ns": 124.96797388597601,
+          "input_V": 0.05869391039552145,
+          "done_ns": 151.97417434731094,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 140.14999999999998,
+          "code": 28,
+          "bank": "a",
+          "sample_ns": 149.9320979092373,
+          "input_V": 0.07342289414075981,
+          "done_ns": 177.4187218318906,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 165.14999999999998,
+          "code": 34,
+          "bank": "b",
+          "sample_ns": 174.96394959609606,
+          "input_V": 0.04972575654376131,
+          "done_ns": 201.854013341227,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 190.14999999999998,
+          "code": 24,
+          "bank": "a",
+          "sample_ns": 199.93196797566733,
+          "input_V": 0.06934781835315965,
+          "done_ns": 227.11488655659224,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 215.14999999999998,
+          "code": 34,
+          "bank": "b",
+          "sample_ns": 224.96450266574445,
+          "input_V": 0.05678970403118134,
+          "done_ns": 252.07530057241254,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 240.14999999999998,
+          "code": 28,
+          "bank": "a",
+          "sample_ns": 249.93212370902287,
+          "input_V": 0.07334701825382436,
+          "done_ns": 277.4715387972315,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 265.15000000000003,
+          "code": 34,
+          "bank": "b",
+          "sample_ns": 274.9643243167012,
+          "input_V": 0.04984820073095407,
+          "done_ns": 301.9957512154263,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 290.15,
+          "code": 28,
+          "bank": "a",
+          "sample_ns": 299.93198723606196,
+          "input_V": 0.07324136238712911,
+          "done_ns": 327.44872444192913,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 315.15,
+          "code": 34,
+          "bank": "b",
+          "sample_ns": 324.96408823468545,
+          "input_V": 0.04794805827069429,
+          "done_ns": 352.09690363802554,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 340.15,
+          "code": 28,
+          "bank": "a",
+          "sample_ns": 349.9320419464512,
+          "input_V": 0.0725726639992036,
+          "done_ns": 378.0708788955712,
+          "overload": false,
+          "ambiguous": false
+        },
+        {
+          "clock_ns": 365.15,
+          "code": null,
+          "bank": "b",
+          "sample_ns": 374.96998487428664,
+          "input_V": 0.07657075891778076
+        },
+        {
+          "clock_ns": 390.15,
+          "code": null
+        }
+      ],
+      "rises": 15,
+      "periods_ns": [
+        25.000000000000007,
+        25.0,
+        25.0,
+        24.99999999999997,
+        25.0,
+        25.0,
+        25.0,
+        25.0,
+        25.000000000000057,
+        24.999999999999943,
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "MHz": 40.0
+    }
+  },
+  "failures": [],
+  "tones": {
+    "input_V": {
+      "i": {
+        "peak": 0.004597453779034472,
+        "phase": 173.14747303038988,
+        "dc": 0.11350738353228704,
+        "residual_rms": 0.004168724628725656
+      },
+      "q": {
+        "peak": 0.0018677368107880418,
+        "phase": -72.22568649742944,
+        "dc": 0.06160257418653708,
+        "residual_rms": 0.002303801301832389
+      },
+      "q_minus_i_deg": 114.62684047218067
+    },
+    "code": {
+      "i": {
+        "peak": 2.24689267016626,
+        "phase": -55.53920188935505,
+        "dc": 51.74999445908795,
+        "residual_rms": 2.313160716822375
+      },
+      "q": {
+        "peak": 1.000003131796431,
+        "phase": -179.87764601211146,
+        "dc": 30.499997487477525,
+        "residual_rms": 0.999999056509863
+      },
+      "q_minus_i_deg": -124.33844412275641
+    }
+  },
+  "clock": "locked_40mhz",
+  "stimulus": "mute",
+  "switches": {
+    "i_lo_p_rf_p": {
+      "periods": 480,
+      "misses": 0,
+      "max_min_V": -1.6603699761,
+      "min_max_V": 1.6847296699999998
+    },
+    "i_lo_p_rf_n": {
+      "periods": 480,
+      "misses": 0,
+      "max_min_V": -1.6631891561,
+      "min_max_V": 1.68497101
+    },
+    "i_lo_n_rf_p": {
+      "periods": 480,
+      "misses": 0,
+      "max_min_V": -1.6640420819000001,
+      "min_max_V": 1.66487178
+    },
+    "i_lo_n_rf_n": {
+      "periods": 480,
+      "misses": 0,
+      "max_min_V": -1.6642293320000001,
+      "min_max_V": 1.6640106200000002
+    },
+    "q_lo_p_rf_p": {
+      "periods": 480,
+      "misses": 0,
+      "max_min_V": -1.6622730777,
+      "min_max_V": 1.68355443
+    },
+    "q_lo_p_rf_n": {
+      "periods": 480,
+      "misses": 0,
+      "max_min_V": -1.6637798248,
+      "min_max_V": 1.68302773
+    },
+    "q_lo_n_rf_p": {
+      "periods": 480,
+      "misses": 0,
+      "max_min_V": -1.6654584396,
+      "min_max_V": 1.67271561
+    },
+    "q_lo_n_rf_n": {
+      "periods": 480,
+      "misses": 0,
+      "max_min_V": -1.6656095195999998,
+      "min_max_V": 1.6715396099999997
+    }
+  },
+  "rf_peak_V": 0.0,
+  "mixer": {
+    "i": {
+      "peak": 8.712230801881554e-05,
+      "phase": 130.7455049517625,
+      "dc": 0.11304378005440001,
+      "residual_rms": 0.009118307156322556
+    },
+    "q": {
+      "peak": 3.729946937865635e-05,
+      "phase": 91.20210076306007,
+      "dc": 0.06870199358719997,
+      "residual_rms": 0.008959483123248598
+    },
+    "q_minus_i_deg": -39.543404188702425
+  },
+  "filter": {
+    "i": {
+      "peak": 8.787627390349419e-05,
+      "phase": 128.72059534705485,
+      "dc": 0.11116898590799998,
+      "residual_rms": 0.0005472909314574466
+    },
+    "q": {
+      "peak": 3.784989114351415e-05,
+      "phase": 91.6472849306083,
+      "dc": 0.06724753533960004,
+      "residual_rms": 0.00043550010659396
+    },
+    "q_minus_i_deg": -37.07331041644656
+  },
+  "adc_pin": {
+    "i": {
+      "peak": 0.00017973318964989354,
+      "phase": -95.45389656573988,
+      "dc": 0.10912128432279995,
+      "residual_rms": 0.014964802018190428
+    },
+    "q": {
+      "peak": 0.000186328400388531,
+      "phase": -115.73618528518556,
+      "dc": 0.065713884438,
+      "residual_rms": 0.023834254011841766
+    },
+    "q_minus_i_deg": -20.28228871944566
+  },
+  "pin_input_lo_vs_rf": {
+    "i_lo_p_rf_p": {
+      "periods": 480,
+      "misses": 480,
+      "max_min_V": 0.6196385399999997
+    },
+    "i_lo_p_rf_n": {
+      "periods": 480,
+      "misses": 480,
+      "max_min_V": 0.6096692899999998
+    },
+    "i_lo_n_rf_p": {
+      "periods": 480,
+      "misses": 480,
+      "max_min_V": 0.6980339299999998
+    },
+    "i_lo_n_rf_n": {
+      "periods": 480,
+      "misses": 480,
+      "max_min_V": 0.69796828
+    },
+    "q_lo_p_rf_p": {
+      "periods": 480,
+      "misses": 480,
+      "max_min_V": 0.6379135
+    },
+    "q_lo_p_rf_n": {
+      "periods": 480,
+      "misses": 480,
+      "max_min_V": 0.6326164900000002
+    },
+    "q_lo_n_rf_p": {
+      "periods": 480,
+      "misses": 480,
+      "max_min_V": 0.58734274
+    },
+    "q_lo_n_rf_n": {
+      "periods": 480,
+      "misses": 480,
+      "max_min_V": 0.59201185
+    }
+  },
+  "wall_sec": 3299.2
+}
