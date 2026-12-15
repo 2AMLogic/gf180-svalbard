@@ -481,6 +481,36 @@ class TestAtb1(unittest.TestCase):
         self.assertEqual(spi.log, [])
         self.assertEqual((r.get('debug.island_power.conv'), r.get('debug.island_power.pll')), (0, 0))
 
+    def test_rf_code_37_refused_when_same_set_turns_conv_off(self):
+        for conv in (0, 2):  # Both values store 0 in the one-bit field.
+            with self.subTest(conv=conv):
+                r, board, spi = make('rf')
+                islands_on(r, 'pll', 'conv')
+                host_shadow, spi_shadow = dict(r.shadow), dict(spi.shadow)
+                before = len(spi.log)
+                with self.assertRaisesRegex(b.Atb1Refused, r'debug\.island_power\.conv = 0'):
+                    r.set(**{'debug.island_power.conv': conv, 'debug.atb.atb1': 37})
+                self.assertEqual(spi.log[before:], [])
+                self.assertEqual(r.shadow, host_shadow)
+                self.assertEqual(spi.shadow, spi_shadow)
+
+    def test_vreg_tx_commits_pending_pll_before_sampling_preselected_code(self):
+        for chip, code in (('wired', 6), ('rf', 37)):
+            with self.subTest(chip=chip):
+                r, board, spi = make(chip)
+                if chip == 'rf':
+                    islands_on(r, 'conv')
+                b.select_atb1(r, code)
+                r.set(**{'debug.island_power.pll': 1})
+                self.assertEqual(field_in(spi.active[A_ISLAND_PWR], 'debug.island_power.pll'), 0)
+                board.atb[code] = 2.48
+                self.assertEqual(b.read_vreg_tx(r, board), 2.48)
+                sampled = spi.active_at(spi.log.index(('atb_read', code)))
+                self.assertEqual(field_in(sampled[A_ATB1], 'debug.atb.atb1'), code)
+                self.assertEqual(field_in(sampled[A_ISLAND_PWR], 'debug.island_power.pll'), 1)
+                if chip == 'rf':
+                    self.assertEqual(field_in(sampled[A_ISLAND_PWR], 'debug.island_power.conv'), 1)
+
     def test_island_check_reads_the_host_shadow(self):
         r, board, spi = make('rf')
         r.set(**{'debug.island_power.pll': 1, 'debug.island_power.conv': 1})       # in the shadow, not committed

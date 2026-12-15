@@ -161,24 +161,29 @@ def signed(value, bits):
     return value - (1 << bits) if value >> (bits - 1) else value
 
 
-def check_island_power(r, islands, what):
-    """Refuse `what` while any of `islands` is 0 in `debug.island_power`: its switch is open and ATB1 floats. Reads the host
-    shadow as it stands before the guarded write (pending or committed: `regs.Regs` keeps no committed view, the chip's is
-    ISLAND_STATUS 0x0A, checked at sequence.py step 5), so an island enabled in the same `set()` as the code is not on yet."""
-    off = [i for i in islands if not r.get(ISLAND_FIELD[i])]
+def check_island_power(r, islands, what, *, updates=None):
+    """Require the islands in the host shadow and after any field updates in the same set()."""
+    updates = updates or {}
+    off = []
+    for island in islands:
+        field = ISLAND_FIELD[island]
+        current = r.get(field)
+        requested = updates.get(field, current)
+        if not current or not (requested & FIELDS[field]['store_mask']):
+            off.append(field)
     if off:
-        raise Atb1Refused(f'{what}: {", ".join(ISLAND_FIELD[i] + " = 0" for i in off)} on pt_{r.chip}, the island switch is open and '
-                          f'ATB1 would float; set {", ".join(ISLAND_FIELD[i] + " = 1" for i in off)} first')
+        raise Atb1Refused(f'{what}: {", ".join(field + " = 0" for field in off)} on pt_{r.chip}, the island switch is open and '
+                          f'ATB1 would float; set {", ".join(field + " = 1" for field in off)} first and keep the required islands on')
 
 
-def check_atb1(r, code):
+def check_atb1(r, code, *, updates=None):
     """Refuse the ATB1 codes the spec rules out for this chip and state (module docstring, ATB1)."""
     if code in ATB1_CONV_GATED.get(r.chip, ()):
         raise Atb1Refused(f'ATB1 code {code} (vreg_tx) is conv-gated on pt_{r.chip} and never closes (OBS-6, DBG-04): '
                           f'read VREG_TX on code {ATB1_VREG_TX[r.chip]} (INT-04 F5)')
     if code in ATB1_NEEDS_CONV.get(r.chip, ()):
         check_island_power(r, ('conv',), f'ATB1 code {code} (vreg_tx) is in ATB group {ATB1_GROUP[code]}, gated by conv island '
-                                         f'power ([BUG-3], INT-04 F3)')
+                                         f'power ([BUG-3], INT-04 F3)', updates=updates)
     if code in ATB1_UNBUFFERED_WIRED and r.chip == 'wired' and r.get(CDR_STATE_FIELD) == CDR_ACTIVE:
         raise Atb1Refused(f'ATB1 code {code} is an unbuffered leaf (DBG-04 (4): a pre-shunted bus can break CDR lock) and '
                           f'{CDR_STATE_FIELD} is active: stop the CDR first or probe with data recovery off')
@@ -194,7 +199,7 @@ class GuardedRegs(Regs):
                                 f'chip top on unbound pins (pt_wired c_clockmux_cs[0] / [1], pt_rf c_cdr_fup / c_cdr_fdn): '
                                 f'HOST_CLK would stop and the register file rejects it; use configure_pll_free_host_clk()')
         if ATB1_FIELD in fields:
-            check_atb1(self, fields[ATB1_FIELD])
+            check_atb1(self, fields[ATB1_FIELD], updates=fields)
         div = fields.get(CLK_OBS_DIV_FIELD)
         if div is None and fields.get(CLK_OBS_SOURCE_FIELD):
             div = self.get(CLK_OBS_DIV_FIELD)     # a live source written alone commits with the divider already in place
@@ -285,11 +290,15 @@ def read_atb1(r, board, code):
 
 def read_vreg_tx(r, board):
     """INT-04 F5 / OBS-4: VREG_TX is ATB1 code 6 on pt_wired (the pll_vreg2 20 k tap, sense-gated by the pll island) and
-    code 37 on pt_rf (F3, conv-island gated). Refused before any SPI write while an island in VREG_TX_ISLANDS is off:
-    pll_vreg2 sits on RAIL_pll (common.conn) and on pt_rf the leaf's group pll_conv is conv-gated ([BUG-3])."""
-    check_island_power(r, VREG_TX_ISLANDS[r.chip], f'VREG_TX is ATB1 code {ATB1_VREG_TX[r.chip]} (INT-04 F3 / F5): pll_vreg2 sits on '
+    code 37 on pt_rf (F3, conv-island gated). Refused before any SPI write if the shadow has a required island off:
+    pll_vreg2 sits on RAIL_pll (common.conn) and on pt_rf the leaf's group pll_conv is conv-gated ([BUG-3]).
+    Commit the required islands before reading, including when VREG_TX is already selected in the shadow."""
+    code = ATB1_VREG_TX[r.chip]
+    check_island_power(r, VREG_TX_ISLANDS[r.chip], f'VREG_TX is ATB1 code {code} (INT-04 F3 / F5): pll_vreg2 sits on '
                                                     f'RAIL_pll, the conv island gates ATB group pll_conv ([BUG-3])')
-    return read_atb1(r, board, ATB1_VREG_TX[r.chip])
+    if r.get(ATB1_FIELD) == code:
+        r.commit()  # select_atb1 skips the commit when the shadow already holds the code.
+    return read_atb1(r, board, code)
 
 
 def select_clk_obs(r, source, divider_log2=CLK_OBS_MIN_DIV):
