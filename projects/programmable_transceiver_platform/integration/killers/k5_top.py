@@ -11,6 +11,7 @@ ly = db.Layout(); ly.read(gds); top = ly.cell('pt_chip_top')
 # the provider pad ring wrapper is opened one level so every pad cell is its own subcircuit at the top
 for i in list(top.each_inst()):
     if i.cell.name == 'retained_provider_ring': i.flatten(1)
+    elif i.cell.name.endswith('_FILL'): i.delete()
 M = [('M1', 34), ('V1', 35), ('M2', 36), ('V2', 38), ('M3', 42), ('V3', 40), ('M4', 46), ('V4', 41), ('M5', 81)]
 for a in sys.argv[3:]:
     if a.startswith('NEGCUT='):

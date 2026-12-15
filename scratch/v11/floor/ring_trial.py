@@ -7,7 +7,7 @@ import sparse
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def build(d,corner,variant,stop=640):
     assert variant in ('base','kx2','flA','flB1','flB2','xr10','xr5')
-    assert corner in ('tt','ss','ff') and stop in (320,640,960)
+    assert corner in ('tt','ss','ff') and stop in (320,640,960,1500)
     sparse.build(d,corner,'sparse')
     source=v10/'evidence'/('board-sparse-'+corner)
     for f in ('inputs.json','tb.cir'):assert sha(d/f)==sha(source/f)

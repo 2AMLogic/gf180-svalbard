@@ -1,0 +1,174 @@
+{
+  "cell": "pt_pll_ring",
+  "layout_gds": "scratch/v11/ring/eco/pll_ring_kx2_vf.gds",
+  "layout_gds_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+  "schematic_spice": "scratch/v11/ring/pll_ring_v11_schematic.spice",
+  "schematic_spice_sha256": "282673a922b31a4568e3b0ddf7c62ceaa0aafb23bd5b5483429035aa65fd9ce1",
+  "reconciled_sources": [
+    "projects/programmable_transceiver_platform/analog/timing/pll_ring.spice",
+    "projects/programmable_transceiver_platform/analog/timing/generated/fast/ct_ring9_kx2.spice (V9 C0b stage-0 clamp removed + V11 2x keepers)",
+    "projects/programmable_transceiver_platform/analog/timing/vfloor.spice (V11 pt_vfloor r1)",
+    "20 layout_engine diode_nd2ps_03v3 antenna/tap diodes"
+  ],
+  "device_census": {
+    "ports": 34,
+    "mos_and_res_primitives": 788,
+    "antenna_diodes": 20,
+    "total_devices": 808,
+    "by_device_class": {
+      "diode_nd2ps_03v3": {
+        "count": 20,
+        "total": 66.051,
+        "unit": "area_um2"
+      },
+      "nfet_03v3 l=0.280u": {
+        "count": 321,
+        "total": 680.5,
+        "unit": "W_um"
+      },
+      "nfet_03v3 l=0.500u": {
+        "count": 6,
+        "total": 12.0,
+        "unit": "W_um"
+      },
+      "nfet_03v3 l=1.000u": {
+        "count": 13,
+        "total": 110.67,
+        "unit": "W_um"
+      },
+      "nfet_03v3 l=10.000u": {
+        "count": 13,
+        "total": 124.0,
+        "unit": "W_um"
+      },
+      "nfet_03v3 l=2.000u": {
+        "count": 13,
+        "total": 44.5,
+        "unit": "W_um"
+      },
+      "nfet_03v3 l=20.000u": {
+        "count": 5,
+        "total": 100.0,
+        "unit": "W_um"
+      },
+      "pfet_03v3 l=0.280u": {
+        "count": 365,
+        "total": 1157.58,
+        "unit": "W_um"
+      },
+      "pfet_03v3 l=0.500u": {
+        "count": 6,
+        "total": 24.0,
+        "unit": "W_um"
+      },
+      "pfet_03v3 l=1.000u": {
+        "count": 2,
+        "total": 16.0,
+        "unit": "W_um"
+      },
+      "pfet_03v3 l=1.750u": {
+        "count": 36,
+        "total": 36.96,
+        "unit": "W_um"
+      },
+      "pfet_03v3 l=14.000u": {
+        "count": 1,
+        "total": 1.0,
+        "unit": "W_um"
+      },
+      "pfet_03v3 l=2.000u": {
+        "count": 4,
+        "total": 32.0,
+        "unit": "W_um"
+      },
+      "pfet_03v3 l=5.000u": {
+        "count": 1,
+        "total": 0.5,
+        "unit": "W_um"
+      },
+      "ppolyf_u_1k w=1.000u": {
+        "count": 2,
+        "total": 40.0,
+        "unit": "L_um"
+      }
+    }
+  },
+  "matched_devices": "808/808",
+  "mismatches": 0,
+  "magic_netgen_lvs": {
+    "extractor": "Magic 8.3.678 (scratch/v11/ring/netgen-vf/pt_pll_ring.lvs.spice from pll_ring_kx2_vf.gds; magic-arm64:local has apt Magic 8.3.105 < 8.3.411 required by gf180mcuD.tech)",
+    "verifier": "Netgen 1.5.323",
+    "unique_match": true,
+    "pin_lists_equivalent": true,
+    "property_errors": false,
+    "final_result": "Final result: Circuits match uniquely.",
+    "summary": {
+      "layout_nets": 359,
+      "schematic_nets": 359,
+      "layout_devices": [
+        [
+          [
+            "pfet_03v3",
+            374
+          ],
+          [
+            "nfet_03v3",
+            337
+          ],
+          [
+            "ppolyf_u_1k",
+            2
+          ],
+          [
+            "diode_nd2ps_03v3",
+            19
+          ]
+        ],
+        [
+          [
+            "pfet_03v3",
+            374
+          ],
+          [
+            "nfet_03v3",
+            337
+          ],
+          [
+            "ppolyf_u_1k",
+            2
+          ],
+          [
+            "diode_nd2ps_03v3",
+            19
+          ]
+        ]
+      ],
+      "bad_nets": [],
+      "bad_elements": [],
+      "property_errors_count": 0
+    },
+    "report_tail": "KP2                                        |KP2                                        \nPH0                                        |PH0                                        \nPH4                                        |PH4                                        \nPH5                                        |PH5                                        \nPH6                                        |PH6                                        \nPH7                                        |PH7                                        \nPH3                                        |PH3                                        \nPH2                                        |PH2                                        \nPH1                                        |PH1                                        \nN8                                         |N8                                         \nREFO                                       |REFO                                       \nFBCK                                       |FBCK                                       \n---------------------------------------------------------------------------------------\nCell pin lists are equivalent.\nDevice classes pt_pll_ring and pt_pll_ring are equivalent.\n\nFinal result: Circuits match uniquely.\n."
+  },
+  "klayout_schematic_lvs": {
+    "tool": "KLayout 0.30.12",
+    "net_only": false,
+    "match": true,
+    "log_tail": "2026-12-15 01:21:16 -0800: Memory Usage (000000 total 0K) : INFO : Congratulations! Netlists match."
+  },
+  "negative_controls": {
+    "wrong_keeper_width_2u_to_1u": {
+      "mutation": "XRING_K0a w=2u -> w=1u",
+      "netgen_caught": true,
+      "netgen_property_errors": true,
+      "netgen_final": "Final result: Circuits match uniquely.",
+      "klayout_caught": true
+    },
+    "disconnected_vfloor_vctrl": {
+      "mutation": "XVF_FL source ATB_VCTRL -> VCTRL_OPEN_NEG",
+      "netgen_caught": true,
+      "netgen_final": "Final result: Netlists do not match.",
+      "klayout_caught": true
+    }
+  },
+  "pass": true
+}
