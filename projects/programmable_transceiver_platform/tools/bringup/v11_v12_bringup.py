@@ -16,7 +16,10 @@ Guardrails, each a software refusal raised before the first SPI write, on top of
   their 0 code.
 - ATB1 (spec/observation.md code table): pt_wired `VREG_TX` is code 6 (INT-04 F5, the pll_vreg2 20 k tap; OBS-4 closed for
   VREG_TX). Code 37 is `vreg_tx` on pt_rf (F3) but sits on VCM_MASTER behind a conv-island gate that pt_wired does not
-  have (OBS-6, DBG-04 (1)): it never closes and is refused on pt_wired. Codes 41 (`CDR_VCTRL`, the INT-04 F4 leaf that
+  have (OBS-6, DBG-04 (1)): it never closes and is refused on pt_wired. On pt_rf it closes only with the `conv` island on
+  (its ATB group `pll_conv` is conv-gated while `pll_vreg2` sits on `RAIL_pll`: [BUG-3]) and `debug.atb.atb1` commits are
+  ungated in RTL (observation.md "ATB1 ungated"), so `check_atb1` refuses code 37 while `debug.island_power.conv` is 0 and
+  `read_vreg_tx` needs `pll` on both chips as well. Codes 41 (`CDR_VCTRL`, the INT-04 F4 leaf that
   closed OBS-5: "the loop node itself ... the only gate is the leaf's own switch") and 24 (`pt_ctle.atb_ctle_pbias`) are
   the unbuffered leaves of DBG-04 (4): "a pre-shunted 0 V bus can break lock" and "replica-bias oscillation ... unsimulated".
   They are refused on pt_wired while `cdr.state.state` is active, which is where DBG-04's lock loss applies; on pt_rf
@@ -65,7 +68,12 @@ ATB1_FIELD = 'debug.atb.atb1'
 ATB1 = {n['name']: n['code'] for n in MAP['atb_nodes']}
 ATB1_VREG_TX = {'wired': ATB1['vdd_lo_vreg_tx'], 'rf': ATB1['vreg_tx']}                         # INT-04 F5 / F3
 ATB1_CONV_GATED = {'wired': (ATB1['vreg_tx'],)}                                                # OBS-6, DBG-04 (1)
+ATB1_GROUP = {c: g['name'] for g in MAP['atb_groups']['atb1'] for c in g['codes']}             # atb1_grp[g] = OR of its gated leaves
+ATB1_NEEDS_CONV = {'rf': (ATB1['vreg_tx'],)}                                                   # [BUG-3], INT-04 F3
 ATB1_UNBUFFERED_WIRED = (ATB1['lo_vtune_cdr_vctrl'], ATB1['ctle_bias'])                        # DBG-04 (4)
+ISLAND_POWER = 'debug.island_power'
+ISLAND_FIELD = {f['field']: f['name'] for f in MAP['fields'] if f['group'] == ISLAND_POWER}    # conv -> debug.island_power.conv
+VREG_TX_ISLANDS = {'wired': ('pll',), 'rf': ('pll', 'conv')}                                   # pll_vreg2 on RAIL_pll; conv: [BUG-3]
 CDR_STATE_FIELD = 'cdr.state.state'
 CDR_ACTIVE = FIELDS[CDR_STATE_FIELD]['values'].index('active')
 CONV_ACTIVE = {n: FIELDS[n]['values'].index('active') for n in CONV_ACTIVE_FIELDS}
@@ -153,11 +161,29 @@ def signed(value, bits):
     return value - (1 << bits) if value >> (bits - 1) else value
 
 
-def check_atb1(r, code):
+def check_island_power(r, islands, what, *, updates=None):
+    """Require the islands in the host shadow and after any field updates in the same set()."""
+    updates = updates or {}
+    off = []
+    for island in islands:
+        field = ISLAND_FIELD[island]
+        current = r.get(field)
+        requested = updates.get(field, current)
+        if not current or not (requested & FIELDS[field]['store_mask']):
+            off.append(field)
+    if off:
+        raise Atb1Refused(f'{what}: {", ".join(field + " = 0" for field in off)} on pt_{r.chip}, the island switch is open and '
+                          f'ATB1 would float; set {", ".join(field + " = 1" for field in off)} first and keep the required islands on')
+
+
+def check_atb1(r, code, *, updates=None):
     """Refuse the ATB1 codes the spec rules out for this chip and state (module docstring, ATB1)."""
     if code in ATB1_CONV_GATED.get(r.chip, ()):
         raise Atb1Refused(f'ATB1 code {code} (vreg_tx) is conv-gated on pt_{r.chip} and never closes (OBS-6, DBG-04): '
                           f'read VREG_TX on code {ATB1_VREG_TX[r.chip]} (INT-04 F5)')
+    if code in ATB1_NEEDS_CONV.get(r.chip, ()):
+        check_island_power(r, ('conv',), f'ATB1 code {code} (vreg_tx) is in ATB group {ATB1_GROUP[code]}, gated by conv island '
+                                         f'power ([BUG-3], INT-04 F3)', updates=updates)
     if code in ATB1_UNBUFFERED_WIRED and r.chip == 'wired' and r.get(CDR_STATE_FIELD) == CDR_ACTIVE:
         raise Atb1Refused(f'ATB1 code {code} is an unbuffered leaf (DBG-04 (4): a pre-shunted bus can break CDR lock) and '
                           f'{CDR_STATE_FIELD} is active: stop the CDR first or probe with data recovery off')
@@ -173,7 +199,7 @@ class GuardedRegs(Regs):
                                 f'chip top on unbound pins (pt_wired c_clockmux_cs[0] / [1], pt_rf c_cdr_fup / c_cdr_fdn): '
                                 f'HOST_CLK would stop and the register file rejects it; use configure_pll_free_host_clk()')
         if ATB1_FIELD in fields:
-            check_atb1(self, fields[ATB1_FIELD])
+            check_atb1(self, fields[ATB1_FIELD], updates=fields)
         div = fields.get(CLK_OBS_DIV_FIELD)
         if div is None and fields.get(CLK_OBS_SOURCE_FIELD):
             div = self.get(CLK_OBS_DIV_FIELD)     # a live source written alone commits with the divider already in place
@@ -264,8 +290,15 @@ def read_atb1(r, board, code):
 
 def read_vreg_tx(r, board):
     """INT-04 F5 / OBS-4: VREG_TX is ATB1 code 6 on pt_wired (the pll_vreg2 20 k tap, sense-gated by the pll island) and
-    code 37 on pt_rf (F3, conv-island gated)."""
-    return read_atb1(r, board, ATB1_VREG_TX[r.chip])
+    code 37 on pt_rf (F3, conv-island gated). Refused before any SPI write if the shadow has a required island off:
+    pll_vreg2 sits on RAIL_pll (common.conn) and on pt_rf the leaf's group pll_conv is conv-gated ([BUG-3]).
+    Commit the required islands before reading, including when VREG_TX is already selected in the shadow."""
+    code = ATB1_VREG_TX[r.chip]
+    check_island_power(r, VREG_TX_ISLANDS[r.chip], f'VREG_TX is ATB1 code {code} (INT-04 F3 / F5): pll_vreg2 sits on '
+                                                    f'RAIL_pll, the conv island gates ATB group pll_conv ([BUG-3])')
+    if r.get(ATB1_FIELD) == code:
+        r.commit()  # select_atb1 skips the commit when the shadow already holds the code.
+    return read_atb1(r, board, code)
 
 
 def select_clk_obs(r, source, divider_log2=CLK_OBS_MIN_DIV):
