@@ -6,6 +6,7 @@
   "ext_netlist_sha256": "74df8b05a374e3c0ab8691050cd6ac94ef8778498901215ce3ebc8b51ec26985",
   "requirements_verified": [
     "WR-DP-RL",
+    "WR-DPHBR-RL",
     "WR-GBE-RL"
   ],
   "requirements_audited_not_graduated": {
@@ -19,5 +20,6 @@
     "wr_gbe_rl_rx_min_1_to_625MHz_dB": 16.949,
     "negative_control_hs_term_en_0_dB": 1.581,
     "pass": true
-  }
+  },
+  "verification_script_sha256": "1a02e94cdbd74a41bb0168d99f4d5f1adab1e514d21217704d66ea66058b64a7"
 }

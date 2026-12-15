@@ -1,0 +1,9 @@
+{
+  "ground_c_before_pf": 8.939,
+  "ground_c_after_pf": 3.52,
+  "ground_c_ref_pf": 3.52,
+  "coupling_pairs_added": 0,
+  "coupling_added_pf": 0.0,
+  "coupling_pairs_without_node": 2,
+  "nets_given_ground_cap": 0
+}

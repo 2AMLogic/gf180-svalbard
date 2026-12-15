@@ -10,7 +10,7 @@
   },
   "unchanged_in_v12": true,
   "verification_script": "scratch/v12/ledger-evidence/verify_wired_rl.py",
-  "verification_script_sha256": "47cad223ee79a200caae6e197a4c2c2f0940e742eb07a5b5c3b3372b07302dad",
+  "verification_script_sha256": "1a02e94cdbd74a41bb0168d99f4d5f1adab1e514d21217704d66ea66058b64a7",
   "model_provenance": {
     "pad_models": {
       "typ": "5e0a7322d732706bc005f815dc6daef2f5512898d15be149cf9d9b569339afd8",

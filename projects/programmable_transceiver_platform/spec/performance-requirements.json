@@ -941,11 +941,14 @@
         "../../scratch/pads-core/esdopt/usb/STATUS.md"
       ],
       "downgrade_reason": "v8 Item 1b: v1-v7 ledger pass was not tied to shipped geometry (no pad GDS sha in the evidence)",
-  "status": "unverified",
+      "status": "unverified",
       "basis": "Published pad_wirepad b7(v) (b7v is a pin/Magic-only change, PC-85), R+C typ/high models (scratch/pads-core/esdopt/usb/STATUS.md F2): FS 50 pF rise 9.0-17.7 ns, fall 6.0-9.1 ns (4-20 ns); LS_SLOW 50/450 pF 103-128 / 147-236 ns (75-300 ns); VOH 3.28 V, VOL 0 V. v8 Item 1b (2026-12-10): downgraded from meets: the evidence (scratch STATUS.md) carries no shipped pad GDS sha, so it is not tied to the shipped geometry; LS slow mode also depends on usbhs.bias.enable with no interlock (USB-02).",
-      "primary_fix": "\u2014",
+      "primary_fix": "SHA-bound R+C FS/LS edge and VOH/VOL verification on shipped pad_wirepad and pt_usb_txdrv; USB-02 bias interlock",
       "fallback": [
         "B8"
+      ],
+      "risk_ids": [
+        "USB-02"
       ]
     },
     {
@@ -1195,7 +1198,8 @@
       "source": "spec/interface-requirements.md",
       "owner": "rf_tx",
       "evidence": [
-        "analog/rf_tx/generated/rfdriver-evidence.json"
+        "analog/rf_tx/generated/rfdriver-evidence.json",
+        "../../scratch/v12/ledger-evidence/rf_tx_pt_rfdriver.json"
       ],
       "status": "unverified",
       "basis": "No saturated-mode GFSK spectrum sim. Verify: tx_modulation.py GFSK on the extracted saturated AM-AM/AM-PM (sim now)",
@@ -1236,7 +1240,8 @@
       "source": "spec/interface-requirements.md",
       "owner": "rf_tx",
       "evidence": [
-        "analog/rf_tx/generated/rfdriver-evidence.json"
+        "analog/rf_tx/generated/rfdriver-evidence.json",
+        "../../scratch/v12/ledger-evidence/rf_tx_pt_rfdriver.json"
       ],
       "status": "unverified",
       "basis": "No O-QPSK EVM sim; HE20 BPSK/QPSK meet -13 dB EVM to +4.66 dBm tt (analog/rf_tx/generated/rfdriver-evidence.json), which suggests margin to 35 % (-9.1 dB). Verify: tx_modulation.py O-QPSK (sim now)",
@@ -1364,7 +1369,8 @@
       "source": "spec/interface-requirements.md",
       "owner": "rf_tx",
       "evidence": [
-        "analog/rf_tx/generated/rfdriver-evidence.json"
+        "analog/rf_tx/generated/rfdriver-evidence.json",
+        "../../scratch/v12/ledger-evidence/rf_tx_pt_rfdriver.json"
       ],
       "status": "marginal",
       "basis": "Mute isolation 46.2 dB matched saturated, 46.93 dB unmatched chain (limit 40 dB), extracted tt, ideal LO (analog/rf_tx/generated/rfdriver-evidence.json); corners, package and LO-route coupling not included",
@@ -1612,18 +1618,19 @@
       "source": "spec/interface-requirements.md",
       "owner": "pads + wired_rx",
       "evidence": [
-        "analog/pads/generated/stress-safe-families/wired-receive-hs/pc47-hspad-a6.json"
+        "../../scratch/v12/ledger-evidence/wr_dp_rl_pad_hspad.json",
+        "../../scratch/v12/ledger-evidence/wr_rl_pt_ctle.json",
+        "../../scratch/v12/ledger-evidence/wr_rl_pt_termination.json",
+        "../../scratch/v12/ledger-evidence/wr_rl_pt_rxselect.json"
       ],
-      "status": "marginal",
-      "basis": "Published pads, die-level differential RL (no package). TX pad_txpad a16 RT model (sha 5e0a7322 = published physical-r-typ), tt 27 C 3.3 V only (../../scratch/pads-core/esdopt/tx/bench/a16rt-ac.json): C per leg 3.21 pF @0.1 GHz / 3.03 @1 GHz; RL 14.09 dB @0.5, 7.41 @1.25, 6.22 @1.6, 4.39 @2.5 GHz. RX pad_hspad a6 _rail models typ/high/low metal x tt/ss/ff/sf/fs x 22/32 C x 3.15/3.35 V (sec/bench/a6r*_rail-ac.json, model sha = published): C per leg 1.29-1.39 pF; RL min 17.19 dB @0.625, 11.48 @1.25, 10.05 @1.5, 6.67 @2.4 GHz. Limit RX >= 10 dB to 1.35 GHz: RX >= 10.05 dB at 1.5 GHz at every corner (0.05 dB margin at the next sample; die level, package not included).",
-      "primary_fix": "Keep pad_hspad a6 C; check through the COB channel model",
+      "status": "meets",
+      "basis": "138/138 extracted AC S11 cases across 23 PVT corners x low/typ/high pad metal x die & P2 COB board (shipped pad_hspad 5aeefe39 + max-SPEF HSRX + R+C pt_ctle 8bddf16d + pt_termination c19445d7 + pt_rxselect 199aaedb): min RL 1-1350 MHz = 11.094 dB (die) and 11.092 dB (P2 COB board), all >= 10.0 dB; hs_term_en=0 neg ctrl 2.81 dB.",
+      "primary_fix": "\u2014",
       "fallback": [
         "B13"
       ],
-      "risk_ids": [
-        "WRX-04",
-        "PAD-05"
-      ]
+      "risk_ids": [],
+      "coverage": "full"
     },
     {
       "id": "WR-3G1-BER",
@@ -2450,7 +2457,8 @@
       "source": "spec/interface-requirements.md",
       "owner": "pads + rf_rx + board (B36)",
       "evidence": [
-        "analog/rf_rx/README.md"
+        "analog/rf_rx/README.md",
+        "../../scratch/v12/ledger-evidence/rf_rx_esd_pad_rf_pair.json"
       ],
       "status": "unverified",
       "basis": "pad_rf_pair r4 is built to the MANDATE class HBM 1 kV / CDM 1 A (PC-84); IEC levels rely on board TVS B36. +10 dBm CW survival not simulated. Verify: +10 dBm CW transient on the rf_pair r4 model, powered and unpowered (simulation now).",
@@ -3355,7 +3363,9 @@
       "requirement": "\u2264 \u221220 dB relative or \u2264 \u221230 dBm at",
       "source": "spec/interface-requirements.md",
       "owner": "rf_chain",
-      "evidence": [],
+      "evidence": [
+        "../../scratch/v12/ledger-evidence/rf_tx_pt_rfdriver.json"
+      ],
       "status": "unverified",
       "basis": "Tracked from spec/interface-requirements.md; covered by RFT-03, SP-03.",
       "primary_fix": "Close linked risk-register item(s) RFT-03, SP-03 and add extracted signoff evidence.",
@@ -3486,15 +3496,18 @@
       "requirement": "RX diff RL \u226512 dB to 270 MHz class *(verify)*",
       "source": "spec/interface-requirements.md",
       "owner": "wired_chain",
-      "evidence": [],
-      "status": "unverified",
-      "basis": "Tracked from spec/interface-requirements.md; covered by WRX-04, PAD-05.",
-      "primary_fix": "Close linked risk-register item(s) WRX-04, PAD-05 and add extracted signoff evidence.",
+      "evidence": [
+        "../../scratch/v12/ledger-evidence/wr_dp_rl_pad_hspad.json",
+        "../../scratch/v12/ledger-evidence/wr_rl_pt_ctle.json",
+        "../../scratch/v12/ledger-evidence/wr_rl_pt_termination.json",
+        "../../scratch/v12/ledger-evidence/wr_rl_pt_rxselect.json"
+      ],
+      "status": "meets",
+      "basis": "138/138 extracted AC S11 cases across 23 PVT corners x low/typ/high pad metal x die & P2 COB board (shipped pad_hspad 5aeefe39 + max-SPEF HSRX + R+C pt_ctle 8bddf16d + pt_termination c19445d7 + pt_rxselect 199aaedb): min RL 1-270 MHz = 23.34 dB (>= 12 dB), 1-810 MHz = 14.83 dB (>= 10 dB); hs_term_en=0 neg ctrl 1.58 dB.",
+      "primary_fix": "\u2014",
       "fallback": [],
-      "risk_ids": [
-        "WRX-04",
-        "PAD-05"
-      ]
+      "risk_ids": [],
+      "coverage": "full"
     },
     {
       "id": "WR-DP-TXJIT",
@@ -3534,15 +3547,19 @@
       "requirement": "Diff RL \u226510 dB, 1 MHz\u2013625 MHz (cl.38/SFP-class) *(verify)*",
       "source": "spec/interface-requirements.md",
       "owner": "wired_chain",
-      "evidence": [],
-      "status": "unverified",
-      "basis": "Tracked from spec/interface-requirements.md; covered by WRX-04, PAD-05.",
-      "primary_fix": "Close linked risk-register item(s) WRX-04, PAD-05 and add extracted signoff evidence.",
+      "evidence": [
+        "../../scratch/v12/ledger-evidence/wr_dp_rl_pad_hspad.json",
+        "../../scratch/v12/ledger-evidence/wr_gbe_rl_pad_txpad.json",
+        "../../scratch/v12/ledger-evidence/wr_rl_pt_ctle.json",
+        "../../scratch/v12/ledger-evidence/wr_rl_pt_termination.json",
+        "../../scratch/v12/ledger-evidence/wr_rl_pt_rxselect.json"
+      ],
+      "status": "meets",
+      "basis": "276/276 extracted AC S11 cases across 23 PVT corners: RX (pad_hspad 5aeefe39 + HSRX + pt_ctle 8bddf16d + pt_termination c19445d7) min 1-625 MHz = 16.95 dB (die & P2 COB); TX (pad_txpad 2fb2bc55, typ/high metal) min 1-625 MHz = 11.30 dB (die), 10.79 dB (die+206fF rail), 14.71 dB (P2 COB+206fF rail), all >= 10 dB; off neg ctrl 3.20 dB.",
+      "primary_fix": "\u2014",
       "fallback": [],
-      "risk_ids": [
-        "WRX-04",
-        "PAD-05"
-      ]
+      "risk_ids": [],
+      "coverage": "full"
     },
     {
       "id": "WR-GBE-SSC",

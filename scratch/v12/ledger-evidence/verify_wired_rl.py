@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Reproducible 23-corner R+C verification of pt_wired unmodified block return-loss requirements:
-  1) WR-DP-RL  (RX diff RL >= 12 dB to 270 MHz, >= 10 dB to 810 MHz)
+  1) WR-DP-RL    (RX diff RL >= 12 dB to 270 MHz, >= 10 dB to 810 MHz)
+  2) WR-DPHBR-RL (RX diff RL >= 10 dB to 1.35 GHz, die & P2 COB board)
      bound to shipped pad_hspad (5aeefe39), pt_ctle (8bddf16d), pt_termination (c19445d7), pt_rxselect (199aaedb)
-  2) WR-GBE-RL (RX & TX diff RL >= 10 dB, 1 MHz - 625 MHz)
+  3) WR-GBE-RL   (RX & TX diff RL >= 10 dB, 1 MHz - 625 MHz)
      adding shipped pad_txpad (2fb2bc55) across die, die+206fF provider rail, and P2 COB board+rail planes
-  3) Negative-outcome corner audits (not graduated): WR-3G1-RL (1.5625 GHz TX RL < 6 dB) and WR-USB-RL (ss 32C 3.15V > 49.5 ohm)
+  4) Negative-outcome corner audits (not graduated): WR-3G1-RL (1.5625 GHz TX RL < 6 dB) and WR-USB-RL (ss 32C 3.15V > 49.5 ohm)
 
 Enforces OMP_NUM_THREADS=1 and runs 1 sequential ngspice job at a time inside a temporary directory under $TMPDIR.
 """
@@ -202,6 +203,7 @@ quit
                         'min_1_270MHz_dB': round(float(rl[fr <= 270.1e6].min()), 3),
                         'min_1_625MHz_dB': round(float(rl[fr <= 625.1e6].min()), 3),
                         'min_1_810MHz_dB': round(float(rl[fr <= 810.1e6].min()), 3),
+                        'min_1_1350MHz_dB': round(min(float(rl[fr <= 1350.001e6].min()), float(np.interp(1350e6, fr, rl))), 3),
                         'at_1562p5MHz_dB': round(float(np.interp(1562.5e6, fr, rl)), 3),
                     }
             if metal == 'typ':
@@ -212,6 +214,7 @@ quit
                 )
                 aneg = run_ng(args.ngspice, wdir / 'hsac_neg_off', d_neg, 'out.dat')
                 rx_rl['negative_controls']['hs_term_en_0_board_max_rl_to_810MHz_dB'] = round(float(aneg[aneg[:, 0] <= 810.1e6, 1].max()), 3)
+                rx_rl['negative_controls']['hs_term_en_0_board_max_rl_to_1350MHz_dB'] = round(float(aneg[aneg[:, 0] <= 1350.001e6, 1].max()), 3)
 
         tx_rl = {'corners': {}, 'negative_controls': {}}
         high_tx = {'CASCODE', 'DETECT_PBIAS', 'DVDD_P', 'DVDD_N', 'DVDDS_P', 'DVDDS_N'}

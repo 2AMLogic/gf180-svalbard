@@ -279,16 +279,7 @@ def build_case(wdir: Path, case_name: str):
         pwl_delayed_r('inn', sn[::step], UI, OS_LOOP, TPWL_START),
         'VCM vcm 0 0.45',
         f'.save {saved_vecs}',
-        '.control',
-        f'save {saved_vecs}',
-        f'tran 10p {tstop:.6e} 0 {maxstep:.6e}',
-        'set wr_singlescale',
-        'set numdgt=10',
-        'let sup = v(up0)+v(up1)+v(up2)+v(up3)',
-        'let sdn = v(dn0)+v(dn1)+v(dn2)+v(dn3)',
-        'wrdata tran.txt v(qck) v(d0) v(d1) v(d2) v(d3) v(vctrl) sup sdn v(ph0) v(holdp) v(ckp0) v(lock)',
-        'quit',
-        '.endc',
+        f'.tran 10p {tstop:.6e} 0 {maxstep:.6e}',
         '.end',
         '',
     ]
@@ -345,16 +336,54 @@ def score_bit_window(arr: np.ndarray, window: np.ndarray, limit: int, end_ppm: f
     )
 
 
+def load_raw_as_13col(raw_path: Path) -> np.ndarray:
+    """Parse pure-batch ngspice binary rawfile into the canonical 13-column array:
+    [time, qck, d0, d1, d2, d3, vctrl, sup, sdn, ph0, holdp, ckp0, lock].
+    Streaming `-b -r tran.raw` avoids `.control` vector allocation in RAM (`0 MB` plot vector growth).
+    """
+    raw_bytes = raw_path.read_bytes()
+    hdr_bytes, bin_bytes = raw_bytes.split(b'Binary:\n', 1)
+    hdr_txt = hdr_bytes.decode('latin1')
+    n_vars = int(re.search(r'^No\.\s*Variables:\s*(\d+)', hdr_txt, re.M).group(1))
+    n_pts = int(re.search(r'^No\.\s*Points:\s*(\d+)', hdr_txt, re.M).group(1))
+    var_sec = hdr_txt.split('Variables:\n', 1)[1].strip().splitlines()
+    col_map = {}
+    for line in var_sec:
+        parts = line.strip().split()
+        if len(parts) >= 2 and parts[0].isdigit():
+            col_map[parts[1].lower()] = int(parts[0])
+    assert len(col_map) == n_vars, f'Parsed {len(col_map)} vars vs No. Variables={n_vars}'
+    assert len(bin_bytes) == n_pts * n_vars * 8, f'Raw size {len(bin_bytes)} != {n_pts}*{n_vars}*8'
+    mat = np.frombuffer(bin_bytes, dtype='<f8').reshape(n_pts, n_vars)
+    sup = mat[:, col_map['v(up0)']] + mat[:, col_map['v(up1)']] + mat[:, col_map['v(up2)']] + mat[:, col_map['v(up3)']]
+    sdn = mat[:, col_map['v(dn0)']] + mat[:, col_map['v(dn1)']] + mat[:, col_map['v(dn2)']] + mat[:, col_map['v(dn3)']]
+    return np.column_stack([
+        mat[:, col_map['time']],
+        mat[:, col_map['v(qck)']],
+        mat[:, col_map['v(d0)']],
+        mat[:, col_map['v(d1)']],
+        mat[:, col_map['v(d2)']],
+        mat[:, col_map['v(d3)']],
+        mat[:, col_map['v(vctrl)']],
+        sup,
+        sdn,
+        mat[:, col_map['v(ph0)']],
+        mat[:, col_map['v(holdp)']],
+        mat[:, col_map['v(ckp0)']],
+        mat[:, col_map['v(lock)']],
+    ])
+
+
 def run_and_score(wdir: Path, out_case_dir: Path, case_name: str) -> dict:
     _, _, _, _, _, limit_bits, tstop, maxstep = CASE_SPECS[case_name]
     env = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'}
     t0 = time.time()
-    r = subprocess.run([str(NGSPICE), '-b', '-o', 'tb.cir.log', 'tb.cir'], cwd=wdir, env=env)
+    r = subprocess.run([str(NGSPICE), '-b', '-r', 'tran.raw', '-o', 'tb.cir.log', 'tb.cir'], cwd=wdir, env=env)
     dt_s = round(time.time() - t0, 1)
     log = (wdir / 'tb.cir.log').read_text(errors='replace')
     assert r.returncode == 0 and 'aborted' not in log and 'Error:' not in log, f'{case_name} failed:\n{log[-1500:]}'
 
-    a = np.loadtxt(wdir / 'tran.txt')
+    a = load_raw_as_13col(wdir / 'tran.raw')
     t = a[:, 0]
     assert np.isfinite(a).all() and a.shape[1] == 13 and t[0] < 15e-12 and abs(t[-1] - tstop) < 1e-11
     dt = np.diff(t)
@@ -420,7 +449,7 @@ def run_and_score(wdir: Path, out_case_dir: Path, case_name: str) -> dict:
         vctrl_end_V=round(float(a[-1, 6]), 4),
         vote_sum_up_mean_V=round(sup_mean, 4),
         vote_sum_dn_mean_V=round(sdn_mean, 4),
-        trace_sha256=sha256_file(wdir / 'tran.txt'),
+        trace_sha256=sha256_file(wdir / 'tran.raw'),
         events_sha256=sha256_file(out_case_dir / 'events.npz'),
         tb_cir_gz_sha256=sha256_file(out_case_dir / 'tb.cir.gz'),
         inputs=json.loads((wdir / 'inputs.json').read_text()),
@@ -440,10 +469,12 @@ if __name__ == '__main__':
     wroot_env = os.environ.get('WRX01_WORK_DIR')
     cleanup_wroot = wroot_env is None
     WROOT = Path(wroot_env) if wroot_env else Path(tempfile.mkdtemp(prefix='wrx01-runs-'))
-    DEST = REPO / 'scratch/v12/slicer/wrx01'
+    DEST = Path(os.environ.get('WRX01_DEST_DIR', str(REPO / 'scratch/v12/slicer/wrx01')))
     DEST.mkdir(parents=True, exist_ok=True)
 
-    chosen = sys.argv[1:] if len(sys.argv) > 1 else [
+    raw_args = [x for x in sys.argv[1:] if x != '--skip-summary']
+    skip_summary = '--skip-summary' in sys.argv[1:]
+    chosen = raw_args if raw_args else [
         'v11_calibrated_n3_n5', 'v12_out_of_box_trim0', 'v12_swapped_neg_ctrl'
     ]
     for cname in chosen:
@@ -458,13 +489,14 @@ if __name__ == '__main__':
             for cname, fut in futs.items():
                 results[cname] = fut.result()
 
-        summary_path = DEST / 'summary.json'
-        old = json.loads(summary_path.read_text()) if summary_path.exists() else {}
-        if FE_JSON.exists():
-            old['front_end'] = json.loads(FE_JSON.read_text())
-        old.setdefault('cases', {}).update(results)
-        summary_path.write_text(json.dumps(old, indent=2) + '\n')
-        print('=== Updated scratch/v12/slicer/wrx01/summary.json ===', flush=True)
+        if not skip_summary:
+            summary_path = DEST / 'summary.json'
+            old = json.loads(summary_path.read_text()) if summary_path.exists() else {}
+            if FE_JSON.exists():
+                old['front_end'] = json.loads(FE_JSON.read_text())
+            old.setdefault('cases', {}).update(results)
+            summary_path.write_text(json.dumps(old, indent=2) + '\n')
+            print('=== Updated scratch/v12/slicer/wrx01/summary.json ===', flush=True)
     finally:
         if cleanup_wroot:
             shutil.rmtree(WROOT, ignore_errors=True)
