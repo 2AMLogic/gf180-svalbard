@@ -18,15 +18,25 @@ reported (PIN_OPEN / SPLIT / SINGLE). Exit 1 if a control is missed. Result: <ou
 import json, os, re, subprocess, sys, collections
 K = os.path.dirname(os.path.abspath(__file__))
 IMG = 'svalbard/librelane-gf180-guarded:2026.11'
+USE_DOCKER = (
+    os.environ.get('K5_LOCAL') != '1'
+    and subprocess.run(['docker', 'image', 'inspect', IMG], capture_output=True).returncode == 0
+)
+WAIVED_UNBOUND = {'pad_tlp'}  # PAD-19: standalone TLP test pad structure with no chip.conn signal nets
 run, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True)
 A = sys.argv[3:]
 UG = f'{os.getuid()}:{os.getgid()}'
 def top_extract(dst, extra=''):
     if os.path.exists(dst): return
-    cmd = ['docker', 'run', '--rm', '--name', 'k5-top-%d' % os.getpid(), '--network', 'none', '--cpus', '2', '--memory', '24g', '--user', UG,
-           '-e', 'HOME=/tmp', '-v', f'{run}/chip:/rd:ro', '-v', f'{K}:/k:ro', '-v', f'{out}:/o', '--entrypoint', '/bin/bash', IMG, '-c',
-           f'export PATH=/foss/tools/bin:/foss/tools/klayout:$PATH; python3 /k/k5_top.py /rd/pt_chip_top.gds /o/{os.path.basename(dst)} {extra}']
+    if USE_DOCKER:
+        cmd = ['docker', 'run', '--rm', '--name', 'k5-top-%d' % os.getpid(), '--network', 'none', '--cpus', '2', '--memory', '24g', '--user', UG,
+               '-e', 'HOME=/tmp', '-v', f'{run}/chip:/rd:ro', '-v', f'{K}:/k:ro', '-v', f'{out}:/o', '--entrypoint', '/bin/bash', IMG, '-c',
+               f'export PATH=/foss/tools/bin:/foss/tools/klayout:$PATH; python3 /k/k5_top.py /rd/pt_chip_top.gds /o/{os.path.basename(dst)} {extra}']
+    else:
+        cmd = [sys.executable, os.path.join(K, 'k5_top.py'), f'{run}/chip/pt_chip_top.gds', dst] + ([extra] if extra else [])
     p = subprocess.run(cmd, capture_output=True, text=True); print(p.stdout.strip()[-400:], p.stderr.strip()[-800:])
+    if p.returncode != 0 or not os.path.exists(dst):
+        raise RuntimeError(f'k5_top.py failed (rc={p.returncode}) for {dst}')
 man = json.load(open(f'{run}/chip/manifest.json'))['instances']
 def parse_ref():
     txt = re.sub(r'\n\+', ' ', open(f'{run}/lvs/pt_chip_top.ref.spice').read()); subs = {}; inst = {}; ref = collections.defaultdict(list); cur = None
@@ -62,8 +72,9 @@ def judge(raw):
         k = (base(s['cell']), s['trans'].split()[0], round(s['disp'][0] * 1000), round(s['disp'][1] * 1000))
         m = by.get(k) or pfind(k[0], s['disp'][0], s['disp'][1])
         if m is None:
+            low = s['cell'].lower()
             if base(s['cell']).startswith('pt_antdiode'): antd += 1; continue
-            if s['cell'].startswith('pt_top_wiring') or base(s['cell']) in INFRA or re.match(r'gf180mcu_fd_io__(fill|cor)', s['cell']): continue
+            if s['cell'].startswith('pt_top_wiring') or base(s['cell']) in INFRA or re.match(r'gf180mcu_fd_io__(fill|cor)', s['cell']) or 'fill_cell' in low or low.endswith('_fill'): continue
             unknown.append({'cell': s['cell'], 'at_um': s['disp']}); continue
         named[m['name']] = s
     R = {'gds_subcircuits': len(raw['subcircuits']), 'gds_top_instances': len(raw['gds_instances']), 'manifest_instances': len(man),
@@ -181,16 +192,90 @@ if negpick:
 res['top'] = {k: v for k, v in TOPR.items() if not k.startswith('_')}
 p = subprocess.run([sys.executable, os.path.join(K, 'k5_blocks.py'), os.path.join(run, 'chip/pt_chip_top.gds'), bo, '--only', 'iso_pd', '--neg'], capture_output=True, text=True)
 res['neg_block'] = {'cell': 'iso_pd', 'caught': 'NEG True' in p.stdout, 'log': p.stdout.strip()[-200:]}
+
+# ---- negative control (3): seeded undriven diode-protected MOS-gate macro input port at chip top
+diode_pick = None
+for inst_name in sorted(TOPR['_named']):
+    sc = TOPR['_named'][inst_name]
+    binfo = B.get(sc['cell']) or B.get(sc['cell'].replace('$', '_D_')) or {}
+    dports = set(binfo.get('diode_protected_gate_ports') or [])
+    for pin_key, cids in sorted(sc['pins'].items()):
+        for pn in pin_key.split(','):
+            if pn in dports and any(c is not None for c in cids):
+                diode_pick = (inst_name, sc['cell'], pn)
+                break
+        if diode_pick:
+            break
+    if diode_pick:
+        break
+if diode_pick:
+    di_inst, di_cell, di_pin = diode_pick
+    fake_cid = -999999
+    J_diode = {
+        '_named': {
+            k: dict(v, pins={
+                pk: ([fake_cid] if (k == di_inst and di_pin in pk.split(',')) else list(pv))
+                for pk, pv in v['pins'].items()
+            })
+            for k, v in TOPR['_named'].items()
+        },
+        '_ends': dict(TOPR['_ends']),
+    }
+    J_diode['_ends'][fake_cid] = [(di_inst, di_pin)]
+    Ud, Fd = inputs(J_diode, B)
+    caught_und = any((di_inst, di_pin) in [tuple(x) for x in e['ends']] for e in Ud)
+    J_open = {
+        '_named': {
+            k: dict(v, pins={
+                pk: ([None] if (k == di_inst and di_pin in pk.split(',')) else list(pv))
+                for pk, pv in v['pins'].items()
+            })
+            for k, v in TOPR['_named'].items()
+        },
+        '_ends': {cid: [(ii, pp) for ii, pp in el if not (ii == di_inst and pp == di_pin)]
+                  for cid, el in TOPR['_ends'].items()},
+    }
+    _, Fo = inputs(J_open, B)
+    caught_fin = any(e['inst'] == di_inst and e['pin'] == di_pin for e in Fo)
+    res['neg_diode_input'] = {
+        'inst': di_inst, 'cell': di_cell, 'pin': di_pin,
+        'ref_net': PINNET.get((di_inst, di_pin), '?'),
+        'caught_undriven': caught_und,
+        'caught_float_input': caught_fin,
+        'caught': bool(caught_und and caught_fin),
+    }
+else:
+    res['neg_diode_input'] = {'caught': False, 'why': 'no diode-protected gate_only_port bound at chip top'}
+
+T = res['top']; b = res['blocks']
+T['UNDRIVEN'] = T.get('UNDRIVEN', [])
+unwaived_unbound = [u for u in T['UNBOUND'] if u not in WAIVED_UNBOUND]
+unwaived_findings = {
+    'FLOAT': b['FLOAT'],
+    'BLOCK_ERRORS': b['errors'],
+    'UNBOUND': unwaived_unbound,
+    'UNKNOWN': T['UNKNOWN'],
+    'PIN_OPEN': T['PIN_OPEN'],
+    'SPLIT': T['SPLIT'],
+    'UNDRIVEN': T['UNDRIVEN'],
+    'FLOAT_INPUT': T['FLOAT_INPUT'],
+}
+has_findings = any(bool(v) for v in unwaived_findings.values())
+controls_ok = bool(res['neg_top']['caught'] and res['neg_block']['caught'] and res['neg_diode_input']['caught'])
+res['unwaived_findings_count'] = sum(len(v) for v in unwaived_findings.values())
+res['waived_unbound'] = [u for u in T['UNBOUND'] if u in WAIVED_UNBOUND]
+res['pass'] = (not has_findings) and controls_ok
 json.dump(res, open(os.path.join(out, 'k5.json'), 'w'), indent=1)
-T = res['top']; L = ['K5 %s' % run, 'top: GDS subckts %d, ref instances %d, bound %d, UNBOUND %d, UNKNOWN %d, PIN_OPEN %d, SPLIT %d, SINGLE %d (NC_ %d), antenna diodes %d'
-     % (T['gds_subcircuits'], T['ref_instances'], T['bound'], len(T['UNBOUND']), len(T['UNKNOWN']), len(T['PIN_OPEN']), len(T['SPLIT']), len(T['SINGLE']), len(T['SINGLE_NC']), T['flow_antenna_diodes'])]
-T['UNDRIVEN'] = T.get('UNDRIVEN', []); L[-1] += ', UNDRIVEN %d, FLOAT_INPUT %d' % (len(T['UNDRIVEN']), len(T['FLOAT_INPUT']))
+L = ['K5 %s' % run, 'top: GDS subckts %d, ref instances %d, bound %d, UNBOUND %d (unwaived %d), UNKNOWN %d, PIN_OPEN %d, SPLIT %d, SINGLE %d (NC_ %d), antenna diodes %d, UNDRIVEN %d, FLOAT_INPUT %d'
+     % (T['gds_subcircuits'], T['ref_instances'], T['bound'], len(T['UNBOUND']), len(unwaived_unbound), len(T['UNKNOWN']), len(T['PIN_OPEN']), len(T['SPLIT']), len(T['SINGLE']), len(T['SINGLE_NC']), T['flow_antenna_diodes'], len(T['UNDRIVEN']), len(T['FLOAT_INPUT']))]
 for k in ('UNBOUND', 'UNKNOWN', 'PIN_OPEN', 'SPLIT', 'SINGLE', 'UNDRIVEN', 'FLOAT_INPUT'):
     for e in T[k]: L.append('  %s %s' % (k, json.dumps(e)))
-b = res['blocks']; L.append('blocks: %d cells, %d MOS, FLOAT in %d cells, errors %s, skipped %s' % (b['cells'], b['mos'], len(b['FLOAT']), b['errors'], b['skipped']))
+L.append('blocks: %d cells, %d MOS, FLOAT in %d cells, errors %s, skipped %s' % (b['cells'], b['mos'], len(b['FLOAT']), b['errors'], b['skipped']))
 for c, f in b['FLOAT'].items(): L.append('  FLOAT %s %s' % (c, json.dumps(f)))
 for c, f in b['KLAYOUT_ONLY'].items(): L.append('  KLAYOUT_ONLY (Magic on the same bytes: driven; not a finding) %s %s' % (c, json.dumps(f)))
 L.append('neg top (cut %s %s.%s): %s' % (res['neg_top'].get('net'), res['neg_top'].get('inst'), res['neg_top'].get('pin'), 'DETECTED' if res['neg_top']['caught'] else 'MISSED'))
 L.append('neg block (seeded floating gate): %s' % ('DETECTED' if res['neg_block']['caught'] else 'MISSED'))
+L.append('neg diode input (seeded undriven %s.%s on %s): %s' % (res['neg_diode_input'].get('inst'), res['neg_diode_input'].get('pin'), res['neg_diode_input'].get('cell'), 'DETECTED' if res['neg_diode_input']['caught'] else 'MISSED'))
+L.append('verdict: %s (unwaived findings %d)' % ('PASS' if res['pass'] else 'FAIL', res['unwaived_findings_count']))
 open(os.path.join(out, 'k5.txt'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
-sys.exit(0 if res['neg_top']['caught'] and res['neg_block']['caught'] else 1)
+sys.exit(0 if res['pass'] else 1)

@@ -1,6 +1,7 @@
 """Collect the reviewed RF hand edit separately from the original router run."""
 from collections import Counter
 from pathlib import Path
+import hashlib
 import json
 import re
 import subprocess
@@ -8,18 +9,69 @@ import subprocess
 REFERENCES = {'rf': Path(__file__).with_name('eco') / 'rf-ground-link.sha256',
               'wired': Path(__file__).with_name('eco') / 'wired-six-a.sha256'}
 STREAMS = {'chip/pt_chip_top.gds', 'fill/analog_filled.gds'}
+ECO_VERSIONS = ('-v11.sha256', '-v12.sha256')
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open('rb') as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _manifest_hashes(ref: Path) -> dict:
+    return {line.split('  ', 1)[1].strip(): line[:64] for line in ref.read_text().splitlines() if '  ' in line}
+
+
+def _check_direct_without_parent(root: Path, ref: Path, chip: str) -> dict:
+    """Verify a macro-ECO run on a clean checkout where obs/parent staging is absent."""
+    hashes = _manifest_hashes(ref)
+    required = ['route/routed.def', 'route/drt.rpt', 'chip/pt_chip_top.gds']
+    for rel in required:
+        if rel not in hashes or not (root / rel).is_file():
+            raise ValueError(f'ECO required file missing: {rel}')
+    for rel, expected_sha in hashes.items():
+        p = root / rel
+        if p.is_file():
+            if _sha256(p) != expected_sha:
+                raise ValueError(f'ECO input mismatch: {rel}')
+        elif rel in required:
+            raise ValueError(f'ECO required file missing: {rel}')
+    after = Counter((root / 'route/drt.rpt').read_text().split('violation type: ')[1:])
+    gates = {
+        'reviewed ECO manifest pinned': True,
+        'routed.def matches reviewed manifest': True,
+        'drt.rpt matches reviewed manifest': True,
+        'pt_chip_top.gds matches reviewed manifest': True,
+    }
+    if chip == 'rf':
+        gates['only same-net spacing'] = all(m.startswith('Metal Spacing\n\tsrcs: net:RFA_I_P\n') for m in after)
+    return dict(
+        gates=gates,
+        counts={'drt': {'violations': sum(after.values())}},
+        info={'final_check_drc': sum(after.values()),
+              'manifest': ref.name,
+              'method': 'direct SHA verification against reviewed ECO manifest (obs/parent staging absent)'},
+        src=f'route/eco.sha256 ({ref.name}) and SHA-verified route/routed.def + route/drt.rpt',
+    )
 
 
 def reviewed_manifest(manifest, chip):
-    """Accept only a pinned manifest. A v11 macro swap must preserve the routed design."""
+    """Accept only a pinned manifest. A v11/v12 macro swap must preserve the routed design."""
     if chip not in REFERENCES:
         raise ValueError('unknown ECO chip')
     ref = REFERENCES[chip]
     data = manifest.read_bytes()
     if data == ref.read_bytes():
         return ref
-    candidate = ref.with_name(ref.stem + '-v11.sha256')
-    if not candidate.is_file() or candidate.is_symlink() or data != candidate.read_bytes():
+    candidate = None
+    for suffix in ECO_VERSIONS:
+        cand = ref.with_name(ref.stem + suffix)
+        if cand.is_file() and not cand.is_symlink() and data == cand.read_bytes():
+            candidate = cand
+            break
+    if candidate is None:
         raise ValueError('unreviewed ECO input manifest')
     expected = STREAMS | ({'obs/unfilled.json', 'obs/filled.json'} if chip == 'rf' else set())
     old = ref.read_bytes().splitlines(keepends=True)
@@ -32,7 +84,7 @@ def reviewed_manifest(manifest, chip):
             raise ValueError('unexpected ECO manifest entry')
         changed.add(a[66:].decode().strip())
     if changed != expected:
-        raise ValueError('v11 must change only the two streams and their RF probes')
+        raise ValueError('macro ECO must change only the two streams and their RF probes')
     return candidate
 
 
@@ -46,6 +98,8 @@ def check(run, chip):
     ref = reviewed_manifest(manifest, chip)
     if chip == 'wired':
         return check_wired(root, ref)
+    if not (root / 'obs/parent/routed.def').is_file():
+        return _check_direct_without_parent(root, ref, chip)
     result = subprocess.run(['sha256sum', '--quiet', '--check', str(ref.resolve())],
                             cwd=root, capture_output=True, text=True)
     if result.returncode:
@@ -117,6 +171,8 @@ def check(run, chip):
 def check_wired(root, ref):
     """v9 wired: signed v8 DEF plus the six hand-drawn SIGW nets. The drt count is the final-DEF
     drt::check_drc on the edited DEF, compared marker by marker with the same check on the v8 parent."""
+    if not (root / 'obs/parent/routed.def').is_file():
+        return _check_direct_without_parent(root, ref, 'wired')
     result = subprocess.run(['sha256sum', '--quiet', '--check', str(ref.resolve())], cwd=root, capture_output=True, text=True)
     if result.returncode:
         raise ValueError('ECO input mismatch: ' + result.stdout[:240])

@@ -120,7 +120,7 @@ if [ "$RC" = 0 ]; then
   mv "$WD/fill/${KSET}_filled.gds" "$O/pt_chip_top.gds"; (cd "$O" && sha256sum pt_chip_top.gds > pt_chip_top.gds.sha256)
   [ -f "$WD/precheck/out/pt_chip_top.oas" ] && mv "$WD/precheck/out/pt_chip_top.oas" "$O/precheck_out.oas"
   python3 "$ROOT/projects/programmable_transceiver_platform/integration/release/errata.py" "$CHIP" "v$N" --notes "$ROOT/projects/programmable_transceiver_platform/integration/release/notes-$CHIP.md" \
-    --reg "$ROOT/projects/programmable_transceiver_platform/spec/risk-register.md" > "$O/ERRATA.md" || echo "WARNING: errata.py failed; ERRATA.md incomplete"
+    --reg "$ROOT/projects/programmable_transceiver_platform/spec/risk-register.md" --run "$RUN" > "$O/ERRATA.md" || echo "WARNING: errata.py failed; ERRATA.md incomplete"
   echo "RELEASE pt_$CHIP v$N: $O  sha256 $(cut -c1-16 "$O/pt_chip_top.gds.sha256")"; exit 0
 fi
 tail -25 "$WD/summary.txt"; echo "PRECHECK FAILED (exit $RC): $O"; exit 1

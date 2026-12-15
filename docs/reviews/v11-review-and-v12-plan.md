@@ -120,14 +120,28 @@ Two latent bugs in `integration/killers/{k5_floating.py,k5_blocks.py}` were fixe
 ### 2.5 Completed RF `TIM-04` (`960 ns` / `1500 ns`) & Warm-Restart SPICE Verification
 At V11 release tag time (`spec/v11-status.md:41`), `pt_rf` `pll_cdr` had only been simulated to `640 ns` (`FF` `640.23 MHz`, `TT` `693.03 MHz` overshooting during loop pull-in, `SS` `605.57 MHz` still climbing), and `scratch/v11/floor/restart.py:34` contained a hardcoded `3.3 V` assertion on `VRX ens` that crashed on `ss` (`3.5 V`). Fixing `restart.py` (`vin = 3.5 if corner == 'ss' else 3.3`) and extending extracted V11 `vf` (`fb6d1fbc...` from `3b2023c9...`) simulations to `1500 ns` (scoring both `860..960 ns` and `1400..1500 ns`) plus accelerated warm-restart (`500 ns` active → `100 ns` disabled → re-enable) across `ff`, `tt`, `ss` (`scratch/v11/floor/records/`) confirms:
 
-| V11 `pt_rf` R+C Case | `540..640 ns` `PH0` / `HF` | `860..960 ns` `PH0` / `HF` (`div`) | `1400..1500 ns` `PH0` / `HF` (`div`) | Abrupt Pauses | Verdict |
-|---|---|---|---|---|---|
-| **`rf-vf-ff-640`** (`FF`, `3.30 V`) | **`640.23 MHz` / `40.003 MHz`** | *(already settled at 640 ns)* | **`640.63 MHz` / `40.001 MHz` (`[16, 16, 16]`)** | **`0`** | **PASS** |
-| **`rf-vf-tt-1500`** (`TT`, `3.30 V`) | `693.03 MHz` / `43.490 MHz` *(pull-in overshoot)* | **`641.21 MHz` / `40.094 MHz` (`[16, 16, 16]`)** | **`640.39 MHz` / `39.996 MHz` (`[16, 16, 16]`)** | **`0`** | **PASS** |
-| **`rf-vf-ss-1500`** (`SS`, `3.50 V`) | `605.56 MHz` / `38.206 MHz` (`[16, 16, 17]`) | **`648.10 MHz` / `40.543 MHz` (`[16, 16, 16]`)** | **`646.01 MHz` / `40.395 MHz` (`[16, 16, 16]`)** | **`0`** | **PASS** |
-| **`rf-restart-tt-1560`** (`TT` warm restart) | `692.97 MHz` / `43.273 MHz` *(post-restart pull-in)* | **`641.01 MHz` / `40.066 MHz` (`[16, 16, 16]`)** | **`640.47 MHz` / `40.001 MHz` (`[16, 16, 16]`)** | **`0`** | **PASS** |
+1. **Cold First-Enable `1500 ns` Acquisition (`rf-vf-{ff,tt,ss}-1500`, `scratch/v11/floor/records/`):**
 
-All three corners on V11 `pt_rf` `pll_cdr` achieve clean `/16` division (`[16, 16, 16]`) and `0` abrupt post-startup pauses by `860..960 ns` (`~1.0–1.5 µs` settling window, well inside the `100.5 µs` SPI commit cadence and `1 ms` bring-up gate).
+   | Corner (`Temp / VDD`) | First `PH0` Rise | `540..640 ns` `PH0` / `HF` (`FBCK` div) | `860..960 ns` `PH0` / `FBCK` / `HF` (div) | `1400..1500 ns` `PH0` / `FBCK` / `HF` (div) | Abrupt Pauses | Peak `LOCK` |
+   |---|---:|---|---|---|---:|---:|
+   | **FF** (`22 °C / 3.3 V`) | `77.512 ns` | `640.228` / `40.003 MHz` (`[16,16,16]`) | **`639.532` / `40.011` / `40.008 MHz`** (`[16,16,16]`) | **`640.749` / `40.006` / `40.004 MHz`** (`[16,16,16]`) | **`0`** (`[]`) | `2.802 V` |
+   | **TT** (`27 °C / 3.3 V`) | `112.368 ns` | `693.028` / `43.490 MHz` (`[16,16,16,16]`) | **`641.209` / `40.123` / `40.094 MHz`** (`[16,16,16]`) | **`640.390` / `39.998` / `39.996 MHz`** (`[16,16,16]`) | **`0`** (`[]`) | `0.042 V` |
+   | **SS** (`32 °C / 3.5 V`) | `138.788 ns` | `605.563` / `38.206 MHz` (`[16,16,17]`) | **`648.096` / `40.410` / `40.543 MHz`** (`[16,16,16]`) | **`646.011` / `40.462` / `40.395 MHz`** (`[16,16,16]`) | **`0`** (`[]`) | `0.042 V` |
+
+   - The `540..640 ns` window reproduces V11's published `640 ns` snapshot (`640.23`, `693.03`, `605.57 MHz`) to 5–6 significant digits.
+   - By **`860..960 ns`**, both `TT` (`641.21 MHz`, `+0.19%`) and `SS` (`648.10 MHz`, `+1.27%`) have pulled through their initial PFD acquisition transient and achieved exact **`/16` division (`[16, 16, 16]`)** on both `pll_cdr.FBCK` and `clockmux.HF`—resolving V11 `640 ns`'s `[16, 16, 17]` `SS` feedback count.
+   - By **`1400..1500 ns`**, all three corners settle inside **`±1%` of `640 MHz / 16`** (`FF` `+0.12%` / `40.004 MHz`, `TT` `+0.06%` / `39.996 MHz`, `SS` `+0.94%` / `40.395 MHz`) with **`[16, 16, 16]`** division on `FBCK` and `HF` and **`0` abrupt pauses**.
+
+2. **Accelerated Warm-Restart Stress (`rf-restart-{ff,tt,ss}-1560`: `500 ns` Active → `100 ns` Disabled → `960 ns` Re-Enabled):**
+
+   | Corner (`VRX ens`) | Disabled `560..599 ns` `ATB_VCTRL` / `PH0` | Post-Restart First `PH0` | Post-Restart `540..640 ns` `PH0` / `HF` (`FBCK` div) | Post-Restart `860..960 ns` `PH0` / `FBCK` / `HF` (div) | Abrupt Pauses |
+   |---|---:|---:|---|---|---:|
+   | **FF** (`3.3 V`) | `0.150–0.177 V` / `0.093–0.137 V` | `59.213 ns` | `639.333` / `39.967 MHz` (`[16,16,16]`) | **`639.577` / `40.014` / `40.012 MHz`** (`[16,16,16]`) | **`0`** (`[]`) |
+   | **TT** (`3.3 V`) | `0.201–0.228 V` / `0.053–0.098 V` | `88.143 ns` | `692.969` / `43.273 MHz` (`[16,16,16,16]`) | **`641.012` / `40.112` / `40.066 MHz`** (`[16,16,16]`) | **`0`** (`[]`) |
+   | **SS** (`3.5 V`) | `0.262–0.290 V` / `0.044–0.091 V` | `114.689 ns` | `610.981` / `38.532 MHz` (`[17,16,15]`) | **`651.366` / `40.632` / `40.632 MHz`** (`[16,16,16]`) | **`0`** (`[]`) |
+
+   - During the `100 ns` disabled interval (`500..600 ns`), `pll_cdr.HOLD` asserts to `VDD` (`3.30 V` FF/TT, `3.50 V` SS), `PH0` stops cleanly (`< 0.14 V`), and `ATB_VCTRL` discharges cleanly to `0.15–0.29 V`.
+   - Upon re-enable at `600 ns`, `pt_vfloor` lifts `ATB_VCTRL` cleanly without hang or latch-up (`first_ns = 59.2–114.7 ns`), and by `860..960 ns` post-restart all three corners reach `640 MHz / 16` (`40.01–40.63 MHz`, `div = [16, 16, 16]`, **`0` abrupt pauses**). Note that `PLL_CDR_LOCK` remains `< 42 mV` on TT and SS even after frequency lock (`2.77–2.80 V` on FF only), confirming the mandatory firmware rule to qualify lock via `CLK_OBS` / frequency counter rather than `PLL_CDR_LOCK`.
 
 ---
 
@@ -250,15 +264,3 @@ After committing `core.biasgen.ena = 1` and `core.refchain.bgap_ena = 1`:
    - **`pt_wired` `TX_MAIN` / `TX_POST` Pre-Routed `Metal4/Metal5` Differential Trunks (`WTX-03`, `WTX-08`):** Pre-draw wide (`≥ 3–4 µm`) `M4/M5` trunks from `wiredtx` to `pad_wire_tx` in `kl_place.py` / fixed DEF (cutting max-SPEF `800 Ω` series resistance to `< 60 Ω` and lifting far-end nominal eye height above `200 mV` / `0.45 UI`).
 3. **Tier 3 — Digital Macro Re-Harden (Only If Pre-Qualified Offline Ahead of Freeze):**
    - Close `HL-06` (`156.25 MHz` DDR host link at `ss 3.50 V` without `div2` derating), remove or wire `[BUG-2]` no-op fields (`wtx.run_force`, `lo_vreg_trim/bypass`), and graduate verified `performance-requirements.json` rows using `errata.py --masters <run>/masters.json`.
-
-### 5.3 Certified V12 Drop-In Silicon ECOs Built & Verified (`pt_wired-v12` & `pt_rf-v12`)
-
-Every V12 silicon upgrade below preserves **`0.000 µm` macro outline delta**, **`0.0 µm²` boundary-pin / M5-strap XOR**, **`0` KLayout DRC** (main + antenna), **`0` Magic full DRC**, and **100% schematic-vs-layout Netgen + KLayout `gf180mcu.lvs` equivalence** (with seeded negative controls rejected), requiring **zero OpenROAD top-level rerouting (`routed.def` untouched)**:
-
-| Macro (`Chip`) | V12 GDS SHA-256 Prefix | Defect Closed | Quantitative V11 → V12 Improvement (GDS-Extracted Magic R+C `ngspice`) |
-|---|---|---|---|
-| **`pt_pll_ring` v12** (`pt_wired-v12` & `pt_rf-v12`, PR `#7`) | `119001e5...` (`824` leaf devices, `7,588` R) | Unsustained `LOCK`, `-0.703 V` `VFG` substrate undershoot, `480 MHz / 10` FF floor fight | `pt_vfloor` r2 + `pt_lock2` true `UP ^ DN` Schmitt lock detector: **`100.0%` sustained `LOCK` (`falls = []`)** across `FF/TT/SS` on Wired (`600 MHz / 16`, `TIM-13` TT spread `31.75 ps ≤ 36.8 ps`) & RF (`640 MHz / 16` cold + warm restart, `VFG_min = 0.000 V`), **`0.0%` `LOCK`** on unlocked & cold-`HOLD` controls, **`-38.7%` `TIM-39` `DN–ATB_VCTRL` coupling** (`7.68 → 4.71 fF`), and **`2.71×` lower `VCTRL` ripple** at `480 MHz / 10` FF (`68.1 → 25.16 mV pp`). |
-| **`pt_rxmix_i` & `pt_rxmix_q` v12** (`pt_rf-v12`) | `rxmix_i` / `rxmix_q` (`2,107` R/macro) | **`LO-05` / `XT-08`** (`480/480` RX passive mixer switch turn-off failures, `Vgs_off ≥ +0.641 V`) | In-macro differential LO restorer delivers rail-to-rail square-wave LO right at the passive NMOS quad: **`0 / 3,840` switch turn-off misses across all 9 multi-corner `front.py` cases** (`TT/FF/SS × plus/minus/mute`, `worst Vgs_off = -1.49..-1.63 V ≤ +0.50 V`), quadrature phase within `±9.0°` of `±90°` at every corner, and `~136–144 LSB` clean `R5` full-chain ADC capture at locked `40.00 MS/s`. |
-| **`pt_bbfilter_i` & `pt_bbfilter_q` v12** (`pt_rf-v12`) | `bbfilter_i` / `bbfilter_q` `6a613b53...` (`256` R/macro) | **`CNV-09`** (impossible on-chip `R3` `DAC → BBF → ADC` loopback when `dir_tx=1, rx_direct=1`) | Fixed `pt_bbf_ctl` `k_orx` / `k_rxd` decode so `(dir_tx=1, rx_direct=1)` connects `DAC → BBF → out_rx → ADC` while keeping `rx_in` isolated, restoring board-free on-die `R3` TX→RX converter/filter loopback. |
-| **`pt_slicer` v12** (`pt_wired-v12`) | `accaa417...` (`792` MOS + `88` diodes, `7,120` R) | **`WRX-01` / `MT-01`** (`30 mV` `D0..3` vs `E0..3` offset split & `94.5 kΩ` 1D substrate resistance) | Matched tied-off `pxa/pxb` dummy PMOS on `ws_sa` (`D0..3`), `1.25 Ω` `SL_P/SL_N` finger balance, and dual-side `M3` substrate/well strapping + 66 inter-row `VSS` ties: substrate `R_eff` cut **`60×` (`94.5 kΩ → 1.57 kΩ`)**, systematic D-vs-E offset split cut **`26×` (`30 mV → -1.13 mV`)**, achieving **`0` bit errors out-of-the-box at `trim = 0`** (`-23.8 ppm`, `0.295 UI` phase span) in closed-loop `2.4 Gb/s` PRBS7 recovery. |
-| **Companion Tools & Assurance** (`main` PRs `#5`, `#6`) | Merged on `main` (`5e872cd0`) | Bring-up traps (`B54`, `[BUG-1..4]`), `WRX-01` calibration, `110 °C` `0.40 mA/cut` DC EM & whole-die well audit | Unit-tested silicon bring-up & 8-sampler calibration sequencer (`tools/bringup/`) and GF180MCU `110 °C` continuous DC EM + whole-die merged `NWELL ∪ DNWELL` / `Iso-LVPWELL` tap auditor (`tools/assurance/`). |

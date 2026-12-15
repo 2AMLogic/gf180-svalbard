@@ -38,7 +38,7 @@ Plan and scope: [v11-plan.md](v11-plan.md).
 
 ## Open items (v12 starting points)
 - **LOCK output:** not sustained at any corner. Firmware must not gate on it; measure frequency on CLK_OBS instead.
-- **TIM-04 (rf):** 640 MHz /16 is not reached within 640 ns (TT 693 MHz, SS 606 MHz). Bring-up trains on the TX ring. B's 960 ns and warm-restart runs had not finished when this was written; add their results to the errata when they finish.
+- **TIM-04 (rf):** Completed 1500 ns (`scratch/v11/floor/records/rf-vf-{ff,tt,ss}-1500`) and 1560 ns warm-restart (`rf-restart-{ff,tt,ss}-1560`, 500 ns active → 100 ns disabled → 960 ns active) SPICE runs confirm V11 `pt_rf` `pll_cdr` pulls through its 640 ns overshoot/climb and reaches `640 MHz / 16` (`div = [16, 16, 16]` on `FBCK` and `HF`, `0` abrupt pauses) by `860..960 ns` and `1400..1500 ns` across `FF` (`640.75 / 40.00 MHz`), `TT` (`640.39 / 40.00 MHz`), and `SS` (`646.01 / 40.40 MHz`), and re-acquires `640 MHz / 16` (`639.58`, `641.01`, `651.37 MHz`, `div = [16, 16, 16]`, `0` pauses) across all three corners after warm restart. (`LOCK` stays `< 43 mV` on TT/SS; bring-up still trains host link on the TX ring or verifies CDR frequency on `CLK_OBS`, and `TIM-04` stays open in the ledger pending silicon confirmation and `LOCK` detector redesign in v12.)
 - **WRX-23 (wired):** ring start is fixed in simulation; it stays open until confirmed on silicon.
 - **VCTRL:** still dips to about 0.69 V during acquisition, below the floor's DC level, but the ring keeps running.
 - Unchanged from v9: B53/B46 (USB_DP/DN back-feed), the PAD-19 `pad_tlp` exception, and the v12 backlog in v11-plan.md.

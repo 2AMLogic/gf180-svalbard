@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Known-errata list for one chip release, generated from spec/risk-register.md.
 
-  errata.py <rf|wired> <version> [--notes notes.md] [--reg path/to/risk-register.md] > ERRATA.md
+  errata.py <rf|wired> <version> [--notes notes.md] [--reg path/to/risk-register.md]
+            [--masters path/to/masters.json] [--run path/to/run_dir] > ERRATA.md
 
 Every register row for the chip (or 'both') whose status is not mitigated or closed is a known
 erratum, sorted by score. --notes prepends a hand-written summary (bring-up rules, v0-specific
@@ -23,11 +24,34 @@ def _esc(text):
     return text.replace('|', '\\|')
 
 
+def _discover_masters_path():
+    explicit = _arg('--masters')
+    if explicit:
+        p = os.path.abspath(explicit)
+        if not os.path.isfile(p):
+            sys.exit(f'errata.py: --masters file not found: {explicit}')
+        return p
+    candidates = []
+    run_arg = _arg('--run')
+    if run_arg:
+        candidates.append(os.path.join(run_arg, 'masters.json'))
+    for env_key in ('RUN', 'SIGNOFF_RUN'):
+        env_run = os.environ.get(env_key)
+        if env_run:
+            candidates.append(os.path.join(env_run, 'masters.json'))
+    candidates.append(os.path.join(os.getcwd(), 'masters.json'))
+    for cand in candidates:
+        if os.path.isfile(cand):
+            return os.path.abspath(cand)
+    return None
+
+
 def main():
     if len(sys.argv) < 3 or sys.argv[1] not in ('rf', 'wired'):
-        sys.exit('usage: errata.py <rf|wired> <version> [--notes notes.md] [--reg risk-register.md]')
+        sys.exit('usage: errata.py <rf|wired> <version> [--notes notes.md] [--reg risk-register.md] [--masters masters.json] [--run run_dir]')
     chip, ver = sys.argv[1], sys.argv[2]
     notes = _arg('--notes')
+    masters_path = _discover_masters_path()
     here = os.path.dirname(os.path.abspath(__file__))
     reg = _arg('--reg') or os.path.join(here, '..', '..', 'spec', 'risk-register.md')
     reg_dir = os.path.dirname(os.path.abspath(reg))
@@ -75,9 +99,10 @@ def main():
     import tempfile, pathlib
     sys.path.insert(0, here)
     import verify_release as vr
+    shipped_masters = vr.parse_masters_json(pathlib.Path(masters_path)) if masters_path else {}
     with tempfile.TemporaryDirectory() as td:
         _, _, _, errs = vr.build_ledger(chip, pathlib.Path(reg_dir), pathlib.Path(td), {r[1].split()[0] for r in rows},
-                                        vr.parse_register_entries(open(reg).read()), {})
+                                        vr.parse_register_entries(open(reg).read()), shipped_masters)
     if errs:
         sys.stderr.write('errata.py: ledger errors\n' + '\n'.join(errs) + '\n')
         sys.exit(1)
