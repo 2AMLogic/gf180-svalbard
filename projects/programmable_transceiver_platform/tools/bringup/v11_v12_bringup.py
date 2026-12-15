@@ -16,7 +16,10 @@ Guardrails, each a software refusal raised before the first SPI write, on top of
   their 0 code.
 - ATB1 (spec/observation.md code table): pt_wired `VREG_TX` is code 6 (INT-04 F5, the pll_vreg2 20 k tap; OBS-4 closed for
   VREG_TX). Code 37 is `vreg_tx` on pt_rf (F3) but sits on VCM_MASTER behind a conv-island gate that pt_wired does not
-  have (OBS-6, DBG-04 (1)): it never closes and is refused on pt_wired. Codes 41 (`CDR_VCTRL`, the INT-04 F4 leaf that
+  have (OBS-6, DBG-04 (1)): it never closes and is refused on pt_wired. On pt_rf it closes only with the `conv` island on
+  (its ATB group `pll_conv` is conv-gated while `pll_vreg2` sits on `RAIL_pll`: [BUG-3]) and `debug.atb.atb1` commits are
+  ungated in RTL (observation.md "ATB1 ungated"), so `check_atb1` refuses code 37 while `debug.island_power.conv` is 0 and
+  `read_vreg_tx` needs `pll` on both chips as well. Codes 41 (`CDR_VCTRL`, the INT-04 F4 leaf that
   closed OBS-5: "the loop node itself ... the only gate is the leaf's own switch") and 24 (`pt_ctle.atb_ctle_pbias`) are
   the unbuffered leaves of DBG-04 (4): "a pre-shunted 0 V bus can break lock" and "replica-bias oscillation ... unsimulated".
   They are refused on pt_wired while `cdr.state.state` is active, which is where DBG-04's lock loss applies; on pt_rf
@@ -65,7 +68,12 @@ ATB1_FIELD = 'debug.atb.atb1'
 ATB1 = {n['name']: n['code'] for n in MAP['atb_nodes']}
 ATB1_VREG_TX = {'wired': ATB1['vdd_lo_vreg_tx'], 'rf': ATB1['vreg_tx']}                         # INT-04 F5 / F3
 ATB1_CONV_GATED = {'wired': (ATB1['vreg_tx'],)}                                                # OBS-6, DBG-04 (1)
+ATB1_GROUP = {c: g['name'] for g in MAP['atb_groups']['atb1'] for c in g['codes']}             # atb1_grp[g] = OR of its gated leaves
+ATB1_NEEDS_CONV = {'rf': (ATB1['vreg_tx'],)}                                                   # [BUG-3], INT-04 F3
 ATB1_UNBUFFERED_WIRED = (ATB1['lo_vtune_cdr_vctrl'], ATB1['ctle_bias'])                        # DBG-04 (4)
+ISLAND_POWER = 'debug.island_power'
+ISLAND_FIELD = {f['field']: f['name'] for f in MAP['fields'] if f['group'] == ISLAND_POWER}    # conv -> debug.island_power.conv
+VREG_TX_ISLANDS = {'wired': ('pll',), 'rf': ('pll', 'conv')}                                   # pll_vreg2 on RAIL_pll; conv: [BUG-3]
 CDR_STATE_FIELD = 'cdr.state.state'
 CDR_ACTIVE = FIELDS[CDR_STATE_FIELD]['values'].index('active')
 CONV_ACTIVE = {n: FIELDS[n]['values'].index('active') for n in CONV_ACTIVE_FIELDS}
@@ -153,11 +161,24 @@ def signed(value, bits):
     return value - (1 << bits) if value >> (bits - 1) else value
 
 
+def check_island_power(r, islands, what):
+    """Refuse `what` while any of `islands` is 0 in `debug.island_power`: its switch is open and ATB1 floats. Reads the host
+    shadow as it stands before the guarded write (pending or committed: `regs.Regs` keeps no committed view, the chip's is
+    ISLAND_STATUS 0x0A, checked at sequence.py step 5), so an island enabled in the same `set()` as the code is not on yet."""
+    off = [i for i in islands if not r.get(ISLAND_FIELD[i])]
+    if off:
+        raise Atb1Refused(f'{what}: {", ".join(ISLAND_FIELD[i] + " = 0" for i in off)} on pt_{r.chip}, the island switch is open and '
+                          f'ATB1 would float; set {", ".join(ISLAND_FIELD[i] + " = 1" for i in off)} first')
+
+
 def check_atb1(r, code):
     """Refuse the ATB1 codes the spec rules out for this chip and state (module docstring, ATB1)."""
     if code in ATB1_CONV_GATED.get(r.chip, ()):
         raise Atb1Refused(f'ATB1 code {code} (vreg_tx) is conv-gated on pt_{r.chip} and never closes (OBS-6, DBG-04): '
                           f'read VREG_TX on code {ATB1_VREG_TX[r.chip]} (INT-04 F5)')
+    if code in ATB1_NEEDS_CONV.get(r.chip, ()):
+        check_island_power(r, ('conv',), f'ATB1 code {code} (vreg_tx) is in ATB group {ATB1_GROUP[code]}, gated by conv island '
+                                         f'power ([BUG-3], INT-04 F3)')
     if code in ATB1_UNBUFFERED_WIRED and r.chip == 'wired' and r.get(CDR_STATE_FIELD) == CDR_ACTIVE:
         raise Atb1Refused(f'ATB1 code {code} is an unbuffered leaf (DBG-04 (4): a pre-shunted bus can break CDR lock) and '
                           f'{CDR_STATE_FIELD} is active: stop the CDR first or probe with data recovery off')
@@ -264,7 +285,10 @@ def read_atb1(r, board, code):
 
 def read_vreg_tx(r, board):
     """INT-04 F5 / OBS-4: VREG_TX is ATB1 code 6 on pt_wired (the pll_vreg2 20 k tap, sense-gated by the pll island) and
-    code 37 on pt_rf (F3, conv-island gated)."""
+    code 37 on pt_rf (F3, conv-island gated). Refused before any SPI write while an island in VREG_TX_ISLANDS is off:
+    pll_vreg2 sits on RAIL_pll (common.conn) and on pt_rf the leaf's group pll_conv is conv-gated ([BUG-3])."""
+    check_island_power(r, VREG_TX_ISLANDS[r.chip], f'VREG_TX is ATB1 code {ATB1_VREG_TX[r.chip]} (INT-04 F3 / F5): pll_vreg2 sits on '
+                                                    f'RAIL_pll, the conv island gates ATB group pll_conv ([BUG-3])')
     return read_atb1(r, board, ATB1_VREG_TX[r.chip])
 
 

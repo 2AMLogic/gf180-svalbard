@@ -20,6 +20,7 @@ from regs import FIELDS, MAP, REGS, Regs, CommitError     # noqa: E402
 
 A_COMMIT, A_ERRINFO, A_CFGERR, A_ID = 0x06, 0x0C, 0x05, 0x00
 A_CLKSEL, A_PRESCALE, A_ATB1, A_CLKOBS, A_DBGOBS = 0x42, 0x69, 0x4A, 0x4C, 0x4D
+A_ISLAND_PWR = 0x40
 A_WRXLOOP, A_CDRSTATE, A_OTR, A_FCB = 0xB2, 0x68, 0xE5, 0xEB
 A_RXFLAGS, A_RXFLLERR = 0xF9, 0xFA
 DIRECT_ADDRS = {f['chunks'][0]['addr'] for f in MAP['fields'] if f['direct']}
@@ -136,6 +137,11 @@ def make(chip='wired', board_cls=FakeBoard, **kw):
     return b.GuardedRegs(spi, chip), board, spi
 
 
+def islands_on(r, *names):
+    """sequence.py step 5 order: the island switches are enabled in `debug.island_power` and committed first."""
+    r.set(**{f'debug.island_power.{n}': 1 for n in names}); r.commit()
+
+
 class TestCodesFromMap(unittest.TestCase):
     def test_codes_are_read_from_the_register_map(self):
         v = FIELDS['debug.clk_select.host_clk']['values']
@@ -152,6 +158,12 @@ class TestCodesFromMap(unittest.TestCase):
         self.assertEqual((b.ATB1_VREG_TX['wired'], b.ATB1_VREG_TX['rf']), (6, 37))
         self.assertEqual(b.ATB1_CONV_GATED, {'wired': (37,)})
         self.assertEqual(sorted(b.ATB1_UNBUFFERED_WIRED), [24, 41])
+        self.assertEqual({isl: FIELDS[n]['chunks'][0]['reg_lsb'] for isl, n in b.ISLAND_FIELD.items()}, MAP['islands'])
+        self.assertEqual((MAP['islands']['pll'], MAP['islands']['conv']), (2, 4))
+        self.assertEqual(A_ISLAND_PWR, addr_of('debug.island_power.conv'))
+        self.assertEqual(b.ATB1_GROUP[b.ATB1['vreg_tx']], 'pll_conv')
+        self.assertEqual(b.ATB1_NEEDS_CONV, {'rf': (37,)})
+        self.assertEqual(b.VREG_TX_ISLANDS, {'wired': ('pll',), 'rf': ('pll', 'conv')})
         self.assertEqual(b.CLK_OBS_CDR, FIELDS['debug.clk_obs.source']['values'].index('cdr_recovered'))
         self.assertEqual(b.CLK_OBS_CDR, 14)
         self.assertEqual((b.CLK_OBS_MIN_DIV, b.CDR_ACTIVE), (2, 2))
@@ -407,17 +419,22 @@ class TestHostClkGuard(unittest.TestCase):
 class TestAtb1(unittest.TestCase):
     def test_vreg_tx_on_wired_routes_to_code_6(self):
         r, board, spi = make('wired')
+        islands_on(r, 'pll')
+        powered = len(spi.commits)
         board.atb[6] = 2.48
         self.assertEqual(b.read_vreg_tx(r, board), 2.48)
         self.assertEqual([field_in(d, 'debug.atb.atb1') for d in spi.writes(A_ATB1)], [6, 0])
-        self.assertEqual([field_in(x, 'debug.atb.atb1') for x in spi.commits_with(A_ATB1)], [6, 0])
+        self.assertEqual([field_in(act[A_ATB1], 'debug.atb.atb1') for _, act in spi.commits[powered:]], [6, 0])
         self.assertEqual(field_in(spi.active_at(spi.log.index(('atb_read', 6)))[A_ATB1], 'debug.atb.atb1'), 6)
+        self.assertEqual(field_in(spi.active_at(spi.log.index(('atb_read', 6)))[A_ISLAND_PWR], 'debug.island_power.pll'), 1)
 
     def test_vreg_tx_on_rf_is_code_37(self):
         r, board, spi = make('rf')
+        islands_on(r, 'pll', 'conv')
         board.atb[37] = 1.9
         self.assertEqual(b.read_vreg_tx(r, board), 1.9)
-        self.assertEqual(field_in(spi.writes(A_ATB1)[0], 'debug.atb.atb1'), 37)
+        self.assertEqual([field_in(d, 'debug.atb.atb1') for d in spi.writes(A_ATB1)], [37, 0])
+        self.assertEqual(field_in(spi.active_at(spi.log.index(('atb_read', 37)))[A_ISLAND_PWR], 'debug.island_power.conv'), 1)
 
     def test_code_37_refused_on_wired_before_any_write(self):
         r, board, spi = make('wired')
@@ -430,10 +447,61 @@ class TestAtb1(unittest.TestCase):
             r.set(**{'debug.atb.atb1': 37})
         self.assertEqual(spi.log, [])
 
+    def test_rf_code_37_refused_while_conv_is_off_even_with_pll_on(self):
+        for islands in ((), ('pll',)):
+            r, board, spi = make('rf')
+            islands_on(r, *islands)
+            before = len(spi.log)
+            for select in (lambda: b.select_atb1(r, 37), lambda: r.set(**{'debug.atb.atb1': 37})):
+                with self.subTest(islands=islands), self.assertRaises(b.Atb1Refused) as cm:
+                    select()
+                for text in ('code 37', 'pll_conv', 'conv island', 'BUG-3', 'INT-04 F3', f'{b.ISLAND_FIELD["conv"]} = 0'):
+                    self.assertIn(text, str(cm.exception))
+            with self.subTest(islands=islands), self.assertRaises(b.Atb1Refused) as cm:
+                b.read_vreg_tx(r, board)
+            self.assertIn(f'{b.ISLAND_FIELD["conv"]} = 0', str(cm.exception))
+            self.assertEqual((spi.writes(A_ATB1), spi.log[before:]), ([], []))
+
+    def test_vreg_tx_refused_while_pll_is_off(self):
+        for chip, islands in (('rf', ('conv',)), ('wired', ())):
+            r, board, spi = make(chip)
+            islands_on(r, *islands)
+            before = len(spi.log)
+            with self.subTest(chip=chip), self.assertRaises(b.Atb1Refused) as cm:
+                b.read_vreg_tx(r, board)
+            self.assertIn('RAIL_pll', str(cm.exception))
+            self.assertIn(f'{b.ISLAND_FIELD["pll"]} = 0', str(cm.exception))
+            self.assertNotIn(f'{b.ISLAND_FIELD["conv"]} = 0', str(cm.exception))
+            self.assertEqual((spi.writes(A_ATB1), spi.log[before:]), ([], []))
+
+    def test_island_enabled_in_the_same_set_as_the_code_is_not_on_yet(self):
+        r, board, spi = make('rf')
+        with self.assertRaises(b.Atb1Refused):
+            r.set(**{'debug.island_power.conv': 1, 'debug.island_power.pll': 1, 'debug.atb.atb1': 37})
+        self.assertEqual(spi.log, [])
+        self.assertEqual((r.get('debug.island_power.conv'), r.get('debug.island_power.pll')), (0, 0))
+
+    def test_island_check_reads_the_host_shadow(self):
+        r, board, spi = make('rf')
+        r.set(**{'debug.island_power.pll': 1, 'debug.island_power.conv': 1})       # in the shadow, not committed
+        self.assertEqual(field_in(spi.active[A_ISLAND_PWR], 'debug.island_power.conv'), 0)
+        self.assertEqual(b.select_atb1(r, 37), 37)
+        bits = ('debug.island_power.pll', 'debug.island_power.conv')
+        self.assertEqual([field_in(act[A_ISLAND_PWR], i) for _, act in spi.commits for i in bits], [1, 1])
+        self.assertEqual(field_in(spi.active[A_ATB1], 'debug.atb.atb1'), 37)
+
     def test_code_37_allowed_on_rf(self):
         r, board, spi = make('rf')
+        islands_on(r, 'conv')
         self.assertEqual(b.select_atb1(r, 37), 37)
         self.assertEqual(field_in(spi.active[A_ATB1], 'debug.atb.atb1'), 37)
+
+    def test_conv_rule_touches_no_other_code(self):
+        for chip in ('wired', 'rf'):
+            r, board, spi = make(chip)
+            self.assertEqual(b.select_atb1(r, 6), 6)
+            b.deselect_atb1(r)
+            self.assertEqual(field_in(spi.active[A_ATB1], 'debug.atb.atb1'), 0)
 
     def test_unbuffered_codes_refused_while_cdr_active(self):
         r, board, spi = make('wired')
