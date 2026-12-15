@@ -1,54 +1,77 @@
 #!/usr/bin/env python3
-"""Closed-loop WRX-01 2.4 Gb/s (+300 ppm = 2.40072 Gb/s) PRBS7 verification:
-- Unforced V11 pll_ring_kx2_vf R+C ring (scratch/v11/floor/vf.rc.spice.gz, NO .ic/VPRE/SPRE/uic):
+"""Closed-loop WRX-01 2.4 Gb/s (+300 ppm = 2.40072 Gb/s) PRBS7 verification at 2,092 and 10,000 bits:
+- Unforced V11 pt_pll_ring R+C ring (scratch/v11/floor/vf.rc.spice.gz, shipped GDS 3b2023c9..., NO .ic/VPRE/SPRE/uic):
   * Realizes .option rshunt=1e10 explicitly on off-PMOS internal cascode node a_23087_n20432.t0 for non-XSPICE KLU builds
-  * 0..950 ns: pfd_mode=1 (VPFD=3.3 V), unforced ring starts from pure DC operating point and locks to 37.5 MHz * 16 = 600 MHz (settling 17 pF VZ loop cap)
+  * 0..950 ns: pfd_mode=1 (VPFD=3.3 V), unforced ring starts from pure DC operating point and locks to 37.5 MHz * 16 = 600 MHz
   * 950 ns: hardware pfd_mode 1->0 hand-over (pt_cdr asserts HOLD_PLL -> 3.3 V, activates r13 integral OTA) + VVEN 0->1
   * 950..1740 ns: closed-loop Alexander bang-bang CDR pulls in from -2,529 ppm to +300 ppm line and locks phase
-  * 1740..2660 ns: >= 2,092 checked bits scored by wired_match.py's direct & linear samplers (recurrence + best-of-127 PRBS7 rotation)
-- Front-end stimulus: width-aware drawn 147-ohm TX -> 10 cm FR4 -> P2 COB -> R-aware pad_hspad + max-SPEF HSRX + R+C pt_ctle + pt_rxselect
-- Three cases (vsel=00 differential wired CDR mode, VCM=0.45 V matching front-end common mode, exposing V11's ~27.4 mV D-vs-E offset split):
-  1) v11_calibrated_n3_n5: V11 slicer.rc.spice with independent calibrated trims (D0..3 = n3, E0..3 = n5)
-  2) v12_out_of_box_trim0: V12 slicer_v12.rc.spice.gz out-of-the-box with uniform zero trim (all 80 trim pins = 0)
-  3) v12_swapped_neg_ctrl: V12 slicer_v12.rc.spice.gz with VINP/VINN swapped (negative control -> ~50% BER, ~1,000/2,092 errors)
+  * 1740..2660 ns (2,092-bit cases) or 1740..5940 ns (10,000-bit cases): checked bits scored by wired_match.py's
+    direct & linear samplers (7-bit recurrence + best-of-127 nonzero PRBS7 rotation)
+- Final wired chip-layout (DEF c26a9a5c, top_max.spef) front-end stimuli:
+  1) width_max (scratch/v12/slicer/wrx01/sl_width_max_FE_tt.npz): width-aware drawn 147-ohm V9 TX -> 10 cm FR4 -> P2 COB ->
+     R-aware pad_hspad + final-layout max-SPEF HSRX + R+C pt_ctle + pt_rxselect
+  2) v6tx_v9max (scratch/v9/cross-verification/wired-front-end/max-FE_tt/sl_FE_tt.npz): archived V6 TX -> 10 cm FR4 -> P2 COB ->
+     R-aware pad_hspad + final-layout max-SPEF HSRX + R+C pt_ctle + pt_rxselect
+- Portable across local macOS and AWS Spot (repo-script-submit.py --image-profile sim --needs tool:ngspice --needs pdk:gf180mcuD).
 """
-import os, re, sys, gzip, json, time, shutil, hashlib, subprocess
+import gzip, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 
-SCR = Path('/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-wired-PSN1jI')
-REPO = Path('/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v12-wired-ledger')
+REPO = Path(__file__).resolve().parents[4]
 PROJ = REPO / 'projects/programmable_transceiver_platform'
-PDK = Path('/Users/rwalters/pdks/pdk-root/gf180mcuD')
-NGSPICE = Path('/Users/rwalters/.local/bin/ngspice')
+PDK_ROOT = Path(os.environ.get('PDK_ROOT', '/Users/rwalters/pdks/pdk-root'))
+PDK = PDK_ROOT / 'gf180mcuD' if (PDK_ROOT / 'gf180mcuD').exists() else PDK_ROOT
+NGSPICE = Path(os.environ.get('NGSPICE_BIN') or shutil.which('ngspice') or '/Users/rwalters/.local/bin/ngspice')
 
 sys.path.insert(0, str(REPO / 'scratch/v9/cross-verification/wired-front-end'))
 import score_loop as legacy
 
 RING_GZ = REPO / 'scratch/v11/floor/vf.rc.spice.gz'
-CDR_SP  = REPO / 'scratch/v6/wrx01/xk/cdr.rcfix.spice'
+CDR_SP = REPO / 'scratch/v6/wrx01/xk/cdr.rcfix.spice'
 PTRIM_SP = PROJ / 'analog/wired_rx/generated/ptrim.ext.spice'
 V11_SL_SP = PROJ / 'analog/wired_rx/generated/slicer.rc.spice'
 V12_SL_GZ = PROJ / 'analog/wired_rx/generated/slicer_v12.rc.spice.gz'
 
-FE_NPZ = SCR / 'wrx01_fe/sl_width_max_FE_tt.npz'
-FE_JSON = SCR / 'wrx01_fe/fe_result.json'
+FE_SOURCES = {
+    'width_max': REPO / 'scratch/v12/slicer/wrx01/sl_width_max_FE_tt.npz',
+    'v6tx_v9max': REPO / 'scratch/v9/cross-verification/wired-front-end/max-FE_tt/sl_FE_tt.npz',
+}
+FE_JSON = REPO / 'scratch/v12/slicer/wrx01/front_end_width_max_spef.json'
 
 LINE_RATE = 2400720000.0   # 2.4 Gb/s + 300 ppm
 UI = 1.0 / LINE_RATE
 TPWL_START = 930e-9        # begin periodic PRBS7 stimulus 20 ns prior to PFD->CDR hand-over
 THOLD = 950e-9             # unforced PFD -> CDR hand-over after 17 pF VZ loop-filter cap settles
-TSETTLE = 1740e-9          # start of >= 2,092-bit scoring window (790 ns after hand-over; full VZ integral pull-in completes by ~1662 ns)
-TSTOP = 2660e-9            # ~2,208 bits available after TSETTLE (guarantees >= 2,092 even on unlocked neg ctrl)
-MAXSTEP = 20e-12           # 83 steps per 600 MHz ring cycle, 21 steps per 416.5 ps UI
-LIMIT_BITS = 2092
+TSETTLE = 1740e-9          # start of scoring window (790 ns after hand-over; full VZ integral pull-in completes by ~1662 ns)
+
+# (case_name, slicer_kind, trim_d, trim_e, swap_inputs, fe_key, limit_bits, tstop_s, maxstep_s)
+CASE_SPECS = {
+    'v11_calibrated_n3_n5':            ('v11', 'n3', 'n5', False, 'width_max',   2092, 2660e-9, 20e-12),
+    'v12_out_of_box_trim0':            ('v12', '0',  '0',  False, 'width_max',   2092, 2660e-9, 20e-12),
+    'v12_swapped_neg_ctrl':            ('v12', '0',  '0',  True,  'width_max',   2092, 2660e-9, 20e-12),
+    'v12_out_of_box_trim0_10k':        ('v12', '0',  '0',  False, 'width_max',  10000, 5940e-9, 20e-12),
+    'v12_out_of_box_trim0_10k_ms25p':  ('v12', '0',  '0',  False, 'width_max',  10000, 5940e-9, 25e-12),
+    'v12_swapped_neg_ctrl_10k':        ('v12', '0',  '0',  True,  'width_max',  10000, 6060e-9, 20e-12),
+    'v12_swapped_neg_ctrl_10k_ms25p':  ('v12', '0',  '0',  True,  'width_max',  10000, 6060e-9, 25e-12),
+    'v11_calibrated_n3_n5_10k':        ('v11', 'n3', 'n5', False, 'width_max',  10000, 5940e-9, 20e-12),
+    'v11_untrimmed_trim0_2k':          ('v11', '0',  '0',  False, 'width_max',   2092, 2660e-9, 20e-12),
+    'v12_v6tx_v9max_trim0_2k':         ('v12', '0',  '0',  False, 'v6tx_v9max',  2092, 2660e-9, 20e-12),
+    'v12_v6tx_v9max_swap_2k':          ('v12', '0',  '0',  True,  'v6tx_v9max',  2092, 2660e-9, 20e-12),
+    'v12_v6tx_v9max_trim0_10k':        ('v12', '0',  '0',  False, 'v6tx_v9max', 10000, 5940e-9, 20e-12),
+    'v12_v6tx_v9max_trim0_10k_ms25p':  ('v12', '0',  '0',  False, 'v6tx_v9max', 10000, 5940e-9, 25e-12),
+    'v12_v6tx_v9max_swap_10k':         ('v12', '0',  '0',  True,  'v6tx_v9max', 10000, 6060e-9, 20e-12),
+}
+
 
 def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
+
 def sha256_file(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
 
 def get_ports_txt(txt: str, subckt_name: str) -> list[str]:
     m_s = re.search(rf'^\.subckt\s+{re.escape(subckt_name)}\s+([^\n]+(?:\n\+[^\n]+)*)', txt, re.M | re.I)
@@ -57,6 +80,7 @@ def get_ports_txt(txt: str, subckt_name: str) -> list[str]:
     raw = re.sub(r'\n\+', ' ', m_s.group(1))
     return [t for t in raw.split() if '=' not in t]
 
+
 def mk_inst_txt(iname: str, subckt_name: str, txt: str, mapping: dict[str, str]) -> str:
     ports = get_ports_txt(txt, subckt_name)
     missing = [p for p in ports if p not in mapping]
@@ -64,8 +88,8 @@ def mk_inst_txt(iname: str, subckt_name: str, txt: str, mapping: dict[str, str])
         raise KeyError(f'{subckt_name} missing port mappings: {missing}')
     return f"{iname} {' '.join(mapping[p] for p in ports)} {subckt_name}"
 
+
 def trim_pin_map(code_d: str, code_e: str) -> dict[str, str]:
-    """Encode per-group coarse/fine trim codes like '0', 'n3', 'n5', 'n5f2', 'p2' into trim_<g>_<b>='vdd'|'0'."""
     bits = ('p0', 'p1', 'p2', 'n0', 'n1', 'n2', 'f0', 'f1', 'f2', 'f3')
     out = {}
     for g in ('d0', 'e0', 'd1', 'e1', 'd2', 'e2', 'd3', 'e3'):
@@ -85,6 +109,7 @@ def trim_pin_map(code_d: str, code_e: str) -> dict[str, str]:
                     out[f'trim_{g}_f{b}'] = 'vdd'
     return out
 
+
 def pwl_delayed_r(node: str, vals: np.ndarray, ui: float, os_pts: int, tstart: float) -> str:
     tt = tstart + np.arange(len(vals) + 1) * ui / os_pts
     vv = np.append(vals, vals[0])
@@ -92,14 +117,15 @@ def pwl_delayed_r(node: str, vals: np.ndarray, ui: float, os_pts: int, tstart: f
     pts = f'0.00000e+00 {v0:.5f} ' + ' '.join(f'{a:.6e} {b:.5f}' for a, b in zip(tt, vv))
     return f'V{node.upper()} {node} 0 PWL({pts}) r={tstart:.6e}'
 
-def build_case(wdir: Path, case_name: str, slicer_kind: str, code_d: str, code_e: str, swap_inputs: bool = False):
+
+def build_case(wdir: Path, case_name: str):
+    slicer_kind, code_d, code_e, swap_inputs, fe_key, limit_bits, tstop, maxstep = CASE_SPECS[case_name]
     if wdir.exists():
         shutil.rmtree(wdir)
     wdir.mkdir(parents=True)
 
     ring_raw_bytes = gzip.decompress(RING_GZ.read_bytes())
     assert sha256_bytes(ring_raw_bytes) == 'fb6d1fbc82aa83f07d0f3ad6e83ff3a6ad2ab43cad9e58b1ccf1833a44ad268d'
-    # Explicitly realize .option rshunt=1e10 on the single off-PMOS internal cascode node for non-XSPICE KLU builds
     ring_txt = ring_raw_bytes.decode().replace('.ends', 'RSH_CASC a_23087_n20432.t0 VSS 1e10\n.ends', 1)
     assert 'RSH_CASC a_23087_n20432.t0 VSS 1e10' in ring_txt
     (wdir / 'pt_pll_ring.rc.spice').write_text(ring_txt)
@@ -119,10 +145,11 @@ def build_case(wdir: Path, case_name: str, slicer_kind: str, code_d: str, code_e
     (wdir / sl_fname).write_bytes(sl_bytes)
 
     cdr_txt = CDR_SP.read_text()
-    pt_txt  = PTRIM_SP.read_text()
-    sl_txt  = sl_bytes.decode()
+    pt_txt = PTRIM_SP.read_text()
+    sl_txt = sl_bytes.decode()
 
-    sl_npz = np.load(FE_NPZ)
+    fe_npz_path = FE_SOURCES[fe_key]
+    sl_npz = np.load(fe_npz_path)
     assert abs(float(sl_npz['ui']) - UI) < 1e-18
     sp, sn = sl_npz['p'], sl_npz['n']
     if swap_inputs:
@@ -140,7 +167,7 @@ def build_case(wdir: Path, case_name: str, slicer_kind: str, code_d: str, code_e
         LOCK='lock', FBCK='fbck', REFO='refo', ATB_VCTRL='vctrl',
         N5='0', N10='0', BAND='vreg', VDD='vreg', VSS='0',
         **{f'PH{i}': f'ph{i}' for i in range(8)},
-        **{f'KP{b}': ('vreg' if (4 >> b) & 1 else '0') for b in range(3)},   # KP = 4
+        **{f'KP{b}': ('vreg' if (4 >> b) & 1 else '0') for b in range(3)},
         **{f'FU{i}': f'fu{i}' for i in range(4)},
         **{f'FD{i}': f'fd{i}' for i in range(4)},
     )
@@ -149,7 +176,7 @@ def build_case(wdir: Path, case_name: str, slicer_kind: str, code_d: str, code_e
         FUP='0', FDN='0', IB_PLL='ibp', HOLD_PLL='holdp', VCTRL='vctrl',
         REF_IN='ref', WCK_IN='0', REF_PLL='refp', atb_cdr_pbias='pb',
         otr0='0', otr1='0', otr2='0', otr3='0', otr4='0', otrs='0',
-        g0='vdd', g1='vdd', g2='vdd',   # g = 7
+        g0='vdd', g1='vdd', g2='vdd',
         **{f'UP{i}': f'up{i}' for i in range(4)},
         **{f'DN{i}': f'dn{i}' for i in range(4)},
     )
@@ -166,7 +193,6 @@ def build_case(wdir: Path, case_name: str, slicer_kind: str, code_d: str, code_e
         SL_P='inp', SL_N='inn', QCK='qck',
         **{n.upper(): n for n in names},
         **{f'CKP{i}': f'ckp{i}' for i in range(8)},
-        # Differential wired CDR mode (vsel = 00, VTAP=VTAN=VTBP=VTBN = 0.45 V)
         vsel_e0_0='0', vsel_e0_1='0',
         vsel_e1_0='0', vsel_e1_1='0',
         vsel_e2_0='0', vsel_e2_1='0',
@@ -206,6 +232,7 @@ def build_case(wdir: Path, case_name: str, slicer_kind: str, code_d: str, code_e
             prev = f'v{v}_{j + 1}'
         dig += [f'BD{v} {v}r 0 V={vdd}/(1+exp(-20*(v({prev})-0.5)))', f'RD{v} {v}r {v} 1k', f'CD{v} {v} 0 50f']
 
+    saved_vecs = 'v(qck) v(d0) v(d1) v(d2) v(d3) v(vctrl) v(ph0) v(ckp0) v(holdp) v(lock) v(up0) v(dn0) v(up1) v(dn1) v(up2) v(dn2) v(up3) v(dn3)'
     deck_lines = [
         f'* WRX-01 closed-loop {case_name}',
         f'.include {PDK}/libs.tech/ngspice/design.ngspice',
@@ -230,7 +257,6 @@ def build_case(wdir: Path, case_name: str, slicer_kind: str, code_d: str, code_e
         f'VENR ensr 0 PWL(0 0 10n 0 22n {vreg})',
         'RENR ensr enr 100',
         'CENR enr 0 10f',
-        # Unforced hardware PFD acquisition (0..950 ns) -> wired CDR hand-over at 950 ns (NO .ic, NO VPRE, NO SPRE, NO uic!)
         f'VPFD pfd 0 PWL(0 {vdd} {THOLD:.6e} {vdd} {THOLD + 1e-9:.6e} 0)',
         f'VVEN ven 0 PWL(0 0 {THOLD:.6e} 0 {THOLD + 1e-9:.6e} 1)',
         '.option rshunt=1e10',
@@ -252,9 +278,10 @@ def build_case(wdir: Path, case_name: str, slicer_kind: str, code_d: str, code_e
         pwl_delayed_r('inp', sp[::step], UI, OS_LOOP, TPWL_START),
         pwl_delayed_r('inn', sn[::step], UI, OS_LOOP, TPWL_START),
         'VCM vcm 0 0.45',
-        '.save v(qck) v(d0) v(d1) v(d2) v(d3) v(vctrl) v(ph0) v(ckp0) v(holdp) v(lock) v(up0) v(dn0) v(up1) v(dn1) v(up2) v(dn2) v(up3) v(dn3)',
+        f'.save {saved_vecs}',
         '.control',
-        f'tran 10p {TSTOP:.6e} 0 {MAXSTEP:.6e}',
+        f'save {saved_vecs}',
+        f'tran 10p {tstop:.6e} 0 {maxstep:.6e}',
         'set wr_singlescale',
         'set numdgt=10',
         'let sup = v(up0)+v(up1)+v(up2)+v(up3)',
@@ -268,6 +295,7 @@ def build_case(wdir: Path, case_name: str, slicer_kind: str, code_d: str, code_e
     deck_txt = '\n'.join(deck_lines)
     assert '.ic ' not in deck_txt and 'VPRE ' not in deck_txt and 'SPRE ' not in deck_txt and ' uic' not in deck_txt
     (wdir / 'tb.cir').write_text(deck_txt)
+    (wdir / '.spiceinit').write_text('set num_threads=1\n')
 
     inputs = {
         'case': case_name,
@@ -275,33 +303,62 @@ def build_case(wdir: Path, case_name: str, slicer_kind: str, code_d: str, code_e
         'trim_d': code_d,
         'trim_e': code_e,
         'swap_inputs': swap_inputs,
+        'front_end_key': fe_key,
+        'front_end_npz': fe_npz_path.relative_to(REPO).as_posix(),
         'vsel_mode': '00 (differential wired CDR mode, VCM=0.45 V)',
         'line_rate_bps': LINE_RATE,
         'tpwl_start_s': TPWL_START,
         'thold_s': THOLD,
         'tsettle_s': TSETTLE,
-        'tstop_s': TSTOP,
-        'maxstep_s': MAXSTEP,
+        'tstop_s': tstop,
+        'maxstep_s': maxstep,
+        'limit_bits': limit_bits,
+        'ring_gds_sha256': '3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f',
         'ring_source_sha256': sha256_bytes(ring_raw_bytes),
         'ring_rshunt_note': 'Added RSH_CASC a_23087_n20432.t0 VSS 1e10 realizing .option rshunt=1e10 on off-PMOS cascode node for non-XSPICE KLU build',
-        'sha256': {p.name: sha256_file(p) for p in sorted(wdir.iterdir()) if p.is_file()},
-        'fe_npz_sha256': sha256_file(FE_NPZ),
+        'sha256': {p.name: sha256_file(p) for p in sorted(wdir.iterdir()) if p.is_file() and p.name != '.spiceinit'},
+        'fe_npz_sha256': sha256_file(fe_npz_path),
     }
     (wdir / 'inputs.json').write_text(json.dumps(inputs, indent=2) + '\n')
 
-def run_and_score(wdir: Path, out_case_dir: Path) -> dict:
+
+def score_bit_window(arr: np.ndarray, window: np.ndarray, limit: int, end_ppm: float, span: float, hold_min: float) -> dict:
+    x = (arr > 1.65).ravel()
+    indices = np.flatnonzero(window)[:limit]
+    assert len(indices) == limit and indices[0] >= 7, f'Expected {limit} bits, got {len(indices)} (avail={int(window.sum())})'
+    rec_err = int(np.count_nonzero(x[indices] ^ x[indices - 7] ^ x[indices - 6]))
+    mismatches, rotation = legacy.sequence_errors(x[indices])
+    return dict(
+        checked=int(len(indices)),
+        recurrence_errors=rec_err,
+        prbs7_mismatches=int(mismatches),
+        ber=round(mismatches / len(indices), 6),
+        best_rotation=int(rotation),
+        passes_numeric_limits=bool(
+            len(indices) == limit
+            and rec_err == 0
+            and mismatches == 0
+            and abs(end_ppm) < 300.0
+            and span < 0.35
+            and hold_min > 2.9
+        ),
+    )
+
+
+def run_and_score(wdir: Path, out_case_dir: Path, case_name: str) -> dict:
+    _, _, _, _, _, limit_bits, tstop, maxstep = CASE_SPECS[case_name]
     env = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'}
     t0 = time.time()
     r = subprocess.run([str(NGSPICE), '-b', '-o', 'tb.cir.log', 'tb.cir'], cwd=wdir, env=env)
     dt_s = round(time.time() - t0, 1)
-    log = (wdir / 'tb.cir.log').read_text()
-    assert r.returncode == 0 and 'aborted' not in log and 'Error:' not in log, f'{wdir.name} failed:\n{log[-1200:]}'
+    log = (wdir / 'tb.cir.log').read_text(errors='replace')
+    assert r.returncode == 0 and 'aborted' not in log and 'Error:' not in log, f'{case_name} failed:\n{log[-1500:]}'
 
     a = np.loadtxt(wdir / 'tran.txt')
     t = a[:, 0]
-    assert np.isfinite(a).all() and a.shape[1] == 13 and t[0] < 10e-12 and abs(t[-1] - TSTOP) < 1e-11
+    assert np.isfinite(a).all() and a.shape[1] == 13 and t[0] < 15e-12 and abs(t[-1] - tstop) < 1e-11
     dt = np.diff(t)
-    assert min(dt) >= 0 and max(dt) <= 21e-12
+    assert min(dt) >= 0 and max(dt) <= maxstep + 1.1e-12
 
     def rises(col, v):
         y = a[:, col] - v
@@ -330,6 +387,8 @@ def run_and_score(wdir: Path, out_case_dir: Path) -> dict:
         vctrl_handover_V=float(np.interp(THOLD, t, a[:, 6])),
         vctrl_end_V=float(a[-1, 6]),
     )
+    shutil.copy2(wdir / 'inputs.json', out_case_dir / 'inputs.json')
+    (out_case_dir / 'tb.cir.gz').write_bytes(gzip.compress((wdir / 'tb.cir').read_bytes(), mtime=0))
 
     window = np.repeat(q[1:-1] > TSETTLE, 4)
     ck_win = ck[ck > TSETTLE]
@@ -338,7 +397,7 @@ def run_and_score(wdir: Path, out_case_dir: Path) -> dict:
 
     ph_pre = ph[(ph >= THOLD - 60e-9) & (ph < THOLD)]
     prevote_ppm = float(((len(ph_pre) - 1) / np.ptp(ph_pre) * 4.0 / LINE_RATE - 1.0) * 1e6)
-    ph_end = ph[(ph >= TSTOP - 400e-9) & (ph < TSTOP)]
+    ph_end = ph[(ph >= tstop - 400e-9) & (ph < tstop)]
     end_ppm = float(((len(ph_end) - 1) / np.ptp(ph_end) * 4.0 / LINE_RATE - 1.0) * 1e6)
 
     hold_min = float(a[t > THOLD + 20e-9, 10].min())
@@ -346,7 +405,8 @@ def run_and_score(wdir: Path, out_case_dir: Path) -> dict:
     sdn_mean = float(np.mean(a[t > TSETTLE, 8]))
 
     res = dict(
-        case=wdir.name,
+        case=case_name,
+        limit_bits=limit_bits,
         runtime_s=dt_s,
         rows=int(len(t)),
         max_step_ps=round(float(dt.max() * 1e12), 3),
@@ -362,60 +422,49 @@ def run_and_score(wdir: Path, out_case_dir: Path) -> dict:
         vote_sum_dn_mean_V=round(sdn_mean, 4),
         trace_sha256=sha256_file(wdir / 'tran.txt'),
         events_sha256=sha256_file(out_case_dir / 'events.npz'),
+        tb_cir_gz_sha256=sha256_file(out_case_dir / 'tb.cir.gz'),
         inputs=json.loads((wdir / 'inputs.json').read_text()),
     )
     for method, arr in (('direct', direct), ('linear', linear)):
-        x = (arr > 1.65).ravel()
-        indices = np.flatnonzero(window)[:LIMIT_BITS]
-        assert len(indices) == LIMIT_BITS and indices[0] >= 7
-        rec_err = int(np.count_nonzero(x[indices] ^ x[indices - 7] ^ x[indices - 6]))
-        mismatches, rotation = legacy.sequence_errors(x[indices])
-        res[method] = dict(
-            checked=int(len(indices)),
-            recurrence_errors=rec_err,
-            prbs7_mismatches=int(mismatches),
-            ber=round(mismatches / len(indices), 6),
-            best_rotation=int(rotation),
-            passes_numeric_limits=bool(
-                len(indices) == LIMIT_BITS
-                and rec_err == 0
-                and mismatches == 0
-                and abs(end_ppm) < 300.0
-                and span < 0.35
-                and hold_min > 2.9
-            ),
-        )
+        res[method] = score_bit_window(arr, window, limit_bits, end_ppm, span, hold_min)
+        if limit_bits > 2092:
+            res[f'{method}_prefix_2092'] = score_bit_window(arr, window, 2092, end_ppm, span, hold_min)
+
     (out_case_dir / 'metrics.json').write_text(json.dumps(res, indent=2) + '\n')
-    print(f"[{wdir.name}] dt={dt_s}s avail={res['available_bits']} end_ppm={res['end_ppm_vs_line']} "
+    print(f"[{case_name}] dt={dt_s}s avail={res['available_bits']} end_ppm={res['end_ppm_vs_line']} "
           f"span={res['phase_span_ui']} UI direct={res['direct']} linear={res['linear']}", flush=True)
     return res
 
+
 if __name__ == '__main__':
-    WROOT = SCR / 'wrx01_runs'
+    wroot_env = os.environ.get('WRX01_WORK_DIR')
+    cleanup_wroot = wroot_env is None
+    WROOT = Path(wroot_env) if wroot_env else Path(tempfile.mkdtemp(prefix='wrx01-runs-'))
     DEST = REPO / 'scratch/v12/slicer/wrx01'
     DEST.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(FE_JSON, DEST / 'front_end_width_max_spef.json')
 
-    specs = [
-        ('v11_calibrated_n3_n5', 'v11', 'n3', 'n5', False),
-        ('v12_out_of_box_trim0', 'v12', '0',  '0',  False),
-        ('v12_swapped_neg_ctrl', 'v12', '0',  '0',  True),
+    chosen = sys.argv[1:] if len(sys.argv) > 1 else [
+        'v11_calibrated_n3_n5', 'v12_out_of_box_trim0', 'v12_swapped_neg_ctrl'
     ]
-    only = sys.argv[1:] if len(sys.argv) > 1 else [s[0] for s in specs]
-    chosen = [s for s in specs if s[0] in only]
-    for cname, sk, cd, ce, sw in chosen:
-        build_case(WROOT / cname, cname, sk, cd, ce, sw)
+    for cname in chosen:
+        if cname not in CASE_SPECS:
+            raise SystemExit(f'Unknown case {cname!r}; valid: {sorted(CASE_SPECS)}')
+        build_case(WROOT / cname, cname)
 
-    # Hard rule: at most 2 concurrent single-threaded ngspice jobs!
-    results = {}
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        futs = {cname: pool.submit(run_and_score, WROOT / cname, DEST / cname) for cname, *_ in chosen}
-        for cname, fut in futs.items():
-            results[cname] = fut.result()
+    try:
+        results = {}
+        with ThreadPoolExecutor(max_workers=min(2, len(chosen))) as pool:
+            futs = {cname: pool.submit(run_and_score, WROOT / cname, DEST / cname, cname) for cname in chosen}
+            for cname, fut in futs.items():
+                results[cname] = fut.result()
 
-    summary_path = DEST / 'summary.json'
-    old = json.loads(summary_path.read_text()) if summary_path.exists() else {}
-    old['front_end'] = json.loads(FE_JSON.read_text())
-    old.setdefault('cases', {}).update(results)
-    summary_path.write_text(json.dumps(old, indent=2) + '\n')
-    print("=== Saved scratch/v12/slicer/wrx01/summary.json ===", flush=True)
+        summary_path = DEST / 'summary.json'
+        old = json.loads(summary_path.read_text()) if summary_path.exists() else {}
+        if FE_JSON.exists():
+            old['front_end'] = json.loads(FE_JSON.read_text())
+        old.setdefault('cases', {}).update(results)
+        summary_path.write_text(json.dumps(old, indent=2) + '\n')
+        print('=== Updated scratch/v12/slicer/wrx01/summary.json ===', flush=True)
+    finally:
+        if cleanup_wroot:
+            shutil.rmtree(WROOT, ignore_errors=True)
