@@ -1,0 +1,63 @@
+{
+ "source": {
+  "document": "GF180MCU PDK Design Manual, section 14.2 (electromigration: maximum line current density per drawn width, Table 14.3; maximum contact/via current, Table 14.4)",
+  "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_14_2.html",
+  "fetched": "2026-12-15",
+  "criterion": "T0.1 > 100k hours at the stated junction temperature; T0.1 = time to 0.1 % cumulative failures under a log-normal distribution",
+  "unidirectional_definition": "current flows in one direction only (every supply pin on this chip)",
+  "bidirectional_definition": "averaged over one direction with the higher peak current (Ip maximum); the lower opposite peak is neglected",
+  "in_repo_precedent": [
+   "analog/pads/strap_capacity.py: DC_LIMIT_MA_PER_UM (85 C), DC_LIMIT_110C (110 C), VIA_LIMIT_MA (85 C)",
+   "verification/core_bias_routing/supply_ir.py: J_LIMIT (85 C), CUT_LIMIT (85 C), J_125 / CUT_125 (125 C = tech LEF DCCURRENTDENSITY)"
+  ]
+ },
+ "stack_mapping": {
+  "Metal1": "metal_1_to_top_minus_1",
+  "Metal2": "metal_1_to_top_minus_1",
+  "Metal3": "metal_1_to_top_minus_1",
+  "Metal4": "metal_1_to_top_minus_1",
+  "Metal5": "metal_top_11ka",
+  "Via1": "via_1_to_5_0p26um",
+  "Via2": "via_1_to_5_0p26um",
+  "Via3": "via_1_to_5_0p26um",
+  "Via4": "via_1_to_5_0p26um",
+  "Via5": "via_1_to_5_0p26um",
+  "Contact": "comp_contact",
+  "note": "Metal5 is the 11 kA top metal of gf180mcuD (MIM_2P0/METAL5 nodeinfo; gf180mcu_fd_sc_mcu9t5v0__nom.tlef THICKNESS 1.19 um): its 85 C unidirectional limit 4.5 mA/um is the 'MetalTop (11kA thick)' row, as strap_capacity.py and supply_ir.py already assume."
+ },
+ "temperatures_c": [85, 110, 125],
+ "rows": {
+  "metal_1_to_top_minus_1": {"label": "Metal 1-Top Metal - 1", "unit": "mA/um",
+   "unidirectional": {"85": 2.09, "110": 1.0, "125": 0.67},
+   "bidirectional": {"85": 3.14, "110": 1.5, "125": 1.0}},
+  "metal_top_6ka": {"label": "MetalTop (6kA thick)", "unit": "mA/um",
+   "unidirectional": {"85": 3.3, "110": 1.6, "125": 1.07},
+   "bidirectional": {"85": 5.03, "110": 2.4, "125": 1.6}},
+  "metal_top_9ka": {"label": "MetalTop (9kA thick)", "unit": "mA/um",
+   "unidirectional": {"85": 3.77, "110": 1.8, "125": 1.21},
+   "bidirectional": {"85": 5.66, "110": 2.7, "125": 1.82}},
+  "metal_top_11ka": {"label": "MetalTop (11kA thick)", "unit": "mA/um",
+   "unidirectional": {"85": 4.5, "110": 2.2, "125": 1.5},
+   "bidirectional": {"85": 7.0, "110": 3.0, "125": 2.2}},
+  "metal_top_30ka": {"label": "MetalTop (30kA thick)", "unit": "mA/um",
+   "unidirectional": {"85": 16.52, "110": 8.01, "125": 5.37},
+   "bidirectional": {"85": 24.78, "110": 12.02, "125": 8.06}},
+  "poly2_contact": {"label": "POLY2 Contact", "unit": "mA/contact",
+   "unidirectional": {"85": 0.43, "110": 0.21, "125": 0.14},
+   "bidirectional": {"85": 0.65, "110": 0.30, "125": 0.21}},
+  "comp_contact": {"label": "COMP Contact", "unit": "mA/contact",
+   "unidirectional": {"85": 0.58, "110": 0.28, "125": 0.18},
+   "bidirectional": {"85": 0.87, "110": 0.42, "125": 0.28}},
+  "via_1_to_5_0p26um": {"label": "Via1/2/3/4/5 (Top via size = 0.26um)", "unit": "mA/contact",
+   "unidirectional": {"85": 0.58, "110": 0.28, "125": 0.18},
+   "bidirectional": {"85": 0.87, "110": 0.42, "125": 0.28}}
+ },
+ "unsupported_in_circulation": [
+  {"value": "0.40 mA/cut for Via1..3 at 110 C",
+   "why": "Table 14.4 has one row for all of Via1/2/3/4/5 (no per-via split): unidirectional 0.28 mA, bi-directional 0.42 mA at 110 C. 0.40 appears nowhere in the table."},
+  {"value": "0.60 mA/cut for Via4 at 110 C",
+   "why": "Table 14.4 has no Via4-specific row. 0.58 mA is the 85 C unidirectional value for every via, not a 110 C Via4 value."},
+  {"value": "2.4 mA/um for Metal5 at 110 C",
+   "why": "2.4 mA/um is the 'MetalTop (6kA thick)' bi-directional row at 110 C. The selected top metal is 11 kA and supply current is unidirectional: 2.2 mA/um."}
+ ]
+}
