@@ -12,10 +12,10 @@ import collections, gzip, hashlib, json, math, os, re, shutil, subprocess, sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import os as _os; SCRATCH = Path(_os.environ.get('V12_RF_SCRATCH', '/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-rf-RZRl9v'))
+import os as _os; SCRATCH = Path(_os.environ.get('V12_RF_SCRATCH', '/tmp/v12-rf'))
 REPO = Path(__file__).resolve().parents[3]
-PDK = Path('/Users/rwalters/pdks/pdk-root/gf180mcuD')
-V11_CHIP = Path('/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/svalbard-v11-PrNYE8/pt_rf-v11/pt_chip_top.gds')
+PDK = Path(_os.environ.get('PDK_ROOT', '/foss/pdks')) / 'gf180mcuD'
+V11_CHIP = Path(_os.environ['V11_CHIP_GDS'])
 LORST_GDS = SCRATCH / 'lorst_build/pt_rxmix_lorst.gds'
 LORST_REF = SCRATCH / 'lorst_build/lorst_ref.spice'
 assert LORST_GDS.exists(), "Run build_lorst_standalone.py first"
@@ -207,7 +207,7 @@ print(f"Wrote full swapped chip + chip-in-context window rxmix_chip_window_v12.g
 """)
 
 if not FAST_RESUME:
-    subprocess.run(['/Users/rwalters/.local/bin/klayout', '-b', '-r', str(kl_asm)], check=True)
+    subprocess.run([_os.environ.get('KLAYOUT', 'klayout'), '-b', '-r', str(kl_asm)], check=True)
 
 # 2. Run KLayout DRC (main, antenna, density) on standalone pt_rxmix_i.gds, pt_rxmix_q.gds, AND chip-in-context window (main + antenna)!
 def run_kl_drc(gds: Path, topcell: str, decks=('main', 'antenna', 'density')):
@@ -216,7 +216,7 @@ def run_kl_drc(gds: Path, topcell: str, decks=('main', 'antenna', 'density')):
     for d in decks:
         rep = OUT / f'{topcell}_{d}.lyrdb'
         p = subprocess.run([
-            '/Users/rwalters/.local/bin/klayout', '-b',
+            _os.environ.get('KLAYOUT', 'klayout'), '-b',
             '-r', str(PDK / 'libs.tech/klayout/tech/drc/gf180mcu.drc'),
             '-rd', f'input={gds}', '-rd', f'topcell={topcell}',
             '-rd', f'report={rep}', '-rd', f'decks={deck_map[d]}',
@@ -394,7 +394,7 @@ for fn in ('pt_rxmix_i', 'pt_rxmix_q', 'pt_rxmix_i_seeded_lvs_bad'):
     c.shapes(ly.layer(117, 10)).insert(c.shapes(ly.layer(117, 5)))
     ly.write('{OUT}/' + fn + '_kllvs.gds')
 """)
-subprocess.run(['/Users/rwalters/.local/bin/klayout', '-b', '-r', str(mk_py)], check=True)
+subprocess.run([_os.environ.get('KLAYOUT', 'klayout'), '-b', '-r', str(mk_py)], check=True)
 
 def run_klayout_lvs(gds_name: str, top_name: str, cdl_name: str, tag: str):
     p_kll = subprocess.run([

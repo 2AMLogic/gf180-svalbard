@@ -12,9 +12,10 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-PDK = '/Users/rwalters/pdks/pdk-root/gf180mcuD/libs.tech/ngspice'
-NGSPICE = '/Users/rwalters/.local/bin/ngspice'
-import os as _os; SCRATCH = Path(_os.environ.get('V12_RF_SCRATCH', '/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-rf-RZRl9v'))
+import os as _os
+PDK = _os.environ.get('PDK_ROOT', '/foss/pdks') + '/gf180mcuD/libs.tech/ngspice'
+NGSPICE = _os.environ.get('NGSPICE', 'ngspice')
+SCRATCH = Path(_os.environ.get('V12_RF_SCRATCH', '/tmp/v12-rf'))
 BBF_CERT = SCRATCH / 'bbfilter_v12_cert'
 WD = SCRATCH / 'cnv09_r3_spice'
 RESUME = '--resume' in sys.argv

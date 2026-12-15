@@ -136,20 +136,23 @@ All scripts run with `OMP_NUM_THREADS=1` and `<= 2` concurrent EDA workers (`V12
 
 ```bash
 export OMP_NUM_THREADS=1
-export V12_RF_SCRATCH="$(mktemp -d "${TMPDIR%/}/v12-rf-XXXXXX")"
+export V12_RF_SCRATCH="$(mktemp -d "${TMPDIR:-/tmp}/v12-rf-XXXXXX")"
+export PDK_ROOT=/foss/pdks                 # default; must contain gf180mcuD/
+export NGSPICE=ngspice KLAYOUT=klayout     # defaults; override with absolute paths if not on PATH
+export V11_CHIP_GDS=/path/to/pt_rf-v11/pt_chip_top.gds   # shipped v11 release GDS (required; sha256 checked by extract_v11.py)
 
 # 1. Extract exact shipped V11 macro GDS subtrees & verify SHA-256
-/opt/homebrew/bin/python3.14 scratch/v12/rf/extract_v11.py
+python3 scratch/v12/rf/extract_v11.py
 
 # 2. Build & certify Target 1 (pt_rxmix_lorst + V12 pt_rxmix_{i,q} GDS, DRC, Netgen+KLayout LVS, Magic RCX)
-/opt/homebrew/bin/python3.14 scratch/v12/rf/build_lorst_standalone.py
-/opt/homebrew/bin/python3.14 scratch/v12/rf/assemble_and_certify_rxmix.py
+python3 scratch/v12/rf/build_lorst_standalone.py
+python3 scratch/v12/rf/assemble_and_certify_rxmix.py
 
 # 3. Build & certify Target 2 (V12 pt_bbfilter_{i,q} GDS, DRC, full-chip all-4 density DRC, Netgen+KLayout LVS, Magic RCX)
-/opt/homebrew/bin/python3.14 scratch/v12/rf/build_and_certify_bbfilter_v12.py
+python3 scratch/v12/rf/build_and_certify_bbfilter_v12.py
 
 # 4. Run post-RCX SPICE verification suites (Bench 4C txbuf_r6, Bench 4A front, Bench 4B R5, Bench 5 CNV-09 R3)
-/opt/homebrew/bin/python3.14 scratch/v12/rf/verify_txbuf_r6_post_rcx.py
-/opt/homebrew/bin/python3.14 scratch/v12/rf/verify_front_and_r5_v12.py all
-/opt/homebrew/bin/python3.14 scratch/v12/rf/verify_cnv09_r3_v12.py
+python3 scratch/v12/rf/verify_txbuf_r6_post_rcx.py
+python3 scratch/v12/rf/verify_front_and_r5_v12.py all
+python3 scratch/v12/rf/verify_cnv09_r3_v12.py
 ```

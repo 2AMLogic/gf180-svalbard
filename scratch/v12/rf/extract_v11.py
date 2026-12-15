@@ -1,7 +1,7 @@
-import pya, hashlib, json
+import os, pya, hashlib, json
 from pathlib import Path
 
-v11_path = '/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/svalbard-v11-PrNYE8/pt_rf-v11/pt_chip_top.gds'
+v11_path = os.environ["V11_CHIP_GDS"]
 print("Reading V11 pt_chip_top.gds...")
 chip = pya.Layout()
 chip.read(v11_path)

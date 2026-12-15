@@ -7,8 +7,8 @@ import collections, json, math, os, re, shutil, subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import os as _os; SCRATCH = Path(_os.environ.get('V12_RF_SCRATCH', '/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-rf-RZRl9v'))
-PDK = Path('/Users/rwalters/pdks/pdk-root/gf180mcuD')
+import os as _os; SCRATCH = Path(_os.environ.get('V12_RF_SCRATCH', '/tmp/v12-rf'))
+PDK = Path(_os.environ.get('PDK_ROOT', '/foss/pdks')) / 'gf180mcuD'
 WORK = SCRATCH / 'lorst_build'
 if WORK.exists():
     shutil.rmtree(WORK)
@@ -749,7 +749,7 @@ assert 'Circuits match uniquely.' in lvs_txt
 for deck_name, deck_sw in [('main', 'all,-antenna,-density,-cup'), ('antenna', 'antenna')]:
     rep = WORK / f'kl_{deck_name}.lyrdb'
     p_kl = subprocess.run([
-        '/Users/rwalters/.local/bin/klayout', '-b',
+        _os.environ.get('KLAYOUT', 'klayout'), '-b',
         '-r', str(PDK / 'libs.tech/klayout/tech/drc/gf180mcu.drc'),
         '-rd', f'input={WORK}/pt_rxmix_lorst.gds',
         '-rd', 'topcell=pt_rxmix_lorst',

@@ -21,10 +21,10 @@ import collections, gzip, hashlib, json, math, os, re, shutil, subprocess, sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import os as _os; SCRATCH = Path(_os.environ.get('V12_RF_SCRATCH', '/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-rf-RZRl9v'))
+import os as _os; SCRATCH = Path(_os.environ.get('V12_RF_SCRATCH', '/tmp/v12-rf'))
 REPO = Path(__file__).resolve().parents[3]
-PDK = Path('/Users/rwalters/pdks/pdk-root/gf180mcuD')
-V11_CHIP = Path('/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/svalbard-v11-PrNYE8/pt_rf-v11/pt_chip_top.gds')
+PDK = Path(_os.environ.get('PDK_ROOT', '/foss/pdks')) / 'gf180mcuD'
+V11_CHIP = Path(_os.environ['V11_CHIP_GDS'])
 RXMIX_CERT = SCRATCH / 'rxmix_v12_cert'
 OUT = SCRATCH / 'bbfilter_v12_cert'
 ONLY_RCX = '--only-rcx' in sys.argv
@@ -701,7 +701,7 @@ sopt.add_cell(clip_idx)
 chip.write(f'{OUT}/bbfilter_chip_window_v12.gds', sopt)
 print(f"Wrote full swapped V12 chip (all 4 macros) + bbfilter_chip_window_v12.gds: bbox={{chip.cell(clip_idx).dbbox()}}")
 """)
-subprocess.run(['/Users/rwalters/.local/bin/klayout', '-b', '-r', str(kl_asm)], check=True)
+subprocess.run([_os.environ.get('KLAYOUT', 'klayout'), '-b', '-r', str(kl_asm)], check=True)
 
 # 3. KLayout DRC (main + antenna on standalone pt_bbfilter_{i,q} AND chip-in-context window, plus full-chip density!)
 def run_kl_drc(gds: Path, topcell: str, decks=('main', 'antenna')):
@@ -710,7 +710,7 @@ def run_kl_drc(gds: Path, topcell: str, decks=('main', 'antenna')):
     for d in decks:
         rep = OUT / f'{topcell}_{d}.lyrdb'
         p = subprocess.run([
-            '/Users/rwalters/.local/bin/klayout', '-b',
+            _os.environ.get('KLAYOUT', 'klayout'), '-b',
             '-r', str(PDK / 'libs.tech/klayout/tech/drc/gf180mcu.drc'),
             '-rd', f'input={gds}', '-rd', f'topcell={topcell}', '-rd', f'report={rep}',
             '-rd', f'decks={deck_map[d]}', '-rd', 'variant=gf180mcuD',
@@ -742,7 +742,7 @@ ly = pya.Layout(); ly.read('{OUT}/bbfilter_chip_window_v12.gds')
 b = ly.top_cell().dbbox()
 print(json.dumps([b.left, b.bottom, b.right, b.top]))
 """)
-wb = json.loads(subprocess.check_output(['/Users/rwalters/.local/bin/klayout', '-b', '-r', str(wb_py)], text=True).strip())
+wb = json.loads(subprocess.check_output([_os.environ.get('KLAYOUT', 'klayout'), '-b', '-r', str(wb_py)], text=True).strip())
 win_inside = 0
 for _, el in ET2.iterparse(OUT / 'bbfilter_chip_window_v12_main.lyrdb'):
     if el.tag == 'item':
@@ -929,7 +929,7 @@ for fn in ('pt_bbfilter_i', 'pt_bbfilter_q', 'pt_bbfilter_i_seeded_lvs_bad'):
         c.shapes(ly.layer(117, 10)).insert(c.shapes(ly.layer(117, 5)))
     ly.write('{OUT}/' + fn + '_kllvs.gds')
 """)
-subprocess.run(['/Users/rwalters/.local/bin/klayout', '-b', '-r', str(mk_py)], check=True)
+subprocess.run([_os.environ.get('KLAYOUT', 'klayout'), '-b', '-r', str(mk_py)], check=True)
 
 def run_klayout_lvs(gds_name: str, top_name: str, cdl_name: str, tag: str):
     p_kll = subprocess.run([

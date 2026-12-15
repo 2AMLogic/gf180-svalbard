@@ -2,14 +2,15 @@
 """Fast, exact SPICE comparison of V11 vs Option A variants vs Option B-DIFF across TT/FF/SS (3.15..3.50V)
 and LO modes (cml3, int2, pass1) using the exact extracted external_contact_lo (lo_ext + SPEF LO trunk + lo_txbuf r6) + rxmix_quad!"""
 import gzip, json, re, subprocess, sys, time
+import os as _os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-PDK = '/Users/rwalters/pdks/pdk-root/gf180mcuD/libs.tech/ngspice'
-NGSPICE = '/Users/rwalters/.local/bin/ngspice'
-WD = Path('/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-rf-RZRl9v/ab_sweep')
+PDK = _os.environ.get('PDK_ROOT', '/foss/pdks') + '/gf180mcuD/libs.tech/ngspice'
+NGSPICE = _os.environ.get('NGSPICE', 'ngspice')
+WD = Path(_os.environ.get('V12_RF_SCRATCH', '/tmp/v12-rf')) / 'ab_sweep'
 WD.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(REPO / 'projects/programmable_transceiver_platform/analog/timing'))
