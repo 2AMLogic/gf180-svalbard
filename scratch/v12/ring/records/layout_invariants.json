@@ -1,0 +1,67 @@
+{
+  "pass_gate": true,
+  "base_gds": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v12-pll-ring/scratch/v11/ring/eco/pll_ring_kx2_vf.gds",
+  "base_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+  "new_gds": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v12-pll-ring/scratch/v12/ring/eco/pll_ring_v12.gds",
+  "new_sha256": "119001e55ac6bbe93ccd950c0bcf4999a05d9b2e743bcf3481ba1e66525e4f05",
+  "top_cell": "pt_pll_ring",
+  "cells_count": 61,
+  "bbox_um": [
+    -11.92,
+    -128.98,
+    208.85,
+    664.55
+  ],
+  "bbox_delta_um": 0.0,
+  "pin_labels_count": 34,
+  "signal_pins_count": 32,
+  "power_pins_count": 2,
+  "boundary_pin_frame_xor_um2": 0.0,
+  "pin_pad_xor_um2": 0.0,
+  "m5_power_straps_xor_um2": 0.0,
+  "atb_vctrl_m5_xor_um2": 0.0,
+  "subcell_bboxes_um": {
+    "pt_pll_ring__pt_vfloor": [
+      41.5,
+      382.2,
+      112.93,
+      415.64
+    ],
+    "pt_pll_ring__pt_lock2w": [
+      1.5,
+      438.0,
+      33.9,
+      468.66
+    ],
+    "pt_pll_ring__pt_lock2c": [
+      121.5,
+      396.6,
+      186.78,
+      418.96
+    ],
+    "pt_pll_ring__pt_lock2s": [
+      121.5,
+      284.1,
+      185.3,
+      303.34
+    ]
+  },
+  "tim39_lock2w_max_x_um": 33.9,
+  "tim39_lock2c_min_x_um": 121.5,
+  "tim39_lock2s_min_x_um": 121.5,
+  "m4_crossings_added_at_x60_y_um": [
+    393.1,
+    394.54,
+    409.78,
+    411.1,
+    412.9,
+    461.6
+  ],
+  "m4_crossings_removed_at_x60_y_um": [
+    408.98,
+    410.5,
+    654.83,
+    655.55,
+    656.99
+  ]
+}

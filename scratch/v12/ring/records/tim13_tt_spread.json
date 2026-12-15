@@ -1,0 +1,78 @@
+{
+  "benchmark": "TIM-13 TT 8-phase spread non-regression (<= 36.8 ps at 600 MHz operating rate; non-regression vs V11 at 382.6 MHz)",
+  "limit_worst_dev_ps": 36.8,
+  "open_loop_vctrl_1p0551_60fF_v12": {
+    "tag": "tim13_v12_vc1p0551",
+    "use_v12": true,
+    "vctrl_V": 1.0551,
+    "sim_seconds": 45.62,
+    "freq_MHz": 382.605,
+    "ideal_octant_ps": 326.708,
+    "spacings_ps": [
+      320.007,
+      316.354,
+      315.794,
+      365.472,
+      300.1,
+      309.398,
+      297.641,
+      388.896
+    ],
+    "worst_dev_ps": 62.188
+  },
+  "open_loop_vctrl_1p0551_60fF_v11": {
+    "tag": "tim13_v11_vc1p0551",
+    "use_v12": false,
+    "vctrl_V": 1.0551,
+    "sim_seconds": 39.67,
+    "freq_MHz": 382.532,
+    "ideal_octant_ps": 326.77,
+    "spacings_ps": [
+      318.536,
+      317.164,
+      317.782,
+      365.182,
+      298.682,
+      309.305,
+      299.825,
+      387.685
+    ],
+    "worst_dev_ps": 60.915
+  },
+  "open_loop_600mhz_60fF_v12": {
+    "tag": "tim13_v12_vc1p2038_600mhz",
+    "use_v12": true,
+    "vctrl_V": 1.2038,
+    "sim_seconds": 47.35,
+    "freq_MHz": 569.865,
+    "ideal_octant_ps": 219.35,
+    "spacings_ps": [
+      195.316,
+      216.646,
+      222.051,
+      245.823,
+      188.734,
+      208.173,
+      234.018,
+      244.042
+    ],
+    "worst_dev_ps": 30.616
+  },
+  "closed_loop_600mhz_ptrim_loaded_tt_v12_worst_dev_ps": 31.75,
+  "pass": true,
+  "closed_loop_600mhz_ptrim_loaded_tt_v12": {
+    "freq_MHz": 601.645,
+    "ideal_octant_ps": 207.764,
+    "spacings_ps": [
+      177.641,
+      205.256,
+      210.649,
+      230.786,
+      177.597,
+      196.203,
+      224.465,
+      239.514
+    ],
+    "worst_dev_ps": 31.75
+  }
+}

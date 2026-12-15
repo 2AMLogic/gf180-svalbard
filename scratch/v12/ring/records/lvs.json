@@ -1,0 +1,83 @@
+{
+  "block": "pt_pll_ring",
+  "gds": "scratch/v12/ring/eco/pll_ring_v12.gds",
+  "gds_sha256": "119001e55ac6bbe93ccd950c0bcf4999a05d9b2e743bcf3481ba1e66525e4f05",
+  "schematic_source": "projects/programmable_transceiver_platform/analog/timing/pll_ring.spice",
+  "schematic_sha256": "dd78cb7ac7ad2b718d408391ca765bd44018565c907f33b764abcdae7294f9ca",
+  "vfloor_source": "projects/programmable_transceiver_platform/analog/timing/vfloor.spice",
+  "vfloor_sha256": "5a479d6d6bb18702d0c001d9fdadc532d040848c438ee99de8bcc97d95dedf8a",
+  "schematic_census": {
+    "ports": 34,
+    "total_leaf_devices": 824,
+    "by_model": {
+      "pfet_03v3": 417,
+      "nfet_03v3": 385,
+      "ppolyf_u_1k": 2,
+      "diode_nd2ps_03v3": 20
+    }
+  },
+  "magic_extract": {
+    "tool": "Magic 8.3.678",
+    "exit": 0,
+    "seconds": 2.62,
+    "lvs_spice": "scratch/v12/ring/eco/pll_ring_v12.lvs.spice",
+    "lvs_spice_sha256": "83a7ff1cfdbd331f65db19a53d4980f97ed7beb49ce0c3874cd8db7b6888466c",
+    "ext_spice": "scratch/v12/ring/eco/pll_ring_v12.ext.spice",
+    "ext_spice_sha256": "691ebef97ee3c8ee8815190b808db642948e89055a1c45e0bb625036c2f5aa8a",
+    "ports_count": 34,
+    "ports_exact_order_match_ref": true
+  },
+  "netgen_lvs": {
+    "tool": "Netgen 1.5.323",
+    "exit": 0,
+    "seconds": 0.08,
+    "final_result": "Final result: Circuits match uniquely.",
+    "property_errors": false,
+    "pin_matching_failed": false,
+    "unique_match": true,
+    "summary": [
+      "Subcircuit summary:",
+      "Circuit 1: pt_pll_ring                     |Circuit 2: pt_pll_ring                     ",
+      "-------------------------------------------|-------------------------------------------",
+      "pfet_03v3 (417->376)                       |pfet_03v3 (417->376)                       ",
+      "nfet_03v3 (385->342)                       |nfet_03v3 (385->342)                       ",
+      "ppolyf_u_1k (2)                            |ppolyf_u_1k (2)                            ",
+      "diode_nd2ps_03v3 (20->19)                  |diode_nd2ps_03v3 (20->19)                  ",
+      "Number of devices: 739                     |Number of devices: 739                     ",
+      "Number of nets: 363                        |Number of nets: 363                        ",
+      "---------------------------------------------------------------------------------------",
+      "Resolving symmetries by property value.",
+      "Resolving symmetries by pin name.",
+      "Netlists match uniquely."
+    ]
+  },
+  "klayout_lvs": {
+    "tool": "KLayout 0.30.12",
+    "exit": 0,
+    "seconds": 6.03,
+    "netlists_match": true,
+    "messages": [
+      "2026-12-15 02:12:09 -0800: Memory Usage (100000K) : INFO : Congratulations! Netlists match."
+    ]
+  },
+  "negative_controls": {
+    "neg_wiring_XLDE_gate_PEN_to_EN": {
+      "netgen_rejected": true,
+      "klayout_rejected": true,
+      "netgen_final": "Final result: Netlists do not match.",
+      "klayout_messages": [
+        "2026-12-15 02:12:15 -0800: Memory Usage (100000K) : ERROR : Netlists don't match"
+      ]
+    },
+    "neg_sizing_XLU_L_4u_to_5u": {
+      "netgen_rejected": true,
+      "klayout_rejected": true,
+      "netgen_final": "Final result: Circuits match uniquely.",
+      "netgen_property_errors": true,
+      "klayout_messages": [
+        "2026-12-15 02:12:21 -0800: Memory Usage (100000K) : ERROR : Netlists don't match"
+      ]
+    }
+  },
+  "pass": true
+}
