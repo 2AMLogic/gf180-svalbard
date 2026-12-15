@@ -1,5 +1,5 @@
 * SPDX-License-Identifier: Apache-2.0
-* VERSION: pt_pll_ring v11 (2026-12-14, ECO on published r9v: ct_ring9_kx2 keepers 2x + pt_vfloor XVF; layout scratch/v11/ring/eco) / r12 STAGED (2026-11-20, ECO on r9v: ct_phbuf8m + ct_xc4 duty pairs, east strip +10.75 um; not published) / r9v (2026-11-12, r8ring RING ECO: r9d core layout kept as routed; old FT legs + VCF resistors removed; FT = header current-steered macro pt_pll_ring_ft (pll_ring_ft.spice, r9h scheme), hand layout; FU/FD/KP ports moved to the block bottom) / r9d (2026-11-11, RINGAREA: WT21 BAND bit, tail m8 + replica 6.67 (r9c); r9 2026-11-10) -- ports REF EN N4 N8 HOLD IBIAS PH0..PH7 LOCK FBCK REFO ATB_VCTRL N5 N10 KP0..KP2 FU0..FU3 FD0..FD3 BAND VDD VSS
+* VERSION: pt_pll_ring v12 STAGED (2026-12-15, not published: generated/pll_ring.{gds,ext,lvs,rc}.spice remain v11; ECO on v11: pt_vfloor r2 XVF + pt_lock2 non-overlap phase-error lock detector with PEN/PENB HOLD freeze and Schmitt hysteresis; ct_ring9_kx2 with v9 stage-0 C0b clamp removed + 2x keepers; layout scratch/v12/ring/eco/pll_ring_v12.gds) / v11 (2026-12-14, ECO on published r9v: ct_ring9_kx2 keepers 2x + pt_vfloor XVF; layout scratch/v11/ring/eco) / r12 STAGED (2026-11-20, ECO on r9v: ct_phbuf8m + ct_xc4 duty pairs, east strip +10.75 um; not published) / r9v (2026-11-12, r8ring RING ECO: r9d core layout kept as routed; old FT legs + VCF resistors removed; FT = header current-steered macro pt_pll_ring_ft (pll_ring_ft.spice, r9h scheme), hand layout; FU/FD/KP ports moved to the block bottom) / r9d (2026-11-11, RINGAREA: WT21 BAND bit, tail m8 + replica 6.67 (r9c); r9 2026-11-10) -- ports REF EN N4 N8 HOLD IBIAS PH0..PH7 LOCK FBCK REFO ATB_VCTRL N5 N10 KP0..KP2 FU0..FU3 FD0..FD3 BAND VDD VSS
 * r9 (IX-1, PD9, AC3-W9; 2026-11-10): (1) ring cell ct_ring9 (interleaved layout, 2x ring devices): the extracted
 *   ct_ring8 lost 42 % of its speed to cell wiring; r9 runs on the pt_pll_vreg output (VDD = ring supply, ~0.9 x rail)
 *   and covers 393-834 MHz in ONE band with VCTRL 0.87..2.02 V (ff/22/3.015 .. ss/32/2.71 V; ring cell extracted).
@@ -171,17 +171,29 @@ XD5H C5 D10 D5RB VDD VSS ct_tspc2
 XNSM Q3 Q4 D10 VSS S8 S16 NX VSS FB VDD VSS ct_mux4
 XFB FB FBB VDD VSS pt_t_inv1
 XFB2 FBB FBCK VDD VSS pt_t_inv2
-* analog lock indicator (demoted: informative only; the qualified lock check is
-* the standard-cell REFO-vs-FBCK counter in the register-file RTL)
-XLO UP DN UDN VDD VSS pt_t_nor2
-XLOI UDN ORUD VDD VSS pt_t_inv1
-* lock qualification: LK charges at ~3 uA and is discharged at ~15x that
-* while UP or DN is active, so LOCK=1 only when PFD activity < ~15 % of time
-XLU LK ENB VDD VDD pfet_03v3 w=0.5u l=5u
-XLD LK ORUD LDS VSS nfet_03v3 w=0.5u l=2u
-XLDE LDS EN VSS VSS nfet_03v3 w=1u l=0.28u
+* v12 analog lock detector (pt_lock2):
+*   1. Local UP/DN inverters (XLUI, XLDI) isolate sensitive CP switch gates UPB/DNB.
+*   2. True non-overlap phase-error discharge (UP & ~DN) | (DN & ~UP) via XLD1/XLD1B + XLD2/XLD2B + XLDE (gated by
+*      PEN), rejecting the 3.1-4.3 ns PFD anti-backlash reset overlap pulse that kept v11 LOCK low or pulsing.
+*   3. PEN/PENB gating freezes LK across HOLD=1 (0 retained when unlocked at t=0; 1 retained across post-lock CDR
+*      handover). ~1.12 pF MOS filter cap (XLC 4u x 10u + XLCB 10u x 10u m=2) + CMOS Schmitt trigger (XLSP1/XLSP2/
+*      XLSPF + XLSN1/XLSN2/XLSNF, ~0.95 V / 1.85 V hysteresis) + XLN (pt_t_nor2(LKB, ENB) -> LOCK).
+XLUI UP LUPB VDD VSS pt_t_inv1
+XLDI DN LDNB VDD VSS pt_t_inv1
+XLU LK PENB VDD VDD pfet_03v3 w=0.75u l=4u
+XLD1 LK UP LD1M VSS nfet_03v3 w=1.5u l=1u
+XLD1B LD1M LDNB LDS VSS nfet_03v3 w=1.5u l=1u
+XLD2 LK DN LD2M VSS nfet_03v3 w=1.5u l=1u
+XLD2B LD2M LUPB LDS VSS nfet_03v3 w=1.5u l=1u
+XLDE LDS PEN VSS VSS nfet_03v3 w=2u l=0.28u
 XLC VSS LK VSS VSS nfet_03v3 w=4u l=10u
+XLCB VSS LK VSS VSS nfet_03v3 w=10u l=10u m=2
 XLK LK ENB VSS VSS nfet_03v3 w=1u l=0.28u
-XLI1 LK LKB VDD VSS pt_t_inv1
+XLSP1 LSP LK VDD VDD pfet_03v3 w=2u l=0.28u
+XLSP2 LKB LK LSP VDD pfet_03v3 w=2u l=0.28u
+XLSPF VSS LKB LSP VDD pfet_03v3 w=2u l=0.28u
+XLSN1 LSN LK VSS VSS nfet_03v3 w=2u l=0.28u
+XLSN2 LKB LK LSN VSS nfet_03v3 w=2u l=0.28u
+XLSNF VDD LKB LSN VSS nfet_03v3 w=2u l=0.28u
 XLN LKB ENB LOCK VDD VSS pt_t_nor2
 .ends

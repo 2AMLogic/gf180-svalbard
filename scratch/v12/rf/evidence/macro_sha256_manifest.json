@@ -1,0 +1,18 @@
+{
+  "v11_pt_chip_top_gds_sha256": "e13e35256ebcd9a8748b64235be08c89abea54f7c031a42d619004b8edfe687b",
+  "k5_manifest_macros": {},
+  "v11_extracted_macro_subtrees": {
+    "pt_bbfilter_i.v11.gds": "fd25c96b47402c79f75eda5e4b83fd14d22bff26030eea60cf54e36c762dfb10",
+    "pt_bbfilter_q.v11.gds": "ea1887dd35cfe4c4272c541ee91ee205e34a27498e2afc87cdde9291bf886bc2",
+    "pt_lo_ext.v11.gds": "d59ac6bf3910e7b2d0cf6287f63fc7e9a3e2c28d27813dd224bdd364bea27aa1",
+    "pt_lo_txbuf.v11.gds": "8b808c37a4febfe55df61bc5e2abbf7cb257798f93c90ef37ac93de7390b3168",
+    "pt_rxmix_i.v11.gds": "7e9e7763791af729bb2d4a1897cdb158b1f90e5b082bb8c1ebc1b77217489f53",
+    "pt_rxmix_q.v11.gds": "41209ccdabe0dc89e7eaa0060c88cde4d05d0f3ad8b6a981dbcba9203b079164"
+  },
+  "v12_published_macros": {
+    "projects/programmable_transceiver_platform/analog/rf_rx/generated/rxmix_i.gds": "603d83e550eb5af8d3607893c54be751dcc8d6e4ec1327a6160828108215d094",
+    "projects/programmable_transceiver_platform/analog/rf_rx/generated/rxmix_q.gds": "c65011c0206f6aa95e6f2507c7e7d5899f2d8f77f3720eacbdc4b839e78fa669",
+    "projects/programmable_transceiver_platform/analog/rf_rx/generated/bbfilter_i.gds": "157c104431f9ba221012f63616a532f409d84ac1ccee8f9e592ae0f39e514d31",
+    "projects/programmable_transceiver_platform/analog/rf_rx/generated/bbfilter_q.gds": "6a613b53ea113cadd7ee4345bae5b90021203bde9cf08554b110f5d56be99bd3"
+  }
+}

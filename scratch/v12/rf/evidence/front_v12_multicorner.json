@@ -1,0 +1,722 @@
+[
+  {
+    "tag": "front_v12_tt_3.3_plus",
+    "corner": "tt/3.3V",
+    "temp_C": 27,
+    "stimulus": "plus",
+    "rf_peak_V": 0.02825,
+    "lo_pin": {
+      "i_peak_V": 0.4814076618806358,
+      "q_peak_V": 0.5442874831436666,
+      "q_minus_i_deg": -87.40710257009542
+    },
+    "lo_restored_gate": {
+      "i_peak_V": 3.6866427215168596,
+      "q_peak_V": 3.692600709577896,
+      "q_minus_i_deg": -85.43442561908307
+    },
+    "mixer": {
+      "i_peak_V": 0.22361427784922014,
+      "q_peak_V": 0.22543034034754972,
+      "q_minus_i_deg": 88.13446521767813
+    },
+    "conv_gain_VV": [
+      7.916,
+      7.98
+    ],
+    "total_misses": 0,
+    "worst_vgs_off_V": -1.6283,
+    "lowest_vgs_on_V": 1.5909,
+    "switches": {
+      "i_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6282857969,
+        "lowest_peak_V": 1.6111281
+      },
+      "i_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6349027015,
+        "lowest_peak_V": 1.6148130600000001
+      },
+      "i_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6351737994,
+        "lowest_peak_V": 1.59494494
+      },
+      "i_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6308954219,
+        "lowest_peak_V": 1.59089628
+      },
+      "q_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6329761373,
+        "lowest_peak_V": 1.6085071800000001
+      },
+      "q_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6297062352,
+        "lowest_peak_V": 1.60894518
+      },
+      "q_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6319102196,
+        "lowest_peak_V": 1.5988533600000001
+      },
+      "q_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6357900472,
+        "lowest_peak_V": 1.59797947
+      }
+    },
+    "sec": 0.0
+  },
+  {
+    "tag": "front_v12_tt_3.3_minus",
+    "corner": "tt/3.3V",
+    "temp_C": 27,
+    "stimulus": "minus",
+    "rf_peak_V": 0.02825,
+    "lo_pin": {
+      "i_peak_V": 0.4814075208806654,
+      "q_peak_V": 0.5442872563027767,
+      "q_minus_i_deg": -87.40715799743116
+    },
+    "lo_restored_gate": {
+      "i_peak_V": 3.6866564407154954,
+      "q_peak_V": 3.69260500565373,
+      "q_minus_i_deg": -85.43487249024152
+    },
+    "mixer": {
+      "i_peak_V": 0.22300803957972826,
+      "q_peak_V": 0.22385023460046735,
+      "q_minus_i_deg": -88.34346655191467
+    },
+    "conv_gain_VV": [
+      7.894,
+      7.924
+    ],
+    "total_misses": 0,
+    "worst_vgs_off_V": -1.6289,
+    "lowest_vgs_on_V": 1.5932,
+    "switches": {
+      "i_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6300927115,
+        "lowest_peak_V": 1.61398375
+      },
+      "i_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6289124215,
+        "lowest_peak_V": 1.6126672100000001
+      },
+      "i_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.629517905,
+        "lowest_peak_V": 1.59320063
+      },
+      "i_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6333880865000001,
+        "lowest_peak_V": 1.59377196
+      },
+      "q_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6320627294,
+        "lowest_peak_V": 1.60961554
+      },
+      "q_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6295235398999999,
+        "lowest_peak_V": 1.60881694
+      },
+      "q_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6310149739000002,
+        "lowest_peak_V": 1.59834619
+      },
+      "q_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6342055041999999,
+        "lowest_peak_V": 1.5991685599999999
+      }
+    },
+    "sec": 0.0
+  },
+  {
+    "tag": "front_v12_tt_3.3_mute",
+    "corner": "tt/3.3V",
+    "temp_C": 27,
+    "stimulus": "mute",
+    "rf_peak_V": 0.0,
+    "lo_pin": {
+      "i_peak_V": 0.4814073398510118,
+      "q_peak_V": 0.5442872489060369,
+      "q_minus_i_deg": -87.40717932892161
+    },
+    "lo_restored_gate": {
+      "i_peak_V": 3.6866528156182024,
+      "q_peak_V": 3.692600758467399,
+      "q_minus_i_deg": -85.43488683064915
+    },
+    "mixer": {
+      "i_peak_V": 0.003323332763536247,
+      "q_peak_V": 0.00108309661281816,
+      "q_minus_i_deg": 2.387552761310996
+    },
+    "conv_gain_VV": [
+      0.0,
+      0.0
+    ],
+    "total_misses": 0,
+    "worst_vgs_off_V": -1.6297,
+    "lowest_vgs_on_V": 1.5923,
+    "switches": {
+      "i_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6296574384,
+        "lowest_peak_V": 1.61254411
+      },
+      "i_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6322738484000001,
+        "lowest_peak_V": 1.6128866099999999
+      },
+      "i_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6323530473,
+        "lowest_peak_V": 1.59339045
+      },
+      "i_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6323580706,
+        "lowest_peak_V": 1.59231513
+      },
+      "q_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.630270359,
+        "lowest_peak_V": 1.60915511
+      },
+      "q_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6314604723000001,
+        "lowest_peak_V": 1.60918082
+      },
+      "q_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6333260609,
+        "lowest_peak_V": 1.5996695499999998
+      },
+      "q_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6333220909000001,
+        "lowest_peak_V": 1.5986675099999998
+      }
+    },
+    "sec": 0.0
+  },
+  {
+    "tag": "front_v12_ff_3.35_plus",
+    "corner": "ff/3.35V",
+    "temp_C": 22,
+    "stimulus": "plus",
+    "rf_peak_V": 0.02825,
+    "lo_pin": {
+      "i_peak_V": 0.6191420437806264,
+      "q_peak_V": 0.6937724077492444,
+      "q_minus_i_deg": -87.49060004377273
+    },
+    "lo_restored_gate": {
+      "i_peak_V": 3.8715119767894004,
+      "q_peak_V": 3.8741419430599007,
+      "q_minus_i_deg": -85.34277234659777
+    },
+    "mixer": {
+      "i_peak_V": 0.2606637968768726,
+      "q_peak_V": 0.26523096844302246,
+      "q_minus_i_deg": 87.660895930578
+    },
+    "conv_gain_VV": [
+      9.227,
+      9.389
+    ],
+    "total_misses": 0,
+    "worst_vgs_off_V": -1.6209,
+    "lowest_vgs_on_V": 1.7,
+    "switches": {
+      "i_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6208578846,
+        "lowest_peak_V": 1.70838456
+      },
+      "i_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6277410759,
+        "lowest_peak_V": 1.7121384400000002
+      },
+      "i_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6307583831999999,
+        "lowest_peak_V": 1.7051914600000002
+      },
+      "i_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6253218159,
+        "lowest_peak_V": 1.7002074400000002
+      },
+      "q_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6253942592000001,
+        "lowest_peak_V": 1.7008002500000001
+      },
+      "q_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6293208175,
+        "lowest_peak_V": 1.7045497800000002
+      },
+      "q_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6318696338,
+        "lowest_peak_V": 1.7034029400000001
+      },
+      "q_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6293038638,
+        "lowest_peak_V": 1.7000205000000002
+      }
+    },
+    "sec": 0.0
+  },
+  {
+    "tag": "front_v12_ff_3.35_minus",
+    "corner": "ff/3.35V",
+    "temp_C": 22,
+    "stimulus": "minus",
+    "rf_peak_V": 0.02825,
+    "lo_pin": {
+      "i_peak_V": 0.6191404274531264,
+      "q_peak_V": 0.6937712984421289,
+      "q_minus_i_deg": -87.49088989427554
+    },
+    "lo_restored_gate": {
+      "i_peak_V": 3.8715093772086964,
+      "q_peak_V": 3.8741525734257154,
+      "q_minus_i_deg": -85.3424347204407
+    },
+    "mixer": {
+      "i_peak_V": 0.2605800724361132,
+      "q_peak_V": 0.26595010948529474,
+      "q_minus_i_deg": -90.20916284586728
+    },
+    "conv_gain_VV": [
+      9.224,
+      9.414
+    ],
+    "total_misses": 0,
+    "worst_vgs_off_V": -1.6224,
+    "lowest_vgs_on_V": 1.7001,
+    "switches": {
+      "i_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6232222289,
+        "lowest_peak_V": 1.7083095000000001
+      },
+      "i_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6252693789,
+        "lowest_peak_V": 1.7112520199999999
+      },
+      "i_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6281692755000001,
+        "lowest_peak_V": 1.70512998
+      },
+      "i_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6290598962999998,
+        "lowest_peak_V": 1.7001292000000001
+      },
+      "q_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6267677836999999,
+        "lowest_peak_V": 1.7048598400000001
+      },
+      "q_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6223611937,
+        "lowest_peak_V": 1.7020453000000002
+      },
+      "q_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6249829822,
+        "lowest_peak_V": 1.7023748900000002
+      },
+      "q_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6290693723,
+        "lowest_peak_V": 1.7041110200000003
+      }
+    },
+    "sec": 0.0
+  },
+  {
+    "tag": "front_v12_ff_3.35_mute",
+    "corner": "ff/3.35V",
+    "temp_C": 22,
+    "stimulus": "mute",
+    "rf_peak_V": 0.0,
+    "lo_pin": {
+      "i_peak_V": 0.6191404154124857,
+      "q_peak_V": 0.6937711149047021,
+      "q_minus_i_deg": -87.49088402661232
+    },
+    "lo_restored_gate": {
+      "i_peak_V": 3.8715149082983116,
+      "q_peak_V": 3.874145719963199,
+      "q_minus_i_deg": -85.34302627527592
+    },
+    "mixer": {
+      "i_peak_V": 0.0032589295297467125,
+      "q_peak_V": 0.0021403353788789587,
+      "q_minus_i_deg": -4.205781311005932
+    },
+    "conv_gain_VV": [
+      0.0,
+      0.0
+    ],
+    "total_misses": 0,
+    "worst_vgs_off_V": -1.6245,
+    "lowest_vgs_on_V": 1.7022,
+    "switches": {
+      "i_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6244756505000002,
+        "lowest_peak_V": 1.7092936099999998
+      },
+      "i_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6267325405000002,
+        "lowest_peak_V": 1.7096155899999999
+      },
+      "i_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6293247669000002,
+        "lowest_peak_V": 1.7033945100000003
+      },
+      "i_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6295920313,
+        "lowest_peak_V": 1.70226926
+      },
+      "q_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6253776734,
+        "lowest_peak_V": 1.7028615
+      },
+      "q_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6266140634000001,
+        "lowest_peak_V": 1.70294904
+      },
+      "q_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6289098195,
+        "lowest_peak_V": 1.7031852900000002
+      },
+      "q_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.6291789295,
+        "lowest_peak_V": 1.7021597800000001
+      }
+    },
+    "sec": 0.0
+  },
+  {
+    "tag": "front_v12_ss_3.15_plus",
+    "corner": "ss/3.15V",
+    "temp_C": 32,
+    "stimulus": "plus",
+    "rf_peak_V": 0.028249,
+    "lo_pin": {
+      "i_peak_V": 0.3474278574828252,
+      "q_peak_V": 0.3978013602176379,
+      "q_minus_i_deg": -87.21957410038468
+    },
+    "lo_restored_gate": {
+      "i_peak_V": 3.316765741984057,
+      "q_peak_V": 3.335113235869197,
+      "q_minus_i_deg": -84.33489193922152
+    },
+    "mixer": {
+      "i_peak_V": 0.1225887674108212,
+      "q_peak_V": 0.15796628659927642,
+      "q_minus_i_deg": 80.97635949699699
+    },
+    "conv_gain_VV": [
+      4.34,
+      5.592
+    ],
+    "total_misses": 0,
+    "worst_vgs_off_V": -1.4886,
+    "lowest_vgs_on_V": 1.3148,
+    "switches": {
+      "i_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.488597989,
+        "lowest_peak_V": 1.52546024
+      },
+      "i_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.489758019,
+        "lowest_peak_V": 1.53045201
+      },
+      "i_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5485584544,
+        "lowest_peak_V": 1.31955052
+      },
+      "i_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5462467938,
+        "lowest_peak_V": 1.31484482
+      },
+      "q_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5570197612999999,
+        "lowest_peak_V": 1.41976117
+      },
+      "q_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5576671865,
+        "lowest_peak_V": 1.41819675
+      },
+      "q_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.52524458841,
+        "lowest_peak_V": 1.49975596
+      },
+      "q_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.52416449841,
+        "lowest_peak_V": 1.5003920800000001
+      }
+    },
+    "sec": 0.0
+  },
+  {
+    "tag": "front_v12_ss_3.15_minus",
+    "corner": "ss/3.15V",
+    "temp_C": 32,
+    "stimulus": "minus",
+    "rf_peak_V": 0.02825,
+    "lo_pin": {
+      "i_peak_V": 0.3474277961036607,
+      "q_peak_V": 0.39780129003486925,
+      "q_minus_i_deg": -87.21963965978208
+    },
+    "lo_restored_gate": {
+      "i_peak_V": 3.316356523205005,
+      "q_peak_V": 3.335135495054896,
+      "q_minus_i_deg": -84.33824369401474
+    },
+    "mixer": {
+      "i_peak_V": 0.16035143740224583,
+      "q_peak_V": 0.14762251128315895,
+      "q_minus_i_deg": -98.59967489624161
+    },
+    "conv_gain_VV": [
+      5.676,
+      5.226
+    ],
+    "total_misses": 0,
+    "worst_vgs_off_V": -1.4879,
+    "lowest_vgs_on_V": 1.3139,
+    "switches": {
+      "i_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.488503432,
+        "lowest_peak_V": 1.52850736
+      },
+      "i_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.487905992,
+        "lowest_peak_V": 1.5309400100000001
+      },
+      "i_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.547572677,
+        "lowest_peak_V": 1.3145376
+      },
+      "i_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5456901634,
+        "lowest_peak_V": 1.31394016
+      },
+      "q_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5578012677,
+        "lowest_peak_V": 1.4161979100000002
+      },
+      "q_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5597579177,
+        "lowest_peak_V": 1.4198206800000002
+      },
+      "q_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.52757981217,
+        "lowest_peak_V": 1.50185932
+      },
+      "q_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.52495723217,
+        "lowest_peak_V": 1.49931335
+      }
+    },
+    "sec": 0.0
+  },
+  {
+    "tag": "front_v12_ss_3.15_mute",
+    "corner": "ss/3.15V",
+    "temp_C": 32,
+    "stimulus": "mute",
+    "rf_peak_V": 0.0,
+    "lo_pin": {
+      "i_peak_V": 0.3474277180227458,
+      "q_peak_V": 0.39780130742460024,
+      "q_minus_i_deg": -87.21968195983952
+    },
+    "lo_restored_gate": {
+      "i_peak_V": 3.3166776560417275,
+      "q_peak_V": 3.33513075677538,
+      "q_minus_i_deg": -84.3356447551865
+    },
+    "mixer": {
+      "i_peak_V": 0.017031775117234364,
+      "q_peak_V": 0.0026140335285600685,
+      "q_minus_i_deg": 112.17220600817224
+    },
+    "conv_gain_VV": [
+      0.0,
+      0.0
+    ],
+    "total_misses": 0,
+    "worst_vgs_off_V": -1.4876,
+    "lowest_vgs_on_V": 1.3136,
+    "switches": {
+      "i_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.4882220240000001,
+        "lowest_peak_V": 1.5300040099999999
+      },
+      "i_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.487569334,
+        "lowest_peak_V": 1.5301825599999999
+      },
+      "i_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5468326738,
+        "lowest_peak_V": 1.31512918
+      },
+      "i_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5468880837999999,
+        "lowest_peak_V": 1.31362812
+      },
+      "q_lo_p_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5584769375,
+        "lowest_peak_V": 1.41865502
+      },
+      "q_lo_p_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5582370575,
+        "lowest_peak_V": 1.4186793200000003
+      },
+      "q_lo_n_rf_p": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.52580394669,
+        "lowest_peak_V": 1.5006487899999998
+      },
+      "q_lo_n_rf_n": {
+        "periods": 480,
+        "misses": 0,
+        "highest_minimum_V": -1.5252326566899999,
+        "lowest_peak_V": 1.4998089099999998
+      }
+    },
+    "sec": 0.0
+  }
+]
