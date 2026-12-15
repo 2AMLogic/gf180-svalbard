@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Insert bevel-safe NW wafer.space v2 + SE DeepAI corner chip-art macros into a filled pt_chip_top.gds.
 
-Strips only non-COMP dummy fill array elements (METAL1..5_FILL, POLY2_FILL) overlapping each
-macro's PMNDMY (152/5) staircase enlarged by 2.5 um (DM.3 >= 2.0 um), preserving COMP_FILL
-underneath for DCF.1a and leaving 100% of the die outside the two corner pockets at 0 DBU XOR.
+Strips only non-COMP dummy fill array elements overlapping each macro's PMNDMY (152/5) staircase
+enlarged by 6.2 um for METAL1..5_FILL (DMn.8 >= 6.0 um Euclidean) and 8.2 um for POLY2_FILL
+(DPF.19 >= 8.0 um Euclidean), preserving COMP_FILL underneath for DCF.1a and leaving 100% of
+the die outside the two corner pockets at 0 DBU XOR.
 """
 
 from __future__ import annotations
@@ -53,10 +54,12 @@ def main() -> None:
         pm_reg = db.Region(mtop.begin_shapes_rec(pm_li))
         pm_reg.move(dx_dbu, dy_dbu)
         pm_reg.merge()
-        guard = pm_reg.sized(2500)  # 2.5 um >= DM.3 (2.0 um)
+        guard_metal = pm_reg.sized(6200)  # 6.2 um >= DMn.8 (6.0 um Euclidean)
+        guard_poly2 = pm_reg.sized(8200)  # 8.2 um >= DPF.19 (8.0 um Euclidean)
 
         removed = 0
         for fc in non_comp_fills:
+            guard = guard_poly2 if fc.name.startswith("POLY2") else guard_metal
             fc_trans = [i.cplx_trans for i in top.each_inst() if i.cell_index == fc.cell_index()]
             for t in fc_trans:
                 ti = t.inverted()
