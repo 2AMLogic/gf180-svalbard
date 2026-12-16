@@ -10,6 +10,18 @@ _None yet._
 
 ## Entries
 
+### 2026-12-16
+
+- **PR #27**: docs: refresh chip isolation audits and the RX-select port entry
+- **PR #25**: fix: widen boundary bench ATB bus, expect CTLE rxselect interlock
+- **PR #24**: fix(bringup): refuse island-off under a selected VREG_TX code
+- **PR #15**: docs(v12/rf): Gap 1–3 pt_rxmix_lorst audit (RAIL_rf_rx IR-drop/EM catch) & CNV-09 final-layout verification
+- **PR #21**: fix: declare bring-up bench signals before use, ATB bus at PT_ATB_W
+- **Issue #26** (closed): bringup: committed iso_audit_top.json and the ctl_ports.txt c_rxselect_en row are stale against their generators (BRD-03, term_buffer waiver bound)
+- **Issue #23** (closed): bringup: tb_top_boundary.sv declares atb0_sw/atb1_sw 2 bits short of PT_ATB_W, hiding pt_wired ATB1 leaves 59/60 from the one-hot and reset checks
+- **Issue #20** (closed): bringup: refuse a standalone island-power-off that strands a selected ATB1 VREG_TX code
+- **Issue #18** (closed): bringup: sim_rtl.py RTL back-end fails to build the tb_bringup bench (declaration after use, drifted port widths)
+
 ### 2026-12-15
 
 - **PR #19**: fix(bringup): guard ATB1 VREG_TX on conv and pll island power
