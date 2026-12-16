@@ -34,7 +34,9 @@ Guardrails, each a software refusal raised before the first SPI write, on top of
 - CDR lock source (spec/v11-status.md, open items): "LOCK output: not sustained at any corner. Firmware must not gate on
   it; measure frequency on CLK_OBS instead." v11 hands over on `wrx.loop.freq_source` = counter_lock (2: the pt_freq_count
   lock level on PLL_CDR_FBCK, rtl/pt_wrx_ctl.sv `fc_locked`) or measures the recovered clock on CLK_OBS source 14;
-  ring_lock (1, `s_pll_cdr_lock`) is refused on v11 and supported on v12 together with DBG_OBS 48 (pll_cdr_lock).
+  ring_lock (1, `s_pll_cdr_lock`) is refused on v11 and supported on v12 together with DBG_OBS 48 (pll_cdr_lock),
+  but only once the published pt_pll_ring macro carries the pt_lock2 HOLD keeper XLKP (`published_ring_has_hold_keeper`):
+  the v12 ECO is staged in scratch/v12/ring until it is published, and without the keeper LOCK floats through HOLD.
   pt_rf has no `wrx.*` field: the register part is pt_wired only, CLK_OBS 14 is on both chips.
 - WRX-01 calibration at the operating common mode (spec/risk-register.md WRX-01, WRX-02, WRX-03): the eight samplers of
   `pt_slicer` r7 (`ws_sa` D0..3, `ws_sae` E0..3) are trimmed one register each (`slicer.offset.trim_d0..d3` / `trim_e0..e3`,
@@ -53,6 +55,8 @@ may be drawn from them. The physical trim is coarse-per-side + fine (`trim_<d|e>
 code-to-mV law is not characterised; WRX-02 asks for the trim to be calibrated at the operating common mode.
 """
 import math
+from pathlib import Path
+
 from regs import Regs, FIELDS, STATUS, MAP, A_CFGERR
 
 SCLK_PER_XFER = 32                                   # SPI ABI: one 32-clock transaction per CS_N low period
@@ -95,6 +99,12 @@ FREQ_SOURCE_DEFAULT = 'counter_lock'
 RESTART_FIELD = 'wrx.loop.restart'
 V11, V12 = 'v11', 'v12'
 REVISIONS = (V11, V12)
+# The ring LOCK output is sustained through the CDR hand-over (HOLD = 1) only by pt_lock2 with its HOLD keeper XLKP
+# (analog/timing/pll_ring.spice; scratch/v12/ring/records/hold_retention.json). Which detector a die carries is read from
+# the published macro netlist both chips are built from, never from the revision name: the v12 ECO stays staged in
+# scratch/v12/ring until it is published into analog/timing/generated/.
+RING_MACRO_LVS = Path(__file__).resolve().parents[2] / 'analog' / 'timing' / 'generated' / 'pll_ring.lvs.spice'
+HOLD_KEEPER_INSTANCE = 'XXLKP '
 SAMPLERS = tuple((kind, k) for kind in 'de' for k in range(4))
 TRIM_FIELD = {s: f'slicer.offset.trim_{s[0]}{s[1]}' for s in SAMPLERS}
 TRIM_CODES = FIELDS[TRIM_FIELD[('d', 0)]]['maximum'] + 1                                       # 0x8B-0x92, 10 bits
@@ -350,9 +360,21 @@ def select_clk_obs(r, source, divider_log2=CLK_OBS_MIN_DIV):
     return source
 
 
+def published_ring_has_hold_keeper(path=None):
+    """True when the published pt_pll_ring macro (analog/timing/generated/pll_ring.lvs.spice) carries the pt_lock2 HOLD
+    keeper XLKP, i.e. when its LOCK output is sustained. A macro without it keeps the v11 lock detector, whose LOCK is not
+    sustained at any corner (spec/v11-status.md open items); a macro that cannot be read makes no claim."""
+    try:
+        text = (path or RING_MACRO_LVS).read_text()
+    except OSError:
+        return False
+    return any(line.startswith(HOLD_KEEPER_INSTANCE) for line in text.splitlines())
+
+
 def lock_source_code(rev, source=None):
     """`wrx.loop.freq_source` code for a silicon revision: counter_lock (2) unless asked otherwise; ring_lock (1) is
-    refused on v11, where the LOCK output is not sustained (spec/v11-status.md open items)."""
+    refused on v11 and on any revision whose published pt_pll_ring macro lacks the HOLD keeper XLKP, where the LOCK
+    output is not sustained (spec/v11-status.md open items)."""
     if rev not in REVISIONS:
         raise ValueError(f'revision {rev!r}: expected one of {REVISIONS}')
     name = FREQ_SOURCE_DEFAULT if source is None else source
@@ -360,10 +382,13 @@ def lock_source_code(rev, source=None):
         name = FREQ_SOURCE_VALUES[name]
     if name not in FREQ_SOURCE_VALUES:
         raise ValueError(f'{FREQ_SOURCE_FIELD} {source!r}: expected one of {FREQ_SOURCE_VALUES}')
-    if rev == V11 and name == 'ring_lock':
-        raise LockSourceRefused(f'{FREQ_SOURCE_FIELD} = ring_lock on {rev}: the ring LOCK output is not sustained at any '
-                                f'corner (spec/v11-status.md); firmware must not gate on it. Use counter_lock (the '
-                                f'pt_freq_count lock on PLL_CDR_FBCK) or measure CLK_OBS source {CLK_OBS_CDR}')
+    if name == 'ring_lock' and (rev == V11 or not published_ring_has_hold_keeper()):
+        why = ('the ring LOCK output is not sustained at any corner (spec/v11-status.md)' if rev == V11 else
+               'the published pt_pll_ring macro (analog/timing/generated/pll_ring.lvs.spice) has no pt_lock2 HOLD '
+               'keeper (XLKP), so its LOCK output is not sustained; publish the staged v12 ECO first')
+        raise LockSourceRefused(f'{FREQ_SOURCE_FIELD} = ring_lock on {rev}: {why}; firmware must not gate on it. Use '
+                                f'counter_lock (the pt_freq_count lock on PLL_CDR_FBCK) or measure CLK_OBS source '
+                                f'{CLK_OBS_CDR}')
     return FREQ_SOURCE_VALUES.index(name)
 
 
@@ -387,7 +412,8 @@ def cdr_lock_source(r, rev, source=None, log=print):
 def observe_cdr_lock(r, board, rev, expect_hz=None, tol=0.01, log=print):
     """Proof that the CDR ring runs at the line rate: CLK_OBS source 14 (cdr_recovered) at divider >= 2, counted by the
     board (`clk_obs_hz()` at the pad, x 2^divider_log2). This is the v11 verdict. DBG_OBS 48 (pll_cdr_lock) is read when
-    the board has `dbg_obs0()`: on v12 it gates `ok`, on v11 it is recorded and never gates (LOCK is not sustained)."""
+    the board has `dbg_obs0()`: it gates `ok` only on a v12 whose published pt_pll_ring macro carries the HOLD keeper
+    XLKP; otherwise it is recorded and never gates (LOCK is not sustained)."""
     if rev not in REVISIONS:
         raise ValueError(f'revision {rev!r}: expected one of {REVISIONS}')
     select_clk_obs(r, CLK_OBS_CDR, CLK_OBS_MIN_DIV)
@@ -401,7 +427,8 @@ def observe_cdr_lock(r, board, rev, expect_hz=None, tol=0.01, log=print):
         out['lock_level'] = board.dbg_obs0()
         r.set(**{DBG_OBS_FIELD: sel}); r.commit()
     freq_ok = expect_hz is None or (out['hz'] is not None and abs(out['hz'] / expect_hz - 1) <= tol)
-    out['ok'] = bool(freq_ok and (rev == V11 or out['lock_level'] in (None, 1)))
+    lock_gates = rev == V12 and published_ring_has_hold_keeper()
+    out['ok'] = bool(freq_ok and (not lock_gates or out['lock_level'] in (None, 1)))
     log(f'CDR on CLK_OBS {CLK_OBS_CDR}: {out["hz"]} Hz, DBG_OBS {DBG_OBS_PLL_CDR_LOCK} = {out["lock_level"]}'
         f' -> {"ok" if out["ok"] else "FAIL"}')
     if not freq_ok:

@@ -10,6 +10,7 @@ Run: python3 -m unittest discover -s projects/programmable_transceiver_platform/
 import math
 import random
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -25,6 +26,21 @@ A_WRXLOOP, A_CDRSTATE, A_OTR, A_FCB = 0xB2, 0x68, 0xE5, 0xEB
 A_RXFLAGS, A_RXFLLERR = 0xF9, 0xFA
 DIRECT_ADDRS = {f['chunks'][0]['addr'] for f in MAP['fields'] if f['direct']}
 TRIM_ADDR = {s: FIELDS[b.TRIM_FIELD[s]]['chunks'][0]['addr'] for s in b.SAMPLERS}
+
+
+KEEPER_LINE = 'XXLKP m1_910_878# m1_990_558# m1_910_878# m1_2326_878# pt_pll_ring__lock2s__p_pfet_03v3_w0p42_l4'
+
+
+def write_macro(keeper, missing=False):
+    """A stand-in for analog/timing/generated/pll_ring.lvs.spice: the v11 lock detector, plus the pt_lock2 HOLD keeper
+    XLKP when `keeper`; `missing` names a path that does not exist."""
+    f = tempfile.NamedTemporaryFile('w', suffix='.lvs.spice', delete=False)
+    f.write('.subckt pt_pll_ring REF EN\nXXLU m1_14574_128538# XHF/ENB VDD VDD pt_pll_ring__p_pfet_03v3_w0p5_l5\n')
+    if keeper:
+        f.write(KEEPER_LINE + '\n')
+    f.write('.ends pt_pll_ring\n')
+    f.close()
+    return Path(f.name) if not missing else Path(f.name).with_name('absent.lvs.spice')
 
 
 def addr_of(name):
@@ -787,13 +803,19 @@ class TestClkObs(unittest.TestCase):
         self.assertEqual(field_in(spi.writes(A_DBGOBS)[0], 'debug.dbg_obs.sel0'), 48)
         self.assertEqual(field_in(spi.active[A_DBGOBS], 'debug.dbg_obs.sel0'), 0)
 
-    def test_observe_cdr_v12_gates_on_dbg_obs_48(self):
+    def test_observe_cdr_v12_gates_on_dbg_obs_48_only_with_keeper(self):
         r, board, spi = make()
-        board.obs_hz, board.dbg0 = 156.25e6, 1
-        out = b.observe_cdr_lock(r, board, 'v12', expect_hz=625e6)
-        self.assertEqual((out['lock_level'], out['ok']), (1, True))
-        board.dbg0 = 0
-        self.assertFalse(b.observe_cdr_lock(r, board, 'v12', expect_hz=625e6)['ok'])
+        board.obs_hz, board.dbg0 = 156.25e6, 0
+        with patch.object(b, 'RING_MACRO_LVS', write_macro(keeper=False)):
+            # v11 lock detector in the macro: LOCK is not sustained, so DBG_OBS 48 is recorded and never gates
+            out = b.observe_cdr_lock(r, board, 'v12', expect_hz=625e6)
+            self.assertEqual((out['lock_level'], out['ok']), (0, True))
+        with patch.object(b, 'RING_MACRO_LVS', write_macro(keeper=True)):
+            board.dbg0 = 1
+            out = b.observe_cdr_lock(r, board, 'v12', expect_hz=625e6)
+            self.assertEqual((out['lock_level'], out['ok']), (1, True))
+            board.dbg0 = 0
+            self.assertFalse(b.observe_cdr_lock(r, board, 'v12', expect_hz=625e6)['ok'])
 
     def test_observe_cdr_wrong_frequency_raises(self):
         r, board, spi = make()
@@ -823,14 +845,35 @@ class TestCdrLockSource(unittest.TestCase):
         with self.assertRaises(b.LockSourceRefused):
             b.lock_source_code('v11', 1)
 
-    def test_v12_ring_lock_and_forced_supported(self):
+    def test_v12_ring_lock_refused_while_published_macro_lacks_keeper(self):
+        # The staged v12 ECO (scratch/v12/ring) is not published: with the v11 lock detector in the macro, LOCK is not
+        # sustained on any revision, so ring_lock is refused before the first write; the other sources are unaffected.
         r, board, spi = make()
-        out = b.cdr_lock_source(r, 'v12', 'ring_lock')
-        self.assertEqual((field_in(spi.active[A_WRXLOOP], 'wrx.loop.freq_source'), out['freq_source_name']), (1, 'ring_lock'))
-        b.cdr_lock_source(r, 'v12', 'forced')
-        self.assertEqual(field_in(spi.active[A_WRXLOOP], 'wrx.loop.freq_source'), 3)
-        b.cdr_lock_source(r, 'v12')
-        self.assertEqual(field_in(spi.active[A_WRXLOOP], 'wrx.loop.freq_source'), 2)
+        with patch.object(b, 'RING_MACRO_LVS', write_macro(keeper=False)):
+            self.assertFalse(b.published_ring_has_hold_keeper())
+            with self.assertRaises(b.LockSourceRefused) as cm:
+                b.cdr_lock_source(r, 'v12', 'ring_lock')
+            self.assertIn('XLKP', str(cm.exception))
+            self.assertEqual(spi.log, [])
+            b.cdr_lock_source(r, 'v12', 'forced')
+            self.assertEqual(field_in(spi.active[A_WRXLOOP], 'wrx.loop.freq_source'), 3)
+            b.cdr_lock_source(r, 'v12')
+            self.assertEqual(field_in(spi.active[A_WRXLOOP], 'wrx.loop.freq_source'), 2)
+
+    def test_v12_ring_lock_supported_once_published_macro_carries_keeper(self):
+        macro = write_macro(keeper=False)
+        with patch.object(b, 'RING_MACRO_LVS', macro):
+            with self.assertRaises(b.LockSourceRefused):              # negative control: v11 detector only
+                b.lock_source_code('v12', 'ring_lock')
+            macro.write_text(macro.read_text() + 'XXLKP m1_910_878# m1_990_558# VDD VDD pfet_03v3\n')
+            self.assertTrue(b.published_ring_has_hold_keeper())
+            r, board, spi = make()
+            out = b.cdr_lock_source(r, 'v12', 'ring_lock')
+            self.assertEqual((field_in(spi.active[A_WRXLOOP], 'wrx.loop.freq_source'), out['freq_source_name']), (1, 'ring_lock'))
+            with self.assertRaises(b.LockSourceRefused):              # v11 stays refused whatever the macro says
+                b.lock_source_code('v11', 'ring_lock')
+        with patch.object(b, 'RING_MACRO_LVS', write_macro(keeper=False, missing=True)):
+            self.assertFalse(b.published_ring_has_hold_keeper())      # no macro file: no claim, refused
 
     def test_v11_fll_done_and_forced_allowed(self):
         r, board, spi = make()
