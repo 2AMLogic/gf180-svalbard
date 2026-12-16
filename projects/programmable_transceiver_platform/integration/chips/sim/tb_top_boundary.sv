@@ -37,7 +37,7 @@ module tb_top_boundary;
  `define ISL_GROUP 0
 `endif
  wire [5:0] island_en, island_on, island_off;
- wire [57:0] atb0_sw, atb1_sw; wire [1:0] atb0_grp; wire [4:0] atb1_grp; wire atb0_en, atb1_en;
+ wire [`PT_ATB_W-1:0] atb0_sw, atb1_sw; wire [1:0] atb0_grp; wire [4:0] atb1_grp; wire atb0_en, atb1_en;
  wire por_n, wired_on_ext, wire_rx_ptrim_en;
  // Per-switch power-good from the chip's island switches (the macro ANDs each enable group, PD2-2); absent switches read 0.
  wire s_pg_wired_rx, s_pg_wired_cap, s_pg_wired_tx, s_pg_wired_tx_b, s_pg_rf_tx_b, s_pg_rf_rx, s_pg_rf_tx, s_pg_lod, s_pg_lo, s_pg_pll, s_pg_conv, s_pg_debug;
@@ -67,11 +67,13 @@ module tb_top_boundary;
  pt_analog_top_stub analog(.VDD(VDD), .VSS(VSS), .island_en(island_en), .island_on(island_on), .island_off(island_off),
 `ifdef PT_CHIP_RF
   .s_pg_rf_rx(s_pg_rf_rx), .s_pg_rf_tx(s_pg_rf_tx), .s_pg_rf_tx_b(s_pg_rf_tx_b), .s_pg_lod(s_pg_lod), .s_pg_lo(s_pg_lo), .s_pg_conv(s_pg_conv),
+  .atb0_sw(atb0_sw[57:0]), .atb1_sw(atb1_sw[57:0]),
 `else
   .s_pg_wired_rx(s_pg_wired_rx), .s_pg_wired_cap(s_pg_wired_cap), .s_pg_wired_tx(s_pg_wired_tx), .s_pg_wired_tx_b(s_pg_wired_tx_b), .wired_on_ext(wired_on_ext),
   .wire_rx_ptrim_en(wire_rx_ptrim_en),
+  .atb0_sw(atb0_sw[57:0]), .atb1_sw(atb1_sw[`PT_ATB_W-1:0]),
 `endif
-  .s_pg_pll(s_pg_pll), .s_pg_debug(s_pg_debug), .atb0_sw(atb0_sw), .atb1_sw(atb1_sw), .atb0_grp(atb0_grp),
+  .s_pg_pll(s_pg_pll), .s_pg_debug(s_pg_debug), .atb0_grp(atb0_grp),
   .atb1_grp(atb1_grp), .atb0_en(atb0_en), .atb1_en(atb1_en), .por_n(por_n), `PT_CTL_CONNECT);
 
  integer errors = 0;
