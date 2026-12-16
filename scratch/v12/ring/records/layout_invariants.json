@@ -1,11 +1,11 @@
 {
   "pass_gate": true,
-  "base_gds": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v12-pll-ring/scratch/v11/ring/eco/pll_ring_kx2_vf.gds",
+  "base_gds": "/home/ubuntu/GitHub/gf180-svalbard/.loom/worktrees/issue-9/scratch/v11/ring/eco/pll_ring_kx2_vf.gds",
   "base_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
-  "new_gds": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v12-pll-ring/scratch/v12/ring/eco/pll_ring_v12.gds",
-  "new_sha256": "119001e55ac6bbe93ccd950c0bcf4999a05d9b2e743bcf3481ba1e66525e4f05",
+  "new_gds": "/home/ubuntu/GitHub/gf180-svalbard/.loom/worktrees/issue-9/scratch/v12/ring/eco/pll_ring_v12.gds",
+  "new_sha256": "a1da49af2050be87bdb6ffb6c5d3e2cef819ef1c41c545429e2e23824e4f7431",
   "top_cell": "pt_pll_ring",
-  "cells_count": 61,
+  "cells_count": 62,
   "bbox_um": [
     -11.92,
     -128.98,
@@ -42,7 +42,7 @@
     "pt_pll_ring__pt_lock2s": [
       121.5,
       284.1,
-      185.3,
+      195.3,
       303.34
     ]
   },

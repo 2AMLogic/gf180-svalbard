@@ -1,16 +1,16 @@
 {
   "block": "pt_pll_ring",
   "gds": "scratch/v12/ring/eco/pll_ring_v12.gds",
-  "gds_sha256": "119001e55ac6bbe93ccd950c0bcf4999a05d9b2e743bcf3481ba1e66525e4f05",
+  "gds_sha256": "a1da49af2050be87bdb6ffb6c5d3e2cef819ef1c41c545429e2e23824e4f7431",
   "schematic_source": "projects/programmable_transceiver_platform/analog/timing/pll_ring.spice",
-  "schematic_sha256": "dd78cb7ac7ad2b718d408391ca765bd44018565c907f33b764abcdae7294f9ca",
+  "schematic_sha256": "a60b0e77ec62352be50dfa5db1c1ea38bc48634485ce09dcf8a1fe3a548f5ea6",
   "vfloor_source": "projects/programmable_transceiver_platform/analog/timing/vfloor.spice",
   "vfloor_sha256": "5a479d6d6bb18702d0c001d9fdadc532d040848c438ee99de8bcc97d95dedf8a",
   "schematic_census": {
     "ports": 34,
-    "total_leaf_devices": 824,
+    "total_leaf_devices": 825,
     "by_model": {
-      "pfet_03v3": 417,
+      "pfet_03v3": 418,
       "nfet_03v3": 385,
       "ppolyf_u_1k": 2,
       "diode_nd2ps_03v3": 20
@@ -19,18 +19,18 @@
   "magic_extract": {
     "tool": "Magic 8.3.678",
     "exit": 0,
-    "seconds": 2.62,
+    "seconds": 6.4,
     "lvs_spice": "scratch/v12/ring/eco/pll_ring_v12.lvs.spice",
-    "lvs_spice_sha256": "83a7ff1cfdbd331f65db19a53d4980f97ed7beb49ce0c3874cd8db7b6888466c",
+    "lvs_spice_sha256": "ea196803522353860f754b39832d497ae5ba880b42083663f90d41865f00c626",
     "ext_spice": "scratch/v12/ring/eco/pll_ring_v12.ext.spice",
-    "ext_spice_sha256": "691ebef97ee3c8ee8815190b808db642948e89055a1c45e0bb625036c2f5aa8a",
+    "ext_spice_sha256": "71694be1bdccdb7516a5d66de596cf62039a623a6d1951186c181c471e92071c",
     "ports_count": 34,
     "ports_exact_order_match_ref": true
   },
   "netgen_lvs": {
     "tool": "Netgen 1.5.323",
     "exit": 0,
-    "seconds": 0.08,
+    "seconds": 0.1,
     "final_result": "Final result: Circuits match uniquely.",
     "property_errors": false,
     "pin_matching_failed": false,
@@ -39,11 +39,11 @@
       "Subcircuit summary:",
       "Circuit 1: pt_pll_ring                     |Circuit 2: pt_pll_ring                     ",
       "-------------------------------------------|-------------------------------------------",
-      "pfet_03v3 (417->376)                       |pfet_03v3 (417->376)                       ",
+      "pfet_03v3 (418->377)                       |pfet_03v3 (418->377)                       ",
       "nfet_03v3 (385->342)                       |nfet_03v3 (385->342)                       ",
       "ppolyf_u_1k (2)                            |ppolyf_u_1k (2)                            ",
       "diode_nd2ps_03v3 (20->19)                  |diode_nd2ps_03v3 (20->19)                  ",
-      "Number of devices: 739                     |Number of devices: 739                     ",
+      "Number of devices: 740                     |Number of devices: 740                     ",
       "Number of nets: 363                        |Number of nets: 363                        ",
       "---------------------------------------------------------------------------------------",
       "Resolving symmetries by property value.",
@@ -54,10 +54,10 @@
   "klayout_lvs": {
     "tool": "KLayout 0.30.12",
     "exit": 0,
-    "seconds": 6.03,
+    "seconds": 5.09,
     "netlists_match": true,
     "messages": [
-      "2026-12-15 02:12:09 -0800: Memory Usage (100000K) : INFO : Congratulations! Netlists match."
+      "2026-12-16 08:03:22 +0000: Memory Usage (100000K) : INFO : Congratulations! Netlists match."
     ]
   },
   "negative_controls": {
@@ -66,7 +66,7 @@
       "klayout_rejected": true,
       "netgen_final": "Final result: Netlists do not match.",
       "klayout_messages": [
-        "2026-12-15 02:12:15 -0800: Memory Usage (100000K) : ERROR : Netlists don't match"
+        "2026-12-16 08:03:28 +0000: Memory Usage (100000K) : ERROR : Netlists don't match"
       ]
     },
     "neg_sizing_XLU_L_4u_to_5u": {
@@ -75,7 +75,15 @@
       "netgen_final": "Final result: Circuits match uniquely.",
       "netgen_property_errors": true,
       "klayout_messages": [
-        "2026-12-15 02:12:21 -0800: Memory Usage (100000K) : ERROR : Netlists don't match"
+        "2026-12-16 08:03:33 +0000: Memory Usage (100000K) : ERROR : Netlists don't match"
+      ]
+    },
+    "neg_keeper_XLKP_gate_LKB_to_LK": {
+      "netgen_rejected": true,
+      "klayout_rejected": true,
+      "netgen_final": "Final result: Netlists do not match.",
+      "klayout_messages": [
+        "2026-12-16 08:03:38 +0000: Memory Usage (100000K) : ERROR : Netlists don't match"
       ]
     }
   },

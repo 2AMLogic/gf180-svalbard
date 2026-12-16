@@ -1,0 +1,219 @@
+{
+  "benchmark": "pt_lock2 HOLD retention with the LKB keeper (XLKP): post-lock HOLD = 1 on GDS-extracted R+C netlists",
+  "keeper": "XLKP LK LKB VDD VDD pfet_03v3 w=0.42u l=4u (analog/timing/pll_ring.spice, pt_lock2)",
+  "block_deck": "pt_pll_ring R+C: PFD lock, HOLD = 1 at hold_assert_ns (latched on the next reference falling edge), ring and charge pump stopped by IBIAS = 0 at ring_stop_ns and REF 20 ns later, then the frozen lock detector observed to stop_us; max step 5 ns (LTE-bound while the ring runs); per-deck times in meta",
+  "schmitt_thresholds_V": {
+    "V_IL": 0.9,
+    "V_IH": 1.83
+  },
+  "netlists": {
+    "keeper": {
+      "file": "pll_ring_v12.rc.spice.gz",
+      "sha256": "149c3f188067d7fc3d16afd8ca7add2da104724d12c2399e7438b19cc799d306"
+    },
+    "nokeeper_negative_control": {
+      "file": "pll_ring_v12_nokeep.rc.spice.gz",
+      "sha256": "efde47f79e12e09f4b7c9e19393541f7bf9282ecaaabd3928c34f02036c67978"
+    }
+  },
+  "block_level": {
+    "blk_keep_tt27": {
+      "meta": {
+        "corner": "tt",
+        "temp_c": 27,
+        "stop_us": 3,
+        "hold_assert_ns": 950,
+        "ring_stop_ns": 1300,
+        "ref_stop_ns": 1320,
+        "rc_source": "pll_ring_v12.rc.spice.gz",
+        "rc_gz_sha256": "149c3f188067d7fc3d16afd8ca7add2da104724d12c2399e7438b19cc799d306",
+        "rc_uncompressed_sha256": "5e7b51a0d17602de098411aa986e437ae7907c17d50dfd30fe19cccdf9e6629b",
+        "tb_sha256": "ef921a761736f2dd8485bb2c93c4ec05215a5369658fda1442a510937c153678"
+      },
+      "rows": 54353,
+      "lock_first_rise_ns": 793.9502,
+      "lock_rises": 1,
+      "pre_hold_window": {
+        "from_ns": 800.0,
+        "to_ns": 940.0,
+        "lock_min_V": 2.899,
+        "lk_min_V": 1.8378,
+        "lk_max_V": 2.6593,
+        "ph0_MHz": 599.9688,
+        "atb_vctrl_end_V": 1.2156
+      },
+      "ring_running_hold_window": {
+        "from_ns": 1020.0,
+        "to_ns": 1300,
+        "holds_min_V": 2.9105,
+        "ph0_MHz": 599.0551,
+        "lk_min_V": 2.8146,
+        "lk_max_V": 2.9157,
+        "lk_end_V": 2.9043,
+        "lock_sustained_pct": 100.0
+      },
+      "static_hold_window": {
+        "from_ns": 1300,
+        "to_ns": 3000.0,
+        "duration_us": 1.7,
+        "holds_min_V": 2.9247,
+        "lk_start_V": 2.9043,
+        "lk_min_V": 2.9037,
+        "lk_max_V": 2.935,
+        "lk_end_V": 2.9316,
+        "lkb_max_V": 0.0218,
+        "lk_droop_mV_per_us": -2.434,
+        "lock_min_V": 2.9239,
+        "lock_sustained_pct": 100.0
+      },
+      "lock_falls_after_hold_ns": []
+    },
+    "blk_keep_tt85": {
+      "meta": {
+        "corner": "tt",
+        "temp_c": 85,
+        "stop_us": 3,
+        "hold_assert_ns": 950,
+        "ring_stop_ns": 1300,
+        "ref_stop_ns": 1320,
+        "rc_source": "pll_ring_v12.rc.spice.gz",
+        "rc_gz_sha256": "149c3f188067d7fc3d16afd8ca7add2da104724d12c2399e7438b19cc799d306",
+        "rc_uncompressed_sha256": "5e7b51a0d17602de098411aa986e437ae7907c17d50dfd30fe19cccdf9e6629b",
+        "tb_sha256": "58bba1232eacf99eb954b296a37d3222ffb545eebce7ee82b21de2987565a158"
+      },
+      "rows": 49253,
+      "lock_first_rise_ns": 982.7595,
+      "lock_rises": 1,
+      "pre_hold_window": {
+        "from_ns": 800.0,
+        "to_ns": 940.0,
+        "lock_min_V": 0.004,
+        "lk_min_V": 0.9016,
+        "lk_max_V": 1.5286,
+        "ph0_MHz": 592.7398,
+        "atb_vctrl_end_V": 1.2529
+      },
+      "ring_running_hold_window": {
+        "from_ns": 1020.0,
+        "to_ns": 1300,
+        "holds_min_V": 2.9121,
+        "ph0_MHz": 600.2289,
+        "lk_min_V": 1.9085,
+        "lk_max_V": 2.6326,
+        "lk_end_V": 2.6323,
+        "lock_sustained_pct": 100.0
+      },
+      "static_hold_window": {
+        "from_ns": 1300,
+        "to_ns": 3000.0,
+        "duration_us": 1.7,
+        "holds_min_V": 2.9249,
+        "lk_start_V": 2.6323,
+        "lk_min_V": 2.6323,
+        "lk_max_V": 2.9352,
+        "lk_end_V": 2.9321,
+        "lkb_max_V": 0.0229,
+        "lk_droop_mV_per_us": -39.108,
+        "lock_min_V": 2.924,
+        "lock_sustained_pct": 100.0
+      },
+      "lock_falls_after_hold_ns": []
+    },
+    "blk_keep_ff85": {
+      "meta": {
+        "corner": "ff",
+        "temp_c": 85
+      },
+      "status": "not_run"
+    },
+    "blk_nokeep_tt27_neg": {
+      "meta": {
+        "corner": "tt",
+        "temp_c": 27
+      },
+      "status": "not_run"
+    },
+    "blk_nokeep_tt85_neg": {
+      "meta": {
+        "corner": "tt",
+        "temp_c": 85,
+        "stop_us": 3,
+        "hold_assert_ns": 950,
+        "ring_stop_ns": 1300,
+        "ref_stop_ns": 1320,
+        "rc_source": "pll_ring_v12_nokeep.rc.spice.gz",
+        "rc_gz_sha256": "efde47f79e12e09f4b7c9e19393541f7bf9282ecaaabd3928c34f02036c67978",
+        "rc_uncompressed_sha256": "d8e187d45c3a94b4ed82aaf148d156383652f0fdc4906cdf71be062158536870",
+        "tb_sha256": "9eec350a2131c69a8c64fc3de2445f3c6cda445705632aeaf8b49272587811b5"
+      },
+      "rows": 49228,
+      "lock_first_rise_ns": 980.7066,
+      "lock_rises": 1,
+      "pre_hold_window": {
+        "from_ns": 800.0,
+        "to_ns": 940.0,
+        "lock_min_V": 0.0041,
+        "lk_min_V": 0.9038,
+        "lk_max_V": 1.534,
+        "ph0_MHz": 592.736,
+        "atb_vctrl_end_V": 1.2529
+      },
+      "ring_running_hold_window": {
+        "from_ns": 1020.0,
+        "to_ns": 1300,
+        "holds_min_V": 2.9121,
+        "ph0_MHz": 600.2117,
+        "lk_min_V": 1.7676,
+        "lk_max_V": 1.7822,
+        "lk_end_V": 1.7685,
+        "lock_sustained_pct": 100.0
+      },
+      "static_hold_window": {
+        "from_ns": 1300,
+        "to_ns": 3000.0,
+        "duration_us": 1.7,
+        "holds_min_V": 2.9248,
+        "lk_start_V": 1.7685,
+        "lk_min_V": 1.7613,
+        "lk_max_V": 1.7732,
+        "lk_end_V": 1.7642,
+        "lkb_max_V": 0.0236,
+        "lk_droop_mV_per_us": 3.324,
+        "lock_min_V": 2.9239,
+        "lock_sustained_pct": 100.0
+      },
+      "lock_falls_after_hold_ns": []
+    }
+  },
+  "negative_controls": {
+    "tt85": {
+      "lock_falls_after_hold_ns": [],
+      "lk_droop_mV_per_us": 3.324,
+      "lk_drop_V": 0.0072,
+      "lk_min_V": 1.7613,
+      "discriminates": false
+    },
+    "tt27": {
+      "status": "not_run",
+      "discriminates": false
+    }
+  },
+  "wired_harness_handover_85c": {
+    "status": "not_run",
+    "decks": [
+      "hold_c85_keeper_tt",
+      "hold_c85_nokeep_neg_tt"
+    ]
+  },
+  "block_level_pass": false,
+  "keeper_decks_retained": {
+    "blk_keep_tt27": true,
+    "blk_keep_tt85": false,
+    "blk_keep_ff85": null
+  },
+  "wired_harness_lock_controls": {
+    "status": "not_run",
+    "record": "lock_controls.json"
+  },
+  "pass": false
+}

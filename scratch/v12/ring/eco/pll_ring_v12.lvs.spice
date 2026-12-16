@@ -571,6 +571,11 @@ X0 a_28_n200# a_n36_n356# a_n116_n200# w_n278_n516# pfet_03v3 ad=0.88p pd=4.88u 
 X0 a_28_n200# a_n36_n356# a_n116_n200# a_n254_n492# nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
 .ends
 
+.subckt pt_pll_ring__lock2s__p_pfet_03v3_w0p42_l4 w_n650_n358# a_400_n42# a_n488_n42#
++ a_n400_n202#
+X0 a_400_n42# a_n400_n202# a_n488_n42# w_n650_n358# pfet_03v3 ad=0.1848p pd=1.72u as=0.1848p ps=1.72u w=0.42u l=4u
+.ends
+
 .subckt pt_pll_ring__lock2s__p_pfet_03v3_w4_l0p28 a_28_n400# a_n36_n556# w_n278_n716#
 + a_n116_n400#
 X0 a_28_n400# a_n36_n556# a_n116_n400# w_n278_n716# pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
@@ -585,6 +590,7 @@ X0 a_28_n100# a_n36_n256# a_n116_n100# a_n254_n392# nfet_03v3 ad=0.44p pd=2.88u 
 + VSUBS
 XXLSPF m1_910_878# m1_2326_878# m1_1070_878# VSUBS pt_pll_ring__lock2s__p_pfet_03v3_w2_l0p28
 XXLSNF m1_2326_878# m1_4838_878# VSUBS m1_910_878# pt_pll_ring__lock2s__p_nfet_03v3_w2_l0p28
+XXLKP m1_910_878# m1_990_558# m1_910_878# m1_2326_878# pt_pll_ring__lock2s__p_pfet_03v3_w0p42_l4
 XXLSP1 m1_910_878# m1_990_558# m1_910_878# m1_1070_878# pt_pll_ring__lock2s__p_pfet_03v3_w2_l0p28
 XXLSP2 m1_910_878# m1_990_558# m1_1070_878# m1_2326_878# pt_pll_ring__lock2s__p_pfet_03v3_w2_l0p28
 XXLSN1 m1_990_558# VSUBS VSUBS m1_4838_878# pt_pll_ring__lock2s__p_nfet_03v3_w2_l0p28

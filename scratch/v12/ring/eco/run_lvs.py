@@ -5,7 +5,8 @@
    primitives (+ the 20 pre-existing layout trunk antenna diodes DANT0..DANT19).
 3. Runs Netgen LVS (gf180mcuD_setup.tcl) comparing pll_ring_v12.lvs.spice vs pll_ring.spice -> Circuits match uniquely.
 4. Runs KLayout foundry gf180mcu.lvs comparing pll_ring_v12.gds vs pll_ring.spice CDL -> Congratulations! Netlists match.
-5. Runs 2 seeded negative controls (neg_wiring: XLDE gate PEN->EN; neg_sizing: XLU l=4u->5u) on BOTH Netgen and KLayout LVS.
+5. Runs 3 seeded negative controls (neg_wiring: XLDE gate PEN->EN; neg_sizing: XLU l=4u->5u; neg_keeper:
+     XLKP gate LKB->LK) on BOTH Netgen and KLayout LVS.
 Writes scratch/v12/ring/records/lvs.json.
 """
 import glob
@@ -104,6 +105,14 @@ def build_flat_schematics(mutation: str | None = None) -> tuple[str, str, dict]:
             raw_txt = raw_txt.replace(
                 "XLU LK PENB VDD VDD pfet_03v3 w=0.75u l=4u",
                 "XLU LK PENB VDD VDD pfet_03v3 w=0.75u l=5u",
+                1,
+            )
+        elif mutation == "neg_keeper":
+            # v12a: the HOLD keeper gate moved from LKB to LK (diode-connected, always on)
+            assert "XLKP LK LKB VDD VDD pfet_03v3 w=0.42u l=4u" in raw_txt
+            raw_txt = raw_txt.replace(
+                "XLKP LK LKB VDD VDD pfet_03v3 w=0.42u l=4u",
+                "XLKP LK LK VDD VDD pfet_03v3 w=0.42u l=4u",
                 1,
             )
         subckts = netlist.parse(raw_txt)
@@ -342,6 +351,14 @@ def main() -> None:
         netgen_ns = run_netgen(OUT_LVS_SPICE, sch_ns_p, wd, "neg_sizing")
         klayout_ns = run_klayout_lvs(GDS, cdl_ns_p, wd, pmap_bin, "neg_sizing")
 
+        # Seeded negative control 3 (v12a): the HOLD keeper's gate LKB -> LK
+        ng_nk, cdl_nk, _ = build_flat_schematics("neg_keeper")
+        sch_nk_p, cdl_nk_p = wd / "neg_keeper.sch.spice", wd / "neg_keeper.cdl"
+        sch_nk_p.write_text(ng_nk)
+        cdl_nk_p.write_text(cdl_nk)
+        netgen_nk = run_netgen(OUT_LVS_SPICE, sch_nk_p, wd, "neg_keeper")
+        klayout_nk = run_klayout_lvs(GDS, cdl_nk_p, wd, pmap_bin, "neg_keeper")
+
         res = {
             "block": "pt_pll_ring",
             "gds": str(GDS.relative_to(ROOT)),
@@ -368,6 +385,12 @@ def main() -> None:
                     "netgen_property_errors": netgen_ns["property_errors"],
                     "klayout_messages": klayout_ns["messages"],
                 },
+                "neg_keeper_XLKP_gate_LKB_to_LK": {
+                    "netgen_rejected": not netgen_nk["unique_match"],
+                    "klayout_rejected": not klayout_nk["netlists_match"],
+                    "netgen_final": netgen_nk["final_result"],
+                    "klayout_messages": klayout_nk["messages"],
+                },
             },
         }
         res["pass"] = (
@@ -378,6 +401,8 @@ def main() -> None:
             and res["negative_controls"]["neg_wiring_XLDE_gate_PEN_to_EN"]["klayout_rejected"]
             and res["negative_controls"]["neg_sizing_XLU_L_4u_to_5u"]["netgen_rejected"]
             and res["negative_controls"]["neg_sizing_XLU_L_4u_to_5u"]["klayout_rejected"]
+            and res["negative_controls"]["neg_keeper_XLKP_gate_LKB_to_LK"]["netgen_rejected"]
+            and res["negative_controls"]["neg_keeper_XLKP_gate_LKB_to_LK"]["klayout_rejected"]
         )
         REC.parent.mkdir(parents=True, exist_ok=True)
         REC.write_text(json.dumps(res, indent=2) + "\n")

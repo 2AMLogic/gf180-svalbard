@@ -1,13 +1,13 @@
 {
   "block": "pt_pll_ring",
   "gds": "scratch/v12/ring/eco/pll_ring_v12.gds",
-  "gds_sha256": "119001e55ac6bbe93ccd950c0bcf4999a05d9b2e743bcf3481ba1e66525e4f05",
-  "pdk": "/Users/rwalters/pdks/pdk-root/gf180mcuD",
+  "gds_sha256": "a1da49af2050be87bdb6ffb6c5d3e2cef819ef1c41c545429e2e23824e4f7431",
+  "pdk": "/home/ubuntu/.ciel/gf180mcuD",
   "klayout_main": {
     "tool": "KLayout 0.30.12",
     "decks": "all,-antenna,-density,-cup",
     "exit": 0,
-    "seconds": 5.38,
+    "seconds": 12.84,
     "total": 0,
     "rules": {}
   },
@@ -15,7 +15,7 @@
     "tool": "KLayout 0.30.12",
     "decks": "antenna",
     "exit": 0,
-    "seconds": 0.9,
+    "seconds": 2.49,
     "total": 0,
     "rules": {}
   },
@@ -23,7 +23,7 @@
     "tool": "KLayout 0.30.12",
     "decks": "density",
     "exit": 0,
-    "seconds": 0.63,
+    "seconds": 1.91,
     "total": 8,
     "rules": {
       "DCF.1b": 1,
@@ -40,7 +40,7 @@
     "tool": "Magic 8.3.678",
     "deck": "projects/programmable_transceiver_platform/integration/signoff/precheck/magic_drc.tcl",
     "exit": 0,
-    "seconds": 0.47,
+    "seconds": 1.11,
     "info_count": 0,
     "total": 0,
     "rules": {}
@@ -49,7 +49,7 @@
     "tool": "KLayout 0.30.12",
     "decks": "density",
     "exit": 0,
-    "seconds": 0.63,
+    "seconds": 1.89,
     "total": 8,
     "rules": {
       "DCF.1b": 1,

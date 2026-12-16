@@ -148,6 +148,7 @@ XLSN1 LSN LK VSS VSS nfet_03v3 w=2u l=0.28u
 XLSN2 LKB LK LSN VSS nfet_03v3 w=2u l=0.28u
 XLSNF VDD LKB LSN VSS nfet_03v3 w=2u l=0.28u
 XLN LKB ENB LOCK VDD VSS pt_t_nor2
+XLKP LK LKB VDD VDD pfet_03v3 w=0.42u l=4u
 .ends pt_lock2s
 """)
     p_ls, d_ls = netlist.load(sp_ls, 'pt_lock2s')

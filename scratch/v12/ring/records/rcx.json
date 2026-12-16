@@ -6,33 +6,33 @@
     "extresist mindelay 0",
     "extresist minresist 0"
   ],
-  "extract_seconds": 0.97,
+  "extract_seconds": 2.27,
   "gds": "scratch/v12/ring/eco/pll_ring_v12.gds",
-  "gds_sha256": "119001e55ac6bbe93ccd950c0bcf4999a05d9b2e743bcf3481ba1e66525e4f05",
+  "gds_sha256": "a1da49af2050be87bdb6ffb6c5d3e2cef819ef1c41c545429e2e23824e4f7431",
   "rc_spice_gz": "scratch/v12/ring/eco/pll_ring_v12.rc.spice.gz",
-  "rc_spice_gz_sha256": "efde47f79e12e09f4b7c9e19393541f7bf9282ecaaabd3928c34f02036c67978",
-  "rc_spice_uncompressed_sha256": "d8e187d45c3a94b4ed82aaf148d156383652f0fdc4906cdf71be062158536870",
-  "rc_spice_bytes": 702810,
+  "rc_spice_gz_sha256": "149c3f188067d7fc3d16afd8ca7add2da104724d12c2399e7438b19cc799d306",
+  "rc_spice_uncompressed_sha256": "5e7b51a0d17602de098411aa986e437ae7907c17d50dfd30fe19cccdf9e6629b",
+  "rc_spice_bytes": 703602,
   "top": "pt_pll_ring",
   "ports_count": 34,
   "ports_match_ref": true,
   "ports_exact_order_match_ref": true,
   "supplies_resisted": true,
   "fixcap": {
-    "ground_c_before_pf": 11.908,
-    "ground_c_after_pf": 5.81,
-    "ground_c_ref_pf": 5.81,
-    "coupling_pairs_added": 2373,
-    "coupling_added_pf": 1.823,
+    "ground_c_before_pf": 11.93,
+    "ground_c_after_pf": 5.818,
+    "ground_c_ref_pf": 5.818,
+    "coupling_pairs_added": 2374,
+    "coupling_added_pf": 1.832,
     "coupling_pairs_without_node": 0,
     "nets_given_ground_cap": 0
   },
   "stats": {
     "signal_nets": 362,
     "nets_with_r": 347,
-    "resistors": 7588,
-    "r_total_ohm": 5526049.3,
-    "coupling_pf": 3.731
+    "resistors": 7595,
+    "r_total_ohm": 5561166.2,
+    "coupling_pf": 3.74
   },
   "coverage_routed": {
     "nets": 245,
@@ -73,10 +73,6 @@
         3e-06
       ],
       [
-        "XRING.VT",
-        3e-06
-      ],
-      [
         "a_1056_25472",
         2e-06
       ],
@@ -87,6 +83,10 @@
       [
         "a_25056_57536",
         2e-06
+      ],
+      [
+        "a_7960_35932",
+        2e-06
       ]
     ]
   },
@@ -94,15 +94,15 @@
     "VFG": "a_9350_79612",
     "VFG_probe": "a_9350_79612#",
     "VFP": "a_9022_77156",
-    "VFP_probe": "a_9022_77156.t1",
+    "VFP_probe": "a_9022_77156.t0",
     "LK": "a_1200_91220",
-    "LK_probe": "a_1200_91220.t2",
+    "LK_probe": "a_1200_91220.t0",
     "PENB": "a_992_15076",
     "PENB_probe": "a_992_15076.t6",
     "ENB": "XHF.ENB",
-    "ENB_probe": "XHF.ENB.t13",
+    "ENB_probe": "XHF.ENB.t10",
     "DN": "a_3504_88160",
-    "DN_probe": "a_3504_88160.t4",
+    "DN_probe": "a_3504_88160.t9",
     "UPB": "a_7960_35932",
     "UP": "a_992_35932",
     "UP_probe": "a_992_35932.t3",
@@ -110,7 +110,7 @@
     "PEN": "a_1056_15232",
     "PEN_probe": "a_1056_15232.t4",
     "LKB": "a_26312_57536",
-    "LKB_probe": "a_26312_57536.t2"
+    "LKB_probe": "a_26312_57536.t3"
   },
   "key_net_capacitance_ff": {
     "ATB_VCTRL": {
@@ -124,9 +124,9 @@
       "total_ff": 44.009
     },
     "LK": {
-      "ground_ff": 50.975,
-      "coupling_ff": 48.602,
-      "total_ff": 99.577
+      "ground_ff": 54.22,
+      "coupling_ff": 53.763,
+      "total_ff": 107.983
     },
     "DN": {
       "ground_ff": 21.636,

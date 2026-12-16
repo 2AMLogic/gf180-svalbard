@@ -4,10 +4,11 @@
   2. tim13_tt_spread.json    : TIM-13 TT 8-phase spread non-regression (<= 36.8 ps) on open-loop v9 cal & closed-loop 600 MHz
   3. low_vctrl_480_n10_ff.json: Low-VCTRL 480 MHz / 10 FF (10 uA CP) V12 vs V11 R+C comparison (< 45 mV pp vs ~68.1 mV pp)
   4. cold_filter_ff_m40c.json: Cold-filter stress FF -40 C unforced 1.3 us (0 stalls)
-  5. lock_controls.json      : Three TT lock-detector controls:
+  5. lock_controls.json      : Four TT lock-detector controls:
        (a) Cycle-slipping unlocked (664.5 vs 600 MHz TT) -> 0.0% LOCK (rises = [])
        (b) Cold HOLD = 1 unlocked (t = 0..1.3 us)        -> 0.0% LOCK (rises = [])
        (c) Post-lock HOLD = 1 CDR handover (950..1600 ns)-> 100.0% LOCK retained (falls = [])
+       (d) Post-lock cycle-slip (VCTRL forced at 950 ns) -> LOCK falls and stays 0 (XLKP keeper releases)
 
 Enforces OMP_NUM_THREADS=1 and max_workers=2 concurrent ngspice jobs.
 """
@@ -129,12 +130,14 @@ def build_wired_deck(
     use_v12: bool = True,
     temp_c: int = 27,
     mode: str = "600_n16",
+    rc_gz: Path | None = None,
 ) -> tuple[Path, list[str], dict]:
-    """Build unforced Wired R+C deck in wd."""
+    """Build unforced Wired R+C deck in wd. `rc_gz` overrides the pt_pll_ring extracted netlist
+    (default: the V12 ECO, or V11 when use_v12 is false)."""
     base_name = "kx2L-" + ("ffa" if corner == "ff" else corner)
     src = (V11_RUNS / base_name / "tb.cir").read_text()
 
-    rc_gz = V12_RC_GZ if use_v12 else V11_RC_GZ
+    rc_gz = rc_gz if rc_gz is not None else (V12_RC_GZ if use_v12 else V11_RC_GZ)
     rc_bytes = gzip.decompress(rc_gz.read_bytes())
     (wd / "pt_pll_ring.rc.spice").write_bytes(rc_bytes)
     for k in ("cdr.rcfix.spice", "ptrim.ext.spice", "slicer.ext.spice"):
@@ -180,7 +183,17 @@ def build_wired_deck(
         if line.startswith(".option method="):
             line = ".option method=gear maxord=2 reltol=2e-3 vntol=1e-5 abstol=1e-10"
 
-        if mode == "480_n10":
+        if mode.startswith("postlock_cycleslip_vctrl_"):
+            # Lock normally on the PFD (HOLD = 0, VVEN = 0) until 950 ns, then force VCTRL to the
+            # cycle-slip voltage: LOCK must still fall once the PFD cycle-slips (the XLKP keeper
+            # must not stall the release of a lock that was already indicated).
+            vc_val = float(mode.split("_")[-1])
+            if line.startswith("VVEN "):
+                line = "VVEN ven 0 0"
+            if line.startswith("XPLL "):
+                lines.append(f"VFORCELK vctrl_force 0 PWL(0 0 950n 0 962n {vc_val:.5f})")
+                lines.append("RFORCELK vctrl_force vctrl 1")
+        elif mode == "480_n10":
             # 48.0 MHz reference (period 20.833333 ns, high 10.216667 ns), N10=vreg, pure PFD loop (VVEN=0)
             if line.startswith("VREF "):
                 line = "VREF refs 0 PULSE(0 3.3 5n 200p 200p 1.021667e-08 2.083333e-08)"
@@ -227,6 +240,7 @@ def build_wired_deck(
         "stop_ns": stop_ns,
         "mode": mode,
         "use_v12": use_v12,
+        "rc_source": rc_gz.name,
         "rc_gz_sha256": sha256_bytes(rc_gz.read_bytes()),
         "rc_uncompressed_sha256": sha256_bytes(rc_bytes),
         "tb_sha256": sha256_bytes(tb.read_bytes()),
@@ -371,6 +385,16 @@ def analyze_wired_run(wd: Path, col_names: list[str], meta: dict) -> dict:
             "lock_sustained_pct": round(float(100.0 * np.mean(lock_v[m_ho] >= 1.475)), 4),
             "lock_falls_ns": [round(float(v), 4) for v in crossings(t[m_ho], lock_v[m_ho], 1.475, "fall")],
         }
+    if meta["mode"].startswith("postlock_cycleslip_vctrl_"):
+        # LOCK and LK after the 962 ns VCTRL force: the keeper must let a stale LOCK fall
+        m_sl = t >= 1000.0
+        out["postlock_slip_window_1000_1600ns"] = {
+            "lk_max_V": round(float(np.max(lk_v[m_sl])), 4),
+            "lk_min_V": round(float(np.min(lk_v[m_sl])), 4),
+            "lk_end_V": round(float(lk_v[-1]), 4),
+            "lock_max_V": round(float(np.max(lock_v[m_sl])), 4),
+            "lock_sustained_pct": round(float(100.0 * np.mean(lock_v[m_sl] >= 1.475)), 4),
+        }
     return out
 
 
@@ -482,6 +506,47 @@ def v11_wired_ff_baseline() -> dict:
     }
 
 
+def lock_control_jobs(cold_slip_mode: str, postlock_slip_mode: str) -> list[dict]:
+    """The four TT lock-detector controls of records/lock_controls.json (one dict per `run_one_wired_job`)."""
+    return [
+        {"tag": "ctrl_cycleslip_664p5_tt", "corner": "tt", "stop_ns": 1300, "use_v12": True, "mode": cold_slip_mode},
+        {"tag": "ctrl_cold_hold1_tt", "corner": "tt", "stop_ns": 1300, "use_v12": True, "mode": "cold_hold1"},
+        {"tag": "ctrl_postlock_hold1_tt", "corner": "tt", "stop_ns": 1600, "use_v12": True, "mode": "handover_hold1"},
+        {"tag": "ctrl_postlock_cycleslip_tt", "corner": "tt", "stop_ns": 1600, "use_v12": True, "mode": postlock_slip_mode},
+    ]
+
+
+def lock_control_record(results: dict[str, dict], benchmark: str) -> dict:
+    """Assemble (and grade) the four lock-detector controls from run results keyed by tag."""
+    c_slip = results["ctrl_cycleslip_664p5_tt"]
+    c_hold0 = results["ctrl_cold_hold1_tt"]
+    c_ho = results["ctrl_postlock_hold1_tt"]
+    c_rel = results["ctrl_postlock_cycleslip_tt"]
+    rec_ctrl = {
+        "benchmark": benchmark,
+        "a_cycleslip_664p5_vs_600_tt": c_slip,
+        "b_cold_hold1_unlocked_tt": c_hold0,
+        "c_postlock_hold1_handover_tt": c_ho,
+        "d_postlock_cycleslip_664p5_tt": c_rel,
+        "pass": (
+            c_slip["lock"]["rises_ns"] == []
+            and c_slip["lock"]["duty_after_22ns_pct"] == 0.0
+            and c_hold0["lock"]["rises_ns"] == []
+            and c_hold0["lock"]["duty_after_22ns_pct"] == 0.0
+            and c_ho["lock"]["single_clean_rise_100pct"]
+            and c_ho["handover_window_960_1600ns"]["lock_sustained_pct"] == 100.0
+            and c_ho["handover_window_960_1600ns"]["lock_falls_ns"] == []
+            and len(c_rel["lock"]["rises_ns"]) == 1
+            and c_rel["lock"]["first_rise_ns"] < 950.0
+            and len(c_rel["lock"]["falls_after_rise_ns"]) >= 1
+            and c_rel["lock"]["falls_after_rise_ns"][0] > 962.0
+            and c_rel["postlock_slip_window_1000_1600ns"]["lock_sustained_pct"] == 0.0
+            and c_rel["postlock_slip_window_1000_1600ns"]["lk_max_V"] < 0.90
+        ),
+    }
+    return rec_ctrl
+
+
 def main() -> None:
     tmp_base = os.environ.get("TMPDIR", "/tmp").rstrip("/")
     REC_DIR.mkdir(parents=True, exist_ok=True)
@@ -494,7 +559,7 @@ def main() -> None:
         tim13_v12_600 = run_tim13_openloop(root_tmp, True, 1.2038, "tim13_v12_vc1p2038_600mhz")
         vc_664p5 = calibrate_vctrl_for_664p5_tt(root_tmp)
 
-        # 2. Schedule all 9 full Wired R+C transient runs with STRICT max_workers=2!
+        # 2. Schedule all 10 full Wired R+C transient runs with STRICT max_workers=2!
         jobs = [
             {"tag": "wired_600_ff", "corner": "ff", "stop_ns": 1300, "use_v12": True, "mode": "600_n16"},
             {"tag": "wired_600_tt", "corner": "tt", "stop_ns": 1300, "use_v12": True, "mode": "600_n16"},
@@ -502,10 +567,7 @@ def main() -> None:
             {"tag": "low_vctrl_480_n10_ff_v12", "corner": "ff", "stop_ns": 1300, "use_v12": True, "mode": "480_n10"},
             {"tag": "low_vctrl_480_n10_ff_v11", "corner": "ff", "stop_ns": 1300, "use_v12": False, "mode": "480_n10"},
             {"tag": "cold_ff_m40c", "corner": "ff", "stop_ns": 1300, "use_v12": True, "temp_c": -40, "mode": "600_n16"},
-            {"tag": "ctrl_cycleslip_664p5_tt", "corner": "tt", "stop_ns": 1300, "use_v12": True, "mode": f"cycleslip_vctrl_{vc_664p5}"},
-            {"tag": "ctrl_cold_hold1_tt", "corner": "tt", "stop_ns": 1300, "use_v12": True, "mode": "cold_hold1"},
-            {"tag": "ctrl_postlock_hold1_tt", "corner": "tt", "stop_ns": 1600, "use_v12": True, "mode": "handover_hold1"},
-        ]
+        ] + lock_control_jobs(f"cycleslip_vctrl_{vc_664p5}", f"postlock_cycleslip_vctrl_{vc_664p5}")
 
         results: dict[str, dict] = {}
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
@@ -592,24 +654,11 @@ def main() -> None:
         (REC_DIR / "cold_filter_ff_m40c.json").write_text(json.dumps(rec_cold, indent=2) + "\n")
 
         # --- Write Record 5: lock_controls.json ---
-        c_slip = results["ctrl_cycleslip_664p5_tt"]
-        c_hold0 = results["ctrl_cold_hold1_tt"]
-        c_ho = results["ctrl_postlock_hold1_tt"]
-        rec_ctrl = {
-            "benchmark": "Three Lock-Detector Controls on GDS-extracted pll_ring_v12.rc.spice.gz (TT)",
-            "a_cycleslip_664p5_vs_600_tt": c_slip,
-            "b_cold_hold1_unlocked_tt": c_hold0,
-            "c_postlock_hold1_handover_tt": c_ho,
-            "pass": (
-                c_slip["lock"]["rises_ns"] == []
-                and c_slip["lock"]["duty_after_22ns_pct"] == 0.0
-                and c_hold0["lock"]["rises_ns"] == []
-                and c_hold0["lock"]["duty_after_22ns_pct"] == 0.0
-                and c_ho["lock"]["single_clean_rise_100pct"]
-                and c_ho["handover_window_960_1600ns"]["lock_sustained_pct"] == 100.0
-                and c_ho["handover_window_960_1600ns"]["lock_falls_ns"] == []
-            ),
-        }
+        rec_ctrl = lock_control_record(
+            results,
+            "Four Lock-Detector Controls on GDS-extracted pll_ring_v12.rc.spice.gz (TT): cold cycle-slip, "
+            "cold HOLD, post-lock HOLD hand-over, post-lock cycle-slip release",
+        )
         (REC_DIR / "lock_controls.json").write_text(json.dumps(rec_ctrl, indent=2) + "\n")
 
         summary = {

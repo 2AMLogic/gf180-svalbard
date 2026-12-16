@@ -17,6 +17,7 @@ EXPECTED = [
     ("low_vctrl_480_n10_ff.json", "pass"),
     ("cold_filter_ff_m40c.json", "pass"),
     ("lock_controls.json", "pass"),
+    ("hold_retention.json", "pass"),
     ("pll_ring_core_assessment.json", None),
 ]
 
@@ -39,7 +40,7 @@ def main() -> None:
             print(f"[INFO] {fname} (decision={d.get('decision')})")
     if not ok_all:
         raise SystemExit(1)
-    print("ALL 11 V12 RECORDS VERIFIED PASS!")
+    print(f"ALL {len(EXPECTED)} V12 RECORDS VERIFIED PASS!")
 
 
 if __name__ == "__main__":
