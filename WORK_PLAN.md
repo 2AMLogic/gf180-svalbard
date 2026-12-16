@@ -7,7 +7,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-15T23:50:11Z (snapshot; compare against live labels)_
+_Generated: 2026-12-16T01:20:12Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -42,13 +42,13 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#18**: bringup: sim_rtl.py RTL back-end fails to build the tb_bringup bench (declaration after use, drifted port widths)
+_None._
 
 ## PRs Awaiting Review
 
 PRs waiting on Judge (`loom:review-requested`).
 
-- **#21**: fix: declare bring-up bench signals before use, ATB bus at PT_ATB_W
+_None._
 
 ## Approved (Awaiting Merge)
 
@@ -62,7 +62,6 @@ Issues carrying `loom:curated`.
 
 - **#3**: feat(fpga): add synthesizable FPGA host-link partner gateware (DDR +90 deg capture, 64-word Hamming SECDED framing, SDR fallback) verified against pt_host_link.sv *(curated)*
 - **#9**: pt_lock2: hold LK statically through HOLD (or prove hot-corner retention) before publishing the V12 pll_ring ECO *(curated)* *(held)*
-- **#18**: bringup: sim_rtl.py RTL back-end fails to build the tb_bringup bench (declaration after use, drifted port widths) *(curated)*
 
 ## Proposed (Architect / Hermit)
 
@@ -80,11 +79,11 @@ _None._
 | Very important | 1 |
 | Important | 1 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 1 |
-| In Progress (`loom:building`) | 1 |
+| In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 1 |
-| PRs awaiting review | 1 |
+| PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 3 |
+| Curated | 2 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
