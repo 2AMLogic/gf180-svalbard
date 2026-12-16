@@ -19,7 +19,11 @@ Guardrails, each a software refusal raised before the first SPI write, on top of
   have (OBS-6, DBG-04 (1)): it never closes and is refused on pt_wired. On pt_rf it closes only with the `conv` island on
   (its ATB group `pll_conv` is conv-gated while `pll_vreg2` sits on `RAIL_pll`: [BUG-3]) and `debug.atb.atb1` commits are
   ungated in RTL (observation.md "ATB1 ungated"), so `check_atb1` refuses code 37 while `debug.island_power.conv` is 0 and
-  `read_vreg_tx` needs `pll` on both chips as well. Codes 41 (`CDR_VCTRL`, the INT-04 F4 leaf that
+  `read_vreg_tx` needs `pll` on both chips as well. From the island side, `GuardedRegs.set` refuses a `debug.island_power` write
+  that switches off an island the VREG_TX code it leaves selected needs (`check_atb1_islands`: code 6 with `pll` on pt_wired,
+  code 37 with `pll` or `conv` on pt_rf), so a selected code is deselected first (`deselect_atb1`). Only that 1 -> 0 change is
+  refused, and the rule covers the VREG_TX leaves alone (`ATB1_VREG_TX`, `ATB1_NEEDS_CONV`, `VREG_TX_ISLANDS`), the scope
+  [BUG-3] states the hazard for, not every leaf of `MAP['atb_groups']['atb1']`. Codes 41 (`CDR_VCTRL`, the INT-04 F4 leaf that
   closed OBS-5: "the loop node itself ... the only gate is the leaf's own switch") and 24 (`pt_ctle.atb_ctle_pbias`) are
   the unbuffered leaves of DBG-04 (4): "a pre-shunted 0 V bus can break lock" and "replica-bias oscillation ... unsimulated".
   They are refused on pt_wired while `cdr.state.state` is active, which is where DBG-04's lock loss applies; on pt_rf
@@ -189,6 +193,27 @@ def check_atb1(r, code, *, updates=None):
                           f'{CDR_STATE_FIELD} is active: stop the CDR first or probe with data recovery off')
 
 
+def atb1_islands(chip, code):
+    """Islands ATB1 `code` needs for as long as it is selected on pt_<chip>: the VREG_TX leaves (`VREG_TX_ISLANDS`) and the
+    conv-gated ones (`ATB1_NEEDS_CONV`); no other leaf of MAP['atb_groups']['atb1'] (module docstring, ATB1)."""
+    islands = VREG_TX_ISLANDS[chip] if code == ATB1_VREG_TX[chip] else ()
+    if code in ATB1_NEEDS_CONV.get(chip, ()) and 'conv' not in islands:
+        islands += ('conv',)
+    return islands
+
+
+def check_atb1_islands(r, updates):
+    """Refuse, before any SPI write, a set() that switches off an island the ATB1 code it leaves selected needs: the island
+    direction of `check_atb1`. Only a 1 -> 0 change is refused, so an island that is already off can still be enabled under
+    the selected code, and a call that deselects the code may power the island down in the same commit."""
+    code = updates.get(ATB1_FIELD, r.get(ATB1_FIELD))
+    on = [i for i in atb1_islands(r.chip, code) if r.get(ISLAND_FIELD[i])]
+    if on:
+        gated = '' if code not in ATB1_NEEDS_CONV.get(r.chip, ()) else f', ATB group {ATB1_GROUP[code]} is conv-gated ([BUG-3])'
+        check_island_power(r, on, f'ATB1 code {code} is selected and senses VREG_TX (INT-04 F3 / F5: pll_vreg2 sits on RAIL_pll{gated}); '
+                                  f'deselect it with deselect_atb1() before powering an island down', updates=updates)
+
+
 class GuardedRegs(Regs):
     """regs.Regs whose set() refuses the unwired / unsafe codes before the first SPI write, whatever the caller is."""
 
@@ -200,6 +225,7 @@ class GuardedRegs(Regs):
                                 f'HOST_CLK would stop and the register file rejects it; use configure_pll_free_host_clk()')
         if ATB1_FIELD in fields:
             check_atb1(self, fields[ATB1_FIELD], updates=fields)
+        check_atb1_islands(self, fields)
         div = fields.get(CLK_OBS_DIV_FIELD)
         if div is None and fields.get(CLK_OBS_SOURCE_FIELD):
             div = self.get(CLK_OBS_DIV_FIELD)     # a live source written alone commits with the divider already in place
