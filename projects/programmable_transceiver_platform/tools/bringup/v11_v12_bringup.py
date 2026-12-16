@@ -19,7 +19,11 @@ Guardrails, each a software refusal raised before the first SPI write, on top of
   have (OBS-6, DBG-04 (1)): it never closes and is refused on pt_wired. On pt_rf it closes only with the `conv` island on
   (its ATB group `pll_conv` is conv-gated while `pll_vreg2` sits on `RAIL_pll`: [BUG-3]) and `debug.atb.atb1` commits are
   ungated in RTL (observation.md "ATB1 ungated"), so `check_atb1` refuses code 37 while `debug.island_power.conv` is 0 and
-  `read_vreg_tx` needs `pll` on both chips as well. Codes 41 (`CDR_VCTRL`, the INT-04 F4 leaf that
+  `read_vreg_tx` needs `pll` on both chips as well. From the island side, `GuardedRegs.set` refuses a `debug.island_power` write
+  that switches off an island the VREG_TX code it leaves selected needs (`check_atb1_islands`: code 6 with `pll` on pt_wired,
+  code 37 with `pll` or `conv` on pt_rf), so a selected code is deselected first (`deselect_atb1`). Only that 1 -> 0 change is
+  refused, and the rule covers the VREG_TX leaves alone (`ATB1_VREG_TX`, `ATB1_NEEDS_CONV`, `VREG_TX_ISLANDS`), the scope
+  [BUG-3] states the hazard for, not every leaf of `MAP['atb_groups']['atb1']`. Codes 41 (`CDR_VCTRL`, the INT-04 F4 leaf that
   closed OBS-5: "the loop node itself ... the only gate is the leaf's own switch") and 24 (`pt_ctle.atb_ctle_pbias`) are
   the unbuffered leaves of DBG-04 (4): "a pre-shunted 0 V bus can break lock" and "replica-bias oscillation ... unsimulated".
   They are refused on pt_wired while `cdr.state.state` is active, which is where DBG-04's lock loss applies; on pt_rf
@@ -64,7 +68,7 @@ WIRE_LINE_FIELD = 'debug.clk_select.wire_line'
 WIRE_LINE_VALUES = FIELDS[WIRE_LINE_FIELD]['values']
 HOST_PRESCALE_FIELD = 'clockmux.config.host_prescale'
 HOST_PRESCALE_VALUES = FIELDS[HOST_PRESCALE_FIELD]['values']                                  # stopped, 2, 4, 8, 16
-ATB1_FIELD = 'debug.atb.atb1'
+ATB0_FIELD, ATB1_FIELD = 'debug.atb.atb0', 'debug.atb.atb1'
 ATB1 = {n['name']: n['code'] for n in MAP['atb_nodes']}
 ATB1_VREG_TX = {'wired': ATB1['vdd_lo_vreg_tx'], 'rf': ATB1['vreg_tx']}                         # INT-04 F5 / F3
 ATB1_CONV_GATED = {'wired': (ATB1['vreg_tx'],)}                                                # OBS-6, DBG-04 (1)
@@ -176,6 +180,15 @@ def check_island_power(r, islands, what, *, updates=None):
                           f'ATB1 would float; set {", ".join(field + " = 1" for field in off)} first and keep the required islands on')
 
 
+def check_atb_word(r, updates):
+    """RTL accepts both selectors at 0x4A together. A bad companion code also rejects a deselect."""
+    for bus, missing in MAP['chip_atb_no_leaf'][r.chip].items():
+        field = f'debug.atb.{bus}'
+        code = updates.get(field, r.get(field))
+        if code not in FIELDS[field]['allowed'] or code in missing:
+            raise Atb1Refused(f'{field} code {code} is unavailable on pt_{r.chip}')
+
+
 def check_atb1(r, code, *, updates=None):
     """Refuse the ATB1 codes the spec rules out for this chip and state (module docstring, ATB1)."""
     if code in ATB1_CONV_GATED.get(r.chip, ()):
@@ -189,6 +202,27 @@ def check_atb1(r, code, *, updates=None):
                           f'{CDR_STATE_FIELD} is active: stop the CDR first or probe with data recovery off')
 
 
+def atb1_islands(chip, code):
+    """Islands ATB1 `code` needs for as long as it is selected on pt_<chip>: the VREG_TX leaves (`VREG_TX_ISLANDS`) and the
+    conv-gated ones (`ATB1_NEEDS_CONV`); no other leaf of MAP['atb_groups']['atb1'] (module docstring, ATB1)."""
+    islands = VREG_TX_ISLANDS[chip] if code == ATB1_VREG_TX[chip] else ()
+    if code in ATB1_NEEDS_CONV.get(chip, ()) and 'conv' not in islands:
+        islands += ('conv',)
+    return islands
+
+
+def check_atb1_islands(r, updates):
+    """Refuse, before any SPI write, a set() that switches off an island the ATB1 code it leaves selected needs: the island
+    direction of `check_atb1`. Only a 1 -> 0 change is refused, so an island that is already off can still be enabled under
+    the selected code, and a call that deselects the code may power the island down in the same commit."""
+    code = updates.get(ATB1_FIELD, r.get(ATB1_FIELD))
+    on = [i for i in atb1_islands(r.chip, code) if r.get(ISLAND_FIELD[i])]
+    if on:
+        gated = '' if code not in ATB1_NEEDS_CONV.get(r.chip, ()) else f', ATB group {ATB1_GROUP[code]} is conv-gated ([BUG-3])'
+        check_island_power(r, on, f'ATB1 code {code} is selected and senses VREG_TX (INT-04 F3 / F5: pll_vreg2 sits on RAIL_pll{gated}); '
+                                  f'deselect it with deselect_atb1() before powering an island down', updates=updates)
+
+
 class GuardedRegs(Regs):
     """regs.Regs whose set() refuses the unwired / unsafe codes before the first SPI write, whatever the caller is."""
 
@@ -198,8 +232,11 @@ class GuardedRegs(Regs):
             raise HostClkUnwired(f'{HOST_CLK_FIELD} = {host} ({HOST_CLK_VALUES[host]}) is a CM-1 PLL-free bypass that reaches '
                                 f'chip top on unbound pins (pt_wired c_clockmux_cs[0] / [1], pt_rf c_cdr_fup / c_cdr_fdn): '
                                 f'HOST_CLK would stop and the register file rejects it; use configure_pll_free_host_clk()')
+        if ATB0_FIELD in fields or ATB1_FIELD in fields:
+            check_atb_word(self, fields)
         if ATB1_FIELD in fields:
             check_atb1(self, fields[ATB1_FIELD], updates=fields)
+        check_atb1_islands(self, fields)
         div = fields.get(CLK_OBS_DIV_FIELD)
         if div is None and fields.get(CLK_OBS_SOURCE_FIELD):
             div = self.get(CLK_OBS_DIV_FIELD)     # a live source written alone commits with the divider already in place
@@ -260,8 +297,9 @@ def configure_pll_free_host_clk(r, source, prescale, source_hz=None, log=print):
 
 
 def select_atb1(r, code):
-    """Sense ATB1 `code`: break-before-make through 0, the write-time check for a code with no leaf on this chip
-    (CONFIG_ERROR b0, OBS-IMPL-3), then commit. Returns the code; an already-selected code commits nothing."""
+    """Validate the replacement before breaking through 0. Check CONFIG_ERROR b0 after the write (OBS-IMPL-3)
+    and commit the selection. An already-selected code commits nothing."""
+    check_atb_word(r, {ATB1_FIELD: code})
     check_atb1(r, code)
     if r.get(ATB1_FIELD) == code:
         return code

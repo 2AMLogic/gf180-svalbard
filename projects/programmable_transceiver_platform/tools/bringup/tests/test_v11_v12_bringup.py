@@ -142,6 +142,9 @@ def islands_on(r, *names):
     r.set(**{f'debug.island_power.{n}': 1 for n in names}); r.commit()
 
 
+VREG_TX_SELECTED = (('rf', 37, ('pll', 'conv'), 'conv'), ('rf', 37, ('pll', 'conv'), 'pll'), ('wired', 6, ('pll',), 'pll'))   # chip, code, on, off
+
+
 class TestCodesFromMap(unittest.TestCase):
     def test_codes_are_read_from_the_register_map(self):
         v = FIELDS['debug.clk_select.host_clk']['values']
@@ -164,6 +167,8 @@ class TestCodesFromMap(unittest.TestCase):
         self.assertEqual(b.ATB1_GROUP[b.ATB1['vreg_tx']], 'pll_conv')
         self.assertEqual(b.ATB1_NEEDS_CONV, {'rf': (37,)})
         self.assertEqual(b.VREG_TX_ISLANDS, {'wired': ('pll',), 'rf': ('pll', 'conv')})
+        self.assertEqual([b.atb1_islands(c, b.ATB1_VREG_TX[c]) for c in ('wired', 'rf')], [('pll',), ('pll', 'conv')])
+        self.assertEqual([b.atb1_islands(c, code) for c in ('wired', 'rf') for code in b.ATB1.values() if code != b.ATB1_VREG_TX[c]], [()] * 118)
         self.assertEqual(b.CLK_OBS_CDR, FIELDS['debug.clk_obs.source']['values'].index('cdr_recovered'))
         self.assertEqual(b.CLK_OBS_CDR, 14)
         self.assertEqual((b.CLK_OBS_MIN_DIV, b.CDR_ACTIVE), (2, 2))
@@ -510,6 +515,156 @@ class TestAtb1(unittest.TestCase):
                 self.assertEqual(field_in(sampled[A_ISLAND_PWR], 'debug.island_power.pll'), 1)
                 if chip == 'rf':
                     self.assertEqual(field_in(sampled[A_ISLAND_PWR], 'debug.island_power.conv'), 1)
+
+    def test_standalone_island_off_refused_while_vreg_tx_is_selected(self):
+        for chip, code, islands, off in VREG_TX_SELECTED:
+            for value in (0, 2):  # Both values store 0 in the one-bit field.
+                with self.subTest(chip=chip, off=off, value=value):
+                    r, board, spi = make(chip)
+                    islands_on(r, *islands)
+                    b.select_atb1(r, code)
+                    host_shadow, spi_shadow = dict(r.shadow), dict(spi.shadow)
+                    before = len(spi.log)
+                    with self.assertRaisesRegex(b.Atb1Refused, rf'debug\.island_power\.{off} = 0') as cm:
+                        r.set(**{f'debug.island_power.{off}': value})
+                    self.assertIn('deselect_atb1', str(cm.exception))
+                    self.assertEqual(spi.log[before:], [])
+                    self.assertEqual(r.shadow, host_shadow)
+                    self.assertEqual(spi.shadow, spi_shadow)
+
+    def test_both_islands_off_in_one_set_refused_on_rf(self):
+        r, board, spi = make('rf')
+        islands_on(r, 'pll', 'conv')
+        b.select_atb1(r, 37)
+        before = len(spi.log)
+        with self.assertRaises(b.Atb1Refused) as cm:
+            r.set(**{'debug.island_power.pll': 0, 'debug.island_power.conv': 0})
+        for isl in ('pll', 'conv'):
+            self.assertIn(f'{b.ISLAND_FIELD[isl]} = 0', str(cm.exception))
+        self.assertEqual(spi.log[before:], [])
+
+    def test_rejected_atb_word_preserves_vreg_tx_and_blocks_island_off(self):
+        for chip, code, islands, off in VREG_TX_SELECTED:
+            island = b.ISLAND_FIELD[off]
+            missing_atb0, missing_atb1 = (22, 7) if chip == 'rf' else (14, 8)
+            for atb in ({'debug.atb.atb1': missing_atb1}, {'debug.atb.atb0': missing_atb0},
+                        {'debug.atb.atb1': 0, 'debug.atb.atb0': missing_atb0}):
+                for same_set in (False, True):
+                    with self.subTest(chip=chip, island=off, atb=atb, same_set=same_set):
+                        r, _, spi = make(chip)
+                        islands_on(r, *islands)
+                        b.select_atb1(r, code)
+                        host_shadow, spi_shadow = dict(r.shadow), dict(spi.shadow)
+                        before = len(spi.log)
+                        updates = dict(atb)
+                        if same_set:
+                            updates[island] = 0
+                        with self.assertRaises(b.Atb1Refused):
+                            r.set(**updates)
+                        with self.assertRaises(b.Atb1Refused):
+                            r.set(**{island: 0})
+                        self.assertEqual(spi.log[before:], [])
+                        self.assertEqual(r.shadow, host_shadow)
+                        self.assertEqual(spi.shadow, spi_shadow)
+
+    def test_failed_field_validation_preserves_pending_selection(self):
+        for chip, code, islands, off in VREG_TX_SELECTED:
+            for invalid in ({'debug.atb.atb0': 4}, {'cdr.state.state': 3}):
+                with self.subTest(chip=chip, island=off, invalid=invalid):
+                    r, _, spi = make(chip)
+                    islands_on(r, *islands)
+                    r.set(**{'debug.atb.atb1': code})  # pending in the chip shadow
+                    host_shadow, spi_shadow = dict(r.shadow), dict(spi.shadow)
+                    before = len(spi.log)
+                    with self.assertRaises(ValueError):
+                        r.set(**{'debug.atb.atb1': 0, **invalid})
+                    with self.assertRaises(b.Atb1Refused):
+                        r.set(**{b.ISLAND_FIELD[off]: 0})
+                    self.assertEqual(spi.log[before:], [])
+                    self.assertEqual(r.shadow, host_shadow)
+                    self.assertEqual(spi.shadow, spi_shadow)
+
+    def test_select_rejects_missing_leaf_before_break_before_make(self):
+        for chip, missing in (('rf', 7), ('wired', 8)):
+            with self.subTest(chip=chip):
+                r, _, spi = make(chip)
+                b.select_atb1(r, 9)
+                before = len(spi.log)
+                with self.assertRaises(b.Atb1Refused):
+                    b.select_atb1(r, missing)
+                self.assertEqual(spi.log[before:], [])
+                self.assertEqual(r.get(b.ATB1_FIELD), 9)
+
+    def test_deselect_preserves_a_valid_atb0_selection(self):
+        for chip, atb0 in (('rf', 14), ('wired', 22)):
+            with self.subTest(chip=chip):
+                r, _, spi = make(chip)
+                islands_on(r, *b.VREG_TX_ISLANDS[chip])
+                r.set(**{b.ATB0_FIELD: atb0, b.ATB1_FIELD: b.ATB1_VREG_TX[chip]})
+                r.commit()
+                r.set(**{b.ATB1_FIELD: 0, b.ISLAND_FIELD['pll']: 0})
+                r.commit()
+                word = spi.active[A_ATB1]
+                self.assertEqual((field_in(word, b.ATB0_FIELD), field_in(word, b.ATB1_FIELD)), (atb0, 0))
+                self.assertEqual(field_in(spi.active[A_ISLAND_PWR], b.ISLAND_FIELD['pll']), 0)
+
+    def test_island_off_in_the_same_set_as_a_vreg_tx_select_is_refused(self):
+        for chip, code, islands, off in (('rf', 37, ('pll', 'conv'), 'pll'), ('wired', 6, ('pll',), 'pll')):
+            with self.subTest(chip=chip):
+                r, board, spi = make(chip)
+                islands_on(r, *islands)
+                host_shadow, spi_shadow = dict(r.shadow), dict(spi.shadow)
+                before = len(spi.log)
+                with self.assertRaisesRegex(b.Atb1Refused, rf'debug\.island_power\.{off} = 0'):
+                    r.set(**{'debug.atb.atb1': code, f'debug.island_power.{off}': 0})
+                self.assertEqual(spi.log[before:], [])
+                self.assertEqual(r.shadow, host_shadow)
+                self.assertEqual(spi.shadow, spi_shadow)
+
+    def test_deselect_then_island_off_is_still_accepted(self):
+        for chip, code, islands, off in VREG_TX_SELECTED:
+            with self.subTest(chip=chip, off=off):
+                r, board, spi = make(chip)
+                islands_on(r, *islands)
+                b.select_atb1(r, code)
+                r.set(**{'debug.island_power.debug': 1}); r.commit()        # another island: not refused
+                b.deselect_atb1(r)
+                r.set(**{f'debug.island_power.{off}': 0}); r.commit()
+                self.assertEqual(field_in(spi.active[A_ATB1], 'debug.atb.atb1'), 0)
+                self.assertEqual(field_in(spi.active[A_ISLAND_PWR], f'debug.island_power.{off}'), 0)
+
+    def test_island_off_in_the_same_set_as_the_deselect_is_accepted(self):
+        for chip, code, islands, off in VREG_TX_SELECTED:
+            with self.subTest(chip=chip, off=off):
+                r, board, spi = make(chip)
+                islands_on(r, *islands)
+                b.select_atb1(r, code)
+                spi.commits.clear()
+                r.set(**{'debug.atb.atb1': 0, f'debug.island_power.{off}': 0}); r.commit()     # two shadow registers, one COMMIT
+                self.assertEqual(len(spi.commits), 1)
+                active = spi.commits[0][1]
+                self.assertEqual(field_in(active[A_ATB1], 'debug.atb.atb1'), 0)
+                self.assertEqual(field_in(active[A_ISLAND_PWR], f'debug.island_power.{off}'), 0)
+
+    def test_only_an_island_that_is_on_is_protected(self):
+        for chip, code, on in (('rf', 37, ('conv',)), ('wired', 6, ())):
+            with self.subTest(chip=chip):
+                r, board, spi = make(chip)
+                islands_on(r, *on)
+                r.set(**{'debug.atb.atb1': code, 'debug.island_power.pll': 0})     # pll is already off: nothing switches off
+                self.assertEqual((r.get('debug.atb.atb1'), r.get('debug.island_power.pll')), (code, 0))
+                r.set(**{'debug.island_power.pll': 1}); r.commit()                 # and it can still be enabled
+                self.assertEqual(field_in(spi.active[A_ISLAND_PWR], 'debug.island_power.pll'), 1)
+
+    def test_island_rule_covers_the_vreg_tx_leaves_only(self):
+        for chip, code, island in (('rf', 16, 'rf'), ('wired', 24, 'wired')):
+            with self.subTest(chip=chip):
+                r, board, spi = make(chip)
+                islands_on(r, island)
+                b.select_atb1(r, code)
+                r.set(**{f'debug.island_power.{island}': 0}); r.commit()           # not a VREG_TX leaf: left to the caller
+                self.assertEqual(field_in(spi.active[A_ATB1], 'debug.atb.atb1'), code)
+                self.assertEqual(field_in(spi.active[A_ISLAND_PWR], f'debug.island_power.{island}'), 0)
 
     def test_island_check_reads_the_host_shadow(self):
         r, board, spi = make('rf')

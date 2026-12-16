@@ -30,7 +30,7 @@ class Regs:
 
     def set(self, **fields):
         """set(**{'core.aosc.enable': 1}): fields of the other chip are refused (D4: not stored, read 0)."""
-        touched = set()
+        pending = {}
         for name, value in fields.items():
             f = FIELDS[name]
             if self.chip not in f['chips']:
@@ -40,10 +40,13 @@ class Regs:
             for c in f['chunks']:
                 m = ((1 << c['width']) - 1) << c['reg_lsb']
                 v = ((value >> c['field_lsb']) & ((1 << c['width']) - 1)) << c['reg_lsb']
-                self.shadow[c['addr']] = (self.shadow[c['addr']] & ~m) | v
-                touched.add(c['addr'])
-        for a in sorted(touched):
-            self.write_reg(a, self.shadow[a])
+                addr = c['addr']
+                word = pending.get(addr, self.shadow[addr])
+                pending[addr] = (word & ~m) | v
+        # A later invalid field must leave even the earlier fields untouched.
+        for addr in sorted(pending):
+            self.write_reg(addr, pending[addr])
+            self.shadow[addr] = pending[addr]
 
     def get(self, name):
         f = FIELDS[name]; v = 0
