@@ -68,7 +68,7 @@ WIRE_LINE_FIELD = 'debug.clk_select.wire_line'
 WIRE_LINE_VALUES = FIELDS[WIRE_LINE_FIELD]['values']
 HOST_PRESCALE_FIELD = 'clockmux.config.host_prescale'
 HOST_PRESCALE_VALUES = FIELDS[HOST_PRESCALE_FIELD]['values']                                  # stopped, 2, 4, 8, 16
-ATB1_FIELD = 'debug.atb.atb1'
+ATB0_FIELD, ATB1_FIELD = 'debug.atb.atb0', 'debug.atb.atb1'
 ATB1 = {n['name']: n['code'] for n in MAP['atb_nodes']}
 ATB1_VREG_TX = {'wired': ATB1['vdd_lo_vreg_tx'], 'rf': ATB1['vreg_tx']}                         # INT-04 F5 / F3
 ATB1_CONV_GATED = {'wired': (ATB1['vreg_tx'],)}                                                # OBS-6, DBG-04 (1)
@@ -180,6 +180,15 @@ def check_island_power(r, islands, what, *, updates=None):
                           f'ATB1 would float; set {", ".join(field + " = 1" for field in off)} first and keep the required islands on')
 
 
+def check_atb_word(r, updates):
+    """RTL accepts both selectors at 0x4A together. A bad companion code also rejects a deselect."""
+    for bus, missing in MAP['chip_atb_no_leaf'][r.chip].items():
+        field = f'debug.atb.{bus}'
+        code = updates.get(field, r.get(field))
+        if code not in FIELDS[field]['allowed'] or code in missing:
+            raise Atb1Refused(f'{field} code {code} is unavailable on pt_{r.chip}')
+
+
 def check_atb1(r, code, *, updates=None):
     """Refuse the ATB1 codes the spec rules out for this chip and state (module docstring, ATB1)."""
     if code in ATB1_CONV_GATED.get(r.chip, ()):
@@ -223,6 +232,8 @@ class GuardedRegs(Regs):
             raise HostClkUnwired(f'{HOST_CLK_FIELD} = {host} ({HOST_CLK_VALUES[host]}) is a CM-1 PLL-free bypass that reaches '
                                 f'chip top on unbound pins (pt_wired c_clockmux_cs[0] / [1], pt_rf c_cdr_fup / c_cdr_fdn): '
                                 f'HOST_CLK would stop and the register file rejects it; use configure_pll_free_host_clk()')
+        if ATB0_FIELD in fields or ATB1_FIELD in fields:
+            check_atb_word(self, fields)
         if ATB1_FIELD in fields:
             check_atb1(self, fields[ATB1_FIELD], updates=fields)
         check_atb1_islands(self, fields)
@@ -286,8 +297,9 @@ def configure_pll_free_host_clk(r, source, prescale, source_hz=None, log=print):
 
 
 def select_atb1(r, code):
-    """Sense ATB1 `code`: break-before-make through 0, the write-time check for a code with no leaf on this chip
-    (CONFIG_ERROR b0, OBS-IMPL-3), then commit. Returns the code; an already-selected code commits nothing."""
+    """Validate the replacement before breaking through 0. Check CONFIG_ERROR b0 after the write (OBS-IMPL-3)
+    and commit the selection. An already-selected code commits nothing."""
+    check_atb_word(r, {ATB1_FIELD: code})
     check_atb1(r, code)
     if r.get(ATB1_FIELD) == code:
         return code

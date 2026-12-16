@@ -543,6 +543,71 @@ class TestAtb1(unittest.TestCase):
             self.assertIn(f'{b.ISLAND_FIELD[isl]} = 0', str(cm.exception))
         self.assertEqual(spi.log[before:], [])
 
+    def test_rejected_atb_word_preserves_vreg_tx_and_blocks_island_off(self):
+        for chip, code, islands, off in VREG_TX_SELECTED:
+            island = b.ISLAND_FIELD[off]
+            missing_atb0, missing_atb1 = (22, 7) if chip == 'rf' else (14, 8)
+            for atb in ({'debug.atb.atb1': missing_atb1}, {'debug.atb.atb0': missing_atb0},
+                        {'debug.atb.atb1': 0, 'debug.atb.atb0': missing_atb0}):
+                for same_set in (False, True):
+                    with self.subTest(chip=chip, island=off, atb=atb, same_set=same_set):
+                        r, _, spi = make(chip)
+                        islands_on(r, *islands)
+                        b.select_atb1(r, code)
+                        host_shadow, spi_shadow = dict(r.shadow), dict(spi.shadow)
+                        before = len(spi.log)
+                        updates = dict(atb)
+                        if same_set:
+                            updates[island] = 0
+                        with self.assertRaises(b.Atb1Refused):
+                            r.set(**updates)
+                        with self.assertRaises(b.Atb1Refused):
+                            r.set(**{island: 0})
+                        self.assertEqual(spi.log[before:], [])
+                        self.assertEqual(r.shadow, host_shadow)
+                        self.assertEqual(spi.shadow, spi_shadow)
+
+    def test_failed_field_validation_preserves_pending_selection(self):
+        for chip, code, islands, off in VREG_TX_SELECTED:
+            for invalid in ({'debug.atb.atb0': 4}, {'cdr.state.state': 3}):
+                with self.subTest(chip=chip, island=off, invalid=invalid):
+                    r, _, spi = make(chip)
+                    islands_on(r, *islands)
+                    r.set(**{'debug.atb.atb1': code})  # pending in the chip shadow
+                    host_shadow, spi_shadow = dict(r.shadow), dict(spi.shadow)
+                    before = len(spi.log)
+                    with self.assertRaises(ValueError):
+                        r.set(**{'debug.atb.atb1': 0, **invalid})
+                    with self.assertRaises(b.Atb1Refused):
+                        r.set(**{b.ISLAND_FIELD[off]: 0})
+                    self.assertEqual(spi.log[before:], [])
+                    self.assertEqual(r.shadow, host_shadow)
+                    self.assertEqual(spi.shadow, spi_shadow)
+
+    def test_select_rejects_missing_leaf_before_break_before_make(self):
+        for chip, missing in (('rf', 7), ('wired', 8)):
+            with self.subTest(chip=chip):
+                r, _, spi = make(chip)
+                b.select_atb1(r, 9)
+                before = len(spi.log)
+                with self.assertRaises(b.Atb1Refused):
+                    b.select_atb1(r, missing)
+                self.assertEqual(spi.log[before:], [])
+                self.assertEqual(r.get(b.ATB1_FIELD), 9)
+
+    def test_deselect_preserves_a_valid_atb0_selection(self):
+        for chip, atb0 in (('rf', 14), ('wired', 22)):
+            with self.subTest(chip=chip):
+                r, _, spi = make(chip)
+                islands_on(r, *b.VREG_TX_ISLANDS[chip])
+                r.set(**{b.ATB0_FIELD: atb0, b.ATB1_FIELD: b.ATB1_VREG_TX[chip]})
+                r.commit()
+                r.set(**{b.ATB1_FIELD: 0, b.ISLAND_FIELD['pll']: 0})
+                r.commit()
+                word = spi.active[A_ATB1]
+                self.assertEqual((field_in(word, b.ATB0_FIELD), field_in(word, b.ATB1_FIELD)), (atb0, 0))
+                self.assertEqual(field_in(spi.active[A_ISLAND_PWR], b.ISLAND_FIELD['pll']), 0)
+
     def test_island_off_in_the_same_set_as_a_vreg_tx_select_is_refused(self):
         for chip, code, islands, off in (('rf', 37, ('pll', 'conv'), 'pll'), ('wired', 6, ('pll',), 'pll')):
             with self.subTest(chip=chip):
