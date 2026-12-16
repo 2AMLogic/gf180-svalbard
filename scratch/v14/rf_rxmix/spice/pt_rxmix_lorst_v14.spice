@@ -1,0 +1,242 @@
+* pt_rxmix_lorst_v14 low-power 85C AC-coupled All-NMOS 3-CML + Totem-Pole + Vth-Tracking LO restorer with deterministic LO-muted squelch
+.subckt pt_rxmix_lorst lo_p lo_n lo_gp lo_gn enb VDD VSS
+* 1. Enable inverter: enb=0 -> en_l=VDD (active); enb=VDD -> en_l=0 (disabled)
+XINV_EN_P en_l enb VDD VDD pfet_03v3 w=2.0u l=0.28u
+XINV_EN_N en_l enb VSS VSS nfet_03v3 w=1.0u l=0.28u
+
+* 2. Ultra-lean V_GS/R reference (~22 uA/branch -> <= 0.28 mA muted FF85; 0.0002 mA disabled)
+XMP_BSW  vbh   enb   VDD VDD pfet_03v3 w=6.0u l=0.28u
+XRB_0 vbh XRB_m1 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_1 XRB_m1 XRB_m2 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_2 XRB_m2 XRB_m3 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_3 XRB_m3 XRB_m4 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_4 XRB_m4 XRB_m5 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_5 XRB_m5 XRB_m6 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_6 XRB_m6 XRB_m7 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_7 XRB_m7 XRB_m8 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_8 XRB_m8 XRB_m9 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_9 XRB_m9 XRB_m10 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_10 XRB_m10 XRB_m11 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_11 XRB_m11 XRB_m12 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_12 XRB_m12 XRB_m13 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_13 XRB_m13 XRB_m14 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_14 XRB_m14 XRB_m15 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_15 XRB_m15 XRB_m16 VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XRB_16 XRB_m16 nb_g VSS ppolyf_u_1k r_width=1.0u r_length=5.3u
+XMN_B1   nb_g  vb1   VSS VSS nfet_03v3 w=3.0u l=0.50u
+XMP_BREF pb    pb    vbh VDD pfet_03v3 w=5.0u l=0.50u
+XMP_BOFF pb    en_l  VDD VDD pfet_03v3 w=1.5u l=0.28u
+XMN_B2   pb    nb_g  vb1 VSS nfet_03v3 w=5.0u l=0.50u
+XRS_0 vb1 XRS_m1 VSS ppolyf_u_1k r_width=1.0u r_length=5.2u
+XRS_1 XRS_m1 XRS_m2 VSS ppolyf_u_1k r_width=1.0u r_length=5.2u
+XRS_2 XRS_m2 XRS_m3 VSS ppolyf_u_1k r_width=1.0u r_length=5.2u
+XRS_3 XRS_m3 XRS_m4 VSS ppolyf_u_1k r_width=1.0u r_length=5.2u
+XRS_4 XRS_m4 XRS_m5 VSS ppolyf_u_1k r_width=1.0u r_length=5.2u
+XRS_5 XRS_m5 VSS VSS ppolyf_u_1k r_width=1.0u r_length=5.2u
+XMN_GDIS nb_g  enb   VSS VSS nfet_03v3 w=1.0u l=0.28u
+
+* Sacred resistive divider: vbg = 0.692 * VDD; v_ffg = 0.346 * VDD
+XRVBG_HI_0 vbh XRVBG_HI_m1 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_HI_1 XRVBG_HI_m1 XRVBG_HI_m2 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_HI_2 XRVBG_HI_m2 XRVBG_HI_m3 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_HI_3 XRVBG_HI_m3 XRVBG_HI_m4 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_HI_4 XRVBG_HI_m4 XRVBG_HI_m5 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_HI_5 XRVBG_HI_m5 XRVBG_HI_m6 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_HI_6 XRVBG_HI_m6 XRVBG_HI_m7 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_HI_7 XRVBG_HI_m7 vbg VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_MD_0 vbg XRVBG_MD_m1 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_MD_1 XRVBG_MD_m1 XRVBG_MD_m2 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_MD_2 XRVBG_MD_m2 XRVBG_MD_m3 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_MD_3 XRVBG_MD_m3 XRVBG_MD_m4 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_MD_4 XRVBG_MD_m4 XRVBG_MD_m5 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_MD_5 XRVBG_MD_m5 XRVBG_MD_m6 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_MD_6 XRVBG_MD_m6 XRVBG_MD_m7 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_MD_7 XRVBG_MD_m7 XRVBG_MD_m8 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_MD_8 XRVBG_MD_m8 v_ffg VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_LO_0 v_ffg XRVBG_LO_m1 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_LO_1 XRVBG_LO_m1 XRVBG_LO_m2 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_LO_2 XRVBG_LO_m2 XRVBG_LO_m3 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_LO_3 XRVBG_LO_m3 XRVBG_LO_m4 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_LO_4 XRVBG_LO_m4 XRVBG_LO_m5 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_LO_5 XRVBG_LO_m5 XRVBG_LO_m6 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_LO_6 XRVBG_LO_m6 XRVBG_LO_m7 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_LO_7 XRVBG_LO_m7 XRVBG_LO_m8 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRVBG_LO_8 XRVBG_LO_m8 vbg_s VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XMN_VBGS vbg_s en_l  VSS VSS nfet_03v3 w=3.0u l=0.28u
+XMN_VBGD vbg   enb   VSS VSS nfet_03v3 w=1.0u l=0.28u
+XMC_VBG  VSS   vbg   VSS VSS nfet_03v3 w=4.0u l=1.50u
+
+* Dedicated un-modulated squelch & CML-floor mirror nb_sq
+XMP_NBSQ  nbsq_s pb   vbh   VDD pfet_03v3 w=2.5u l=0.50u
+XMN_NBSQS nbsq_s en_l nb_sq VSS nfet_03v3 w=2.5u l=0.28u
+XMN_SQREF nb_sq nb_sq VSS   VSS nfet_03v3 w=2.5u l=0.50u
+XMN_SQOFF nb_sq enb   VSS   VSS nfet_03v3 w=1.0u l=0.28u
+
+* Process-adaptive SS-boosted main mirror nb (gated by sq_b -> 0.00 uA in mute!)
+XMP_NB_0 nb_sw pb vbh VDD pfet_03v3 w=4.6u l=0.50u
+XMP_NB_1 nb_sw pb vbh VDD pfet_03v3 w=4.6u l=0.50u
+XMP_NB_2 nb_sw pb vbh VDD pfet_03v3 w=4.6u l=0.50u
+XMP_NB_3 nb_sw pb vbh VDD pfet_03v3 w=4.6u l=0.50u
+XMN_NBSW  nb_sw sq_b    nb  VSS nfet_03v3 w=4.5u l=0.28u
+XMN_FFSUB nb    v_ffg   VSS VSS nfet_03v3 w=1.75u l=0.50u
+XMN_BREF  nb    nb      VSS VSS nfet_03v3 w=5.0u l=0.50u
+XMN_BOFF  nb    mute_hi VSS VSS nfet_03v3 w=1.5u l=0.28u
+
+* 3. Input AC-coupling (74.4 fF MIM) + Feedforward 9.3:7.0 push-push envelope squelch
+XCIN_P in1p lo_p cap_mim_2f0_m4m5_noshield c_width=6.2u c_length=6.0u
+XCIN_N in1n lo_n cap_mim_2f0_m4m5_noshield c_width=6.2u c_length=6.0u
+XRIN1P_0 in1p XRIN1P_m1 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRIN1P_1 XRIN1P_m1 XRIN1P_m2 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRIN1P_2 XRIN1P_m2 XRIN1P_m3 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRIN1P_3 XRIN1P_m3 vbg VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRIN1N_0 in1n XRIN1N_m1 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRIN1N_1 XRIN1N_m1 XRIN1N_m2 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRIN1N_2 XRIN1N_m2 XRIN1N_m3 VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+XRIN1N_3 XRIN1N_m3 vbg VSS ppolyf_u_1k r_width=1.0u r_length=5.4u
+
+XMN_PKP      VDD   in1p  v_pk  VSS nfet_03v3 w=3.5u l=0.28u
+XMN_PKN      VDD   in1n  v_pk  VSS nfet_03v3 w=3.5u l=0.28u
+XMN_PK_TAIL  v_pk  nb_sq VSS   VSS nfet_03v3 w=1.2u l=0.50u
+XMN_PK_DIS   v_pk  enb   VSS   VSS nfet_03v3 w=1.0u l=0.28u
+XMC_PK       VSS   v_pk  VSS   VSS nfet_03v3 w=4.5u l=1.80u
+
+XMN_REF_0 VDD vbg v_ref VSS nfet_03v3 w=4.65u l=0.28u
+XMN_REF_1 VDD vbg v_ref VSS nfet_03v3 w=4.65u l=0.28u
+XMN_REF_TAIL v_ref nb_sq VSS   VSS nfet_03v3 w=1.2u l=0.50u
+XMN_REF_DIS  v_ref enb   VSS   VSS nfet_03v3 w=1.0u l=0.28u
+
+XMP_CTAIL  cmp_t  pb     vbh   VDD pfet_03v3 w=2.8u l=0.50u
+XMP_CM     cmp_m  v_ref  cmp_t VDD pfet_03v3 w=5.0u l=0.50u
+XMP_CO     sq_raw v_pk   cmp_t VDD pfet_03v3 w=5.0u l=0.50u
+XMN_CM     cmp_m  cmp_m  VSS   VSS nfet_03v3 w=2.5u l=0.50u
+XMN_CO     sq_raw cmp_m  VSS   VSS nfet_03v3 w=2.5u l=0.50u
+XMN_CM_DIS cmp_m  enb    VSS   VSS nfet_03v3 w=1.0u l=0.28u
+XMN_SQ_DIS sq_raw enb    VSS   VSS nfet_03v3 w=1.0u l=0.28u
+
+XNOR_SQ_P1 sq_pmid enb    VDD     VDD pfet_03v3 w=3.0u l=0.28u
+XNOR_SQ_P2 sq_b    sq_raw sq_pmid VDD pfet_03v3 w=3.0u l=0.28u
+XNOR_SQ_N1 sq_b    sq_raw VSS     VSS nfet_03v3 w=1.0u l=0.28u
+XNOR_SQ_N2 sq_b    enb    VSS     VSS nfet_03v3 w=1.0u l=0.28u
+XINV_SQ2_P mute_hi sq_b   VDD     VDD pfet_03v3 w=4.0u l=0.28u
+XINV_SQ2_N mute_hi sq_b   VSS     VSS nfet_03v3 w=2.0u l=0.28u
+
+* 4. 3-stage split-floor SS-boosted co-located wide-BW NMOS CML preamp
+XMP_HCML_0 vdd_cml enb VDD VDD pfet_03v3 w=6u l=0.28u
+XMP_HCML_1 vdd_cml enb VDD VDD pfet_03v3 w=6u l=0.28u
+XMP_HCML_2 vdd_cml enb VDD VDD pfet_03v3 w=6u l=0.28u
+XMP_HCML_3 vdd_cml enb VDD VDD pfet_03v3 w=6u l=0.28u
+XMN_CMLDIS vdd_cml enb VSS VSS nfet_03v3 w=1.0u l=0.28u
+
+XRL1P vdd_cml a1p VSS ppolyf_u_1k r_width=1.0u r_length=3.65u
+XRL1N vdd_cml a1n VSS ppolyf_u_1k r_width=1.0u r_length=3.65u
+XN1P_0 a1n in1p s1t VSS nfet_03v3 w=4.2u l=0.28u
+XN1P_1 a1n in1p s1t VSS nfet_03v3 w=4.2u l=0.28u
+XN1N_0 a1p in1n s1t VSS nfet_03v3 w=4.2u l=0.28u
+XN1N_1 a1p in1n s1t VSS nfet_03v3 w=4.2u l=0.28u
+XMT1_0 t1_d nb VSS VSS nfet_03v3 w=6u l=0.50u
+XMT1_1 t1_d nb VSS VSS nfet_03v3 w=6u l=0.50u
+XMT1_2 t1_d nb VSS VSS nfet_03v3 w=6u l=0.50u
+XMT1_3 t1_d nb VSS VSS nfet_03v3 w=6u l=0.50u
+XMT1F_0 t1_d nb_sq VSS VSS nfet_03v3 w=5.25u l=0.50u
+XMT1F_1 t1_d nb_sq VSS VSS nfet_03v3 w=5.25u l=0.50u
+XMT1S_0 s1t sq_b t1_d VSS nfet_03v3 w=6u l=0.28u
+XMT1S_1 s1t sq_b t1_d VSS nfet_03v3 w=6u l=0.28u
+
+XRL2P vdd_cml a2p VSS ppolyf_u_1k r_width=1.0u r_length=3.25u
+XRL2N vdd_cml a2n VSS ppolyf_u_1k r_width=1.0u r_length=3.25u
+XN2P_0 a2n a1p s2t VSS nfet_03v3 w=4.6u l=0.28u
+XN2P_1 a2n a1p s2t VSS nfet_03v3 w=4.6u l=0.28u
+XN2N_0 a2p a1n s2t VSS nfet_03v3 w=4.6u l=0.28u
+XN2N_1 a2p a1n s2t VSS nfet_03v3 w=4.6u l=0.28u
+XMT2_0 t2_d nb VSS VSS nfet_03v3 w=6.24u l=0.50u
+XMT2_1 t2_d nb VSS VSS nfet_03v3 w=6.24u l=0.50u
+XMT2_2 t2_d nb VSS VSS nfet_03v3 w=6.24u l=0.50u
+XMT2_3 t2_d nb VSS VSS nfet_03v3 w=6.24u l=0.50u
+XMT2_4 t2_d nb VSS VSS nfet_03v3 w=6.24u l=0.50u
+XMT2F_0 t2_d nb_sq VSS VSS nfet_03v3 w=5.7u l=0.50u
+XMT2F_1 t2_d nb_sq VSS VSS nfet_03v3 w=5.7u l=0.50u
+XMT2S_0 s2t sq_b t2_d VSS nfet_03v3 w=6u l=0.28u
+XMT2S_1 s2t sq_b t2_d VSS nfet_03v3 w=6u l=0.28u
+
+XRL3P vdd_cml a3p VSS ppolyf_u_1k r_width=1.0u r_length=2.85u
+XRL3N vdd_cml a3n VSS ppolyf_u_1k r_width=1.0u r_length=2.85u
+XN3P_0 a3n a2p s3t VSS nfet_03v3 w=5.6u l=0.28u
+XN3P_1 a3n a2p s3t VSS nfet_03v3 w=5.6u l=0.28u
+XN3N_0 a3p a2n s3t VSS nfet_03v3 w=5.6u l=0.28u
+XN3N_1 a3p a2n s3t VSS nfet_03v3 w=5.6u l=0.28u
+XMT3_0 t3_d nb VSS VSS nfet_03v3 w=6.2u l=0.50u
+XMT3_1 t3_d nb VSS VSS nfet_03v3 w=6.2u l=0.50u
+XMT3_2 t3_d nb VSS VSS nfet_03v3 w=6.2u l=0.50u
+XMT3_3 t3_d nb VSS VSS nfet_03v3 w=6.2u l=0.50u
+XMT3_4 t3_d nb VSS VSS nfet_03v3 w=6.2u l=0.50u
+XMT3_5 t3_d nb VSS VSS nfet_03v3 w=6.2u l=0.50u
+XMT3F_0 t3_d nb_sq VSS VSS nfet_03v3 w=6.2u l=0.50u
+XMT3F_1 t3_d nb_sq VSS VSS nfet_03v3 w=6.2u l=0.50u
+XMT3S_0 s3t sq_b t3_d VSS nfet_03v3 w=6u l=0.28u
+XMT3S_1 s3t sq_b t3_d VSS nfet_03v3 w=6u l=0.28u
+
+* 5. All-NMOS Class-AB Complementary Totem-Pole Output Driver
+XMP_HDRV_0 vdd_drv mute_hi VDD VDD pfet_03v3 w=6u l=0.28u
+XMP_HDRV_1 vdd_drv mute_hi VDD VDD pfet_03v3 w=6u l=0.28u
+XMP_HDRV_2 vdd_drv mute_hi VDD VDD pfet_03v3 w=6u l=0.28u
+XMP_HDRV_3 vdd_drv mute_hi VDD VDD pfet_03v3 w=6u l=0.28u
+XMP_HDRV_4 vdd_drv mute_hi VDD VDD pfet_03v3 w=6u l=0.28u
+XMN_FDRV_0 vss_drv sq_b VSS VSS nfet_03v3 w=6u l=0.28u
+XMN_FDRV_1 vss_drv sq_b VSS VSS nfet_03v3 w=6u l=0.28u
+XMN_FDRV_2 vss_drv sq_b VSS VSS nfet_03v3 w=6u l=0.28u
+XMN_FDRV_3 vss_drv sq_b VSS VSS nfet_03v3 w=6u l=0.28u
+XMN_FDRV_4 vss_drv sq_b VSS VSS nfet_03v3 w=6u l=0.28u
+
+XMP_NB4    nb4_s pb      vbh VDD pfet_03v3 w=6.0u l=0.50u
+XMN_NB4SW  nb4_s sq_b    nb4 VSS nfet_03v3 w=3.0u l=0.28u
+XMN_NB4REF nb4   nb4     VSS VSS nfet_03v3 w=1.6u l=0.28u
+XMN_NB4OFF nb4   mute_hi VSS VSS nfet_03v3 w=1.0u l=0.28u
+
+XC3_P g4_bot_p a3n cap_mim_2f0_m4m5_noshield c_width=6.2u c_length=6.0u
+XC3_N g4_bot_n a3p cap_mim_2f0_m4m5_noshield c_width=6.2u c_length=6.0u
+XRB4P_0 g4_bot_p XRB4P_m1 VSS ppolyf_u_1k r_width=1.0u r_length=5.0u
+XRB4P_1 XRB4P_m1 XRB4P_m2 VSS ppolyf_u_1k r_width=1.0u r_length=5.0u
+XRB4P_2 XRB4P_m2 XRB4P_m3 VSS ppolyf_u_1k r_width=1.0u r_length=5.0u
+XRB4P_3 XRB4P_m3 nb4 VSS ppolyf_u_1k r_width=1.0u r_length=5.0u
+XRB4N_0 g4_bot_n XRB4N_m1 VSS ppolyf_u_1k r_width=1.0u r_length=5.0u
+XRB4N_1 XRB4N_m1 XRB4N_m2 VSS ppolyf_u_1k r_width=1.0u r_length=5.0u
+XRB4N_2 XRB4N_m2 XRB4N_m3 VSS ppolyf_u_1k r_width=1.0u r_length=5.0u
+XRB4N_3 XRB4N_m3 nb4 VSS ppolyf_u_1k r_width=1.0u r_length=5.0u
+
+XNT4P_0 vdd_drv a3p d4p VSS nfet_03v3 w=6u l=0.28u
+XNT4P_1 vdd_drv a3p d4p VSS nfet_03v3 w=6u l=0.28u
+XNT4P_2 vdd_drv a3p d4p VSS nfet_03v3 w=6u l=0.28u
+XNB4P_0 d4p g4_bot_p vss_drv VSS nfet_03v3 w=4.8u l=0.28u
+XNB4P_1 d4p g4_bot_p vss_drv VSS nfet_03v3 w=4.8u l=0.28u
+XNB4P_2 d4p g4_bot_p vss_drv VSS nfet_03v3 w=4.8u l=0.28u
+XMN4DPM d4p mute_hi VSS VSS nfet_03v3 w=2.5u l=0.28u
+
+XNT4N_0 vdd_drv a3n d4n VSS nfet_03v3 w=6u l=0.28u
+XNT4N_1 vdd_drv a3n d4n VSS nfet_03v3 w=6u l=0.28u
+XNT4N_2 vdd_drv a3n d4n VSS nfet_03v3 w=6u l=0.28u
+XNB4N_0 d4n g4_bot_n vss_drv VSS nfet_03v3 w=4.8u l=0.28u
+XNB4N_1 d4n g4_bot_n vss_drv VSS nfet_03v3 w=4.8u l=0.28u
+XNB4N_2 d4n g4_bot_n vss_drv VSS nfet_03v3 w=4.8u l=0.28u
+XMN4DNM d4n mute_hi VSS VSS nfet_03v3 w=2.5u l=0.28u
+
+* 6. Vth-Tracking Zero-VDD-Walk AC-Coupled Output Gate Restorer + 0.00V Mute Clamp
+XCOUT_P lo_gp d4p cap_mim_2f0_m4m5_noshield c_width=6.2u c_length=12.2u
+XCOUT_N lo_gn d4n cap_mim_2f0_m4m5_noshield c_width=6.2u c_length=12.2u
+XMP_GBH gb_top mute_hi VDD VDD pfet_03v3 w=5.0u l=0.28u
+XRGB_H_0 gb_top XRGB_H_m1 VSS ppolyf_u_1k r_width=1.0u r_length=4.75u
+XRGB_H_1 XRGB_H_m1 XRGB_H_m2 VSS ppolyf_u_1k r_width=1.0u r_length=4.75u
+XRGB_H_2 XRGB_H_m2 v_gbias VSS ppolyf_u_1k r_width=1.0u r_length=4.75u
+XRGB_L_0 v_gbias XRGB_L_m1 VSS ppolyf_u_1k r_width=1.0u r_length=4.9u
+XRGB_L_1 XRGB_L_m1 XRGB_L_m2 VSS ppolyf_u_1k r_width=1.0u r_length=4.9u
+XRGB_L_2 XRGB_L_m2 gb_d VSS ppolyf_u_1k r_width=1.0u r_length=4.9u
+XMN_GBD    gb_d    gb_d    gb_bot VSS nfet_03v3 w=1.2u l=0.28u
+XMN_GBF    gb_bot  sq_b    VSS    VSS nfet_03v3 w=4.5u l=0.28u
+XMN_GBDIS  v_gbias mute_hi VSS    VSS nfet_03v3 w=1.5u l=0.28u
+XMN_GBDDIS gb_d    mute_hi VSS    VSS nfet_03v3 w=1.0u l=0.28u
+XRGP_0 lo_gp XRGP_m1 VSS ppolyf_u_1k r_width=1.0u r_length=4.5u
+XRGP_1 XRGP_m1 v_gbias VSS ppolyf_u_1k r_width=1.0u r_length=4.5u
+XRGN_0 lo_gn XRGN_m1 VSS ppolyf_u_1k r_width=1.0u r_length=4.5u
+XRGN_1 XRGN_m1 v_gbias VSS ppolyf_u_1k r_width=1.0u r_length=4.5u
+XN4PM lo_gp mute_hi VSS VSS nfet_03v3 w=3.0u l=0.28u
+XN4NM lo_gn mute_hi VSS VSS nfet_03v3 w=3.0u l=0.28u
+.ends
