@@ -6,7 +6,7 @@
 # Ports of a switched island read 0 while that island is off (regfile gating rule, checked in sim/tb_top_boundary.sv);
 # "reset" is the value with the island on.
 # All ports are static (change only while the consumer is stopped) unless the note says "dynamic".
-# "en" encoding everywhere below: (state == active) & island_on[k] of the consumer's island (D-EN: READMEs say state != off).
+# Default "en" encoding: (state == active) & island_on[k] of the consumer's island (D-EN: READMEs say state != off).
 # ---- always-on
 c_aosc_en | 1 | 0 | direct | core.aosc.enable | always-on oscillator; reset 0 since DT-11 (must be bound: floating costs up to 1.79 mA)
 c_biasgen_ena | 1 | 0 | direct | core.biasgen.ena |
@@ -161,7 +161,7 @@ c_ctle_en | 1 | 0 | (state == active) & island_on[0] | ctle.state.state | today 
 c_ctle_bypass | 1 | 0 | direct | debug.wire_bypass.ctle |
 c_ctle_peak | 3 | 0 | direct | ctle.config.peak | field keeps 2 bus bits: widen to 3
 c_ctle_lf_zero | 3 | 0 | direct | ctle.config.lf_zero | (was: new field ctle.config.lf_zero[2:0] (IX-13))
-c_rxselect_en | 1 | 0 | (state == active) & island_on[0] | rxselect.state.state | today en_eff[18]
+c_rxselect_en | 1 | 0 | ((rxselect.state.state == active) or c_ctle_en) & island_on[0] | rxselect.state.state+ctle.state.state | BRD-03 keeps RX-select from clamping the active CTLE outputs to VSS
 c_rxselect_direct | 1 | 0 | direct | rxselect.select.branch |
 c_wmon_en | 1 | 0 | wmon_select != off | debug.wmon_select.select |
 c_wmon_sel | 2 | 0 | select - 1 | debug.wmon_select.select |

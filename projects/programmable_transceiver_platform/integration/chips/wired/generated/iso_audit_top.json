@@ -274,7 +274,7 @@
    "source": "term_buffer.OUT",
    "source_domain": "core",
    "detail": "core driver can be high while wired is off",
-   "waiver": "term_buffer.OUT is isolated by its ENABLE-gated series nfet_06v0 while wired is off: <= 0.37 nA at 3.63 V ff 32 C (term_buffer_off.py)"
+   "waiver": "term_buffer.OUT is isolated by its ENABLE-gated series nfet_06v0 while wired is off: <= 0.44 nA at 3.63 V ff 32 C (term_buffer_off.py; v6 term_buffer 6d3ab515)"
   },
   {
    "rule": "K2",
@@ -430,7 +430,7 @@
  "k1_clamped_ok": 72,
  "coverage": {
   "instances": 243,
-  "nets": 1065,
+  "nets": 1063,
   "unbound_ports": 0,
   "iso_clamp_instances": 71
  },
