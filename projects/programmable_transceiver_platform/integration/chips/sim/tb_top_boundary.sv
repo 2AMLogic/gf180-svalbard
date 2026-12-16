@@ -120,22 +120,26 @@ module tb_top_boundary;
   newval = `PROBE_NEW;
   snap = ctl_all; wr(`PT_REG_PROBE_TRIM_ADDR, newval); commit;
   if (probe !== newval) fail("probe trim pins did not follow the field");
-  if (ones(ctl_all ^ snap) != ones(newval ^ `PT_REG_PROBE_TRIM_RESET)) fail("trim write changed control pins other than the trim bits");
+  if (ones(ctl_all ^ snap) !== ones(newval ^ `PT_REG_PROBE_TRIM_RESET)) fail("trim write changed control pins other than the trim bits");
   // 5. negative control: an unrelated register (debug.calibration.tag) changes no control pin
   snap = ctl_all; wr(`PT_REG_UNRELATED_ADDR, 16'h0055); commit;
   if (ctl_all !== snap) fail("unrelated write changed a control pin");
   // 6. enable: state = active -> block en and its bias-bank enable, and no other block enable (pt_wired: BRD-03 forces the rx select on with the CTLE)
+`ifdef PT_CHIP_WIRED
+  if ({c_ctle_en, c_rxselect_en} !== 2'b00) fail("CTLE and RX-select must both be low before the enable write");
+`endif
   snap = ctl_all; wr(`PT_REG_PROBE_STATE_ADDR, 16'h0002); commit;
   if (`PROBE_EN !== 1'b1) fail("probe en did not rise (state active, island on)");
   if (`PROBE_BIAS_EN !== 1'b1) fail("core_bias bank enable did not follow the probe enable");
 `ifdef PT_CHIP_RF
-  if (ones(ctl_all ^ snap) != 1) fail("probe enable changed more than one control pin");
+  if (ones(ctl_all ^ snap) !== 1) fail("probe enable did not change exactly one control pin");
 `else
-  if (ones(ctl_all ^ snap) != 2 || c_rxselect_en !== 1'b1) fail("probe enable did not move exactly c_ctle_en and its BRD-03 rxselect interlock");
+  if ({c_ctle_en, c_rxselect_en} !== 2'b11 || ones(ctl_all ^ snap) !== 2)
+   fail("probe enable did not move exactly c_ctle_en and its BRD-03 rxselect interlock");
 `endif
   // 7. one-hot select: ATB1 code 5 (core_vdd_sense) -> exactly leaf 5, its group and the pad switch
   wr(8'h4A, `PT_REG_ATB1_CODE5); commit;
-  if (analog.p_atb1_leaf5__SEL !== 1'b1 || ones(atb1_sw) != 1) fail("ATB1 one-hot: leaf 5 not the only closed leaf");
+  if (analog.p_atb1_leaf5__SEL !== 1'b1 || ones(atb1_sw) !== 1) fail("ATB1 one-hot: leaf 5 not the only closed leaf");
   if (analog.p_atb1_grp0__SEL !== 1'b1 || analog.p_atb1_pad__SEL !== 1'b1) fail("ATB1 group / pad switch not closed");
   if (atb0_sw !== 0) fail("ATB0 moved");
   // 8. always-on live field: core.aosc.enable = 1 reaches the oscillator pin
