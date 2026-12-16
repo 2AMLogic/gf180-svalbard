@@ -13,6 +13,12 @@ Result: <outdir>/<cell>.k5.json and <outdir>/k5_blocks.json. Work files are dele
 import json, os, re, shutil, subprocess, sys, collections
 IMG = 'svalbard/librelane-gf180-guarded:2026.11'
 LVSD = '/foss/pdks/ciel/gf180mcu/versions/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/gf180mcuD/libs.tech/klayout/tech/lvs'
+HOST_LVSD = os.environ.get('GF180_LVS_DIR', '/Users/rwalters/pdks/pdk-root/gf180mcuD/libs.tech/klayout/tech/lvs')
+HOST_KLAYOUT = shutil.which('klayout') or '/Users/rwalters/.local/bin/klayout'
+USE_DOCKER = (
+    os.environ.get('K5_LOCAL') != '1'
+    and subprocess.run(['docker', 'image', 'inspect', IMG], capture_output=True).returncode == 0
+)
 args = sys.argv[1:]; gds = os.path.abspath(args[0]); out = os.path.abspath(args[1]); os.makedirs(out, exist_ok=True)
 only = set(args[args.index('--only') + 1].split(',')) if '--only' in args else None
 skip = set(args[args.index('--skip') + 1].split(',')) if '--skip' in args else set()
@@ -23,25 +29,31 @@ def dock(mounts, cmd, name):
     return subprocess.run(['docker', 'run', '--rm', '--name', name, '--network', 'none', '--cpus', '2', '--memory', '16g', '--user', UG,
                            '-e', 'HOME=/tmp', '-e', 'OMP_NUM_THREADS=1'] + v + ['--entrypoint', '/bin/bash', IMG, '-c',
                            'export PATH=/foss/tools/bin:/foss/tools/klayout:$PATH; ' + cmd], capture_output=True, text=True)
-# 1. split: one GDS per distinct top-level child cell (KLayout python in the image)
+# 1. split: one GDS per distinct top-level child cell (KLayout python in the image or host python klayout.db)
 split = os.path.join(out, 'split'); os.makedirs(split, exist_ok=True)
 open(os.path.join(out, '_split.py'), 'w').write(r'''
 import klayout.db as db, sys, json
-ly = db.Layout(); ly.read(sys.argv[1]); top = ly.cell('pt_chip_top'); seen = {}
+ly = db.Layout(); ly.read(sys.argv[1]); out_dir = sys.argv[2]; top = ly.cell('pt_chip_top'); seen = {}
 for i in top.each_inst():
     c = i.cell
-    if c.name in seen or c.name.startswith('pt_top_wiring') or c.is_proxy() and False: continue
+    low = c.name.lower()
+    if c.name in seen or c.name.startswith('pt_top_wiring') or 'fill_cell' in low or low.endswith('_fill'): continue
     seen[c.name] = 1
     o = db.SaveLayoutOptions(); o.add_cell(c.cell_index())
-    ly.write('/o/split/%s.gds' % c.name.replace('$', '_D_'), o)
+    ly.write('%s/split/%s.gds' % (out_dir, c.name.replace('$', '_D_')), o)
 # shapes drawn directly in the top cell are not a block: listed
-json.dump(sorted(seen), open('/o/cells.json', 'w'))
+json.dump(sorted(seen), open('%s/cells.json' % out_dir, 'w'))
 ''')
 if not os.path.exists(os.path.join(out, 'cells.json')):
-    r = dock([f'{os.path.dirname(gds)}:/g0:ro', f'{out}:/o'], f'python3 /o/_split.py /g0/{os.path.basename(gds)}', 'k5-split-%d' % os.getpid())
+    if USE_DOCKER:
+        r = dock([f'{os.path.dirname(gds)}:/g0:ro', f'{out}:/o'], f'python3 /o/_split.py /g0/{os.path.basename(gds)} /o', 'k5-split-%d' % os.getpid())
+    else:
+        r = subprocess.run([sys.executable, os.path.join(out, '_split.py'), gds, out], capture_output=True, text=True)
     if r.returncode: print(r.stdout[-2000:], r.stderr[-2000:]); sys.exit(2)
 cells = json.load(open(os.path.join(out, 'cells.json')))
 MOS = re.compile(r'^(nfet|pfet)_', re.I)
+ESD_GND = re.compile(r'^(VSS\w*|DVSS\w*|GND\w*|gf180mcu_gnd|SUB\w*|VSUBS\w*|0)$', re.I)
+ESD_PWR = re.compile(r'^(VDD\w*|DVDD\w*|VCC\w*|VISL\w*|VIN\w*|VOUT\w*|RAIL_\w*)$', re.I)
 def parse(txt):
     txt = re.sub(r'\n\+', ' ', txt); subs = {}; cur = None
     for l in txt.splitlines():
@@ -77,21 +89,71 @@ def analyse(subs, top):
         while par.get(x, x) != x: par[x] = par.get(par[x], par[x]); x = par[x]
         return x
     def u(a, b): par[f(a)] = f(b)
-    gates = collections.defaultdict(list); drv = set(); nmos = 0
+    gates = collections.defaultdict(list); drv = set(); diode_clamped = set(); nmos = 0
     for k, m, nn in E:
         km = k if k != 'X' else ('M' if MOS.match(m) else ('R' if re.search(r'res|ppoly|npoly|rm\d|rpoly', m, re.I) else ('C' if re.search(r'cap|mim', m, re.I) else ('D' if re.search(r'diode|^d', m, re.I) else 'Q'))))
         if km == 'M':
             nmos += 1; d, g, s, b = nn[:4]; gates[g].append(m); drv.update([d, s])
         elif km == 'R': u(nn[0], nn[1]); drv.update(nn[2:])     # 3rd terminal (well) of a poly R
         elif km == 'C': pass
+        elif km == 'D':
+            # Reverse-biased ESD/antenna diodes (diode_nd2ps_* to VSS/substrate, diode_pd2nw_* to VDD/nwell)
+            # are passive protection clamps and NEVER active DC signal drivers for MOS gates.
+            if re.search(r'diode_nd2ps', m, re.I) and any(ESD_GND.match(x) for x in nn[:2]):
+                diode_clamped.update(x for x in nn[:2] if not ESD_GND.match(x))
+            elif re.search(r'diode_pd2nw', m, re.I) and any(ESD_PWR.match(x) for x in nn[:2]):
+                diode_clamped.update(x for x in nn[:2] if not ESD_PWR.match(x))
+            else:
+                drv.update(nn)
         else: drv.update(nn)
     dc = set(f(x) for x in drv | ports)
     fl = [{'net': g, 'gates': len(v), 'models': sorted(set(v))} for g, v in gates.items() if f(g) not in dc]
-    # ports that reach only MOS gates (and caps), not a source/drain, diode or BJT: block inputs (must be driven at the top)
-    dn = set(f(x) for x in drv); gn = set(f(g) for g in gates)
+    # ports that reach only MOS gates (and caps / reverse-biased ESD or antenna diodes), not a source/drain or BJT: block inputs
+    dn = set(f(x) for x in drv); gn = set(f(g) for g in gates); dcn = set(f(x) for x in diode_clamped)
     gate_only = sorted(p for p in ports if f(p) not in dn and f(p) in gn and sum(1 for q in ports if f(q) == f(p)) == 1)
     analyse.gate_only = gate_only
+    analyse.diode_protected_gate_ports = sorted(p for p in gate_only if f(p) in dcn)
     return nmos, fl
+def physical_float_check(gds_path, cell_name):
+    """Independent physical Poly+Cont+M1-M5+V1-V4 gate-continuity cross-check without gf180mcu.lvs FuseTop (75/0) cuts,
+    excluding DIODE_MK (115/5) reverse-biased protection diffusions from active drivers."""
+    import klayout.db as db
+    ly = db.Layout(); ly.read(gds_path); top = ly.cell(cell_name)
+    l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+    mk = lambda g, d, nm: l2n.make_layer(ly.find_layer(g, d), nm) if ly.find_layer(g, d) is not None else l2n.make_layer(nm)
+    comp, poly, dmk, cont = mk(22, 0, 'COMP'), mk(30, 0, 'POLY'), mk(115, 5, 'DIODEMK'), mk(33, 0, 'CONT')
+    gate = poly & comp; sd_active = (comp - poly) - dmk; diode_diff = (comp - poly) & dmk
+    for x in (gate, sd_active, diode_diff, poly, cont): l2n.connect(x)
+    l2n.connect(gate, poly); l2n.connect(poly, cont); l2n.connect(sd_active, cont); l2n.connect(diode_diff, cont)
+    M = [('M1', 34), ('V1', 35), ('M2', 36), ('V2', 38), ('M3', 42), ('V3', 40), ('M4', 46), ('V4', 41), ('M5', 81)]
+    lay = {}
+    for n, g in M:
+        lay[n] = mk(g, 0, n); l2n.connect(lay[n])
+        if n.startswith('M'):
+            for p in (10, 0):
+                tli = ly.find_layer(g, p)
+                if tli is not None:
+                    tl = l2n.make_text_layer(tli, f'{n}T{p}'); l2n.connect(lay[n], tl)
+    l2n.connect(cont, lay['M1'])
+    for a, v, b in (('M1', 'V1', 'M2'), ('M2', 'V2', 'M3'), ('M3', 'V3', 'M4'), ('M4', 'V4', 'M5')):
+        l2n.connect(lay[a], lay[v]); l2n.connect(lay[v], lay[b])
+    l2n.extract_netlist()
+    top_ports = {s.text.string for _, g in M if g in (34, 36, 42, 46, 81) for p in (10, 0)
+                 if ly.find_layer(g, p) is not None for s in top.shapes(ly.find_layer(g, p)).each() if s.is_text()}
+    nl = l2n.netlist(); nl.flatten(); tc = nl.circuit_by_name(cell_name)
+    pfl, pgp, pdgp = [], [], []
+    for net in tc.each_net():
+        g_reg = l2n.shapes_of_net(net, gate, True)
+        if g_reg.is_empty(): continue
+        if l2n.shapes_of_net(net, sd_active, True).is_empty():
+            pnames = sorted(set((net.name or '').split(',')) & top_ports)
+            if not pnames:
+                pfl.append({'net': net.expanded_name(), 'gates': g_reg.count()})
+            elif len(pnames) == 1:
+                pgp.append(pnames[0])
+                if not l2n.shapes_of_net(net, diode_diff, True).is_empty(): pdgp.append(pnames[0])
+    return pfl, sorted(pgp), sorted(pdgp)
+
 res = {}
 for c in cells:
     if only and c not in only or c in skip: continue
@@ -99,12 +161,33 @@ for c in cells:
     if os.path.exists(jf) and not NEG: res[c] = json.load(open(jf)); continue
     w = os.path.join(out, 'w_' + fn); os.makedirs(w, exist_ok=True)
     open(os.path.join(w, 'dummy.spice'), 'w').write(f'.subckt {c}\n.ends\n')
-    sw = ('thr=2 run_mode=deep metal_top=11K mim_option=B metal_level=5LM poly_res=1k mim_cap=2 lvs_sub=gf180mcu_gnd verbose=false spice_net_names=true '
-          'spice_comments=false scale=false schematic_simplify=false net_only=true top_lvl_pins=true combine=false purge=false purge_nets=false '
-          f"topcell='{c}' input=/s/{fn}.gds schematic=/w/dummy.spice report=/w/out.lvsdb target_netlist=/w/out.cir")
     cir = os.path.join(w, 'out.cir')
     if not os.path.exists(cir):
-        r = dock([f'{split}:/s:ro', f'{w}:/w'], f'cd /w; klayout -b -r {LVSD}/gf180mcu.lvs ' + ' '.join('-rd ' + x for x in sw.split()) + ' > /w/log 2>&1', 'k5-blk-%d' % os.getpid())
+        if USE_DOCKER:
+            sw = ('thr=2 run_mode=deep metal_top=11K mim_option=B metal_level=5LM poly_res=1k mim_cap=2 lvs_sub=gf180mcu_gnd verbose=false spice_net_names=true '
+                  'spice_comments=false scale=false schematic_simplify=false net_only=true top_lvl_pins=true combine=false purge=false purge_nets=false '
+                  f"topcell='{c}' input=/s/{fn}.gds schematic=/w/dummy.spice report=/w/out.lvsdb target_netlist=/w/out.cir")
+            r = dock([f'{split}:/s:ro', f'{w}:/w'], f'cd /w; klayout -b -r {LVSD}/gf180mcu.lvs ' + ' '.join('-rd ' + x for x in sw.split()) + ' > /w/log 2>&1', 'k5-blk-%d' % os.getpid())
+        else:
+            shim = os.path.join(out, '_bin'); os.makedirs(shim, exist_ok=True)
+            pmap_f = os.path.join(shim, 'pmap')
+            if not os.path.exists(pmap_f):
+                open(pmap_f, 'w').write('#!/bin/sh\necho "0000000000000000 total 0K"\n'); os.chmod(pmap_f, 0o755)
+            sw_list = [
+                'thr=1', 'run_mode=deep', 'metal_top=11K', 'mim_option=B', 'metal_level=5LM',
+                'poly_res=1k', 'mim_cap=2', 'lvs_sub=gf180mcu_gnd', 'verbose=false',
+                'spice_net_names=true', 'spice_comments=false', 'scale=false',
+                'schematic_simplify=false', 'net_only=true', 'top_lvl_pins=true',
+                'combine=false', 'purge=false', 'purge_nets=false',
+                f'topcell={c}', f'input={os.path.join(split, fn + ".gds")}',
+                f'schematic={os.path.join(w, "dummy.spice")}',
+                f'report={os.path.join(w, "out.lvsdb")}',
+                f'target_netlist={cir}',
+            ]
+            env = dict(os.environ, OMP_NUM_THREADS='1', PATH=f"{shim}:{os.environ.get('PATH', '')}")
+            with open(os.path.join(w, 'log'), 'w') as lf:
+                subprocess.run([HOST_KLAYOUT, '-b', '-r', os.path.join(HOST_LVSD, 'gf180mcu.lvs')] + [x for s in sw_list for x in ('-rd', s)],
+                               cwd=w, env=env, stdout=lf, stderr=subprocess.STDOUT)
     if not os.path.exists(cir):
         res[c] = {'cell': c, 'error': 'no extracted netlist', 'log': open(os.path.join(w, 'log')).read()[-600:] if os.path.exists(os.path.join(w, 'log')) else ''}
     else:
@@ -113,15 +196,23 @@ for c in cells:
             txt = re.sub(r'(\.subckt\s+%s\b[^\n]*\n)' % re.escape(c), r'\1M_K5NEG k5neg_d k5neg_floatgate k5neg_d k5neg_d nfet_03v3 L=0.28u W=1u\n', txt, count=1, flags=re.I)
         subs = parse(txt); top = c if c in subs else [k for k in subs][-1]
         nmos, fl = analyse(subs, top)
-        res[c] = {'cell': c, 'mos': nmos, 'float': fl, 'ports': len(subs[top]['pins']), 'gate_only_ports': analyse.gate_only}
+        res[c] = {'cell': c, 'mos': nmos, 'float': fl, 'ports': len(subs[top]['pins']),
+                  'gate_only_ports': analyse.gate_only, 'diode_protected_gate_ports': analyse.diode_protected_gate_ports}
         if fl and not NEG:      # second, independent extractor (Magic, from the same split GDS): a KLayout-only FLOAT is an extractor disagreement
-            open(os.path.join(w, 'mg.tcl'), 'w').write(f'crashbackups stop\ngds read /s/{fn}.gds\nload {c}\nselect top cell\nextract do local\nextract all\next2spice lvs\next2spice -o /w/mg.spice\nquit -noprompt\n')
-            dock([f'{split}:/s:ro', f'{w}:/w'], 'cd /w; magic -dnull -noconsole -rcfile /foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc /w/mg.tcl < /dev/null > /w/mg.log 2>&1', 'k5-mg-%d' % os.getpid())
+            if USE_DOCKER:
+                open(os.path.join(w, 'mg.tcl'), 'w').write(f'crashbackups stop\ngds read /s/{fn}.gds\nload {c}\nselect top cell\nextract do local\nextract all\next2spice lvs\next2spice -o /w/mg.spice\nquit -noprompt\n')
+                dock([f'{split}:/s:ro', f'{w}:/w'], 'cd /w; magic -dnull -noconsole -rcfile /foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc /w/mg.tcl < /dev/null > /w/mg.log 2>&1', 'k5-mg-%d' % os.getpid())
             mf = os.path.join(w, 'mg.spice')
             if os.path.exists(mf):
                 ms = parse(open(mf).read()); mt = [k for k in ms if k == c] or [k for k in ms if k.lower() == c.lower()] or list(ms)[-1:]
                 mm, mfl = analyse(ms, mt[0]); res[c]['magic'] = {'mos': mm, 'float': mfl}
                 res[c]['confirmed'] = bool(mfl)
+            elif not USE_DOCKER:
+                pfl, pgp, pdgp = physical_float_check(os.path.join(split, fn + '.gds'), c)
+                res[c]['gate_only_ports'] = sorted(set(res[c]['gate_only_ports']) | set(pgp))
+                res[c]['diode_protected_gate_ports'] = sorted(set(res[c]['diode_protected_gate_ports']) | set(pdgp))
+                res[c]['physical_check'] = {'float': pfl, 'note': 'FuseTop-free physical Poly+M1..M5 continuity (DIODE_MK excluded from drivers)'}
+                res[c]['confirmed'] = bool(pfl)
             else: res[c]['magic'] = {'error': 'no magic netlist'}
         if NEG: res[c]['neg_caught'] = any(x['net'] == 'k5neg_floatgate' for x in fl)
     if not NEG: json.dump(res[c], open(jf, 'w'), indent=1)

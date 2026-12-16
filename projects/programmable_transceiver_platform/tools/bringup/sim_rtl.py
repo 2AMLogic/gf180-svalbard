@@ -20,11 +20,11 @@ LOOP = r'''
  initial if ($test$plusargs("pll_trunk_off")) force analog.p_core_bias__C_core_refchain_dist_en_pll = 1'b0;
  initial if ($test$plusargs("pg_dead")) force s_pg_lo = 1'b0;   // negative control: dead lo switch on pt_rf
  real cap_dly = 0.0; reg dclk_d = 0; always @(dut.d2h_clk_pin) dclk_d <= #(cap_dly) dut.d2h_clk_pin;
- wire h2d_lb = dclk_d; wire [9:0] h2d_pin_lb = dut.d2h_pin;
+ assign h2d_lb = dclk_d; assign h2d_pin_lb = dut.d2h_pin;   // DECLS: declared ahead of the DUT that connects them
  integer qn = 0; always @(posedge dut.core_clk) if ($test$plusargs("qtrace") && qn < 40 && dut.host_rst_n) begin qn = qn + 1; $display("Q %h en=%b crst=%b", dut.d2h_quad, dut.host.en_c, dut.core_rst_n); end
  reg [9:0] capbuf [0:1023]; integer capn = 0, k;
  always @(dclk_d) if (dut.d2h_oe && capn < 1024) begin capbuf[capn] = dut.d2h_pin; capn = capn + 1; end   // the FPGA's capture memory, from arming
- real ring_half = 2.375; reg ro = 0; always #(ring_half) ro = analog.p_ring_osc__EN ? ~ro : 1'b0;
+ real ring_half = 2.375; always #(ring_half) ro = analog.p_ring_osc__EN ? ~ro : 1'b0;
  task spi(input [7:0] command, address, input [15:0] value, output [15:0] result);
   reg [31:0] tx; integer i;
   begin
@@ -62,20 +62,39 @@ endmodule
 '''
 
 
-def build(chip, work):
-    src = (TOP/'sim/tb_top_modes.sv').read_text()
+DECLS = 'wire h2d_lb; wire [9:0] h2d_pin_lb; reg ro = 0;   // declared before the DUT instantiation that connects them, driven after the instances'
+DUT = '\n pt_digital_macro #('
+REWRITE = ((".fc_src({1'b0, aosc, 4'b0})", ".fc_src({1'b0, aosc, 1'b0, ro, 2'b0})"),            # DUT inputs this bench drives itself
+           (".h2d_clk(h2d_clk), .h2d_pin(10'b0)", ".h2d_clk(h2d_lb), .h2d_pin(h2d_pin_lb)"))
+
+
+def bench(chip, src=None):
+    """tb_bringup.sv text: the head of tb_top_modes.sv (src, for a test) with this bench's connections, then LOOP."""
+    src = src if src is not None else (TOP/'sim/tb_top_modes.sv').read_text()
     head = src[src.index('module tb_top_modes;'):src.index(' integer errors = 0')]
     head = head.replace('module tb_top_modes;', 'module tb_bringup;').replace('`include "tb_fields.svh"', '')
-    head = head.replace(".fc_src({1'b0, aosc, 4'b0})", ".fc_src({1'b0, aosc, 1'b0, ro, 2'b0})")
+    for old, new in REWRITE:
+        assert head.count(old) == 1, f'tb_top_modes instantiation changed ({old}): update sim_rtl.py'
+        head = head.replace(old, new)
     head = '\n'.join(l for l in head.split('\n') if 'task clear_mon_fault' not in l)
-    head = head.replace(".h2d_clk(h2d_clk), .h2d_pin(10'b0)", ".h2d_clk(h2d_lb), .h2d_pin(h2d_pin_lb)")
-    assert 'h2d_lb' in head and 'ro, 2' in head, 'tb_top_modes instantiation changed: update sim_rtl.py'
-    tb = work/'tb_bringup.sv'
-    tb.write_text('`timescale 1ns/1ps\n`include "pt_regmap_defs.svh"\n' + head + LOOP)
+    assert head.count(DUT) == 1, f'tb_top_modes instantiation changed ({DUT.strip()}): update sim_rtl.py'
+    head = head.replace(DUT, f'\n {DECLS}{DUT}')
+    # the analog top carries only this chip's ATB leaves: the generated stub port is narrower than the macro's PT_ATB_W bus
+    stub = (TOP/chip/'generated/pt_analog_top_stub.sv').read_text()
+    i = head.index('pt_analog_top_stub analog('); dut, an = head[:i], head[i:]
+    for p in ('atb0_sw', 'atb1_sw'):
+        w = re.search(rf'input wire \[(\d+):0\] {p},', stub); assert w and an.count(f'.{p}({p})') == 1, f'tb_top_modes instantiation changed ({p}): update sim_rtl.py'
+        an = an.replace(f'.{p}({p})', f'.{p}({p}[{w[1]}:0])')
+    return '`timescale 1ns/1ps\n`include "pt_regmap_defs.svh"\n' + dut + an + LOOP
+
+
+def build(chip, work):
+    tb = work/'tb_bringup.sv'; tb.write_text(bench(chip))
     rtl = sorted(str(p) for p in (P/'rtl').glob('*.sv'))
     vvp = work/'tb.vvp'; g = TOP/chip/'generated'
-    subprocess.run(['iverilog', '-g2012', '-I', str(P/'rtl'), '-I', str(g), '-s', 'tb_bringup', '-o', str(vvp),
-                    str(tb), str(g/'pt_analog_top_stub.sv')] + rtl, check=True, capture_output=True, text=True)
+    c = subprocess.run(['iverilog', '-g2012', '-I', str(P/'rtl'), '-I', str(g), '-s', 'tb_bringup', '-o', str(vvp),
+                        str(tb), str(g/'pt_analog_top_stub.sv')] + rtl, check=False, capture_output=True, text=True)
+    if c.returncode: raise RuntimeError(f'iverilog on tb_bringup (pt_{chip}):\n{c.stderr}')
     return vvp
 
 

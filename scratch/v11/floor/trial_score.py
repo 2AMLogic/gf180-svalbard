@@ -51,18 +51,44 @@ def score(a,m):
     for name in ('clockmux.HF','pll_cdr.FBCK'):
         edges=np.array(r[name]['rises_ns'])
         r[name]['ph0_counts_last100']=np.diff(np.searchsorted(r['pll_cdr.PH0']['rises_ns'],edges[edges>=m['stop_ns']-100])).tolist()
+    for wtag,lo,hi in [('window_540_640',540,640),('window_860_960',860,960)]:
+        if m['stop_ns']>hi:
+            w={}
+            ph0_e=np.array(r['pll_cdr.PH0']['rises_ns'])
+            for name in clocks:
+                e=np.array(r[name]['rises_ns'])
+                ew=e[(e>=lo)&(e<=hi)]
+                entry={f'MHz_{lo}_{hi}':float(1000/np.mean(np.diff(ew))) if len(ew)>1 else None}
+                if name in ('clockmux.HF','pll_cdr.FBCK'):
+                    entry[f'ph0_counts_{lo}_{hi}']=np.diff(np.searchsorted(ph0_e,ew)).tolist()
+                w[name]=entry
+            r[wtag]=w
     return r
 
+def dedup_ascii_ties(a):
+    assert np.isfinite(a).all() and np.all(np.diff(a[:,0])>=0)
+    ties=np.flatnonzero(np.diff(a[:,0])==0)
+    if not ties.size:return a,0
+    # ngspice wrdata prints %.13e timestamps (~0.1 fs LSB at t=2.25 ms);
+    # sub-0.05 fs PWL breakpoint microsteps round to identical ASCII timestamps.
+    assert float(np.max(np.abs(a[ties+1,1:]-a[ties,1:])))<1e-5
+    return a[np.r_[np.diff(a[:,0])>0,True]],int(ties.size)
+
 def measure(a,m):
-    if m['variant']!='restart':return score(a,m)
+    a,ties_dropped=dedup_ascii_ties(a)
+    if m['variant']!='restart':
+        r=score(a,m)
+        if ties_dropped:r['ascii_time_ties_dropped']=ties_dropped
+        return r
     t=a[:,0]*1e9-m['enable_ns']
     assert m['accelerated'] and m['off_after_ns']==500 and m['restart_after_ns']==600
     assert np.isfinite(a).all() and np.all(np.diff(t)>0)
     control=a[:,1+m['columns'].index('ens')]
-    assert np.max(control[(t>501)&(t<599)])<.05 and np.min(control[(t>1)&(t<499)])>3.25
-    assert np.min(control[t>601])>3.25
+    vmin=3.45 if m['corner']=='ss' else 3.25
+    assert np.max(control[(t>501)&(t<599)])<.05 and np.min(control[(t>1)&(t<499)])>vmin
+    assert np.min(control[t>601])>vmin
     result={}
-    for k,start,end in [('first',0,500),('second',600,1240)]:
+    for k,start,end in [('first',0,500),('second',600,m['stop_ns'])]:
         local=dict(m,enable_ns=m['enable_ns']+start,stop_ns=end-start)
         part=a[(t>start-70)&(t<end-.00001)]
         boundary=np.array([np.interp(end,t,v) for v in a.T])
@@ -72,7 +98,8 @@ def measure(a,m):
         v=a[(t>=560)&(t<=599),1+m['columns'].index(k)]
         result['off_ranges'][k]=[float(min(v)),float(max(v))]
     result['max_step_off_ps']=float(max(np.diff(t[(t>=499)&(t<=621)]))*1000)
-    assert abs(t[-1]-1240)<.0001
+    if ties_dropped:result['ascii_time_ties_dropped']=ties_dropped
+    assert abs(t[-1]-m['stop_ns'])<.0001
     return result
 
 def check(d,archive=False):
@@ -97,14 +124,9 @@ def check(d,archive=False):
         r=measure(np.loadtxt(rows()),m)
         r['trace_sha256']=digest.hexdigest()
         if archive:
-            target=here/('rf-{variant}-{corner}-{stop_ns}'.format(**m))
-            target.mkdir()
+            target=here/'records'/('rf-{variant}-{corner}-{stop_ns}'.format(**m))
+            target.mkdir(parents=True,exist_ok=True)
             for name in ('inputs.json','tb.cir'):(target/name).write_bytes((d/name).read_bytes())
-            with (d/'tran.txt').open('rb') as h:
-                i=0
-                while lines:=h.readlines(32*1024**2):
-                    (target/f'trace-{i:03d}.gz').write_bytes(gzip.compress(b''.join(lines),compresslevel=2,mtime=0))
-                    i+=1
             (target/'result.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\n')
         else:assert r==json.loads((d/'result.json').read_text())
         if m['variant']=='restart':

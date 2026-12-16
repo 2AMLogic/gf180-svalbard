@@ -14,7 +14,7 @@ module tb_top_modes;
 `include "tb_ctl.svh"
 `include "tb_fields.svh"
  wire [5:0] island_en, island_on, island_off;
- wire [57:0] atb0_sw, atb1_sw; wire [1:0] atb0_grp; wire [4:0] atb1_grp; wire atb0_en, atb1_en;
+ wire [`PT_ATB_W-1:0] atb0_sw, atb1_sw; wire [1:0] atb0_grp; wire [4:0] atb1_grp; wire atb0_en, atb1_en;
  wire por_n, wired_on_ext, wire_rx_ptrim_en, rx_en_aux, rx_en_wtx_ext;
  wire s_pg_wired_rx, s_pg_wired_cap, s_pg_wired_tx, s_pg_wired_tx_b, s_pg_rf_tx_b, s_pg_rf_rx, s_pg_rf_tx, s_pg_lod, s_pg_lo, s_pg_pll, s_pg_conv, s_pg_debug;
  always #10 ref_clk = ~ref_clk;                       // 50 MHz reference (rx_ref_in output in the real chip)

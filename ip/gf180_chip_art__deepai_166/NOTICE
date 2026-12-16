@@ -1,0 +1,8 @@
+The DeepAI name and dolphin-and-pixel logo are marks of DeepAI, Inc. (deepai.org).
+
+source/deepai.svg is the vector mark used to fabricate die corner identification
+on DeepAI's Svalbard GF180MCU chips (deepai-org/svalbard). Everything in this
+folder is derived from it solely for that silicon die identification.
+
+This repository's Apache License 2.0 does not cover the DeepAI mark or grant
+any trademark rights in the DeepAI name or logo: see Apache-2.0 section 6.

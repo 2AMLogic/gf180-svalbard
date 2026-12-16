@@ -144,20 +144,12 @@ def parse_interface_req_ids(ir_text: str) -> dict:
     return out
 
 
-def load_shipped_masters(rel_dir: Path) -> dict:
-    """Read masters.json from the run dir recorded in source.txt (if available) -> {block_key: sha16}."""
-    src_f = rel_dir / 'source.txt'
-    if not src_f.is_file():
-        return {}
-    run_dir = None
-    for ln in src_f.read_text().splitlines():
-        if ln.startswith('run '):
-            run_dir = Path(ln[4:].strip())
-            break
-    if not run_dir or not (run_dir / 'masters.json').is_file():
+def parse_masters_json(masters_f: Path) -> dict:
+    """Parse a masters.json file -> {block_key: sha_lower} (including stripped 'pt_' alias)."""
+    if not masters_f or not masters_f.is_file():
         return {}
     try:
-        m = json.loads((run_dir / 'masters.json').read_text())
+        m = json.loads(masters_f.read_text())
     except Exception:
         return {}
     out = {}
@@ -168,6 +160,23 @@ def load_shipped_masters(rel_dir: Path) -> dict:
             if k.startswith('pt_'):
                 out[k[3:]] = sha
     return out
+
+
+def load_shipped_masters(rel_dir: Path) -> dict:
+    """Read masters.json from rel_dir or the run dir recorded in source.txt (if available) -> {block_key: sha}."""
+    if (rel_dir / 'masters.json').is_file():
+        return parse_masters_json(rel_dir / 'masters.json')
+    src_f = rel_dir / 'source.txt'
+    if not src_f.is_file():
+        return {}
+    run_dir = None
+    for ln in src_f.read_text().splitlines():
+        if ln.startswith('run '):
+            run_dir = Path(ln[4:].strip())
+            break
+    if not run_dir or not (run_dir / 'masters.json').is_file():
+        return {}
+    return parse_masters_json(run_dir / 'masters.json')
 
 
 def check_evidence_hashes(ev_paths: list, proj_root: Path, shipped_masters: dict):
@@ -571,6 +580,25 @@ def check_gds_readable(rel_dir: Path, skip_docker: bool = False):
     oas = rel_dir / 'precheck_out.oas'
     if skip_docker:
         return dict(top='pt_chip_top', bbox_um=[0, 0, 3880, 5070], oas_ok=oas.exists())
+    if 'KL_IMAGE' not in os.environ:
+        try:
+            import klayout.db as db  # type: ignore
+            ly = db.Layout()
+            ly.read(str(gds))
+            top = ly.cell('pt_chip_top')
+            assert top is not None, 'missing pt_chip_top'
+            b = top.bbox().to_dtype(ly.dbu)
+            assert b.width() > 3000 and b.height() > 4000, f'unexpected die bbox {b}'
+            oas_ok = None
+            if oas.exists():
+                lo = db.Layout()
+                lo.read(str(oas))
+                ot = lo.cell('pt_chip_top')
+                assert ot is not None, 'oas missing pt_chip_top'
+                oas_ok = True
+            return {'top': top.name, 'w_um': round(b.width(), 2), 'h_um': round(b.height(), 2), 'cells': ly.cells(), 'oas_ok': oas_ok}
+        except ImportError:
+            pass
     uid_gid = f'{os.getuid()}:{os.getgid()}'
     code = """
 import json, pathlib, klayout.db as db
@@ -669,11 +697,11 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
         for key in (f'chip {chip_dir}', 'tree ', 'run ', 'precheck ', 'date '):
             if key not in stxt:
                 errs.append(f'source.txt missing field {key!r}')
-        if ver == 'v9':
+        if ver.startswith('v') and ver[1:].isdigit() and int(ver[1:]) >= 9:
             precheck = next((line for line in stxt.splitlines() if line.startswith('precheck ')), '')
             if not (re.search(r'\bgf180mcu-precheck 1\.8\.3\b', precheck) and
                     re.search(r'\bPDK_COMMIT \?= 18519922fbe66f4bb44388c662ab9bb1daa19f53\b', precheck)):
-                errs.append('v9 requires precheck 1.8.3 with shuttle PDK 18519922 in source.txt')
+                errs.append(f'{ver} requires precheck 1.8.3 with shuttle PDK 18519922 in source.txt')
     if not cmd_f.is_file() or not cmd_f.read_text().strip():
         errs.append('missing or empty command.txt')
 
@@ -1105,8 +1133,46 @@ def selftest():
         (sdir / 'performance-requirements.json').write_text(json.dumps(pr_unmapped))
         r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
         assert not r['ok'] and any('RF-TX-POUT' in e and 'neither pass nor erratum nor retired' in e for e in r['errors']), r
+        (sdir / 'performance-requirements.json').write_text(json.dumps(pr_v1))
 
-    print('SELFTEST PASS (2 positive + 15 negative controls: sha256, exit_code, ERRATA, stale-hash, deleted-req, retired-no-reason, req-regression, block-check-regression, lyrdb+dirty-patch, chip_smoke-missing, chip_smoke-fail, chip_smoke-sha-mismatch, chip_smoke-baseline-regression, unmitigated-errata-drop, unmapped-req-no-fallback)')
+        # Neg 16 + Pos 3: v9+ (v11 / v12) enforces precheck 1.8.3 + shuttle PDK 18519922
+        v12 = root / 'pt_rf' / 'v12'
+        _make_dummy_bundle(v12, 'pt_rf', 'v12', [
+            '| 16 | RFT-07 | demanded-mitigation | x | y |',
+            '| 10 | INT-98 | open | x | y |',
+        ], run_dir, with_chip_smoke=True)
+        r_v12_bad = verify_bundle(v12, spec_dir=sdir, skip_docker=True)
+        assert not r_v12_bad['ok'] and any('v12 requires precheck 1.8.3 with shuttle PDK 18519922' in e for e in r_v12_bad['errors']), r_v12_bad
+        (v12 / 'source.txt').write_text(
+            (v12 / 'source.txt').read_text().replace(
+                'precheck 1.8.1',
+                'precheck gf180mcu-precheck 1.8.3 (f4fd988) PDK 18519922 PDK_COMMIT ?= 18519922fbe66f4bb44388c662ab9bb1daa19f53',
+            )
+        )
+        r_v12_ok = verify_bundle(v12, spec_dir=sdir, skip_docker=True)
+        assert r_v12_ok['ok'], r_v12_ok
+
+        # Pos 4 + Neg 17: errata.py --masters and <run_dir>/masters.json auto-discovery when a requirement graduates
+        errata_py = Path(__file__).with_name('errata.py')
+        p_no_m = subprocess.run(
+            [sys.executable, str(errata_py), 'rf', 'v12', '--reg', str(sdir / 'risk-register.md')],
+            capture_output=True, text=True,
+        )
+        assert p_no_m.returncode != 0 and 'RF-BLE-SENS' in p_no_m.stderr, p_no_m.stderr
+        p_with_m = subprocess.run(
+            [sys.executable, str(errata_py), 'rf', 'v12', '--reg', str(sdir / 'risk-register.md'),
+             '--masters', str(run_dir / 'masters.json')],
+            capture_output=True, text=True,
+        )
+        assert p_with_m.returncode == 0 and '# pt_rf v12: known errata' in p_with_m.stdout, p_with_m.stderr
+        p_auto_m = subprocess.run(
+            [sys.executable, str(errata_py), 'rf', 'v12', '--reg', str(sdir / 'risk-register.md'),
+             '--run', str(run_dir)],
+            capture_output=True, text=True,
+        )
+        assert p_auto_m.returncode == 0 and '# pt_rf v12: known errata' in p_auto_m.stdout, p_auto_m.stderr
+
+    print('SELFTEST PASS (4 positive + 17 negative controls: sha256, exit_code, ERRATA, stale-hash, deleted-req, retired-no-reason, req-regression, block-check-regression, lyrdb+dirty-patch, chip_smoke-missing, chip_smoke-fail, chip_smoke-sha-mismatch, chip_smoke-baseline-regression, unmitigated-errata-drop, unmapped-req-no-fallback, v9plus-precheck-183, errata-masters-graduation)')
 
 
 def main():

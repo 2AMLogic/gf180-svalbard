@@ -195,7 +195,38 @@ exceed 5 ns in the first two periods. No later PH0 gap exceeds 5 ns.
 At all corners the final complete HF intervals each span 16 PH0 rises.
 SS FBCK counts are 16, 16, 17, so feedback division remains unqualified.
 All three traces have zero steps above 4.1 ps. Peak LOCK is insufficient
-to demonstrate sustained lock. TIM-04 remains open.
+to demonstrate sustained lock.
+
+### RF extracted v11 first enable, 1500 ns (`860..960 ns` and `1400..1500 ns`)
+
+Extending `final_ring.py` to `1500` ns (`records/rf-vf-{ff,tt,ss}-1500`)
+reproduces the `540..640` ns snapshot above and confirms full loop
+pull-in to `640 MHz / 16` with `[16, 16, 16]` division on both `FBCK`
+and `HF` and zero abrupt pauses across all three corners:
+
+| corner | first PH0 ns | 860..960 PH0 / FBCK / HF MHz | 1400..1500 PH0 / FBCK / HF MHz | FBCK & HF div (860..960, 1400..1500) | abrupt pauses | peak LOCK V |
+|---|---:|---|---|---|---:|---:|
+| FF | 77.512 | 639.532 / 40.011 / 40.008 | 640.749 / 40.006 / 40.004 | `[16,16,16]`, `[16,16,16]` | 0 | 2.802 |
+| TT | 112.368 | 641.209 / 40.123 / 40.094 | 640.390 / 39.998 / 39.996 | `[16,16,16]`, `[16,16,16]` | 0 | 0.042 |
+| SS | 138.788 | 648.096 / 40.410 / 40.543 | 646.011 / 40.462 / 40.395 | `[16,16,16]`, `[16,16,16]` | 0 | 0.042 |
+
+### RF extracted v11 warm restart stress, 1560 ns (`500 ns` on, `100 ns` off, `960 ns` on)
+
+Fixing `restart.py` so `ss` uses `3.5` V on `VRX ens` (matching
+`rf-startup/corner.py`) and extending post-restart observation to `960` ns
+(`stop = 1560`, `records/rf-restart-{ff,tt,ss}-1560`) verifies clean
+shutdown during `560..599` ns and pause-free `/16` re-acquisition at all
+three corners:
+
+| corner | disabled `ATB_VCTRL` V (`560..599 ns`) | post-restart first PH0 ns | post-restart `540..640 ns` PH0 / HF MHz | post-restart `860..960 ns` PH0 / FBCK / HF MHz | FBCK & HF div (`860..960 ns`) | abrupt pauses |
+|---|---:|---:|---|---|---|---:|
+| FF | 0.150–0.177 | 59.213 | 639.333 / 39.967 | 639.577 / 40.014 / 40.012 | `[16,16,16]`, `[16,16,16]` | 0 |
+| TT | 0.201–0.228 | 88.143 | 692.969 / 43.273 | 641.012 / 40.112 / 40.066 | `[16,16,16]`, `[16,16,16]` | 0 |
+| SS | 0.262–0.290 | 114.689 | 610.981 / 38.532 | 651.366 / 40.632 / 40.632 | `[16,16,16]`, `[16,16,16]` | 0 |
+
+`LOCK` remains below `43` mV on TT and SS even after `640 MHz / 16`
+settling (`2.77–2.80` V on FF), so firmware must qualify frequency on
+`CLK_OBS` rather than gating on `PLL_CDR_LOCK`.
 
 The records directory contains decks, inputs and measurements including
 edge times and full trace digests. Rebuild in a fresh directory with

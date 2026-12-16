@@ -37,7 +37,7 @@ module tb_top_boundary;
  `define ISL_GROUP 0
 `endif
  wire [5:0] island_en, island_on, island_off;
- wire [57:0] atb0_sw, atb1_sw; wire [1:0] atb0_grp; wire [4:0] atb1_grp; wire atb0_en, atb1_en;
+ wire [`PT_ATB_W-1:0] atb0_sw, atb1_sw; wire [1:0] atb0_grp; wire [4:0] atb1_grp; wire atb0_en, atb1_en;
  wire por_n, wired_on_ext, wire_rx_ptrim_en;
  // Per-switch power-good from the chip's island switches (the macro ANDs each enable group, PD2-2); absent switches read 0.
  wire s_pg_wired_rx, s_pg_wired_cap, s_pg_wired_tx, s_pg_wired_tx_b, s_pg_rf_tx_b, s_pg_rf_rx, s_pg_rf_tx, s_pg_lod, s_pg_lo, s_pg_pll, s_pg_conv, s_pg_debug;
@@ -67,11 +67,13 @@ module tb_top_boundary;
  pt_analog_top_stub analog(.VDD(VDD), .VSS(VSS), .island_en(island_en), .island_on(island_on), .island_off(island_off),
 `ifdef PT_CHIP_RF
   .s_pg_rf_rx(s_pg_rf_rx), .s_pg_rf_tx(s_pg_rf_tx), .s_pg_rf_tx_b(s_pg_rf_tx_b), .s_pg_lod(s_pg_lod), .s_pg_lo(s_pg_lo), .s_pg_conv(s_pg_conv),
+  .atb0_sw(atb0_sw[57:0]), .atb1_sw(atb1_sw[57:0]),
 `else
   .s_pg_wired_rx(s_pg_wired_rx), .s_pg_wired_cap(s_pg_wired_cap), .s_pg_wired_tx(s_pg_wired_tx), .s_pg_wired_tx_b(s_pg_wired_tx_b), .wired_on_ext(wired_on_ext),
   .wire_rx_ptrim_en(wire_rx_ptrim_en),
+  .atb0_sw(atb0_sw[57:0]), .atb1_sw(atb1_sw[`PT_ATB_W-1:0]),
 `endif
-  .s_pg_pll(s_pg_pll), .s_pg_debug(s_pg_debug), .atb0_sw(atb0_sw), .atb1_sw(atb1_sw), .atb0_grp(atb0_grp),
+  .s_pg_pll(s_pg_pll), .s_pg_debug(s_pg_debug), .atb0_grp(atb0_grp),
   .atb1_grp(atb1_grp), .atb0_en(atb0_en), .atb1_en(atb1_en), .por_n(por_n), `PT_CTL_CONNECT);
 
  integer errors = 0;
@@ -118,18 +120,26 @@ module tb_top_boundary;
   newval = `PROBE_NEW;
   snap = ctl_all; wr(`PT_REG_PROBE_TRIM_ADDR, newval); commit;
   if (probe !== newval) fail("probe trim pins did not follow the field");
-  if (ones(ctl_all ^ snap) != ones(newval ^ `PT_REG_PROBE_TRIM_RESET)) fail("trim write changed control pins other than the trim bits");
+  if (ones(ctl_all ^ snap) !== ones(newval ^ `PT_REG_PROBE_TRIM_RESET)) fail("trim write changed control pins other than the trim bits");
   // 5. negative control: an unrelated register (debug.calibration.tag) changes no control pin
   snap = ctl_all; wr(`PT_REG_UNRELATED_ADDR, 16'h0055); commit;
   if (ctl_all !== snap) fail("unrelated write changed a control pin");
-  // 6. enable: state = active -> block en and its bias-bank enable, and no other block enable
+  // 6. enable: state = active -> block en and its bias-bank enable, and no other block enable (pt_wired: BRD-03 forces the rx select on with the CTLE)
+`ifdef PT_CHIP_WIRED
+  if ({c_ctle_en, c_rxselect_en} !== 2'b00) fail("CTLE and RX-select must both be low before the enable write");
+`endif
   snap = ctl_all; wr(`PT_REG_PROBE_STATE_ADDR, 16'h0002); commit;
   if (`PROBE_EN !== 1'b1) fail("probe en did not rise (state active, island on)");
   if (`PROBE_BIAS_EN !== 1'b1) fail("core_bias bank enable did not follow the probe enable");
-  if (ones(ctl_all ^ snap) != 1) fail("probe enable changed more than one control pin");
+`ifdef PT_CHIP_RF
+  if (ones(ctl_all ^ snap) !== 1) fail("probe enable did not change exactly one control pin");
+`else
+  if ({c_ctle_en, c_rxselect_en} !== 2'b11 || ones(ctl_all ^ snap) !== 2)
+   fail("probe enable did not move exactly c_ctle_en and its BRD-03 rxselect interlock");
+`endif
   // 7. one-hot select: ATB1 code 5 (core_vdd_sense) -> exactly leaf 5, its group and the pad switch
   wr(8'h4A, `PT_REG_ATB1_CODE5); commit;
-  if (analog.p_atb1_leaf5__SEL !== 1'b1 || ones(atb1_sw) != 1) fail("ATB1 one-hot: leaf 5 not the only closed leaf");
+  if (analog.p_atb1_leaf5__SEL !== 1'b1 || ones(atb1_sw) !== 1) fail("ATB1 one-hot: leaf 5 not the only closed leaf");
   if (analog.p_atb1_grp0__SEL !== 1'b1 || analog.p_atb1_pad__SEL !== 1'b1) fail("ATB1 group / pad switch not closed");
   if (atb0_sw !== 0) fail("ATB0 moved");
   // 8. always-on live field: core.aosc.enable = 1 reaches the oscillator pin

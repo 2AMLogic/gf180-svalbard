@@ -1,0 +1,19 @@
+{
+  "macro": "gf180_chip_art__deepai_166",
+  "upstream_repo": "https://github.com/2AMLogic/gf180-chip-art",
+  "upstream_commit": "641ef394857c2277008717cfdeb00d3313fcf99d",
+  "size_um": [
+    166.0,
+    142.0
+  ],
+  "core_area_consumed_mm2": 0.0,
+  "placement": "SE padring corner [3737.0, 29.0]",
+  "generated_outputs_sha256": {
+    "gds/gf180_chip_art__deepai_166.gds": "0229a2b8c057c0f732e934c7ef119a8009a30cb3107da7ba069a8c612b88f20b",
+    "lef/gf180_chip_art__deepai_166.lef": "f30130f6afa59f26b9e96db3f2a12be62ba5a4d5e2d88b6cb34f773fe84f51c6",
+    "lib/gf180_chip_art__deepai_166.lib": "d56506eed16811119ea703aff701cb5829da84372763bcd2506a1551a385a668",
+    "vh/gf180_chip_art__deepai_166.v": "0a54af78470b7c5d97de0dc39d8e504c8cd37ffff0ad7db9e883cbba74b56e1d",
+    "gf180_chip_art__deepai_166.json": "f71d096857be5ae1ba9a11bb96110a87ef0853c3a8f746a9c36a599ce4e08475",
+    "NOTICE": "712b2ae079368a3268a62fb9fb5f802f80a308a8d3a23099319498daf0f4dce7"
+  }
+}

@@ -1,0 +1,14 @@
+The wafer.space name and logo are marks of wafer.space.
+
+make_source.py derives source/wafer_space_v2_key.png from the logo image
+shipped in the wafer.space GF180MCU project template
+(github.com/wafer-space/gf180mcu-project-template,
+ip/gf180mcu_ws_ip__logo/image/wafer_space_logo.png, at commit
+64eb55cdb1455d970d25f417206f8b1a102a71e8), which is distributed under the
+Apache License 2.0.
+
+The Apache License grants no rights to use a licensor's trade names or marks
+(section 6). This folder reworks the template's own die logo (v2 palette:
+9-band rainbow rocket + solid 0.770 um deep-ruby wafer boxes) for dies made
+through the wafer.space shuttle; it does not license the mark for any other
+use, and its presence here implies no endorsement by wafer.space.

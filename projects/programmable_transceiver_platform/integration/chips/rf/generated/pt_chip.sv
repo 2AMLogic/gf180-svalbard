@@ -590,7 +590,6 @@ module pt_chip(
  assign atb1_sw[5] = m_atb1_sw[5];
  assign atb1_sw[7] = m_atb1_sw[7];
  assign atb1_sw[8] = m_atb1_sw[8];
- assign atb1_sw[9] = m_atb1_sw[9];
  assign atb1_sw[10] = m_atb1_sw[10];
  assign atb1_sw[11] = m_atb1_sw[11];
  assign atb1_sw[12] = m_atb1_sw[12];
@@ -746,6 +745,7 @@ module pt_chip(
  assign atb0_sw[41] = 1'b0;   // no macro driver in the conn
  assign atb0_sw[56] = 1'b0;   // no macro driver in the conn
  assign atb1_sw[6] = 1'b0;   // no macro driver in the conn
+ assign atb1_sw[9] = 1'b0;   // no macro driver in the conn
  assign atb1_sw[22] = 1'b0;   // no macro driver in the conn
  assign atb1_sw[23] = 1'b0;   // no macro driver in the conn
  assign atb1_sw[25] = 1'b0;   // no macro driver in the conn
