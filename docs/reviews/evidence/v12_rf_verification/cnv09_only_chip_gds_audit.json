@@ -1,0 +1,245 @@
+{
+  "audit": "Independent KLayout 0-DBU Cell & Top-Wiring Verification of Realigned CNV-09-Only pt_rf-v12 Chip GDS",
+  "status": "PASS",
+  "gds_sha256": {
+    "pt_rf_v11_unfilled_chip_top_gds": "d18467c63650eb33b0c956d12c0dd2f54a4fef5f876d1295dd54c835b0f762bf",
+    "pt_rf_v12_4macro_unfilled_chip_top_gds": "e06e34742e5a0fce0cb4f3783d0b844c59c9cc4c7ce8e5b8855fc5438f968a54",
+    "pt_rf_v12_cnv09_only_unfilled_chip_top_gds": "841d0635dd8799a1898252620b9751a77b76e8351de4723143d44a43d9f2bab8",
+    "published_bbfilter_i_gds": "157c104431f9ba221012f63616a532f409d84ac1ccee8f9e592ae0f39e514d31",
+    "published_bbfilter_q_gds": "6a613b53ea113cadd7ee4345bae5b90021203bde9cf08554b110f5d56be99bd3"
+  },
+  "untouched_v11_cells_in_cnv09_v12": {
+    "pt_pll_ring": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "pt_rxmix_i": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "pt_rxmix_q": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "pt_top_wiring": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "pt_pdn": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "pt_lna": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    }
+  },
+  "swapped_v12_cells_in_cnv09_v12": {
+    "pt_bbfilter_i": {
+      "xor_vs_published_generated_gds": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "xor_vs_4macro_v12_chip_cell_used_for_magic678_rcx": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pin_dt10_xor_vs_v11": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "m4_m5_xor_vs_v11": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "internal_all_layer_xor_vs_v11": {
+        "total_xor_polygons": 779,
+        "total_xor_area_dbu2": 1260642400,
+        "layers": [
+          {
+            "layer": "21/0",
+            "xor_polygons": 1,
+            "xor_area_dbu2": 131695200,
+            "xor_area_um2": 131.6952
+          },
+          {
+            "layer": "22/0",
+            "xor_polygons": 20,
+            "xor_area_dbu2": 105691200,
+            "xor_area_um2": 105.6912
+          },
+          {
+            "layer": "30/0",
+            "xor_polygons": 18,
+            "xor_area_dbu2": 19502400,
+            "xor_area_um2": 19.5024
+          },
+          {
+            "layer": "31/0",
+            "xor_polygons": 10,
+            "xor_area_dbu2": 78878600,
+            "xor_area_um2": 78.8786
+          },
+          {
+            "layer": "32/0",
+            "xor_polygons": 10,
+            "xor_area_dbu2": 69200400,
+            "xor_area_um2": 69.2004
+          },
+          {
+            "layer": "33/0",
+            "xor_polygons": 342,
+            "xor_area_dbu2": 16552800,
+            "xor_area_um2": 16.5528
+          },
+          {
+            "layer": "34/0",
+            "xor_polygons": 56,
+            "xor_area_dbu2": 62057600,
+            "xor_area_um2": 62.0576
+          },
+          {
+            "layer": "35/0",
+            "xor_polygons": 56,
+            "xor_area_dbu2": 3785600,
+            "xor_area_um2": 3.7856
+          },
+          {
+            "layer": "36/0",
+            "xor_polygons": 74,
+            "xor_area_dbu2": 243534400,
+            "xor_area_um2": 243.5344
+          },
+          {
+            "layer": "38/0",
+            "xor_polygons": 126,
+            "xor_area_dbu2": 8517600,
+            "xor_area_um2": 8.5176
+          },
+          {
+            "layer": "42/0",
+            "xor_polygons": 65,
+            "xor_area_dbu2": 437111400,
+            "xor_area_um2": 437.1114
+          },
+          {
+            "layer": "204/0",
+            "xor_polygons": 1,
+            "xor_area_dbu2": 84115200,
+            "xor_area_um2": 84.1152
+          }
+        ]
+      }
+    },
+    "pt_bbfilter_q": {
+      "xor_vs_published_generated_gds": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "xor_vs_4macro_v12_chip_cell_used_for_magic678_rcx": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pin_dt10_xor_vs_v11": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "m4_m5_xor_vs_v11": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "internal_all_layer_xor_vs_v11": {
+        "total_xor_polygons": 779,
+        "total_xor_area_dbu2": 1260642400,
+        "layers": [
+          {
+            "layer": "21/0",
+            "xor_polygons": 1,
+            "xor_area_dbu2": 131695200,
+            "xor_area_um2": 131.6952
+          },
+          {
+            "layer": "22/0",
+            "xor_polygons": 20,
+            "xor_area_dbu2": 105691200,
+            "xor_area_um2": 105.6912
+          },
+          {
+            "layer": "30/0",
+            "xor_polygons": 18,
+            "xor_area_dbu2": 19502400,
+            "xor_area_um2": 19.5024
+          },
+          {
+            "layer": "31/0",
+            "xor_polygons": 10,
+            "xor_area_dbu2": 78878600,
+            "xor_area_um2": 78.8786
+          },
+          {
+            "layer": "32/0",
+            "xor_polygons": 10,
+            "xor_area_dbu2": 69200400,
+            "xor_area_um2": 69.2004
+          },
+          {
+            "layer": "33/0",
+            "xor_polygons": 342,
+            "xor_area_dbu2": 16552800,
+            "xor_area_um2": 16.5528
+          },
+          {
+            "layer": "34/0",
+            "xor_polygons": 56,
+            "xor_area_dbu2": 62057600,
+            "xor_area_um2": 62.0576
+          },
+          {
+            "layer": "35/0",
+            "xor_polygons": 56,
+            "xor_area_dbu2": 3785600,
+            "xor_area_um2": 3.7856
+          },
+          {
+            "layer": "36/0",
+            "xor_polygons": 74,
+            "xor_area_dbu2": 243534400,
+            "xor_area_um2": 243.5344
+          },
+          {
+            "layer": "38/0",
+            "xor_polygons": 126,
+            "xor_area_dbu2": 8517600,
+            "xor_area_um2": 8.5176
+          },
+          {
+            "layer": "42/0",
+            "xor_polygons": 65,
+            "xor_area_dbu2": 437111400,
+            "xor_area_um2": 437.1114
+          },
+          {
+            "layer": "204/0",
+            "xor_polygons": 1,
+            "xor_area_dbu2": 84115200,
+            "xor_area_um2": 84.1152
+          }
+        ]
+      }
+    }
+  }
+}
