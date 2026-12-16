@@ -1,0 +1,94 @@
+{
+  "item": "Assessment: pt_pll_ring_core (TX Ring) vs pt_pll_ring (Shared CDR/Line Ring)",
+  "decision": "KEEP_UNTOUCHED",
+  "shares_identical_floorplan": false,
+  "pll_ring_core": {
+    "gds": "projects/programmable_transceiver_platform/analog/timing/generated/pll_ring_core.gds",
+    "sha256": "ee3b1488853aaac3187c99456d8d22addb99b23d4526510314538e84e7eac06a",
+    "top_cell": "pt_pll_ring_core",
+    "cells_count": 28,
+    "bbox_um": [
+      1.5,
+      0.0,
+      262.1,
+      385.56
+    ],
+    "width_um": 260.6,
+    "height_um": 385.56,
+    "pin_count": 21,
+    "atb_vctrl_pin_xy_um": [
+      172.2,
+      384.31
+    ],
+    "lock_pin_xy_um": [
+      173.4,
+      384.31
+    ],
+    "m5_2um_power_straps_x_um": [
+      205.0,
+      208.0
+    ],
+    "macro_subcells": [
+      "pt_pll_ring_core__ct_mux4",
+      "pt_pll_ring_core__ct_phbuf8x",
+      "pt_pll_ring_core__ct_ring9",
+      "pt_pll_ring_core__ct_tspc2",
+      "pt_pll_ring_core__ct_tspcd",
+      "pt_pll_ring_core__pt_pll_ring_core_dcf_taps"
+    ]
+  },
+  "pll_ring_v11_base": {
+    "gds": "scratch/v11/ring/eco/pll_ring_kx2_vf.gds",
+    "sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+    "top_cell": "pt_pll_ring",
+    "cells_count": 47,
+    "bbox_um": [
+      -11.92,
+      -128.98,
+      208.85,
+      664.55
+    ],
+    "width_um": 220.77,
+    "height_um": 793.53,
+    "pin_count": 34,
+    "atb_vctrl_pin_xy_um": [
+      53.4,
+      663.3
+    ],
+    "lock_pin_xy_um": [
+      142.2,
+      663.3
+    ],
+    "m5_2um_power_straps_x_um": [
+      5.0,
+      8.0,
+      45.0,
+      48.0,
+      85.0,
+      88.0,
+      125.0,
+      128.0,
+      165.0,
+      168.0
+    ],
+    "macro_subcells": [
+      "pt_pll_ring__ct_div5",
+      "pt_pll_ring__ct_mux4",
+      "pt_pll_ring__ct_ring9",
+      "pt_pll_ring__ct_tspc2",
+      "pt_pll_ring__ct_tspcd",
+      "pt_pll_ring__pll_ring__ct_phbuf8m",
+      "pt_pll_ring__pll_ring__ct_xc4",
+      "pt_pll_ring__pt_ft_fol",
+      "pt_pll_ring__pt_pll_ring_dcf_taps",
+      "pt_pll_ring__pt_pll_ring_ft",
+      "pt_pll_ring__pt_vfloor"
+    ]
+  },
+  "technical_reasons": [
+    "1. Completely different floorplan & outline: pt_pll_ring_core is r12-grid (260.6 x 385.56 um, bbox [1.5, 0.0, 262.1, 385.56], 21 pins) whereas pt_pll_ring is r9v-derived (220.77 x 793.53 um, bbox [-11.92, -128.98, 208.85, 664.55], 34 pins, includes pt_pll_ring_ft).",
+    "2. Periodic 70 um chip-grid Metal5 keepout channels (m5_keep = 70 um) in pt_pll_ring_core prohibit M5 tracks in chip PDN/routing channels.",
+    "3. Different TIM-39 corridor geometry: ATB_VCTRL is at x=190.0 um in pt_pll_ring_core vs x=60.0 um in pt_pll_ring.",
+    "4. Preserving pt_pll_ring_core untouched guarantees zero layout perturbation on TX TIM-13 (35.1 ps) and WTX-08."
+  ]
+}
