@@ -1,0 +1,261 @@
+{
+  "audit": "Independent V11/V13 Chip-Extracted pt_pll_ring (3b2023c9) pt_vfloor Knee & BAND=0 (c_pll_cdr_band=0) 600.18 MHz Calibration",
+  "pll_ring_conly_gz_sha256": "14bc79e415aa014159fe5104cbba80bfafa705c6dd46ff5b5751a8dd719809aa",
+  "target_line_rate_bps": 2400720000.0,
+  "target_quarter_rate_ring_MHz": 600.18,
+  "band0_vs_band1_65fF_loaded_vco_sweep": [
+    {
+      "band": "vreg",
+      "vctrl_V": 0.9,
+      "f_mhz": 257.074,
+      "i_atb_vctrl_uA": -0.3961,
+      "wall_s": 4.18
+    },
+    {
+      "band": "vreg",
+      "vctrl_V": 1.0,
+      "f_mhz": 406.866,
+      "i_atb_vctrl_uA": -0.7549,
+      "wall_s": 4.42
+    },
+    {
+      "band": "vreg",
+      "vctrl_V": 1.1,
+      "f_mhz": 536.95,
+      "i_atb_vctrl_uA": -0.6521,
+      "wall_s": 4.8
+    },
+    {
+      "band": "vreg",
+      "vctrl_V": 1.14,
+      "f_mhz": 587.176,
+      "i_atb_vctrl_uA": -0.6262,
+      "wall_s": 5.03
+    },
+    {
+      "band": "vreg",
+      "vctrl_V": 1.16,
+      "f_mhz": 610.833,
+      "i_atb_vctrl_uA": -0.644,
+      "wall_s": 4.88
+    },
+    {
+      "band": "vreg",
+      "vctrl_V": 1.2,
+      "f_mhz": 658.828,
+      "i_atb_vctrl_uA": -0.5719,
+      "wall_s": 5.11
+    },
+    {
+      "band": "vreg",
+      "vctrl_V": 1.3,
+      "f_mhz": 770.223,
+      "i_atb_vctrl_uA": -0.6128,
+      "wall_s": 5.23
+    },
+    {
+      "band": "0",
+      "vctrl_V": 1.16,
+      "f_mhz": 420.083,
+      "i_atb_vctrl_uA": -0.7124,
+      "wall_s": 4.35
+    },
+    {
+      "band": "0",
+      "vctrl_V": 1.3,
+      "f_mhz": 548.05,
+      "i_atb_vctrl_uA": -0.6629,
+      "wall_s": 4.88
+    },
+    {
+      "band": "0",
+      "vctrl_V": 1.36,
+      "f_mhz": 599.436,
+      "i_atb_vctrl_uA": -0.6749,
+      "wall_s": 4.79
+    },
+    {
+      "band": "0",
+      "vctrl_V": 1.38,
+      "f_mhz": 616.146,
+      "i_atb_vctrl_uA": -0.6497,
+      "wall_s": 5.0
+    },
+    {
+      "band": "0",
+      "vctrl_V": 1.4,
+      "f_mhz": 632.884,
+      "i_atb_vctrl_uA": -0.7099,
+      "wall_s": 5.04
+    },
+    {
+      "band": "0",
+      "vctrl_V": 1.42,
+      "f_mhz": 649.151,
+      "i_atb_vctrl_uA": -0.6424,
+      "wall_s": 5.08
+    },
+    {
+      "band": "0",
+      "vctrl_V": 1.44,
+      "f_mhz": 665.343,
+      "i_atb_vctrl_uA": -0.6158,
+      "wall_s": 5.1
+    }
+  ],
+  "aws_batch_full_cl6_c6_g7_open_loop_calibration": {
+    "mode": "pll_cal",
+    "physical_cores": 8,
+    "ngspice": "/usr/local/bin/ngspice",
+    "pdk": "/opt/pdk/gf180mcuD/libs.tech/ngspice",
+    "vfloor_settled_dc_curve": [
+      {
+        "vctrl_V": 0.7,
+        "i_vfloor_source_uA": 94.4102,
+        "f_band0_unloaded_mhz": 0.0,
+        "wall_s": 12.785
+      },
+      {
+        "vctrl_V": 0.8,
+        "i_vfloor_source_uA": 47.3123,
+        "f_band0_unloaded_mhz": 0.0,
+        "wall_s": 9.633
+      },
+      {
+        "vctrl_V": 0.9,
+        "i_vfloor_source_uA": 16.3021,
+        "f_band0_unloaded_mhz": 140.593,
+        "wall_s": 11.27
+      },
+      {
+        "vctrl_V": 0.95,
+        "i_vfloor_source_uA": 7.4018,
+        "f_band0_unloaded_mhz": 185.65,
+        "wall_s": 13.023
+      },
+      {
+        "vctrl_V": 1.0,
+        "i_vfloor_source_uA": 2.5627,
+        "f_band0_unloaded_mhz": 235.268,
+        "wall_s": 12.603
+      },
+      {
+        "vctrl_V": 1.05,
+        "i_vfloor_source_uA": 0.4567,
+        "f_band0_unloaded_mhz": 286.596,
+        "wall_s": 12.629
+      },
+      {
+        "vctrl_V": 1.1,
+        "i_vfloor_source_uA": -0.2161,
+        "f_band0_unloaded_mhz": 337.635,
+        "wall_s": 12.645
+      },
+      {
+        "vctrl_V": 1.14,
+        "i_vfloor_source_uA": -0.3851,
+        "f_band0_unloaded_mhz": 378.64,
+        "wall_s": 12.57
+      },
+      {
+        "vctrl_V": 1.16,
+        "i_vfloor_source_uA": -0.4098,
+        "f_band0_unloaded_mhz": 398.963,
+        "wall_s": 12.556
+      },
+      {
+        "vctrl_V": 1.18,
+        "i_vfloor_source_uA": -0.4431,
+        "f_band0_unloaded_mhz": 419.124,
+        "wall_s": 12.562
+      },
+      {
+        "vctrl_V": 1.2,
+        "i_vfloor_source_uA": -0.3993,
+        "f_band0_unloaded_mhz": 439.141,
+        "wall_s": 13.447
+      },
+      {
+        "vctrl_V": 1.25,
+        "i_vfloor_source_uA": -0.4282,
+        "f_band0_unloaded_mhz": 488.196,
+        "wall_s": 13.42
+      },
+      {
+        "vctrl_V": 1.35,
+        "i_vfloor_source_uA": -0.3776,
+        "f_band0_unloaded_mhz": 581.686,
+        "wall_s": 12.701
+      },
+      {
+        "vctrl_V": 1.45,
+        "i_vfloor_source_uA": -0.3946,
+        "f_band0_unloaded_mhz": 668.248,
+        "wall_s": 13.557
+      }
+    ],
+    "band1_v9_precharge_control": {
+      "tag": "band1_1p1388",
+      "band": "vreg",
+      "vc_init": 1.1388,
+      "vc_settled_350_450_V": 1.12154,
+      "f_settled_350_450_MHz": 551.5663,
+      "err_ppm_vs_600p18MHz": -80998.49,
+      "hold_min_after_75ns_V": 3.2395,
+      "wall_s": 467.45
+    },
+    "band0_calibrations": [
+      {
+        "tag": "band0_1p3750",
+        "band": "0",
+        "vc_init": 1.375,
+        "vc_settled_350_450_V": 1.3486,
+        "f_settled_350_450_MHz": 581.5278,
+        "err_ppm_vs_600p18MHz": -31077.61,
+        "hold_min_after_75ns_V": 3.24898,
+        "wall_s": 463.632
+      },
+      {
+        "tag": "band0_1p4050",
+        "band": "0",
+        "vc_init": 1.405,
+        "vc_settled_350_450_V": 1.37856,
+        "f_settled_350_450_MHz": 608.4485,
+        "err_ppm_vs_600p18MHz": 13776.68,
+        "hold_min_after_75ns_V": 3.24922,
+        "wall_s": 472.069
+      },
+      {
+        "tag": "band0_opt_13958",
+        "band": "0",
+        "vc_init": 1.3958,
+        "vc_settled_350_450_V": 1.36937,
+        "f_settled_350_450_MHz": 600.2616,
+        "err_ppm_vs_600p18MHz": 135.94,
+        "hold_min_after_75ns_V": 3.24917,
+        "wall_s": 465.066
+      },
+      {
+        "tag": "band0_opt2_13957",
+        "band": "0",
+        "vc_init": 1.3957,
+        "vc_settled_350_450_V": 1.36927,
+        "f_settled_350_450_MHz": 600.1727,
+        "err_ppm_vs_600p18MHz": -12.13,
+        "hold_min_after_75ns_V": 3.24916,
+        "wall_s": 480.816
+      }
+    ],
+    "kvco_band0_ppm_per_mV": 1495.143,
+    "selected_band0_vstart_cal_V": 1.3957,
+    "selected_band0_settled_vctrl_V": 1.36927,
+    "selected_band0_prevote_err_ppm": -12.13
+  },
+  "verdict": {
+    "vfloor_sources_current_below_1p10_to_1p16V_knee": true,
+    "band0_places_600p18MHz_cleanly_above_vfloor_knee": true,
+    "selected_band0_vstart_cal_V": 1.3957,
+    "selected_band0_settled_vctrl_350_450ns_V": 1.36927,
+    "selected_band0_prevote_err_ppm": -12.13
+  }
+}
