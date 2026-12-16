@@ -22,7 +22,11 @@ and [`projects/programmable_transceiver_platform/spec/v11-status.md`](projects/p
   `https://github.com/deepai-org/svalbard.git` (`upstream`). Keep changes
   focused, verified, and cleanly patchable back to upstream: do not reformat,
   rename, or reorganize unrelated upstream files, and keep 2AM-only operating
-  notes in `CLAUDE.md` or under `docs/2am/`.
+  notes in `CLAUDE.md` or under `docs/2am/`, with one exception. Guide may
+  maintain `WORK_LOG.md` and `WORK_PLAN.md` at the repo root as Loom-managed,
+  2AM-only artifacts. Guide writes to those fixed paths, and the Judge and
+  Champion docs-only allowlists name them explicitly. Guide must not edit the
+  upstream-owned root `README.md`. Judge must reject any docs PR that edits it.
 - **Tape-out discipline (`v11` review and `v12` closure).** Every candidate
   change must preserve or improve both chips' full signoff baseline
   (`gf180mcu-precheck`, LVS, antenna, Magic/KLayout DRC, fill, `chip_smoke`,
