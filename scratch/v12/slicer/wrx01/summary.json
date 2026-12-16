@@ -1,4 +1,13 @@
 {
+  "slicer_v12_artifacts": {
+    "slicer_v12_gds": "projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer_v12.gds",
+    "slicer_v12_gds_sha256": "accaa4173fda6b9b671a2c1ff39538ecd70b9d0bd73a0d9513874ec5c5a3f10e",
+    "slicer_v12_rc_spice_gz": "projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer_v12.rc.spice.gz",
+    "slicer_v12_rc_spice_gz_sha256": "e4ab580e8eba7c457fbd39d858fa4c765233df6ad58fe1c9485afcc604c3a4f3",
+    "slicer_v12_rc_spice_uncompressed_sha256": "683fb29499534c63c9305e884ff69b98973ec9d86699d328c2b1449c5369fadb",
+    "slicer_spice_sha256": "77f6cf42048356c6bd9a52ed232899afd68ab464486351c9c2c62615afe787fa",
+    "v11_pll_ring_gds_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f"
+  },
   "front_end": {
     "runtime_s": 251.4,
     "steady_maxdiff_mV": 5.558348961369308,
@@ -32,6 +41,114 @@
     }
   },
   "cases": {
+    "v12_kp5_v9max_fe_2k": {
+      "available": 2092,
+      "prevote_ppm": -1224.035,
+      "end_ppm": -93.431,
+      "phase_span_ui": 0.24834,
+      "hold_min_V": 3.24911,
+      "direct": {
+        "checked": 2092,
+        "recurrence": 0,
+        "mismatches": 0,
+        "ber": 0.0,
+        "rotation": 99,
+        "passes_numeric_limits": true
+      },
+      "linear": {
+        "checked": 2092,
+        "recurrence": 0,
+        "mismatches": 0,
+        "ber": 0.0,
+        "rotation": 99,
+        "passes_numeric_limits": true
+      },
+      "case": "v12_kp5_v9max_fe_2k",
+      "runtime_s": 7479.7,
+      "rows": 592021,
+      "max_step_ps": 4.0,
+      "expected_pass": true,
+      "trace_sha256": "669487643953be2bfa0274f8a59a3625b8e1238b45e8801730354c12556b63e4",
+      "events_sha256": "79e3194e3aa0e3f37c5f62c2b361b2c7f93a48150545a441d2d81dc2fbed6e67",
+      "tb_cir_gz_sha256": "c5fad517372d8eceadb6fdb3c58d7190666ee791d525c22f128ed7daff6da86b",
+      "artifact_sha256": {
+        "inputs.json": "6a137ea4f7bb57382ff4f813bb2349385d89b041120676d7433e93531a5dc5ea",
+        "metrics.json": "f0610ab7e4a9ccffc28685d9dca50b7f6512e1dd44540f700ba518743fa10b3b",
+        "events.npz": "79e3194e3aa0e3f37c5f62c2b361b2c7f93a48150545a441d2d81dc2fbed6e67",
+        "tb.cir.gz": "c5fad517372d8eceadb6fdb3c58d7190666ee791d525c22f128ed7daff6da86b"
+      }
+    },
+    "v12_kp5_v9max_fe_swap_2k": {
+      "available": 2092,
+      "prevote_ppm": -1223.991,
+      "end_ppm": -42.927,
+      "phase_span_ui": 0.28624,
+      "hold_min_V": 3.2491,
+      "direct": {
+        "checked": 2092,
+        "recurrence": 2092,
+        "mismatches": 1032,
+        "ber": 0.493308,
+        "rotation": 31,
+        "passes_numeric_limits": false
+      },
+      "linear": {
+        "checked": 2092,
+        "recurrence": 2092,
+        "mismatches": 1032,
+        "ber": 0.493308,
+        "rotation": 31,
+        "passes_numeric_limits": false
+      },
+      "case": "v12_kp5_v9max_fe_swap_2k",
+      "runtime_s": 7769.4,
+      "rows": 592177,
+      "max_step_ps": 4.0,
+      "expected_pass": false,
+      "trace_sha256": "8bcf73820ddad28044af2d37b28fa866fed57f41310f5d1c57908a0244f0b1c0",
+      "events_sha256": "eb49cd54114d45ddf7aad17a4304f8da9c93c92b4f60ca5acad3f856cb0aa2d9",
+      "tb_cir_gz_sha256": "33300e7312bb5145079b6eec7658d8bc91fd34f685768f7d8e0e1ce917cf916e",
+      "artifact_sha256": {
+        "inputs.json": "4ae1115b43d4b26e1d23a651cbe4c144ffc9d301c4c0a988e0bb22003ef41ef4",
+        "metrics.json": "cab338c80fca9c0a009839a81357419ae5ffe5e5e9c74ed24d15993be21b9264",
+        "events.npz": "eb49cd54114d45ddf7aad17a4304f8da9c93c92b4f60ca5acad3f856cb0aa2d9",
+        "tb.cir.gz": "33300e7312bb5145079b6eec7658d8bc91fd34f685768f7d8e0e1ce917cf916e"
+      }
+    },
+    "v12_v9max_fe_swap_2k": {
+      "available": 2088,
+      "prevote_ppm": 19.259,
+      "end_ppm": -91.124,
+      "phase_span_ui": 0.38207,
+      "hold_min_V": 3.2491,
+      "direct": {
+        "checked": 2088,
+        "recurrence": 2088,
+        "mismatches": 1029,
+        "ber": 0.492816,
+        "rotation": 33,
+        "passes_numeric_limits": false
+      },
+      "linear": {
+        "checked": 2088,
+        "recurrence": 2088,
+        "mismatches": 1029,
+        "ber": 0.492816,
+        "rotation": 33,
+        "passes_numeric_limits": false
+      },
+      "case": "v12_v9max_fe_swap_2k",
+      "expected_pass": false,
+      "trace_sha256": "d3173b3114ef323c67a83e12c365185ccadb25cfc2f5946501260962b3a04da9",
+      "events_sha256": "59b3bc0483fadb6a10ac3849298e6504f97e89b5667cf766c72f828405d32a1e",
+      "tb_cir_gz_sha256": "cdb4ce06ab2d53f4fe47299e7b6353933030f520518f19c1f093bd28b039863f",
+      "artifact_sha256": {
+        "inputs.json": "d261cc283ced95c90ac0f7b80586951228e5c570d039f760499e13af7f8982a4",
+        "metrics.json": "7fd56c57c2b965ad10081146ea5af93e41e7c704694587f0e48753c43031d6ef",
+        "events.npz": "59b3bc0483fadb6a10ac3849298e6504f97e89b5667cf766c72f828405d32a1e",
+        "tb.cir.gz": "cdb4ce06ab2d53f4fe47299e7b6353933030f520518f19c1f093bd28b039863f"
+      }
+    },
     "v12_out_of_box_trim0": {
       "case": "v12_out_of_box_trim0",
       "runtime_s": 7392.6,
@@ -88,6 +205,83 @@
         "ber": 0.0,
         "best_rotation": 41,
         "passes_numeric_limits": true
+      },
+      "artifact_sha256": {
+        "inputs.json": "264a0bd93aee6c72d2c4ad7ac101e12535c5a89e464ed3f9ff179bf44efee1a6",
+        "metrics.json": "a4a85fd0469629dcdf2d5b7e915159843a51f07fd7b82ceff9ce88c38ab87cf6",
+        "events.npz": "935f3fb062290dd8b6a664ab1d4e7f0b75309f06f6067a559d8d973bb5230b82",
+        "tb.cir.gz": "3ee1fb5f4426455055a9fdbf7a87eb1e581041f71d846f0b95516778cc832366"
+      }
+    },
+    "v12_swapped_neg_ctrl": {
+      "case": "v12_swapped_neg_ctrl",
+      "limit_bits": 2092,
+      "runtime_s": 6560.4,
+      "rows": 269592,
+      "max_step_ps": 20.0,
+      "available_bits": 2188,
+      "prevote_ppm_vs_line": -455.08,
+      "end_ppm_vs_line": -8866.35,
+      "phase_span_ui": 0.9965,
+      "hold_min_after_handover_V": 3.2519,
+      "lock_before_handover_V": 2.9452,
+      "vctrl_handover_V": 1.2065,
+      "vctrl_end_V": 1.1988,
+      "vote_sum_up_mean_V": 0.2375,
+      "vote_sum_dn_mean_V": 0.6631,
+      "trace_sha256": "463bc0af80a4e6246c939ef0c941c5604cd24caf0b793155de0722b825ad9f85",
+      "events_sha256": "7a8a3d392bc24d94ae23f1ae21ee76dd817d91879d0187fb9147d7bcc30e5f51",
+      "tb_cir_gz_sha256": "70fcdf7623e64cd1a244ed7cefc2dff7b2a17459b500458bd98049223380672c",
+      "inputs": {
+        "case": "v12_swapped_neg_ctrl",
+        "slicer_kind": "v12",
+        "trim_d": "0",
+        "trim_e": "0",
+        "swap_inputs": true,
+        "front_end_key": "width_max",
+        "front_end_npz": "scratch/v12/slicer/wrx01/sl_width_max_FE_tt.npz",
+        "vsel_mode": "00 (differential wired CDR mode, VCM=0.45 V)",
+        "line_rate_bps": 2400720000.0,
+        "tpwl_start_s": 9.3e-07,
+        "thold_s": 9.5e-07,
+        "tsettle_s": 1.74e-06,
+        "c_pll_cdr_band": 1,
+        "tstop_s": 2.66e-06,
+        "maxstep_s": 2e-11,
+        "limit_bits": 2092,
+        "ring_gds_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+        "ring_source_sha256": "fb6d1fbc82aa83f07d0f3ad6e83ff3a6ad2ab43cad9e58b1ccf1833a44ad268d",
+        "ring_rshunt_note": "Added RSH_CASC a_23087_n20432.t0 VSS 1e10 realizing .option rshunt=1e10 on off-PMOS cascode node for non-XSPICE KLU build",
+        "sha256": {
+          "cdr.rcfix.spice": "94f0adfa79b08433b9f1dfcd648116bd4fd7e9201f9a26368641ec3fafff7910",
+          "pt_pll_ring.rc.spice": "df7c6555c49694ffc73289eaede6c99e5494d20099343dd408f5927aaf33d8f7",
+          "ptrim.ext.spice": "b9db34f5d30f7c848828206700a9b1ad7a762647533164d46676c51e11840796",
+          "slicer_v12.rc.spice": "683fb29499534c63c9305e884ff69b98973ec9d86699d328c2b1449c5369fadb",
+          "tb.cir": "da24f6ba014d33743d2115e0a8f0e8288f067555599ec1679806b9974d5ab2c2"
+        },
+        "fe_npz_sha256": "88404eeb2cb118a8a5d650451c071f52aae1448e3d076444495912c11529f79b"
+      },
+      "direct": {
+        "checked": 2092,
+        "recurrence_errors": 1921,
+        "prbs7_mismatches": 1014,
+        "ber": 0.484704,
+        "best_rotation": 37,
+        "passes_numeric_limits": false
+      },
+      "linear": {
+        "checked": 2092,
+        "recurrence_errors": 1921,
+        "prbs7_mismatches": 1014,
+        "ber": 0.484704,
+        "best_rotation": 37,
+        "passes_numeric_limits": false
+      },
+      "artifact_sha256": {
+        "inputs.json": "a072d447ad0cea622f280eae6d77c4d6d05b19ac6b7ac960a799837b1766453b",
+        "metrics.json": "0cdeadfe039b33a8f8f3cc6cce08a2d11b8bc931edba3aa74b3870ef16dcbc5b",
+        "events.npz": "7a8a3d392bc24d94ae23f1ae21ee76dd817d91879d0187fb9147d7bcc30e5f51",
+        "tb.cir.gz": "70fcdf7623e64cd1a244ed7cefc2dff7b2a17459b500458bd98049223380672c"
       }
     },
     "v11_calibrated_n3_n5": {
@@ -146,6 +340,183 @@
         "ber": 0.0,
         "best_rotation": 41,
         "passes_numeric_limits": true
+      },
+      "artifact_sha256": {
+        "inputs.json": "94fa6ffee35519e25a4b8214cb2ad8212b33394c5eba9fb72dc52600b8f28d6d",
+        "metrics.json": "1616ee24a6b9762b42ef39196ef919fca748c347337df0d76b9bfdbcb28f9b3f",
+        "events.npz": "6df050efb6f2d2ad1cda2d84dc814c0aa6720e39953be7cb0fb1c0718918c661",
+        "tb.cir.gz": "a7ca83ada043bdc5b25e9c4427ae26c066b58be5c16c2f82b614bd3b69a5b741"
+      }
+    },
+    "v12_v9ring_cal_max_fe_2k": {
+      "available": 2088,
+      "prevote_ppm": -1402.784,
+      "end_ppm": 62.806,
+      "phase_span_ui": 0.44904,
+      "hold_min_V": 3.24913,
+      "direct": {
+        "checked": 2088,
+        "recurrence": 0,
+        "mismatches": 0,
+        "ber": 0.0,
+        "rotation": 102,
+        "passes_numeric_limits": false
+      },
+      "linear": {
+        "checked": 2088,
+        "recurrence": 0,
+        "mismatches": 0,
+        "ber": 0.0,
+        "rotation": 102,
+        "passes_numeric_limits": false
+      },
+      "case": "v12_v9ring_cal_max_fe_2k",
+      "runtime_s": 8375.1,
+      "rows": 592011,
+      "max_step_ps": 4.0,
+      "expected_pass": true,
+      "trace_sha256": "be06c36dae4c4a8cb9f45284ef6e8960b3b758272a0da49c522d557a69d947d6",
+      "events_sha256": "caa21cf1f82138effbc8841c151bb310038c8da76294b4cb64ad237a6ab94f93",
+      "tb_cir_gz_sha256": "74af91f315ffb60333e94ea3ed9e62b2a31e4b52a7c65ae27971b9594705655b",
+      "artifact_sha256": {
+        "inputs.json": "fa1154c9a24120bb8a97a456ff7dfd610677cc69a4692bc09484b8094561def8",
+        "metrics.json": "76a83dab4ab8b5f1b36237418e20846697ddf85149bb0159c6c8c57c72ac000c",
+        "events.npz": "caa21cf1f82138effbc8841c151bb310038c8da76294b4cb64ad237a6ab94f93",
+        "tb.cir.gz": "74af91f315ffb60333e94ea3ed9e62b2a31e4b52a7c65ae27971b9594705655b"
+      }
+    },
+    "v12_out_of_box_trim0_10k_band1_otr0_diag": {
+      "case": "v12_out_of_box_trim0_10k",
+      "limit_bits": 10000,
+      "runtime_s": 19472.3,
+      "rows": 686035,
+      "max_step_ps": 20.0,
+      "available_bits": 10080,
+      "prevote_ppm_vs_line": -467.53,
+      "end_ppm_vs_line": 3178.83,
+      "phase_span_ui": 0.9914,
+      "hold_min_after_handover_V": 3.2437,
+      "lock_before_handover_V": 2.9451,
+      "vctrl_handover_V": 1.2067,
+      "vctrl_end_V": 1.2064,
+      "vote_sum_up_mean_V": 0.7798,
+      "vote_sum_dn_mean_V": 3.1222,
+      "trace_sha256": "fc2de0503fac01b256d6409452d095dc3d9067eab1275c70de2ee5a71dbd5a5a",
+      "events_sha256": "ab9bdb05455a8a6269afe432b8a7a70ed35d61228f90e9b8be9a82b666e82e43",
+      "tb_cir_gz_sha256": "9d0ee915efb1e634d113586e1e3c52b4d1a3dff074ce56d13be9edf36c194f78",
+      "inputs": {
+        "case": "v12_out_of_box_trim0_10k",
+        "slicer_kind": "v12",
+        "trim_d": "0",
+        "trim_e": "0",
+        "swap_inputs": false,
+        "front_end_key": "width_max",
+        "front_end_npz": "scratch/v12/slicer/wrx01/sl_width_max_FE_tt.npz",
+        "vsel_mode": "00 (differential wired CDR mode, VCM=0.45 V)",
+        "line_rate_bps": 2400720000.0,
+        "tpwl_start_s": 9.3e-07,
+        "thold_s": 9.5e-07,
+        "tsettle_s": 1.74e-06,
+        "tstop_s": 5.94e-06,
+        "maxstep_s": 2e-11,
+        "limit_bits": 10000,
+        "ring_gds_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+        "ring_source_sha256": "fb6d1fbc82aa83f07d0f3ad6e83ff3a6ad2ab43cad9e58b1ccf1833a44ad268d",
+        "ring_rshunt_note": "Added RSH_CASC a_23087_n20432.t0 VSS 1e10 realizing .option rshunt=1e10 on off-PMOS cascode node for non-XSPICE KLU build",
+        "sha256": {
+          "cdr.rcfix.spice": "94f0adfa79b08433b9f1dfcd648116bd4fd7e9201f9a26368641ec3fafff7910",
+          "pt_pll_ring.rc.spice": "df7c6555c49694ffc73289eaede6c99e5494d20099343dd408f5927aaf33d8f7",
+          "ptrim.ext.spice": "b9db34f5d30f7c848828206700a9b1ad7a762647533164d46676c51e11840796",
+          "slicer_v12.rc.spice": "683fb29499534c63c9305e884ff69b98973ec9d86699d328c2b1449c5369fadb",
+          "tb.cir": "b54d76d64cfc045253de883d69e7afc4458fb2a9f8b177112213c51dad0e8cd1"
+        },
+        "fe_npz_sha256": "88404eeb2cb118a8a5d650451c071f52aae1448e3d076444495912c11529f79b"
+      },
+      "direct": {
+        "checked": 10000,
+        "recurrence_errors": 90,
+        "prbs7_mismatches": 380,
+        "ber": 0.038,
+        "best_rotation": 41,
+        "passes_numeric_limits": false
+      },
+      "direct_prefix_2092": {
+        "checked": 2092,
+        "recurrence_errors": 0,
+        "prbs7_mismatches": 0,
+        "ber": 0.0,
+        "best_rotation": 41,
+        "passes_numeric_limits": false
+      },
+      "linear": {
+        "checked": 10000,
+        "recurrence_errors": 90,
+        "prbs7_mismatches": 380,
+        "ber": 0.038,
+        "best_rotation": 41,
+        "passes_numeric_limits": false
+      },
+      "linear_prefix_2092": {
+        "checked": 2092,
+        "recurrence_errors": 0,
+        "prbs7_mismatches": 0,
+        "ber": 0.0,
+        "best_rotation": 41,
+        "passes_numeric_limits": false
+      },
+      "artifact_sha256": {
+        "inputs.json": "5aaf44d2a011c2e2cb569db085c5f985e96fc260b8f76af3e0645e3532550339",
+        "metrics.json": "698283970f0c101001899aa607b76153a5b755b1c0a763d5acbf315978e80ab9",
+        "events.npz": "ab9bdb05455a8a6269afe432b8a7a70ed35d61228f90e9b8be9a82b666e82e43",
+        "tb.cir.gz": "9d0ee915efb1e634d113586e1e3c52b4d1a3dff074ce56d13be9edf36c194f78"
+      }
+    }
+  },
+  "final_chip_v13_cross_reference": {
+    "evidence_dir": "docs/reviews/evidence/v13_wired_verification",
+    "wired_v13_chip_gds_audit_json_sha256": "f4994ba093d1c4d95baad8023dac96b326b964716ba50f04dad8b2e224aac731",
+    "final_chip_wired_prbs7_second_person_rerun_json_sha256": "a5881844a50a8f88bb70310c0e69f7235ebf9e879f6a074116f16eac366b7c14",
+    "pt_wired_v13_filled_chip_top_gds_sha256": "083f6b1d5750c6a8b2ad59e4600f0d8f61e472e03ac793fd3faba081225db2a9",
+    "pt_wired_v13_unfilled_chip_top_gds_sha256": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331",
+    "highlights": {
+      "v13_fullrc_2092_exact": {
+        "events_npz_sha256": "9230653f5f1c3317ba805a76e3585a1fa20e8d7c4865222ae1d92bb0475c6792",
+        "checked_bits": 2092,
+        "direct_mismatches": 0,
+        "linear_mismatches": 0,
+        "recurrence_errors": 0,
+        "end_ppm": -136.0,
+        "phase_span_ui": 0.24183,
+        "hold_min_V": 3.24911,
+        "verdict": "PASS (0 / 2,092)"
+      },
+      "v13_sigrc_sl_10000_fast": {
+        "events_npz_sha256": "b50d3f48e39f421aec5fca7a683ef288542e6f3616c874bd5754e7b89ee69d49",
+        "checked_bits": 10000,
+        "available_bits": 10100,
+        "direct_mismatches": 0,
+        "linear_mismatches": 0,
+        "recurrence_errors": 0,
+        "end_ppm": -100.24,
+        "phase_span_ui": 0.34132,
+        "hold_min_V": 3.24919,
+        "verdict": "PASS (0 / 10,000; 0 / 10,100 all)"
+      },
+      "v13_fullrc_swap_2092_exact": {
+        "events_npz_sha256": "1774c52890a7fdb1398a0b333055553402155dc091526b913b4e4b5f87931898",
+        "checked_bits": 2092,
+        "direct_mismatches": 1032,
+        "ber": 0.493308,
+        "recurrence_errors": 2092,
+        "verdict": "FAIL (swapped-polarity negative control)"
+      },
+      "v13_sigrc_sl_swap_10000_fast": {
+        "events_npz_sha256": "ec9799490af5ba3c8865d0ca1cb003a2389d1c29e110fff0309e6214e17d16f9",
+        "checked_bits": 10000,
+        "direct_mismatches": 4954,
+        "ber": 0.4954,
+        "recurrence_errors": 10000,
+        "verdict": "FAIL (swapped-polarity negative control)"
       }
     }
   }

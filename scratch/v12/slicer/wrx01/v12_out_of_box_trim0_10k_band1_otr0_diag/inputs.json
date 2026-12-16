@@ -1,0 +1,28 @@
+{
+  "case": "v12_out_of_box_trim0_10k",
+  "slicer_kind": "v12",
+  "trim_d": "0",
+  "trim_e": "0",
+  "swap_inputs": false,
+  "front_end_key": "width_max",
+  "front_end_npz": "scratch/v12/slicer/wrx01/sl_width_max_FE_tt.npz",
+  "vsel_mode": "00 (differential wired CDR mode, VCM=0.45 V)",
+  "line_rate_bps": 2400720000.0,
+  "tpwl_start_s": 9.3e-07,
+  "thold_s": 9.5e-07,
+  "tsettle_s": 1.74e-06,
+  "tstop_s": 5.94e-06,
+  "maxstep_s": 2e-11,
+  "limit_bits": 10000,
+  "ring_gds_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+  "ring_source_sha256": "fb6d1fbc82aa83f07d0f3ad6e83ff3a6ad2ab43cad9e58b1ccf1833a44ad268d",
+  "ring_rshunt_note": "Added RSH_CASC a_23087_n20432.t0 VSS 1e10 realizing .option rshunt=1e10 on off-PMOS cascode node for non-XSPICE KLU build",
+  "sha256": {
+    "cdr.rcfix.spice": "94f0adfa79b08433b9f1dfcd648116bd4fd7e9201f9a26368641ec3fafff7910",
+    "pt_pll_ring.rc.spice": "df7c6555c49694ffc73289eaede6c99e5494d20099343dd408f5927aaf33d8f7",
+    "ptrim.ext.spice": "b9db34f5d30f7c848828206700a9b1ad7a762647533164d46676c51e11840796",
+    "slicer_v12.rc.spice": "683fb29499534c63c9305e884ff69b98973ec9d86699d328c2b1449c5369fadb",
+    "tb.cir": "b54d76d64cfc045253de883d69e7afc4458fb2a9f8b177112213c51dad0e8cd1"
+  },
+  "fe_npz_sha256": "88404eeb2cb118a8a5d650451c071f52aae1448e3d076444495912c11529f79b"
+}

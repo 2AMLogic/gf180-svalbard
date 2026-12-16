@@ -1,0 +1,31 @@
+{
+  "available": 2092,
+  "prevote_ppm": -1224.035,
+  "end_ppm": -93.431,
+  "phase_span_ui": 0.24834,
+  "hold_min_V": 3.24911,
+  "direct": {
+    "checked": 2092,
+    "recurrence": 0,
+    "mismatches": 0,
+    "ber": 0.0,
+    "rotation": 99,
+    "passes_numeric_limits": true
+  },
+  "linear": {
+    "checked": 2092,
+    "recurrence": 0,
+    "mismatches": 0,
+    "ber": 0.0,
+    "rotation": 99,
+    "passes_numeric_limits": true
+  },
+  "case": "v12_kp5_v9max_fe_2k",
+  "runtime_s": 7479.7,
+  "rows": 592021,
+  "max_step_ps": 4.0,
+  "expected_pass": true,
+  "trace_sha256": "669487643953be2bfa0274f8a59a3625b8e1238b45e8801730354c12556b63e4",
+  "events_sha256": "79e3194e3aa0e3f37c5f62c2b361b2c7f93a48150545a441d2d81dc2fbed6e67",
+  "tb_cir_gz_sha256": "c5fad517372d8eceadb6fdb3c58d7190666ee791d525c22f128ed7daff6da86b"
+}

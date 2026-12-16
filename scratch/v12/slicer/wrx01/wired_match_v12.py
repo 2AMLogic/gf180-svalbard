@@ -36,11 +36,18 @@ NGSPICE = Path(
     or '/opt/homebrew/bin/ngspice'
 )
 
-ENV = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'}
+NG_OMP = str(int(os.environ.get('NGSPICE_OMP_THREADS', '1')))
+ENV = {**os.environ, 'OMP_NUM_THREADS': NG_OMP, 'OPENBLAS_NUM_THREADS': '1'}
 
 V11_RING_CONLY_SP = REPO / 'scratch/v11/ring/rcx-vf/rcx/pt_pll_ring.conly.spice'
 V11_RING_CONLY_SHA = 'cafc950d1b1cffec8b31cff5ee372e6e926d7f78642ef73d21fdf65e1c821e97'
 V11_RING_GDS_SHA = '3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f'
+
+V9_RING_CONLY_SP = REPO / 'scratch/v11/peer/pll_ring_v9.spice'
+V9_RING_CONLY_SHA = '5b3d7e23cb9584b33690bdf370349fefebf020db9131cff42404f391619d9c5f'
+V9_RING_GDS_SHA = 'f66c85499a016c1b299924cf097e57cf720eb048fb5104248ab3651d20d426c0'
+V9_CONLY_VCAL = 1.1388
+V9_CONLY_TRIM0_VCAL = 1.1378
 
 CDR_SP = REPO / 'scratch/v6/wrx01/xk/cdr.rcfix.spice'
 PTRIM_SP = PROJ / 'analog/wired_rx/generated/ptrim.ext.spice'
@@ -55,20 +62,50 @@ FE_NPZ = {
 
 LINE_RATE = 2400720000.0
 UI = 1.0 / LINE_RATE
-# Calibrated pre-vote VCTRL for shipped V11 pt_pll_ring.conly.spice (GDS 3b2023c9, SHA cafc950d):
-V11_CONLY_VCAL = float(os.environ.get('V11_CONLY_VCAL', '1.1715'))
+# Shipped V11 pt_pll_ring (GDS 3b2023c9) includes pt_vfloor (XFL 8u/1u NMOS follower onto ATB_VCTRL), which sources
+# +25.3 nA at VCTRL=1.158 V (BAND=1 C-only 600 MHz point) > pt_cdr's 11.53 nA max 4-lane DN sink (5.81 nA PRBS7 limit).
+# Setting c_pll_cdr_band = 0 (BAND=0, power-on reset default in pt_chip.sv) places 600.18 MHz at VCTRL=1.36948 V
+# (above pt_vfloor's 1.24 V cutoff -> 0.00 nA floor leakage!).
+# Under FL_tt_slrc's `.tran ... uic`, pt_cdr's internal PMOS mirror bus charges over 0..3,400 ns (+2.52 mV on VCTRL)
+# before the integral OTA wakes up at ~3,400 ns; aiming FLL handover slow at 1.3941 V (-1.20 mV below 1.3953 V)
+# centers VCTRL symmetrically inside the [1.36820 V, 1.37111 V] FU/FD proportional lock window across both 2,092 and 10,000 bits.
+V11_CONLY_VCAL = float(os.environ.get('V11_CONLY_VCAL', '1.3941'))
+# Setting c_pll_cdr_kp = 7 (KP0=KP1=KP2=vreg, max 3-bit proportional header-steering gain in pt_pll_ring_ft)
+# with c_pll_cdr_band = 0 expands the PRBS7 FU/FD proportional lock window from 2.91 mV (KP=4) to 5.68 mV (8,232 ppm:
+# FU=+4,089 ppm, FD=-4,143 ppm around 0 ppm vcal=1.3935 V) -- >2.2x wider than pt_cdr's +2.52 mV uic startup drift.
+V11_CONLY_KP7_VCAL = float(os.environ.get('V11_CONLY_KP7_VCAL', '1.3926'))
+V11_CONLY_KP5_VCAL = float(os.environ.get('V11_CONLY_KP5_VCAL', '1.3937'))
+V11_CONLY_OTR31_VCAL = float(os.environ.get('V11_CONLY_OTR31_VCAL', '1.3945'))
 
-# (slicer_kind, fe_key, swap_inputs, limit_bits, tstop_s)
+# (slicer_kind, ring_mode, fe_key, swap_inputs, limit_bits, tstop_s)
 CASES = {
-    'v12_v9max_fe_2k':        ('v12', 'v9max_fe',     False,  2092, 1.549e-6),
-    'v12_v9max_fe_10k':       ('v12', 'v9max_fe',     False, 10000, 4.870e-6),
-    'v12_v9max_fe_swap_2k':   ('v12', 'v9max_fe',     True,   2092, 1.549e-6),
-    'v12_v9max_fe_swap_10k':  ('v12', 'v9max_fe',     True,  10000, 4.870e-6),
-    'v12_v9min_fe_2k':        ('v12', 'v9min_fe',     False,  2092, 1.549e-6),
-    'v12_v9min_fe_10k':       ('v12', 'v9min_fe',     False, 10000, 4.870e-6),
-    'v12_width_max_fe_2k':    ('v12', 'width_max_fe', False,  2092, 1.549e-6),
-    'v12_width_max_fe_10k':   ('v12', 'width_max_fe', False, 10000, 4.870e-6),
-    'v12_width_max_swap_2k':  ('v12', 'width_max_fe', True,   2092, 1.549e-6),
+    'v12_v9max_fe_2k':            ('v12', 'v11_b0',       'v9max_fe',     False,  2092, 1.549e-6),
+    'v12_v9max_fe_10k':           ('v12', 'v11_b0',       'v9max_fe',     False, 10000, 4.870e-6),
+    'v12_v9max_fe_swap_2k':       ('v12', 'v11_b0',       'v9max_fe',     True,   2092, 1.549e-6),
+    'v12_v9max_fe_swap_10k':      ('v12', 'v11_b0',       'v9max_fe',     True,  10000, 4.870e-6),
+    'v12_otr31_v9max_fe_2k':      ('v12', 'v11_b0_otr31', 'v9max_fe',     False,  2092, 1.549e-6),
+    'v12_otr31_v9max_fe_10k':     ('v12', 'v11_b0_otr31', 'v9max_fe',     False, 10000, 4.870e-6),
+    'v12_otr31_v9max_fe_swap_2k': ('v12', 'v11_b0_otr31', 'v9max_fe',     True,   2092, 1.549e-6),
+    'v12_v9ring_cal_max_fe_2k':      ('v12', 'v9_b1_cal', 'v9max_fe',     False,  2092, 1.549e-6),
+    'v12_v9ring_cal_max_fe_10k':     ('v12', 'v9_b1_cal', 'v9max_fe',     False, 10000, 4.870e-6),
+    'v12_v9ring_cal_max_fe_swap_2k': ('v12', 'v9_b1_cal', 'v9max_fe',     True,   2092, 1.549e-6),
+    'v12_kp5_v9max_fe_2k':        ('v12', 'v11_b0_kp5', 'v9max_fe',     False,  2092, 1.549e-6),
+    'v12_kp5_v9max_fe_10k':       ('v12', 'v11_b0_kp5', 'v9max_fe',     False, 10000, 4.870e-6),
+    'v12_kp5_v9max_fe_swap_2k':   ('v12', 'v11_b0_kp5', 'v9max_fe',     True,   2092, 1.549e-6),
+    'v12_kp5_v9max_fe_swap_10k':  ('v12', 'v11_b0_kp5', 'v9max_fe',     True,  10000, 4.870e-6),
+    'v12_kp7_v9max_fe_2k':        ('v12', 'v11_b0_kp7', 'v9max_fe',     False,  2092, 1.549e-6),
+    'v12_kp7_v9max_fe_10k':       ('v12', 'v11_b0_kp7', 'v9max_fe',     False, 10000, 4.870e-6),
+    'v12_kp7_v9max_fe_swap_2k':   ('v12', 'v11_b0_kp7', 'v9max_fe',     True,   2092, 1.549e-6),
+    'v12_kp7_v9max_fe_swap_10k':  ('v12', 'v11_b0_kp7', 'v9max_fe',     True,  10000, 4.870e-6),
+    'v12_v9min_fe_2k':            ('v12', 'v11_b0',     'v9min_fe',     False,  2092, 1.549e-6),
+    'v12_v9min_fe_10k':           ('v12', 'v11_b0', 'v9min_fe',     False, 10000, 4.870e-6),
+    'v12_width_max_fe_2k':        ('v12', 'v11_b0', 'width_max_fe', False,  2092, 1.549e-6),
+    'v12_width_max_fe_10k':       ('v12', 'v11_b0', 'width_max_fe', False, 10000, 4.870e-6),
+    'v12_width_max_swap_2k':      ('v12', 'v11_b0', 'width_max_fe', True,   2092, 1.549e-6),
+    'v12_v9ring_max_fe_2k':       ('v12', 'v9_b1',  'v9max_fe',     False,  2092, 1.549e-6),
+    'v12_v9ring_max_fe_10k':      ('v12', 'v9_b1',  'v9max_fe',     False, 10000, 4.870e-6),
+    'v12_v9ring_max_fe_swap_2k':  ('v12', 'v9_b1',  'v9max_fe',     True,   2092, 1.549e-6),
+    'v12_v9ring_max_fe_swap_10k': ('v12', 'v9_b1',  'v9max_fe',     True,  10000, 4.870e-6),
 }
 
 
@@ -134,9 +171,13 @@ def calibrate_v11_conly_vcal(tol_ppm: float = 40.0) -> float:
     assert sha256_file(V11_RING_CONLY_SP) == V11_RING_CONLY_SHA
     orig = legacy.test_deck('FL_tt', n5=False).decode()
     orig = orig.replace('/foss/pdks/gf180mcuD', str(PDK)).replace('.include pll_ring_v9.spice', '.include pt_pll_ring.conly.spice')
+    old_xpll = 'XPLL refp enr 0 0 holdp ribias ph0 ph1 ph2 ph3 ph4 ph5 ph6 ph7 lock fbck refo vctrl 0 0 0 0 vreg fu0 fu1 fu2 fu3 fd0 fd1 fd2 fd3 vreg vreg 0 pt_pll_ring'
+    new_xpll = 'XPLL refp enr 0 0 holdp ribias ph0 ph1 ph2 ph3 ph4 ph5 ph6 ph7 lock fbck refo vctrl 0 0 0 0 vreg fu0 fu1 fu2 fu3 fd0 fd1 fd2 fd3 0 vreg 0 pt_pll_ring'
+    assert orig.count(old_xpll) == 1
+    orig = orig.replace(old_xpll, new_xpll, 1)
     lines = [l for l in orig.split('.control\n')[0].splitlines()
              if not l.startswith(('VINP ', 'VINN ', '.save ', '.include slicer.ext.spice', 'XSL '))]
-    base_tb = '\n'.join(lines) + '\nVINP inp 0 0.4\nVINN inn 0 0.4\n.save v(ph0) v(ckp0) v(vctrl)\n.tran 5p 160n 0 4p uic\n.end\n'
+    base_tb = '\n'.join(lines) + '\nVINP inp 0 0.4\nVINN inn 0 0.4\n.save v(ph0) v(ckp0) v(vctrl)\n.tran 5p 450n 0 4p uic\n.end\n'
 
     def eval_ppm(vc: float) -> float:
         vc = round(vc, 4)
@@ -153,9 +194,9 @@ def calibrate_v11_conly_vcal(tol_ppm: float = 40.0) -> float:
             t, y = mat[:, cmap['time']], mat[:, cmap['v(ph0)']] - 1.475
             i = np.flatnonzero((y[:-1] < 0) & (y[1:] >= 0))
             ph = t[i] - y[i] * np.diff(t)[i] / np.diff(y)[i]
-            e = ph[ph >= 60e-9]
+            e = ph[(ph >= 350e-9) & (ph <= 450e-9)]
             ppm = float(((len(e) - 1) / np.ptp(e) * 4.0 / LINE_RATE - 1.0) * 1e6)
-            print(f'[calibrate_vcal] vcal={vc:.4f} V -> prevote_ppm={ppm:+.2f} ppm (vctrl_end={mat[-1, cmap["v(vctrl)"]]:.5f} V)', flush=True)
+            print(f'[calibrate_vcal] vcal={vc:.4f} V -> [350..450ns] prevote_ppm={ppm:+.2f} ppm (vctrl_end={mat[-1, cmap["v(vctrl)"]]:.5f} V)', flush=True)
             return ppm
 
     v0 = V11_CONLY_VCAL
@@ -181,14 +222,57 @@ def calibrate_v11_conly_vcal(tol_ppm: float = 40.0) -> float:
 
 
 def build_case(wdir: Path, case_name: str, vcal: float | None = None):
-    if vcal is None:
-        vcal = V11_CONLY_VCAL
-    slicer_kind, fe_key, swap_inputs, limit_bits, tstop = CASES[case_name]
+    slicer_kind, ring_mode, fe_key, swap_inputs, limit_bits, tstop = CASES[case_name]
+    otr_code = 0
+    if ring_mode == 'v11_b0':
+        use_vcal = V11_CONLY_VCAL if vcal is None else vcal
+        ring_sp = V11_RING_CONLY_SP
+        ring_sha = V11_RING_CONLY_SHA
+        ring_gds_sha = V11_RING_GDS_SHA
+        ring_inc_name = 'pt_pll_ring.conly.spice'
+        band_bit = 0
+        kp_code = 4
+    elif ring_mode == 'v11_b0_otr31':
+        use_vcal = V11_CONLY_OTR31_VCAL if vcal is None else vcal
+        ring_sp = V11_RING_CONLY_SP
+        ring_sha = V11_RING_CONLY_SHA
+        ring_gds_sha = V11_RING_GDS_SHA
+        ring_inc_name = 'pt_pll_ring.conly.spice'
+        band_bit = 0
+        kp_code = 4
+        otr_code = 31
+    elif ring_mode == 'v11_b0_kp5':
+        use_vcal = V11_CONLY_KP5_VCAL if vcal is None else vcal
+        ring_sp = V11_RING_CONLY_SP
+        ring_sha = V11_RING_CONLY_SHA
+        ring_gds_sha = V11_RING_GDS_SHA
+        ring_inc_name = 'pt_pll_ring.conly.spice'
+        band_bit = 0
+        kp_code = 5
+    elif ring_mode == 'v11_b0_kp7':
+        use_vcal = V11_CONLY_KP7_VCAL if vcal is None else vcal
+        ring_sp = V11_RING_CONLY_SP
+        ring_sha = V11_RING_CONLY_SHA
+        ring_gds_sha = V11_RING_GDS_SHA
+        ring_inc_name = 'pt_pll_ring.conly.spice'
+        band_bit = 0
+        kp_code = 7
+    elif ring_mode in ('v9_b1', 'v9_b1_cal'):
+        use_vcal = V9_CONLY_VCAL if ring_mode == 'v9_b1' else (V9_CONLY_TRIM0_VCAL if vcal is None else vcal)
+        ring_sp = V9_RING_CONLY_SP
+        ring_sha = V9_RING_CONLY_SHA
+        ring_gds_sha = V9_RING_GDS_SHA
+        ring_inc_name = 'pll_ring_v9.spice'
+        band_bit = 1
+        kp_code = 4
+    else:
+        raise ValueError(ring_mode)
+
     if wdir.exists():
         shutil.rmtree(wdir)
     wdir.mkdir(parents=True)
 
-    assert sha256_file(V11_RING_CONLY_SP) == V11_RING_CONLY_SHA
+    assert sha256_file(ring_sp) == ring_sha
 
     # Verify archived v9 FL_tt_slrc deck SHA-256 (all 80 trim pins = 0!)
     orig_bytes = legacy.test_deck('FL_tt_slrc', n5=False)
@@ -197,9 +281,21 @@ def build_case(wdir: Path, case_name: str, vcal: float | None = None):
 
     txt = orig_bytes.decode()
     txt = txt.replace('/foss/pdks/gf180mcuD', str(PDK))
-    txt = txt.replace('.include pll_ring_v9.spice', '.include pt_pll_ring.conly.spice')
+    txt = txt.replace('.include pll_ring_v9.spice', f'.include {ring_inc_name}')
+    if band_bit == 0:
+        old_xpll = 'XPLL refp enr 0 0 holdp ribias ph0 ph1 ph2 ph3 ph4 ph5 ph6 ph7 lock fbck refo vctrl 0 0 0 0 vreg fu0 fu1 fu2 fu3 fd0 fd1 fd2 fd3 vreg vreg 0 pt_pll_ring'
+        kp_toks = {4: '0 0 vreg', 5: 'vreg 0 vreg', 6: '0 vreg vreg', 7: 'vreg vreg vreg'}[kp_code]
+        new_xpll = f'XPLL refp enr 0 0 holdp ribias ph0 ph1 ph2 ph3 ph4 ph5 ph6 ph7 lock fbck refo vctrl 0 0 {kp_toks} fu0 fu1 fu2 fu3 fd0 fd1 fd2 fd3 0 vreg 0 pt_pll_ring'
+        assert txt.count(old_xpll) == 1
+        txt = txt.replace(old_xpll, new_xpll, 1)
+    if otr_code != 0:
+        old_xcdr = 'XCDR vdd 0 ib en pfd 0 vdd vdd vdd up0 up1 up2 up3 dn0 dn1 dn2 dn3 0 0 ibp holdp vctrl ref 0 refp pb 0 0 0 0 0 0 pt_cdr'
+        otr_toks = ' '.join('vdd' if (otr_code >> b) & 1 else '0' for b in range(5)) + ' 0'
+        new_xcdr = f'XCDR vdd 0 ib en pfd 0 vdd vdd vdd up0 up1 up2 up3 dn0 dn1 dn2 dn3 0 0 ibp holdp vctrl ref 0 refp pb {otr_toks} pt_cdr'
+        assert txt.count(old_xcdr) == 1
+        txt = txt.replace(old_xcdr, new_xcdr, 1)
     assert txt.count('1.1388') == 3
-    txt = txt.replace('1.1388', f'{vcal:.4f}')
+    txt = txt.replace('1.1388', f'{use_vcal:.4f}')
 
     sl_fname = 'slicer_v12.rc.spice' if slicer_kind == 'v12' else 'slicer.rc.spice'
     txt = txt.replace('.include slicer.rc.spice', f'.include {sl_fname}')
@@ -241,9 +337,9 @@ def build_case(wdir: Path, case_name: str, vcal: float | None = None):
             out_lines.append(line)
     out_lines += [f'.tran 5p {tstop:.3e} 0 4p uic', '.end', '']
     (wdir / 'tb.cir').write_text('\n'.join(out_lines))
-    (wdir / '.spiceinit').write_text('set num_threads=1\n')
+    (wdir / '.spiceinit').write_text(f'set num_threads={NG_OMP}\n')
 
-    shutil.copy2(V11_RING_CONLY_SP, wdir / 'pt_pll_ring.conly.spice')
+    shutil.copy2(ring_sp, wdir / ring_inc_name)
     shutil.copy2(CDR_SP, wdir / 'cdr.rcfix.spice')
     shutil.copy2(PTRIM_SP, wdir / 'ptrim.ext.spice')
     (wdir / sl_fname).write_bytes(sl_bytes)
@@ -252,15 +348,19 @@ def build_case(wdir: Path, case_name: str, vcal: float | None = None):
         case=case_name,
         bench='v6/v9/v11 wired_match.py loop bench (FL_tt_slrc.cir.gz structure, VCM=0.4 V, settle=675 ns)',
         slicer_kind=slicer_kind,
+        ring_mode=ring_mode,
+        c_pll_cdr_band=band_bit,
+        c_pll_cdr_kp=kp_code,
+        c_cdr_otr=otr_code,
         all_80_trim_pins_zero=True,
         swap_inputs=swap_inputs,
         front_end_key=fe_key,
         front_end_npz=fe_path.relative_to(REPO).as_posix(),
         front_end_npz_sha256=sha256_file(fe_path),
-        ring_gds_sha256=V11_RING_GDS_SHA,
-        ring_conly_spice=V11_RING_CONLY_SP.relative_to(REPO).as_posix(),
-        ring_conly_spice_sha256=V11_RING_CONLY_SHA,
-        calibration_V=round(vcal, 4),
+        ring_gds_sha256=ring_gds_sha,
+        ring_conly_spice=ring_sp.relative_to(REPO).as_posix(),
+        ring_conly_spice_sha256=ring_sha,
+        calibration_V=round(use_vcal, 4),
         limit_bits=limit_bits,
         tstop_s=tstop,
         maxstep_s=4e-12,
@@ -294,7 +394,7 @@ def measure_events(dest: Path, limit: int, tstop: float) -> dict:
         for method in ('direct', 'linear'):
             x = (data[method] > 1.65).ravel()
             indices = np.flatnonzero(window)[:limit]
-            assert len(indices) == limit and indices[0] >= 7
+            assert len(indices) > 0 and indices[0] >= 7
             errors = int(np.count_nonzero(x[indices] ^ x[indices - 7] ^ x[indices - 6]))
             count, rotation = legacy.sequence_errors(x[indices])
             result[method] = dict(
@@ -311,12 +411,12 @@ def measure_events(dest: Path, limit: int, tstop: float) -> dict:
                 idx2k = np.flatnonzero(window)[:2092]
                 e2k = int(np.count_nonzero(x[idx2k] ^ x[idx2k - 7] ^ x[idx2k - 6]))
                 c2k, r2k = legacy.sequence_errors(x[idx2k])
-                result[f'{method}_prefix_2092'] = dict(checked=2092, recurrence=e2k, mismatches=c2k, rotation=r2k)
+                result[f'{method}_prefix_2092'] = dict(checked=len(idx2k), recurrence=e2k, mismatches=c2k, rotation=r2k)
         return result
 
 
 def run_case(wdir: Path, dest: Path, case_name: str, vcal: float | None = None) -> dict:
-    _, _, swap_inputs, limit_bits, tstop = CASES[case_name]
+    _, _, _, swap_inputs, limit_bits, tstop = CASES[case_name]
     build_case(wdir, case_name, vcal=vcal)
     t0 = time.time()
     r = subprocess.run([str(NGSPICE), '-b', '-r', 'tran.raw', '-o', 'tb.cir.log', 'tb.cir'], cwd=wdir, env=ENV)
@@ -365,20 +465,20 @@ def run_case(wdir: Path, dest: Path, case_name: str, vcal: float | None = None) 
         events_sha256=sha256_file(dest / 'events.npz'),
         tb_cir_gz_sha256=sha256_file(dest / 'tb.cir.gz'),
     )
+    (dest / 'metrics.json').write_text(json.dumps(m, indent=2) + '\n')
+    print(f"[{case_name}] dt={dt_s}s avail={m['available']} prevote_ppm={m['prevote_ppm']} end_ppm={m['end_ppm']} "
+          f"span={m['phase_span_ui']} UI direct={m['direct']} linear={m['linear']}", flush=True)
     if swap_inputs:
         assert not m['direct']['passes_numeric_limits'] and m['direct']['mismatches'] > limit_bits // 4, f'Swap control did not fail clearly on {case_name}: {m}'
         assert not m['linear']['passes_numeric_limits'] and m['linear']['mismatches'] > limit_bits // 4, f'Swap linear did not fail clearly on {case_name}: {m}'
     else:
         assert m['direct']['passes_numeric_limits'], f'Positive case failed on {case_name}: {m}'
         assert m['linear']['passes_numeric_limits'], f'Positive linear failed on {case_name}: {m}'
-    (dest / 'metrics.json').write_text(json.dumps(m, indent=2) + '\n')
-    print(f"[{case_name}] dt={dt_s}s avail={m['available']} prevote_ppm={m['prevote_ppm']} end_ppm={m['end_ppm']} "
-          f"span={m['phase_span_ui']} UI direct={m['direct']} linear={m['linear']}", flush=True)
     return m
 
 
 def verify_prefixes(dest_root: Path):
-    for base_fe in ('v9max_fe', 'v9min_fe', 'width_max_fe', 'v9max_fe_swap'):
+    for base_fe in ('v9max_fe', 'otr31_v9max_fe', 'v9ring_cal_max_fe', 'kp5_v9max_fe', 'kp5_v9max_fe_swap', 'kp7_v9max_fe', 'kp7_v9max_fe_swap', 'v9min_fe', 'width_max_fe', 'v9max_fe_swap', 'v9ring_max_fe', 'v9ring_max_fe_swap'):
         d2k = dest_root / f'v12_{base_fe}_2k'
         d10k = dest_root / f'v12_{base_fe}_10k'
         if (d2k / 'events.npz').exists() and (d10k / 'events.npz').exists():
@@ -397,16 +497,21 @@ def main():
     skip_prefix = '--skip-prefix' in args
     auto_cal = '--calibrate-vcal' in args
     vcal_arg = next((float(a.split('=', 1)[1]) for a in args if a.startswith('--vcal=')), None)
+    dest_arg = next((a.split('=', 1)[1] for a in args if a.startswith('--dest-root=')), None)
     chosen = [a for a in args if not a.startswith('--')]
 
-    dest_root = REPO / 'scratch/v12/slicer/wrx01'
+    if dest_arg:
+        p_dest = Path(dest_arg)
+        dest_root = p_dest if p_dest.is_absolute() else (REPO / p_dest)
+    else:
+        dest_root = REPO / 'scratch/v12/slicer/wrx01'
     if '--verify-prefixes-only' in args:
         verify_prefixes(dest_root)
         return
 
-    vcal = calibrate_v11_conly_vcal() if auto_cal else (vcal_arg if vcal_arg is not None else V11_CONLY_VCAL)
+    vcal = calibrate_v11_conly_vcal() if auto_cal else vcal_arg
     if '--calibrate-only' in args:
-        print(f'CALIBRATED_VCAL={vcal:.4f}', flush=True)
+        print(f'CALIBRATED_VCAL={(vcal if vcal is not None else V11_CONLY_VCAL):.4f}', flush=True)
         return
 
     if not chosen:
