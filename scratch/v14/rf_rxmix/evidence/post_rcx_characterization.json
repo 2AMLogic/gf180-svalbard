@@ -1,0 +1,207 @@
+{
+  "inputs": {
+    "pt_rxmix_i_v14_rc_spice_gz_sha256": "8e4a9e43518fd5fba4a0f502234dbdcb2227a5e2b16b111267075f35ccb598b0",
+    "pt_rxmix_q_v14_rc_spice_gz_sha256": "be035d47d5cdfff58dd59341a77c4b02ca294e763619253dda0247a82854fefe",
+    "sm141064_ngspice_sha256": "f6f4a96e18fc5ad11270ad3451aaecc7ac37fc81eb61e15b0d7d94c7bc594a24"
+  },
+  "supply_budget_and_mute_gates": {
+    "active_per_mixer_tt_3p30v_27c_mA": [
+      4.979,
+      4.9816
+    ],
+    "active_pair_tt_3p30v_27c_mA": 9.9606,
+    "active_per_mixer_ff_3p35v_85c_mA": [
+      5.1166,
+      5.1175
+    ],
+    "active_pair_ff_3p35v_85c_mA": 10.2341,
+    "active_per_mixer_ss_3p15v_85c_mA": [
+      4.8357,
+      4.8411
+    ],
+    "muted_per_mixer_ff_3p35v_85c_mA": [
+      3.2974,
+      3.2974
+    ],
+    "disabled_per_mixer_ff_3p35v_85c_mA": [
+      0.0004,
+      0.0004
+    ],
+    "rail_rf_rx_active_v14_tt27_mA": 42.221,
+    "rail_rf_rx_active_v14_ff85_mA": 44.68,
+    "isw_rf_rx_rating_mA": 55.0,
+    "dxa_whole_chip_v14_tt27_mA": 397.537,
+    "dxa_whole_chip_v14_ff85_mA": 397.674,
+    "whole_chip_ceiling_mA": 430.0,
+    "supply_budget_pass": true,
+    "mute85_pass": false,
+    "ss_3p15v_85c_active_closed": false
+  },
+  "txbuf_cases": [
+    {
+      "tag": "txbuf_cml3_hb0_tt_3.3_27C",
+      "mode": "cml3",
+      "hi_bias": 0,
+      "corner": "tt/3.3V/27C",
+      "vb": 2.506,
+      "lo_pin_i_mVpk": 495.6,
+      "lo_pin_q_mVpk": 559.6,
+      "lo_gate_i_Vpp": 0.3,
+      "lo_gate_q_Vpp": 0.303,
+      "paths_miss": 0,
+      "total_misses": 0,
+      "total_checks": 768,
+      "miss": "0/8 (0/768)",
+      "vgs_off_V": 0.4801,
+      "vgs_on_V": 0.7114,
+      "bb_i_mVpk": 1.41,
+      "bb_q_mVpk": 1.11,
+      "conv_gain_i_VV": 0.029,
+      "conv_gain_q_VV": 0.023,
+      "bb_qi_deg": 69.57,
+      "txlo_min_vpp": 3.378,
+      "txlo_qi_deg": -87.92,
+      "i_rxmix_i_mA": 4.979,
+      "i_rxmix_q_mA": 4.9816,
+      "i_rxmix_pair_mA": 9.9606,
+      "ivdd_bench_mA": 60.03,
+      "sec": 84.2,
+      "pass_gate": true
+    },
+    {
+      "tag": "txbuf_cml3_hb0_ff_3.35_85C",
+      "mode": "cml3",
+      "hi_bias": 0,
+      "corner": "ff/3.35V/85C",
+      "vb": 2.367,
+      "lo_pin_i_mVpk": 681.7,
+      "lo_pin_q_mVpk": 762.1,
+      "lo_gate_i_Vpp": 0.237,
+      "lo_gate_q_Vpp": 0.243,
+      "paths_miss": 0,
+      "total_misses": 0,
+      "total_checks": 768,
+      "miss": "0/8 (0/768)",
+      "vgs_off_V": 0.4956,
+      "vgs_on_V": 0.7082,
+      "bb_i_mVpk": 50.56,
+      "bb_q_mVpk": 35.26,
+      "conv_gain_i_VV": 1.052,
+      "conv_gain_q_VV": 0.734,
+      "bb_qi_deg": 97.21,
+      "txlo_min_vpp": 3.411,
+      "txlo_qi_deg": -87.76,
+      "i_rxmix_i_mA": 5.1166,
+      "i_rxmix_q_mA": 5.1175,
+      "i_rxmix_pair_mA": 10.2341,
+      "ivdd_bench_mA": 76.11,
+      "sec": 90.8,
+      "pass_gate": true
+    },
+    {
+      "tag": "txbuf_cml3_hb0_ss_3.15_85C",
+      "mode": "cml3",
+      "hi_bias": 0,
+      "corner": "ss/3.15V/85C",
+      "vb": 2.424,
+      "lo_pin_i_mVpk": 398.5,
+      "lo_pin_q_mVpk": 452.5,
+      "lo_gate_i_Vpp": 0.459,
+      "lo_gate_q_Vpp": 0.427,
+      "paths_miss": 8,
+      "total_misses": 443,
+      "total_checks": 768,
+      "miss": "8/8 (443/768)",
+      "vgs_off_V": 0.5503,
+      "vgs_on_V": 0.454,
+      "bb_i_mVpk": 0.58,
+      "bb_q_mVpk": 0.59,
+      "conv_gain_i_VV": 0.012,
+      "conv_gain_q_VV": 0.012,
+      "bb_qi_deg": 5.24,
+      "txlo_min_vpp": 0.846,
+      "txlo_qi_deg": -85.41,
+      "i_rxmix_i_mA": 4.8357,
+      "i_rxmix_q_mA": 4.8411,
+      "i_rxmix_pair_mA": 9.6768,
+      "ivdd_bench_mA": 48.15,
+      "sec": 83.3,
+      "pass_gate": false
+    },
+    {
+      "tag": "txbuf_cml3_mute_hb0_ff_3.35_85C",
+      "mode": "cml3_mute",
+      "hi_bias": 0,
+      "corner": "ff/3.35V/85C",
+      "gate_max_V": 0.0,
+      "gate_ripple_mVpp": 0.0,
+      "worst_switch_vgs_V": -1.6274,
+      "bb_ripple_mVpp": 0.0001,
+      "i_rxmix_i_mA": 3.2974,
+      "i_rxmix_q_mA": 3.2974,
+      "i_rxmix_pair_mA": 6.5948,
+      "sec": 53.1,
+      "pass_gate": true
+    },
+    {
+      "tag": "txbuf_disabled_hb0_ff_3.35_85C",
+      "mode": "disabled",
+      "hi_bias": 0,
+      "corner": "ff/3.35V/85C",
+      "gate_max_V": 0.0,
+      "gate_ripple_mVpp": 0.0,
+      "worst_switch_vgs_V": -0.6862,
+      "bb_ripple_mVpp": 2e-05,
+      "i_rxmix_i_mA": 0.0004,
+      "i_rxmix_q_mA": 0.0004,
+      "i_rxmix_pair_mA": 0.0008,
+      "sec": 50.3,
+      "pass_gate": true
+    }
+  ],
+  "mute85_cases": [
+    {
+      "job": "('cml3_mute', 5.0, 'ff', 3.35, 85)",
+      "verdict": "FAIL",
+      "error": "TimeoutExpired(['/Users/rwalters/.local/bin/ngspice', '-b', 'tb.cir'], 120)"
+    },
+    {
+      "job": "('cml3_mute', 5.0, 'ss', 3.15, 85)",
+      "verdict": "FAIL",
+      "error": "TimeoutExpired(['/Users/rwalters/.local/bin/ngspice', '-b', 'tb.cir'], 120)"
+    },
+    {
+      "tag": "mute_lo_en0_kick5.0mV_ss_3.15_85C",
+      "mute_mode": "lo_en0",
+      "kick_diff_mV": 5.0,
+      "corner": "ss/3.15V/85C",
+      "verdict": "PASS",
+      "pre_kick_10_to_19p5ns": {
+        "gate_max_V": 0.0,
+        "gate_ripple_mVpp": 0.0,
+        "worst_switch_vgs_V": -1.53524,
+        "switch_conduction_vgs_gt_0p5V": false,
+        "bb_ripple_mVpp": 0.0
+      },
+      "during_kick_19p5_to_26ns": {
+        "gate_max_V": 2e-05,
+        "gate_ripple_mVpp": 0.040462,
+        "worst_switch_vgs_V": -1.53522,
+        "switch_conduction_vgs_gt_0p5V": false,
+        "bb_ripple_mVpp": 0.0001,
+        "lo_diff_peak_to_peak_mV": 6.026
+      },
+      "settled_post_kick_60_to_110ns": {
+        "gate_max_V": 0.0,
+        "gate_ripple_mVpp": 0.0,
+        "worst_switch_vgs_V": -1.53524,
+        "switch_conduction_vgs_gt_0p5V": false,
+        "bb_ripple_mVpp": 8e-05,
+        "self_oscillation_freq_MHz": 0.0,
+        "i_rxmix_i_mA": 2.8877,
+        "i_rxmix_q_mA": 2.8877
+      },
+      "sec": 52.5
+    }
+  ]
+}
