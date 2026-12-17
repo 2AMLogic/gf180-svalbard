@@ -34,7 +34,7 @@ ROP = rop.transformed(sh0)
 PLATES = ['Metal2', 'Metal3', 'Metal4', 'Metal5']; VIAS = {'Via2': ('Metal2', 'Metal3'), 'Via3': ('Metal3', 'Metal4'), 'Via4': ('Metal4', 'Metal5')}
 def ref_vias(cell, li):
     """cut width/height and the smallest cut-to-cut gap in a row (sx) and a column (sy) of the reference array (staggered)"""
-    bb = [q.bbox() for q in pya.Region(cell.begin_shapes_rec(li)).each()]
+    bb = [q.bbox() for q in pya.Region(cell.begin_shapes_rec(li)).merged().each()]
     rows, cols = {}, {}
     for b in bb: rows.setdefault(b.bottom, []).append(b); cols.setdefault(b.left, []).append(b)
     sx = min(r[i + 1].left - r[i].right for r in (sorted(v, key=lambda b: b.left) for v in rows.values()) for i in range(len(r) - 1))

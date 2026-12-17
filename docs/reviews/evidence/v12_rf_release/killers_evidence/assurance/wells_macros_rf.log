@@ -1,0 +1,15 @@
+WELL TAP AUDIT top=pt_pll_ring PASS: NWELL+DNWELL tubs 264 (untapped 0), iso-LVPWELL pockets 0 (untapped 0), Ntap 8860, Ptap 9391
+layers: COMP 22/0, NWELL 21/0, DNWELL 12/0, LVPWELL 204/0, NPLUS 32/0, PPLUS 31/0, CONTACT 33/0 (from integration/signoff/precheck/cup_audit.py:LAYERS)
+absent in GDS (treated as empty): DNWELL
+WELL TAP AUDIT top=pt_rxmix_i PASS: NWELL+DNWELL tubs 25 (untapped 0), iso-LVPWELL pockets 0 (untapped 0), Ntap 1965, Ptap 27963
+layers: COMP 22/0, NWELL 21/0, DNWELL 12/0, LVPWELL 204/0, NPLUS 32/0, PPLUS 31/0, CONTACT 33/0 (from integration/signoff/precheck/cup_audit.py:LAYERS)
+absent in GDS (treated as empty): DNWELL
+WELL TAP AUDIT top=pt_rxmix_q PASS: NWELL+DNWELL tubs 25 (untapped 0), iso-LVPWELL pockets 0 (untapped 0), Ntap 1965, Ptap 27963
+layers: COMP 22/0, NWELL 21/0, DNWELL 12/0, LVPWELL 204/0, NPLUS 32/0, PPLUS 31/0, CONTACT 33/0 (from integration/signoff/precheck/cup_audit.py:LAYERS)
+absent in GDS (treated as empty): DNWELL
+WELL TAP AUDIT top=pt_bbfilter_i PASS: NWELL+DNWELL tubs 163 (untapped 0), iso-LVPWELL pockets 0 (untapped 0), Ntap 10009, Ptap 24859
+layers: COMP 22/0, NWELL 21/0, DNWELL 12/0, LVPWELL 204/0, NPLUS 32/0, PPLUS 31/0, CONTACT 33/0 (from integration/signoff/precheck/cup_audit.py:LAYERS)
+absent in GDS (treated as empty): DNWELL
+WELL TAP AUDIT top=pt_bbfilter_q PASS: NWELL+DNWELL tubs 163 (untapped 0), iso-LVPWELL pockets 0 (untapped 0), Ntap 10009, Ptap 24859
+layers: COMP 22/0, NWELL 21/0, DNWELL 12/0, LVPWELL 204/0, NPLUS 32/0, PPLUS 31/0, CONTACT 33/0 (from integration/signoff/precheck/cup_audit.py:LAYERS)
+absent in GDS (treated as empty): DNWELL

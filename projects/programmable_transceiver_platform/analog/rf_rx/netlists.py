@@ -448,75 +448,6 @@ def ofsdac():
     return s
 
 
-def lorst():
-    """Local differential CML-to-CMOS LO restorer (V12 LO-05 / XT-08 fix):
-    3-stage high-bandwidth CML limiter (880 ohm loads, 24u/0.28u pairs, 60u/0.5u tails,
-    7u x 9.5u MIM AC offset-cancellation coupling between Stage 1 and Stage 2) + dual 5T
-    active-mirror CML-to-CMOS converters + 3-stage tapered CMOS drivers delivering full-rail
-    0..VDD swing to lo_gp / lo_gn (clamped cleanly to VSS when enb = VDD)."""
-    s = Sub('pt_rxmix_lorst', ['lo_p', 'lo_n', 'lo_gp', 'lo_gn', 'enb', 'VDD', 'VSS'])
-    s.lines.extend([
-        'XINV_P en_l enb VDD VDD pfet_03v3 w=2u l=0.28u',
-        'XINV_N en_l enb VSS VSS nfet_03v3 w=1u l=0.28u',
-        *[f'XBP_{k} vbt enb VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(4)],
-        'XRB_0 vbt rb1 VSS ppolyf_u_1k r_width=1u r_length=4.2u',
-        'XRB_1 rb1 nb VSS ppolyf_u_1k r_width=1u r_length=4.2u',
-        'XMB nb nb VSS VSS nfet_03v3 w=6u l=0.5u',
-        'XMN_NB nb enb VSS VSS nfet_03v3 w=2u l=0.28u',
-        *[f'XHP_{k} vhc enb VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(16)],
-        *[f'XM1T_{k} s1t nb VSS VSS nfet_03v3 w=6u l=0.5u' for k in range(10)],
-        *[f'XM1P_{k} s1n lo_p s1t VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XM1N_{k} s1p lo_n s1t VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        'XR1P vhc s1n VSS ppolyf_u_1k r_width=1.5u r_length=1.32u',
-        'XR1N vhc s1p VSS ppolyf_u_1k r_width=1.5u r_length=1.32u',
-        'XRV1 vbt vcm_lo VSS ppolyf_u_1k r_width=1u r_length=4.5u',
-        'XRV2_0 vcm_lo rv2m VSS ppolyf_u_1k r_width=1u r_length=4.5u',
-        'XRV2_1 rv2m vcm_b VSS ppolyf_u_1k r_width=1u r_length=4.5u',
-        'XMN_VB vcm_b en_l VSS VSS nfet_03v3 w=4u l=0.28u',
-        'XCAP_P a2p s1p cap_mim_2f0_m4m5_noshield c_width=7u c_length=9.5u',
-        'XCAP_N a2n s1n cap_mim_2f0_m4m5_noshield c_width=7u c_length=9.5u',
-        'XRAC_P a2p vcm_lo VSS ppolyf_u_1k r_width=1u r_length=4.5u',
-        'XRAC_N a2n vcm_lo VSS ppolyf_u_1k r_width=1u r_length=4.5u',
-        *[f'XM2T_{k} s2t nb VSS VSS nfet_03v3 w=6u l=0.5u' for k in range(10)],
-        *[f'XM2P_{k} s2n a2p s2t VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XM2N_{k} s2p a2n s2t VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        'XR2P vhc s2n VSS ppolyf_u_1k r_width=1.5u r_length=1.32u',
-        'XR2N vhc s2p VSS ppolyf_u_1k r_width=1.5u r_length=1.32u',
-        *[f'XM3T_{k} s3t nb VSS VSS nfet_03v3 w=6u l=0.5u' for k in range(10)],
-        *[f'XM3P_{k} s3n s2p s3t VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XM3N_{k} s3p s2n s3t VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        'XR3P vhc s3n VSS ppolyf_u_1k r_width=1.5u r_length=1.32u',
-        'XR3N vhc s3p VSS ppolyf_u_1k r_width=1.5u r_length=1.32u',
-        *[f'XM5TP_{k} s5tp nb VSS VSS nfet_03v3 w=6u l=0.5u' for k in range(10)],
-        *[f'XM5PN1_{k} m5p s3n s5tp VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XM5PN2_{k} c5p s3p s5tp VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XM5PP1_{k} m5p m5p VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XM5PP2_{k} c5p m5p VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(4)],
-        'XM5P_OFF m5p en_l VDD VDD pfet_03v3 w=2u l=0.28u',
-        'XM5P_HI c5p en_l VDD VDD pfet_03v3 w=2u l=0.28u',
-        *[f'XM5TN_{k} s5tn nb VSS VSS nfet_03v3 w=6u l=0.5u' for k in range(10)],
-        *[f'XM5NN1_{k} m5n s3p s5tn VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XM5NN2_{k} c5n s3n s5tn VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XM5NP1_{k} m5n m5n VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XM5NP2_{k} c5n m5n VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(4)],
-        'XM5N_OFF m5n en_l VDD VDD pfet_03v3 w=2u l=0.28u',
-        'XM5N_HI c5n en_l VDD VDD pfet_03v3 w=2u l=0.28u',
-        *[f'XP6P_{k} d6p c5p VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XN6P_{k} d6p c5p VSS VSS nfet_03v3 w=4.85u l=0.28u' for k in range(2)],
-        *[f'XP6N_{k} d6n c5n VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XN6N_{k} d6n c5n VSS VSS nfet_03v3 w=5.15u l=0.28u' for k in range(2)],
-        *[f'XP7P_{k} d7p d6p VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XN7P_{k} d7p d6p VSS VSS nfet_03v3 w=6u l=0.28u' for k in range(2)],
-        *[f'XP7N_{k} d7n d6n VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XN7N_{k} d7n d6n VSS VSS nfet_03v3 w=6u l=0.28u' for k in range(2)],
-        *[f'XP8P_{k} lo_gp d7p VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(8)],
-        *[f'XN8P_{k} lo_gp d7p VSS VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-        *[f'XP8N_{k} lo_gn d7n VDD VDD pfet_03v3 w=6u l=0.28u' for k in range(8)],
-        *[f'XN8N_{k} lo_gn d7n VSS VSS nfet_03v3 w=6u l=0.28u' for k in range(4)],
-    ])
-    return s
-
-
 def rxmix(name):
     s = Sub(name, ['rf_p', 'rf_n', 'lo_p', 'lo_n', 'bb_p', 'bb_n', 'ibias', 'en', 'ofs0', 'ofs1', 'ofs2', 'ofs3',
                    'ofs4', 'ofs_sign', 'island_off', 'atb_vcm', 'atb_vbp', *(('hib',) if OTAN_XTAIL else ()), 'VDD', 'VSS'])
@@ -525,8 +456,7 @@ def rxmix(name):
         s.x('pt_rfrx_inv', 'hib', 'hibb', 'VDD', 'VSS')   # fork P2 option: hib = 1 -> extra TIA OTA tail on (RX); 0 in duplex
     s.x('pt_rfrx_bias', 'ibias', 'en', 'enb', 'atb_vbp', 'VDD', 'VSS')
     s.x('pt_rfrx_vcm', 'enb', 'atb_vcm', 'VDD', 'VSS')
-    s.lines.append('XX_LORST lo_p lo_n lo_gp lo_gn enb VDD VSS pt_rxmix_lorst')
-    s.x('pt_rxmix_quad', 'rf_p', 'rf_n', 'lo_gp', 'lo_gn', 'x_p', 'x_n', 'VSS')
+    s.x('pt_rxmix_quad', 'rf_p', 'rf_n', 'lo_p', 'lo_n', 'x_p', 'x_n', 'VSS')
     s.res('atb_vbp', 'vbpf', 100.)                # bias noise filter (~0.8 MHz with 2 pF)
     s.cap('VDD', 'vbpf', 31.6)
     s.x('pt_rxmix_ofsdac', 'x_p', 'x_n', 'vbpf', 'ofs0', 'ofs1', 'ofs2', 'ofs3', 'ofs4', 'ofs_sign', 'VDD', 'VSS')
@@ -537,7 +467,7 @@ def rxmix(name):
         s.res(f'x_{sd}', out, 11.6)               # Rtia ~11.6 kohm (fork V: -4.7 dB cancels the gain rise of the 2x OTA)
         s.cap(f'x_{sd}', out, 18.4)               # Ctia ~0.68 pF (same ~20 MHz pole)
         s.nmos(out, 'island_off', 'VSS', 1., 10.)   # weak clamp (~tens of uA)
-    return [lorst(), inv(), bias(), vcm(), ota_lownoise(), quad(), ofsdac(), s]
+    return [inv(), bias(), vcm(), ota_lownoise(), quad(), ofsdac(), s]
 
 
 # ---------------------------------------------------------------- shared RX/TX baseband filter

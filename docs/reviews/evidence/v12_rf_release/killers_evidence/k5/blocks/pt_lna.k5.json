@@ -1,0 +1,83 @@
+{
+ "cell": "pt_lna",
+ "mos": 1049,
+ "float": [
+  {
+   "net": "\\$11",
+   "gates": 8,
+   "models": [
+    "pfet_03v3"
+   ]
+  },
+  {
+   "net": "\\$10435",
+   "gates": 103,
+   "models": [
+    "nfet_03v3"
+   ]
+  },
+  {
+   "net": "\\$13",
+   "gates": 2,
+   "models": [
+    "nfet_03v3"
+   ]
+  },
+  {
+   "net": "\\$7510",
+   "gates": 101,
+   "models": [
+    "nfet_03v3"
+   ]
+  },
+  {
+   "net": "\\$11182",
+   "gates": 12,
+   "models": [
+    "nfet_06v0"
+   ]
+  }
+ ],
+ "ports": 30,
+ "gate_only_ports": [
+  "atb_nbias",
+  "att0",
+  "att1",
+  "att2",
+  "att3",
+  "att4",
+  "byp",
+  "ct0",
+  "ct1",
+  "ct2",
+  "ct3",
+  "en",
+  "gain_lo",
+  "island_off",
+  "lobias",
+  "rt",
+  "se"
+ ],
+ "diode_protected_gate_ports": [
+  "att0",
+  "att1",
+  "att2",
+  "att3",
+  "att4",
+  "byp",
+  "ct0",
+  "ct1",
+  "ct2",
+  "ct3",
+  "en",
+  "gain_lo",
+  "island_off",
+  "rt",
+  "se"
+ ],
+ "physical_check": {
+  "float": [],
+  "note": "FuseTop-free physical Poly+M1..M5 continuity (DIODE_MK excluded from drivers)"
+ },
+ "confirmed": false
+}
