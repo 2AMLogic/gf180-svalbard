@@ -1,0 +1,287 @@
+{
+  "audit": "Independent Second-Person 0-DBU Layout & Magic 8.3.678 RCX Equivalence of pt_slicer in pt_wired-v14 (07da02e8) vs pt_wired-v13 (083f6b1d)",
+  "chip_gds_sha256": {
+    "pt_wired_v14_filled_post_art_pt_chip_top_gds": "07da02e8caf6af659fde47a079064b4eda20b87c267c14b4368d01dbd1ca049d",
+    "pt_wired_v14_unfilled_pt_chip_top_gds": "5fc682a983236cefbd20947f1054949b8d00be5d15facd9d5763a108322946d1",
+    "pt_wired_v13_filled_post_art_pt_chip_top_gds": "083f6b1d5750c6a8b2ad59e4600f0d8f61e472e03ac793fd3faba081225db2a9",
+    "reference_slicer_v12_gds_sha256": "accaa4173fda6b9b671a2c1ff39538ecd70b9d0bd73a0d9513874ec5c5a3f10e"
+  },
+  "zero_dbu_layout_equivalence": {
+    "v14_unfilled_vs_v14_filled_pt_slicer_xor_polygons": 0,
+    "v14_vs_v13_pt_slicer_xor_polygons": 0,
+    "v14_vs_reference_slicer_v12_xor_polygons": 0
+  },
+  "magic_8_3_678_netlist_equivalence_to_v13": {
+    "pt_slicer.conly": {
+      "elements_100pct_isomorphic": true,
+      "elements": {
+        "mos_or_res_subckt_X": 792,
+        "diodes_D": 88,
+        "resistors_R": 0,
+        "capacitors_C": 8573
+      }
+    },
+    "pt_slicer.sigrc": {
+      "element_counts_identical": true,
+      "net_cap_max_rel_diff": 1.485e-06,
+      "elements": {
+        "mos_or_res_subckt_X": 792,
+        "diodes_D": 88,
+        "resistors_R": 3115,
+        "capacitors_C": 11688
+      }
+    },
+    "pt_slicer.rc": {
+      "element_counts_identical": true,
+      "net_cap_max_rel_diff": 1.535e-06,
+      "elements": {
+        "mos_or_res_subckt_X": 792,
+        "diodes_D": 88,
+        "resistors_R": 7116,
+        "capacitors_C": 13361
+      }
+    }
+  },
+  "carried_forward_8sampler_600p18MHz_dynamic_offset_ab_from_pr33": {
+    "aws_batch_job_id": "rs-20261216T163848Z-v13w2p-s08",
+    "aws_instance_type": "m6i.4xlarge",
+    "aws_image_id": "ami-001472b34c8e75632",
+    "wall_seconds": 1252,
+    "case_id": "slicer_offset_ab",
+    "ngspice_bin": "/opt/eda/ngspice/bin/ngspice",
+    "physical_cores": 8,
+    "omp_threads": 8,
+    "results": {
+      "v11": {
+        "netlist": {
+          "source_gz": "v11_chip_pt_slicer.rc.spice.gz",
+          "gz_sha256": "d69444949a54d6e2dce3499dd2d477782043bc4065e357f7fca71c369c9a1142",
+          "uncompressed_sha256": "72d7e1febc989c79509647e143238acb0d555b8391bbe68a5703dfb9d159b4ae"
+        },
+        "operating_points": {
+          "ctle_cm0p4574_vt0p40": {
+            "cm_V": 0.4574,
+            "vth_pin_V": 0.4,
+            "wall_seconds": 220.707,
+            "per_sampler": {
+              "d0": {
+                "offset_mV": -27.983,
+                "first_one_mV": -29.587,
+                "last_zero_mV": -26.378
+              },
+              "e0": {
+                "offset_mV": -30.79,
+                "first_one_mV": -32.395,
+                "last_zero_mV": -29.186
+              },
+              "d1": {
+                "offset_mV": -27.181,
+                "first_one_mV": -28.785,
+                "last_zero_mV": -25.576
+              },
+              "e1": {
+                "offset_mV": -33.197,
+                "first_one_mV": -34.802,
+                "last_zero_mV": -31.593
+              },
+              "d2": {
+                "offset_mV": -26.378,
+                "first_one_mV": -27.983,
+                "last_zero_mV": -24.774
+              },
+              "e2": {
+                "offset_mV": -32.395,
+                "first_one_mV": -33.999,
+                "last_zero_mV": -30.791
+              },
+              "d3": {
+                "offset_mV": -28.785,
+                "first_one_mV": -30.389,
+                "last_zero_mV": -27.18
+              },
+              "e3": {
+                "offset_mV": -34.802,
+                "first_one_mV": -36.406,
+                "last_zero_mV": -33.197
+              }
+            },
+            "mean_all_mV": -30.189,
+            "mean_data_d0_d3_mV": -27.582,
+            "mean_edge_e0_e3_mV": -32.796,
+            "data_minus_edge_skew_mV": 5.214,
+            "max_abs_offset_mV": 34.802,
+            "spread_pkpk_mV": 8.424
+          },
+          "mid_cm1p0000_vt0p80": {
+            "cm_V": 1.0,
+            "vth_pin_V": 0.8,
+            "wall_seconds": 220.7,
+            "per_sampler": {
+              "d0": {
+                "offset_mV": -21.565,
+                "first_one_mV": -23.169,
+                "last_zero_mV": -19.961
+              },
+              "e0": {
+                "offset_mV": -24.373,
+                "first_one_mV": -25.977,
+                "last_zero_mV": -22.768
+              },
+              "d1": {
+                "offset_mV": -20.763,
+                "first_one_mV": -22.367,
+                "last_zero_mV": -19.158
+              },
+              "e1": {
+                "offset_mV": -26.779,
+                "first_one_mV": -28.384,
+                "last_zero_mV": -25.175
+              },
+              "d2": {
+                "offset_mV": -23.169,
+                "first_one_mV": -21.565,
+                "last_zero_mV": -24.774
+              },
+              "e2": {
+                "offset_mV": -29.186,
+                "first_one_mV": -27.582,
+                "last_zero_mV": -30.791
+              },
+              "d3": {
+                "offset_mV": -22.367,
+                "first_one_mV": -23.972,
+                "last_zero_mV": -20.763
+              },
+              "e3": {
+                "offset_mV": -28.384,
+                "first_one_mV": -29.988,
+                "last_zero_mV": -26.779
+              }
+            },
+            "mean_all_mV": -24.573,
+            "mean_data_d0_d3_mV": -21.966,
+            "mean_edge_e0_e3_mV": -27.18,
+            "data_minus_edge_skew_mV": 5.214,
+            "max_abs_offset_mV": 29.186,
+            "spread_pkpk_mV": 8.423
+          }
+        }
+      },
+      "v13": {
+        "netlist": {
+          "source_gz": "v13_chip_pt_slicer.rc.spice.gz",
+          "gz_sha256": "27719c3cc5ef160ab884f91923f56ecaba9a2459e7c968c90282d34dc520cb00",
+          "uncompressed_sha256": "f9c7155ccbccd2f6cd19cbd893239a91dc6919bf9fa0a51bf3233d140ef35954"
+        },
+        "operating_points": {
+          "ctle_cm0p4574_vt0p40": {
+            "cm_V": 0.4574,
+            "vth_pin_V": 0.4,
+            "wall_seconds": 411.198,
+            "per_sampler": {
+              "d0": {
+                "offset_mV": 7.315,
+                "first_one_mV": 5.711,
+                "last_zero_mV": 8.92
+              },
+              "e0": {
+                "offset_mV": 7.716,
+                "first_one_mV": 6.112,
+                "last_zero_mV": 9.321
+              },
+              "d1": {
+                "offset_mV": 8.118,
+                "first_one_mV": 6.513,
+                "last_zero_mV": 9.722
+              },
+              "e1": {
+                "offset_mV": 8.519,
+                "first_one_mV": 6.914,
+                "last_zero_mV": 10.123
+              },
+              "d2": {
+                "offset_mV": 8.92,
+                "first_one_mV": 7.315,
+                "last_zero_mV": 10.524
+              },
+              "e2": {
+                "offset_mV": 9.321,
+                "first_one_mV": 7.716,
+                "last_zero_mV": 10.925
+              },
+              "d3": {
+                "offset_mV": 6.513,
+                "first_one_mV": 4.908,
+                "last_zero_mV": 8.118
+              },
+              "e3": {
+                "offset_mV": 6.914,
+                "first_one_mV": 5.309,
+                "last_zero_mV": 8.519
+              }
+            },
+            "mean_all_mV": 7.917,
+            "mean_data_d0_d3_mV": 7.716,
+            "mean_edge_e0_e3_mV": 8.117,
+            "data_minus_edge_skew_mV": -0.401,
+            "max_abs_offset_mV": 9.321,
+            "spread_pkpk_mV": 2.808
+          },
+          "mid_cm1p0000_vt0p80": {
+            "cm_V": 1.0,
+            "vth_pin_V": 0.8,
+            "wall_seconds": 399.204,
+            "per_sampler": {
+              "d0": {
+                "offset_mV": 4.106,
+                "first_one_mV": 5.711,
+                "last_zero_mV": 2.502
+              },
+              "e0": {
+                "offset_mV": 7.716,
+                "first_one_mV": 6.112,
+                "last_zero_mV": 9.321
+              },
+              "d1": {
+                "offset_mV": 4.908,
+                "first_one_mV": 6.513,
+                "last_zero_mV": 3.304
+              },
+              "e1": {
+                "offset_mV": 5.31,
+                "first_one_mV": 6.914,
+                "last_zero_mV": 3.705
+              },
+              "d2": {
+                "offset_mV": 5.711,
+                "first_one_mV": 7.315,
+                "last_zero_mV": 4.106
+              },
+              "e2": {
+                "offset_mV": 6.112,
+                "first_one_mV": 7.716,
+                "last_zero_mV": 4.507
+              },
+              "d3": {
+                "offset_mV": 6.513,
+                "first_one_mV": 4.908,
+                "last_zero_mV": 8.118
+              },
+              "e3": {
+                "offset_mV": 6.914,
+                "first_one_mV": 5.309,
+                "last_zero_mV": 8.519
+              }
+            },
+            "mean_all_mV": 5.911,
+            "mean_data_d0_d3_mV": 5.309,
+            "mean_edge_e0_e3_mV": 6.513,
+            "data_minus_edge_skew_mV": -1.204,
+            "max_abs_offset_mV": 7.716,
+            "spread_pkpk_mV": 3.61
+          }
+        }
+      }
+    }
+  }
+}

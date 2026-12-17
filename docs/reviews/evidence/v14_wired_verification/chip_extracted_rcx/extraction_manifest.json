@@ -1,0 +1,352 @@
+{
+  "extractor_container": "docker.io/hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3",
+  "magic_version": "8.3.678",
+  "magic_rcfile": "/foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc",
+  "input_chip_gds": {
+    "pt_wired_v13_gds_sha256": "083f6b1d5750c6a8b2ad59e4600f0d8f61e472e03ac793fd3faba081225db2a9",
+    "pt_wired_v14_unfilled_gds_sha256": "5fc682a983236cefbd20947f1054949b8d00be5d15facd9d5763a108322946d1",
+    "pt_wired_v14_filled_post_art_gds_sha256": "07da02e8caf6af659fde47a079064b4eda20b87c267c14b4368d01dbd1ca049d",
+    "pt_wired_v14_unfilled_vs_filled_all_extracted_macros_0dbu_xor_verified": true
+  },
+  "recipes": {
+    "fullrc": "Magic 8.3.678 flattened extresist threshold=0, mindelay=0, minresist=0, ignore VSUBS (supplies resisted), simplify off + rcext.fixcap (MANDATE 4a / rcx.py --recipe diag)",
+    "sigrc": "Magic 8.3.678 flattened extresist default threshold (10 mOhm), mindelay (1 ps), minresist (1 mOhm), ignore VDD/VSS/VSUBS, simplify off + rcext.fixcap (100% routed signal+clock nets preserved)",
+    "conly": "Magic 8.3.678 flattened C+CC extraction (cthresh 0, coupling on, resistance off)"
+  },
+  "v14_pll_ring_internal_probe_nodes": {
+    "v14_vfg_node": "a_9350_79612#",
+    "v14_lk_integrator_node_conly": "a_1200_91220#",
+    "v14_lk_integrator_node_rc": "a_1200_91220.n0",
+    "v14_static_latch_lb_node_conly": "a_24992_62760#",
+    "v14_static_latch_lb_node_rc": "a_24992_62760.n0",
+    "v14_static_latch_lqb_node_conly": "a_25056_62916#",
+    "v14_static_latch_lqb_node_rc": "a_25056_62916.n0",
+    "v13_vfg_node": "a_9000_79468#",
+    "v13_lk_integrator_node_conly": "a_14560_128526#",
+    "v13_lk_integrator_node_rc": "a_14560_128526.n0"
+  },
+  "pt_pll_ring_v13_vs_v14_device_diff": {
+    "v13_total_devices": 808,
+    "v14_total_devices": 846,
+    "changed_device_buckets": {
+      "nfet_03v3 l=0.28u w=1.5u": {
+        "v13": 0,
+        "v14": 2,
+        "delta_v14_minus_v13": 2
+      },
+      "nfet_03v3 l=0.28u w=1u": {
+        "v13": 77,
+        "v14": 80,
+        "delta_v14_minus_v13": 3
+      },
+      "nfet_03v3 l=0.28u w=2u": {
+        "v13": 175,
+        "v14": 182,
+        "delta_v14_minus_v13": 7
+      },
+      "nfet_03v3 l=10u w=10u": {
+        "v13": 12,
+        "v14": 14,
+        "delta_v14_minus_v13": 2
+      },
+      "nfet_03v3 l=1u w=1.5u": {
+        "v13": 0,
+        "v14": 4,
+        "delta_v14_minus_v13": 4
+      },
+      "nfet_03v3 l=1u w=8u": {
+        "v13": 3,
+        "v14": 4,
+        "delta_v14_minus_v13": 1
+      },
+      "nfet_03v3 l=2u w=0.5u": {
+        "v13": 1,
+        "v14": 0,
+        "delta_v14_minus_v13": -1
+      },
+      "nfet_03v3 l=2u w=2u": {
+        "v13": 2,
+        "v14": 8,
+        "delta_v14_minus_v13": 6
+      },
+      "nfet_03v3 l=4u w=4u": {
+        "v13": 0,
+        "v14": 1,
+        "delta_v14_minus_v13": 1
+      },
+      "pfet_03v3 l=0.28u w=1.5u": {
+        "v13": 0,
+        "v14": 2,
+        "delta_v14_minus_v13": 2
+      },
+      "pfet_03v3 l=0.28u w=1u": {
+        "v13": 1,
+        "v14": 3,
+        "delta_v14_minus_v13": 2
+      },
+      "pfet_03v3 l=0.28u w=2u": {
+        "v13": 138,
+        "v14": 146,
+        "delta_v14_minus_v13": 8
+      },
+      "pfet_03v3 l=0.28u w=3u": {
+        "v13": 8,
+        "v14": 10,
+        "delta_v14_minus_v13": 2
+      },
+      "pfet_03v3 l=0.28u w=4u": {
+        "v13": 110,
+        "v14": 109,
+        "delta_v14_minus_v13": -1
+      },
+      "pfet_03v3 l=14u w=1u": {
+        "v13": 1,
+        "v14": 0,
+        "delta_v14_minus_v13": -1
+      },
+      "pfet_03v3 l=4u w=0.75u": {
+        "v13": 0,
+        "v14": 1,
+        "delta_v14_minus_v13": 1
+      },
+      "pfet_03v3 l=5u w=0.5u": {
+        "v13": 1,
+        "v14": 0,
+        "delta_v14_minus_v13": -1
+      },
+      "pfet_03v3 l=8.5u w=1.2u": {
+        "v13": 0,
+        "v14": 1,
+        "delta_v14_minus_v13": 1
+      }
+    },
+    "circuit_diagnosis": "V14 pt_pll_ring replaces V11/V13 dynamic lock integrator output with a true CMOS static latch (pt_lock2{c,la,lb,ld,s,w}: Schmitt detector + HOLD-gated tri-state input + cross-coupled CMOS regeneration between LB a_24992_62760 and LQB a_25056_62916 + EN=0 asynchronous reset), and upgrades pt_vfloor to r2 (ENB header isolated through l=8.5u PMOS + 4u x 4u grounded MOS decoupling cap on VFG a_9350_79612# + 4x wider w=2u l=2u diode stack lowering the 1 uA floor knee by ~110 mV so both BAND=1 and BAND=0 lock cleanly)."
+  },
+  "untouched_wired_rx_cdr_equivalence_to_v13": {
+    "pt_slicer.conly": {
+      "elements_100pct_isomorphic": true,
+      "elements": {
+        "mos_or_res_subckt_X": 792,
+        "diodes_D": 88,
+        "resistors_R": 0,
+        "capacitors_C": 8573
+      }
+    },
+    "pt_slicer.sigrc": {
+      "element_counts_identical": true,
+      "net_cap_max_rel_diff": 1.485e-06,
+      "elements": {
+        "mos_or_res_subckt_X": 792,
+        "diodes_D": 88,
+        "resistors_R": 3115,
+        "capacitors_C": 11688
+      }
+    },
+    "pt_slicer.rc": {
+      "element_counts_identical": true,
+      "net_cap_max_rel_diff": 1.535e-06,
+      "elements": {
+        "mos_or_res_subckt_X": 792,
+        "diodes_D": 88,
+        "resistors_R": 7116,
+        "capacitors_C": 13361
+      }
+    },
+    "pt_cdr.conly": {
+      "elements_100pct_isomorphic": true,
+      "elements": {
+        "mos_or_res_subckt_X": 488,
+        "diodes_D": 14,
+        "resistors_R": 0,
+        "capacitors_C": 3518
+      }
+    },
+    "pt_cdr.sigrc": {
+      "element_counts_identical": true,
+      "net_cap_max_rel_diff": 2.356e-06,
+      "elements": {
+        "mos_or_res_subckt_X": 488,
+        "diodes_D": 14,
+        "resistors_R": 2152,
+        "capacitors_C": 5670
+      }
+    },
+    "pt_cdr.rc": {
+      "element_counts_identical": true,
+      "net_cap_max_rel_diff": 2.631e-06,
+      "elements": {
+        "mos_or_res_subckt_X": 488,
+        "diodes_D": 14,
+        "resistors_R": 4913,
+        "capacitors_C": 6735
+      }
+    },
+    "pt_ptrim.conly": {
+      "elements_100pct_isomorphic": true,
+      "elements": {
+        "mos_or_res_subckt_X": 872,
+        "diodes_D": 0,
+        "resistors_R": 0,
+        "capacitors_C": 1359
+      }
+    }
+  },
+  "files": {
+    "v13_chip_pt_pll_ring.conly.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v13_chip_pt_pll_ring.conly.spice.gz",
+      "gz_bytes": 56987,
+      "gz_sha256": "e903876718921dcefb44c0f20dccd672418a2ed326f6cd324b3c119714e3b52f",
+      "uncompressed_sha256": "3f80edeb97360f810b42f02571eb535d2ba5d434ea34ea3ca9adf5307cd9be60",
+      "elements": {
+        "mos_or_res_subckt_X": 788,
+        "diodes_D": 20,
+        "resistors_R": 0,
+        "capacitors_C": 4621
+      }
+    },
+    "v13_chip_pt_pll_ring.rc.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v13_chip_pt_pll_ring.rc.spice.gz",
+      "gz_bytes": 166058,
+      "gz_sha256": "2493cbfaaedd49cab0e00b9e31c703db7593805da99d904e059be85f1277e3d9",
+      "uncompressed_sha256": "00ee3eca8b44db41489a0b48d918d0b707f8e55065076a3c401da3efaf60d35d",
+      "elements": {
+        "mos_or_res_subckt_X": 788,
+        "diodes_D": 20,
+        "resistors_R": 7375,
+        "capacitors_C": 8849
+      }
+    },
+    "v13_chip_pt_pll_ring.sigrc.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v13_chip_pt_pll_ring.sigrc.spice.gz",
+      "gz_bytes": 105053,
+      "gz_sha256": "786a3aa4a96ad8ec90ee6d581c7af12b22b9db3111fe39913fdfc7d271e57402",
+      "uncompressed_sha256": "28e2aff84e9e38fc050170d667cfac11697a1dd3723e362b7ff9b6aeef5aad48",
+      "elements": {
+        "mos_or_res_subckt_X": 788,
+        "diodes_D": 20,
+        "resistors_R": 2513,
+        "capacitors_C": 7122
+      }
+    },
+    "v14_chip_pt_cdr.conly.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v14_chip_pt_cdr.conly.spice.gz",
+      "gz_bytes": 35643,
+      "gz_sha256": "18007f4b6a2bbe9e6ac84611cde6d4f7e69c70d4d1144a2296b82fa187eaca97",
+      "uncompressed_sha256": "5129bb2fbff1610a7d6b6f2038c8378e3327c37546030ee5f264ab94bdde2fb0",
+      "elements": {
+        "mos_or_res_subckt_X": 488,
+        "diodes_D": 14,
+        "resistors_R": 0,
+        "capacitors_C": 3518
+      }
+    },
+    "v14_chip_pt_cdr.rc.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v14_chip_pt_cdr.rc.spice.gz",
+      "gz_bytes": 104981,
+      "gz_sha256": "b3ab8e837f72de70e734d6b2fe48ab807a7c1973e49926e16237e55c0bab57bf",
+      "uncompressed_sha256": "b8423bbed9948ff283ab7517acd5e01cf8e6aa4a68802b81bf29533fbb06f3c6",
+      "elements": {
+        "mos_or_res_subckt_X": 488,
+        "diodes_D": 14,
+        "resistors_R": 4913,
+        "capacitors_C": 6735
+      }
+    },
+    "v14_chip_pt_cdr.sigrc.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v14_chip_pt_cdr.sigrc.spice.gz",
+      "gz_bytes": 71685,
+      "gz_sha256": "db663eec69cc093c18fdab2059b65e64b83c126051b2d9547e208ec7765fa598",
+      "uncompressed_sha256": "9f2f785f4aab4b86c25d466fb19412887620601cb72f4a3ddcc99b1a2dbbc7bc",
+      "elements": {
+        "mos_or_res_subckt_X": 488,
+        "diodes_D": 14,
+        "resistors_R": 2152,
+        "capacitors_C": 5670
+      }
+    },
+    "v14_chip_pt_pll_ring.conly.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v14_chip_pt_pll_ring.conly.spice.gz",
+      "gz_bytes": 62165,
+      "gz_sha256": "015192dec37e487d8af634e0696489a53dcbe3f7521cfe4047163f142d744e5d",
+      "uncompressed_sha256": "d0fd15a3c32698b8fe01fcb833f1bc3578f9a750252b2ed62c8bef4cbd9b3fc1",
+      "elements": {
+        "mos_or_res_subckt_X": 826,
+        "diodes_D": 20,
+        "resistors_R": 0,
+        "capacitors_C": 5047
+      }
+    },
+    "v14_chip_pt_pll_ring.rc.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v14_chip_pt_pll_ring.rc.spice.gz",
+      "gz_bytes": 177087,
+      "gz_sha256": "1e437c890bbd957243d3d88205020907f9c525f219e7dfdb7ed6f6862e9c3bd1",
+      "uncompressed_sha256": "dc45e0414f2d8ced25732fa12d89e31418e62e39ed9c3e99c187126602369735",
+      "elements": {
+        "mos_or_res_subckt_X": 826,
+        "diodes_D": 20,
+        "resistors_R": 7803,
+        "capacitors_C": 9423
+      }
+    },
+    "v14_chip_pt_pll_ring.sigrc.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v14_chip_pt_pll_ring.sigrc.spice.gz",
+      "gz_bytes": 112440,
+      "gz_sha256": "8bd24df1f3330bd486ad3088d29b079c79ebb75297ee78ea5d1c1f21385b2095",
+      "uncompressed_sha256": "76039412a5a4fb07a45cd026853c10908f2a0c7df0f88710af1b7576434294d7",
+      "elements": {
+        "mos_or_res_subckt_X": 826,
+        "diodes_D": 20,
+        "resistors_R": 2603,
+        "capacitors_C": 7638
+      }
+    },
+    "v14_chip_pt_ptrim.conly.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v14_chip_pt_ptrim.conly.spice.gz",
+      "gz_bytes": 18475,
+      "gz_sha256": "50975f7b07f52de4df594233cf69a0ff7bd192ac5c669e14dc6aaf3964f48b53",
+      "uncompressed_sha256": "154b26d54914555454b7d08897d28dbdac425ebfc1f91bd17809e94b28d2f202",
+      "elements": {
+        "mos_or_res_subckt_X": 872,
+        "diodes_D": 0,
+        "resistors_R": 0,
+        "capacitors_C": 1359
+      }
+    },
+    "v14_chip_pt_slicer.conly.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v14_chip_pt_slicer.conly.spice.gz",
+      "gz_bytes": 88815,
+      "gz_sha256": "1bc548d68d23a0049cf2ca026cd18c329be5c2fa1ed7658b8d926388a8cde11e",
+      "uncompressed_sha256": "f862ae00c8142e4503ed41f57341cb6a7911f91e9beca26a1a8357004a7f2e7a",
+      "elements": {
+        "mos_or_res_subckt_X": 792,
+        "diodes_D": 88,
+        "resistors_R": 0,
+        "capacitors_C": 8573
+      }
+    },
+    "v14_chip_pt_slicer.rc.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v14_chip_pt_slicer.rc.spice.gz",
+      "gz_bytes": 190242,
+      "gz_sha256": "adacb0e6995b6915169dd81ccb6f34cc63d862e2e316ad8f04e3b9e0754e83ed",
+      "uncompressed_sha256": "0c2da8da336355e3e325b1f631a5249f07dde25f1475a67522cab40e05a85ed3",
+      "elements": {
+        "mos_or_res_subckt_X": 792,
+        "diodes_D": 88,
+        "resistors_R": 7116,
+        "capacitors_C": 13361
+      }
+    },
+    "v14_chip_pt_slicer.sigrc.spice.gz": {
+      "path": "docs/reviews/evidence/v14_wired_verification/chip_extracted_rcx/v14_chip_pt_slicer.sigrc.spice.gz",
+      "gz_bytes": 138202,
+      "gz_sha256": "967850d8ffd9b577719c5d2d107c42e0fbea018ac815b907a3965202fbcf9499",
+      "uncompressed_sha256": "5c0c6d05920eb80f045493e4de998a1dcef0f88fba23d33eafe7ca266dcf54bd",
+      "elements": {
+        "mos_or_res_subckt_X": 792,
+        "diodes_D": 88,
+        "resistors_R": 3115,
+        "capacitors_C": 11688
+      }
+    }
+  }
+}

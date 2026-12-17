@@ -1,0 +1,987 @@
+{
+  "audit": "Independent Clean-Room Second-Person Final-Chip Layout Verification of pt_wired-v14 vs pt_wired-v13 (v6/v9 PRBS7 Closed-Loop Bench at 2,092 and 10,000 Bits)",
+  "verifier_role": "Clean-Room Independent Second-Person Final-Layout Verifier (no scripts, solvers, or extracted netlists reused from primary builders)",
+  "chip_gds_sha256": {
+    "pt_wired_v14_filled_post_art_pt_chip_top_gds": "07da02e8caf6af659fde47a079064b4eda20b87c267c14b4368d01dbd1ca049d",
+    "pt_wired_v14_pre_art_filled_pt_chip_top_gds": "4da5bff196898d60a8d65474509d9650a7aa7fd64cb5a3caee58813b1c2d4176",
+    "pt_wired_v14_unfilled_pt_chip_top_gds": "5fc682a983236cefbd20947f1054949b8d00be5d15facd9d5763a108322946d1",
+    "pt_wired_v13_filled_baseline_pt_chip_top_gds": "083f6b1d5750c6a8b2ad59e4600f0d8f61e472e03ac793fd3faba081225db2a9",
+    "pt_wired_v13_unfilled_baseline_pt_chip_top_gds": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331",
+    "reference_v14_pll_ring_v14_gds_0dbu_match": "a9692f18117bc1f3fbb4a80e6ea493bef9ea57a33582df758271b4a583bc2ca2",
+    "reference_v13_slicer_v12_gds_0dbu_match": "accaa4173fda6b9b671a2c1ff39538ecd70b9d0bd73a0d9513874ec5c5a3f10e",
+    "reference_v11_v13_pll_ring_kx2_vf_gds": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+    "v14_unfilled_vs_filled_all_wired_macros_and_trunks_0dbu_xor_verified": true
+  },
+  "release_gate_verdict": {
+    "all_gates_passed": true,
+    "v14_fullrc_band1_2092_zero_errors": true,
+    "v14_fullrc_band0_2092_zero_errors": true,
+    "v14_sigrc_band1_2092_zero_errors": true,
+    "v14_sigrc_band0_2092_zero_errors": true,
+    "v14_sigrc_band1_10000_zero_errors": true,
+    "swapped_polarity_2092_negative_control_fails_as_required": true,
+    "swapped_polarity_10000_negative_control_fails_as_required": true,
+    "v13_band1_ab_control_clamped_by_v11_vfloor_fails_as_expected": true
+  },
+  "closed_loop_runs": {
+    "v14_fullrc_band1_2092": {
+      "case_id": "v14_fullrc_band1_2092",
+      "chip_version": "v14",
+      "rc_extraction_mode": "ring:rc+slicer:rc+cdr:conly",
+      "stimulus": "max_FE_tt",
+      "stimulus_npz_sha256": "cabb1e5add2c092f2ebad174cfcc0afd14eb0a96c8312041ce32bc709ebbb77e",
+      "swap_polarity_negative_control": false,
+      "bits_limit": 2092,
+      "pwl_points_per_ui": 4,
+      "tran_tmax_ps": 35.0,
+      "stop_s": 1.56e-06,
+      "t_eval_end_s": 1.56e-06,
+      "band_pin": "vreg (c_pll_cdr_band = 1)",
+      "vstart_cal_V": 1.21409,
+      "calibration_trace": [
+        {
+          "step": "insitu_xsl_newton1",
+          "vc_init_V": 1.21401,
+          "vc_settled_350_450ns_V": 1.20428,
+          "f_prevote_MHz": 600.084386,
+          "err_ppm": -159.31,
+          "kvco_MHz_per_V": 1175.0,
+          "vc_refined_V": 1.21409,
+          "wall_s": 1211.467
+        }
+      ],
+      "ngspice_bin": "/opt/eda/ngspice/bin/ngspice",
+      "physical_cores": 8,
+      "omp_threads": 8,
+      "wall_seconds": 5276.961,
+      "netlists": {
+        "pt_pll_ring": {
+          "source_gz": "v14_chip_pt_pll_ring.rc.spice.gz",
+          "gz_sha256": "1e437c890bbd957243d3d88205020907f9c525f219e7dfdb7ed6f6862e9c3bd1",
+          "uncompressed_sha256": "dc45e0414f2d8ced25732fa12d89e31418e62e39ed9c3e99c187126602369735"
+        },
+        "pt_cdr": {
+          "source_gz": "v14_chip_pt_cdr.conly.spice.gz",
+          "gz_sha256": "18007f4b6a2bbe9e6ac84611cde6d4f7e69c70d4d1144a2296b82fa187eaca97",
+          "uncompressed_sha256": "5129bb2fbff1610a7d6b6f2038c8378e3327c37546030ee5f264ab94bdde2fb0"
+        },
+        "pt_ptrim": {
+          "source_gz": "v14_chip_pt_ptrim.conly.spice.gz",
+          "gz_sha256": "50975f7b07f52de4df594233cf69a0ff7bd192ac5c669e14dc6aaf3964f48b53",
+          "uncompressed_sha256": "154b26d54914555454b7d08897d28dbdac425ebfc1f91bd17809e94b28d2f202"
+        },
+        "pt_slicer": {
+          "source_gz": "v14_chip_pt_slicer.rc.spice.gz",
+          "gz_sha256": "adacb0e6995b6915169dd81ccb6f34cc63d862e2e316ad8f04e3b9e0754e83ed",
+          "uncompressed_sha256": "0c2da8da336355e3e325b1f631a5249f07dde25f1475a67522cab40e05a85ed3"
+        }
+      },
+      "artifacts": {
+        "tb_cir_sha256": "7b2e132f904480f1cf6d146d387b95f7fd4289cd3cb5129abe6df8d042c4774d",
+        "raw_tran_txt_sha256": "6a383a0945beffbc9fec72547a8f98c2beed7fcd671771f764e548c6a7010ccc",
+        "events_npz_sha256": "00ad1cfab8cea03f11ba442379300d5e7cba68361f1918cb7d0035031431018f"
+      },
+      "committed_events_npz": "events/v14_fullrc_band1_2092_events.npz",
+      "time_audit": {
+        "rows": 132309,
+        "endpoint_s": 1.56e-06,
+        "tied_rows": 0,
+        "max_step_ps": 35.0
+      },
+      "loop_tracking": {
+        "available_settled_bits": 2116,
+        "ckp0_edges_checked": 531,
+        "f_target_ring_MHz": 600.18,
+        "f_prevote_350_450ns_MHz": 600.139379,
+        "f_prevote_err_ppm": -67.682,
+        "f_end_last400ns_MHz": 600.165584,
+        "f_end_err_ppm": -24.019,
+        "sample_phase_span_pkpk_ui": 0.05601,
+        "sample_phase_rms_ui": 0.01289,
+        "hold_min_after_75ns_V": 3.25555,
+        "cold_hold1_lock_max_V": 0.12631,
+        "vfg_min_V": 0.08786,
+        "vctrl_at_25ns_hold_V": 1.21434,
+        "vctrl_at_450ns_vote_V": 1.20438,
+        "vctrl_end_V": 1.205,
+        "vctrl_span_after_settle_mV": 9.093
+      },
+      "scoring": {
+        "direct": {
+          "checked_bits": 2092,
+          "prbs7_mismatches": 0,
+          "prbs7_ber": 0.0,
+          "best_prbs7_rotation": 102,
+          "recurrence_violations": 0,
+          "ones_count": 1053,
+          "zeros_count": 1039,
+          "all_available_bits": 2116,
+          "all_available_prbs7_mismatches": 0,
+          "all_available_recurrence_violations": 0,
+          "all_available_best_rotation": 102,
+          "passes_numeric_limits": true
+        },
+        "linear": {
+          "checked_bits": 2092,
+          "prbs7_mismatches": 0,
+          "prbs7_ber": 0.0,
+          "best_prbs7_rotation": 102,
+          "recurrence_violations": 0,
+          "ones_count": 1053,
+          "zeros_count": 1039,
+          "all_available_bits": 2116,
+          "all_available_prbs7_mismatches": 0,
+          "all_available_recurrence_violations": 0,
+          "all_available_best_rotation": 102,
+          "passes_numeric_limits": true
+        }
+      },
+      "overall_pass": true,
+      "expected_pass": true,
+      "aws_batch_job_id": "rs-20261217T041956Z-v14w4-s02",
+      "aws_instance_id": "i-0b3ca5c7990366187",
+      "aws_instance_type": "m6i.4xlarge",
+      "aws_ami_id": "ami-001472b34c8e75632",
+      "aws_lifecycle": "on-demand"
+    },
+    "v14_fullrc_band0_2092": {
+      "case_id": "v14_fullrc_band0_2092",
+      "chip_version": "v14",
+      "rc_extraction_mode": "ring:rc+slicer:rc+cdr:conly",
+      "stimulus": "max_FE_tt",
+      "stimulus_npz_sha256": "cabb1e5add2c092f2ebad174cfcc0afd14eb0a96c8312041ce32bc709ebbb77e",
+      "swap_polarity_negative_control": false,
+      "bits_limit": 2092,
+      "pwl_points_per_ui": 4,
+      "tran_tmax_ps": 35.0,
+      "stop_s": 1.56e-06,
+      "t_eval_end_s": 1.56e-06,
+      "band_pin": "0 (c_pll_cdr_band = 0)",
+      "vstart_cal_V": 1.43778,
+      "calibration_trace": [
+        {
+          "step": "insitu_xsl_newton1",
+          "vc_init_V": 1.43769,
+          "vc_settled_350_450ns_V": 1.42716,
+          "f_prevote_MHz": 600.111807,
+          "err_ppm": -113.62,
+          "kvco_MHz_per_V": 799.5,
+          "vc_refined_V": 1.43778,
+          "wall_s": 1149.053
+        }
+      ],
+      "ngspice_bin": "/opt/eda/ngspice/bin/ngspice",
+      "physical_cores": 8,
+      "omp_threads": 8,
+      "wall_seconds": 5515.383,
+      "netlists": {
+        "pt_pll_ring": {
+          "source_gz": "v14_chip_pt_pll_ring.rc.spice.gz",
+          "gz_sha256": "1e437c890bbd957243d3d88205020907f9c525f219e7dfdb7ed6f6862e9c3bd1",
+          "uncompressed_sha256": "dc45e0414f2d8ced25732fa12d89e31418e62e39ed9c3e99c187126602369735"
+        },
+        "pt_cdr": {
+          "source_gz": "v14_chip_pt_cdr.conly.spice.gz",
+          "gz_sha256": "18007f4b6a2bbe9e6ac84611cde6d4f7e69c70d4d1144a2296b82fa187eaca97",
+          "uncompressed_sha256": "5129bb2fbff1610a7d6b6f2038c8378e3327c37546030ee5f264ab94bdde2fb0"
+        },
+        "pt_ptrim": {
+          "source_gz": "v14_chip_pt_ptrim.conly.spice.gz",
+          "gz_sha256": "50975f7b07f52de4df594233cf69a0ff7bd192ac5c669e14dc6aaf3964f48b53",
+          "uncompressed_sha256": "154b26d54914555454b7d08897d28dbdac425ebfc1f91bd17809e94b28d2f202"
+        },
+        "pt_slicer": {
+          "source_gz": "v14_chip_pt_slicer.rc.spice.gz",
+          "gz_sha256": "adacb0e6995b6915169dd81ccb6f34cc63d862e2e316ad8f04e3b9e0754e83ed",
+          "uncompressed_sha256": "0c2da8da336355e3e325b1f631a5249f07dde25f1475a67522cab40e05a85ed3"
+        }
+      },
+      "artifacts": {
+        "tb_cir_sha256": "c2723b33fdf2f2fe085d4bc3cee213a1c47b8d69b3d1cf553e4c58c0f864832b",
+        "raw_tran_txt_sha256": "0ee00cc366453433c188987b299f847ae32ef9b3673423292f3150098a9d6642",
+        "events_npz_sha256": "51072a7fd97ed73372f3c677153676c867cafac67006aa6a7eb08722bc58035b"
+      },
+      "committed_events_npz": "events/v14_fullrc_band0_2092_events.npz",
+      "time_audit": {
+        "rows": 131991,
+        "endpoint_s": 1.56e-06,
+        "tied_rows": 0,
+        "max_step_ps": 35.0
+      },
+      "loop_tracking": {
+        "available_settled_bits": 2116,
+        "ckp0_edges_checked": 531,
+        "f_target_ring_MHz": 600.18,
+        "f_prevote_350_450ns_MHz": 600.02839,
+        "f_prevote_err_ppm": -252.608,
+        "f_end_last400ns_MHz": 600.178238,
+        "f_end_err_ppm": -2.937,
+        "sample_phase_span_pkpk_ui": 0.04704,
+        "sample_phase_rms_ui": 0.00842,
+        "hold_min_after_75ns_V": 3.24255,
+        "cold_hold1_lock_max_V": 0.12644,
+        "vfg_min_V": 0.08764,
+        "vctrl_at_25ns_hold_V": 1.43774,
+        "vctrl_at_450ns_vote_V": 1.42667,
+        "vctrl_end_V": 1.42727,
+        "vctrl_span_after_settle_mV": 7.749
+      },
+      "scoring": {
+        "direct": {
+          "checked_bits": 2092,
+          "prbs7_mismatches": 0,
+          "prbs7_ber": 0.0,
+          "best_prbs7_rotation": 101,
+          "recurrence_violations": 0,
+          "ones_count": 1053,
+          "zeros_count": 1039,
+          "all_available_bits": 2116,
+          "all_available_prbs7_mismatches": 0,
+          "all_available_recurrence_violations": 0,
+          "all_available_best_rotation": 101,
+          "passes_numeric_limits": true
+        },
+        "linear": {
+          "checked_bits": 2092,
+          "prbs7_mismatches": 0,
+          "prbs7_ber": 0.0,
+          "best_prbs7_rotation": 101,
+          "recurrence_violations": 0,
+          "ones_count": 1053,
+          "zeros_count": 1039,
+          "all_available_bits": 2116,
+          "all_available_prbs7_mismatches": 0,
+          "all_available_recurrence_violations": 0,
+          "all_available_best_rotation": 101,
+          "passes_numeric_limits": true
+        }
+      },
+      "overall_pass": true,
+      "expected_pass": true,
+      "aws_batch_job_id": "rs-20261217T041956Z-v14w4-s03",
+      "aws_instance_id": "i-007cdebd99f5c381a",
+      "aws_instance_type": "m6i.4xlarge",
+      "aws_ami_id": "ami-001472b34c8e75632",
+      "aws_lifecycle": "on-demand"
+    },
+    "v14_sigrc_band1_2092": {
+      "case_id": "v14_sigrc_band1_2092",
+      "chip_version": "v14",
+      "rc_extraction_mode": "ring:sigrc+slicer:sigrc+cdr:sigrc",
+      "stimulus": "max_FE_tt",
+      "stimulus_npz_sha256": "cabb1e5add2c092f2ebad174cfcc0afd14eb0a96c8312041ce32bc709ebbb77e",
+      "swap_polarity_negative_control": false,
+      "bits_limit": 2092,
+      "pwl_points_per_ui": 8,
+      "tran_tmax_ps": 20.0,
+      "stop_s": 1.56e-06,
+      "t_eval_end_s": 1.56e-06,
+      "band_pin": "vreg (c_pll_cdr_band = 1)",
+      "vstart_cal_V": 1.20755,
+      "calibration_trace": [
+        {
+          "note": "directly calibrated on in-situ XSL tb.cir from s03 measurement vc=1.20987V->602.803685MHz with Kvco=1133.184MHz/V"
+        }
+      ],
+      "ngspice_bin": "/opt/eda/ngspice/bin/ngspice",
+      "physical_cores": 8,
+      "omp_threads": 3,
+      "wall_seconds": 3328.113,
+      "netlists": {
+        "pt_pll_ring": {
+          "source_gz": "v14_chip_pt_pll_ring.sigrc.spice.gz",
+          "gz_sha256": "8bd24df1f3330bd486ad3088d29b079c79ebb75297ee78ea5d1c1f21385b2095",
+          "uncompressed_sha256": "76039412a5a4fb07a45cd026853c10908f2a0c7df0f88710af1b7576434294d7"
+        },
+        "pt_cdr": {
+          "source_gz": "v14_chip_pt_cdr.sigrc.spice.gz",
+          "gz_sha256": "db663eec69cc093c18fdab2059b65e64b83c126051b2d9547e208ec7765fa598",
+          "uncompressed_sha256": "9f2f785f4aab4b86c25d466fb19412887620601cb72f4a3ddcc99b1a2dbbc7bc"
+        },
+        "pt_ptrim": {
+          "source_gz": "v14_chip_pt_ptrim.conly.spice.gz",
+          "gz_sha256": "50975f7b07f52de4df594233cf69a0ff7bd192ac5c669e14dc6aaf3964f48b53",
+          "uncompressed_sha256": "154b26d54914555454b7d08897d28dbdac425ebfc1f91bd17809e94b28d2f202"
+        },
+        "pt_slicer": {
+          "source_gz": "v14_chip_pt_slicer.sigrc.spice.gz",
+          "gz_sha256": "967850d8ffd9b577719c5d2d107c42e0fbea018ac815b907a3965202fbcf9499",
+          "uncompressed_sha256": "5c0c6d05920eb80f045493e4de998a1dcef0f88fba23d33eafe7ca266dcf54bd"
+        }
+      },
+      "artifacts": {
+        "tb_cir_sha256": "0da97fd81df7496a4c786f150ab9e846abfd23e98497cbf91a021125fa9df690",
+        "raw_tran_txt_sha256": "a5acb1dae1dc8e7f9493ea48a74ccde624b80bc69de99917043024b4a2b1425d",
+        "events_npz_sha256": "9f04f1dfd784e1457bcf9876139f14f4adcc0c2d96f4cb120a6d99594797ce64"
+      },
+      "committed_events_npz": "events/v14_sigrc_band1_2092_events.npz",
+      "time_audit": {
+        "rows": 198195,
+        "endpoint_s": 1.56e-06,
+        "tied_rows": 0,
+        "max_step_ps": 19.983
+      },
+      "loop_tracking": {
+        "available_settled_bits": 2116,
+        "ckp0_edges_checked": 531,
+        "f_target_ring_MHz": 600.18,
+        "f_prevote_350_450ns_MHz": 600.197507,
+        "f_prevote_err_ppm": 29.169,
+        "f_end_last400ns_MHz": 600.092101,
+        "f_end_err_ppm": -146.454,
+        "sample_phase_span_pkpk_ui": 0.17299,
+        "sample_phase_rms_ui": 0.03876,
+        "hold_min_after_75ns_V": 3.25217,
+        "cold_hold1_lock_max_V": 0.10125,
+        "vfg_min_V": 0.06831,
+        "vctrl_at_25ns_hold_V": 1.20739,
+        "vctrl_at_450ns_vote_V": 1.18087,
+        "vctrl_end_V": 1.18143,
+        "vctrl_span_after_settle_mV": 3.236
+      },
+      "scoring": {
+        "direct": {
+          "checked_bits": 2092,
+          "prbs7_mismatches": 0,
+          "prbs7_ber": 0.0,
+          "best_prbs7_rotation": 102,
+          "recurrence_violations": 0,
+          "ones_count": 1053,
+          "zeros_count": 1039,
+          "all_available_bits": 2116,
+          "all_available_prbs7_mismatches": 0,
+          "all_available_recurrence_violations": 0,
+          "all_available_best_rotation": 102,
+          "passes_numeric_limits": true
+        },
+        "linear": {
+          "checked_bits": 2092,
+          "prbs7_mismatches": 0,
+          "prbs7_ber": 0.0,
+          "best_prbs7_rotation": 102,
+          "recurrence_violations": 0,
+          "ones_count": 1053,
+          "zeros_count": 1039,
+          "all_available_bits": 2116,
+          "all_available_prbs7_mismatches": 0,
+          "all_available_recurrence_violations": 0,
+          "all_available_best_rotation": 102,
+          "passes_numeric_limits": true
+        }
+      },
+      "overall_pass": true,
+      "expected_pass": true,
+      "aws_batch_job_id": "rs-20261216T232443Z-v14w2p2-s03",
+      "aws_instance_id": "i-088cff8081558e41c",
+      "aws_instance_type": "m6i.4xlarge",
+      "aws_ami_id": "ami-001472b34c8e75632",
+      "aws_lifecycle": "on-demand"
+    },
+    "v14_sigrc_band0_2092": {
+      "case_id": "v14_sigrc_band0_2092",
+      "chip_version": "v14",
+      "rc_extraction_mode": "ring:sigrc+slicer:sigrc+cdr:sigrc",
+      "stimulus": "max_FE_tt",
+      "stimulus_npz_sha256": "cabb1e5add2c092f2ebad174cfcc0afd14eb0a96c8312041ce32bc709ebbb77e",
+      "swap_polarity_negative_control": false,
+      "bits_limit": 2092,
+      "pwl_points_per_ui": 8,
+      "tran_tmax_ps": 20.0,
+      "stop_s": 1.56e-06,
+      "t_eval_end_s": 1.56e-06,
+      "band_pin": "0 (c_pll_cdr_band = 0)",
+      "vstart_cal_V": 1.43124,
+      "calibration_trace": [
+        {
+          "note": "directly calibrated on in-situ toggling tb.cir from vc=1.43252V->601.181485MHz with Kvco=783.898MHz/V"
+        }
+      ],
+      "ngspice_bin": "/opt/eda/ngspice/bin/ngspice",
+      "physical_cores": 8,
+      "omp_threads": 8,
+      "wall_seconds": 2302.236,
+      "netlists": {
+        "pt_pll_ring": {
+          "source_gz": "v14_chip_pt_pll_ring.sigrc.spice.gz",
+          "gz_sha256": "8bd24df1f3330bd486ad3088d29b079c79ebb75297ee78ea5d1c1f21385b2095",
+          "uncompressed_sha256": "76039412a5a4fb07a45cd026853c10908f2a0c7df0f88710af1b7576434294d7"
+        },
+        "pt_cdr": {
+          "source_gz": "v14_chip_pt_cdr.sigrc.spice.gz",
+          "gz_sha256": "db663eec69cc093c18fdab2059b65e64b83c126051b2d9547e208ec7765fa598",
+          "uncompressed_sha256": "9f2f785f4aab4b86c25d466fb19412887620601cb72f4a3ddcc99b1a2dbbc7bc"
+        },
+        "pt_ptrim": {
+          "source_gz": "v14_chip_pt_ptrim.conly.spice.gz",
+          "gz_sha256": "50975f7b07f52de4df594233cf69a0ff7bd192ac5c669e14dc6aaf3964f48b53",
+          "uncompressed_sha256": "154b26d54914555454b7d08897d28dbdac425ebfc1f91bd17809e94b28d2f202"
+        },
+        "pt_slicer": {
+          "source_gz": "v14_chip_pt_slicer.sigrc.spice.gz",
+          "gz_sha256": "967850d8ffd9b577719c5d2d107c42e0fbea018ac815b907a3965202fbcf9499",
+          "uncompressed_sha256": "5c0c6d05920eb80f045493e4de998a1dcef0f88fba23d33eafe7ca266dcf54bd"
+        }
+      },
+      "artifacts": {
+        "tb_cir_sha256": "4a17a20e227517edd58698344cdb5bdd8463311f17476804c71233a05123b637",
+        "raw_tran_txt_sha256": "2a475e00157d53d9399cc11def86f8c73af99435ec6a47f7c6df8115664d4c98",
+        "events_npz_sha256": "d1f5a47f17f3165701c4a8d90cad2d9dd9574461093d45478b97e8d1fbf1c863"
+      },
+      "committed_events_npz": "events/v14_sigrc_band0_2092_events.npz",
+      "time_audit": {
+        "rows": 198335,
+        "endpoint_s": 1.56e-06,
+        "tied_rows": 0,
+        "max_step_ps": 19.997
+      },
+      "loop_tracking": {
+        "available_settled_bits": 2120,
+        "ckp0_edges_checked": 532,
+        "f_target_ring_MHz": 600.18,
+        "f_prevote_350_450ns_MHz": 600.202042,
+        "f_prevote_err_ppm": 36.725,
+        "f_end_last400ns_MHz": 600.156448,
+        "f_end_err_ppm": -39.242,
+        "sample_phase_span_pkpk_ui": 0.11886,
+        "sample_phase_rms_ui": 0.03016,
+        "hold_min_after_75ns_V": 3.25209,
+        "cold_hold1_lock_max_V": 0.10034,
+        "vfg_min_V": 0.06807,
+        "vctrl_at_25ns_hold_V": 1.43109,
+        "vctrl_at_450ns_vote_V": 1.40305,
+        "vctrl_end_V": 1.40366,
+        "vctrl_span_after_settle_mV": 2.532
+      },
+      "scoring": {
+        "direct": {
+          "checked_bits": 2092,
+          "prbs7_mismatches": 0,
+          "prbs7_ber": 0.0,
+          "best_prbs7_rotation": 99,
+          "recurrence_violations": 0,
+          "ones_count": 1052,
+          "zeros_count": 1040,
+          "all_available_bits": 2120,
+          "all_available_prbs7_mismatches": 0,
+          "all_available_recurrence_violations": 0,
+          "all_available_best_rotation": 99,
+          "passes_numeric_limits": true
+        },
+        "linear": {
+          "checked_bits": 2092,
+          "prbs7_mismatches": 0,
+          "prbs7_ber": 0.0,
+          "best_prbs7_rotation": 99,
+          "recurrence_violations": 0,
+          "ones_count": 1052,
+          "zeros_count": 1040,
+          "all_available_bits": 2120,
+          "all_available_prbs7_mismatches": 0,
+          "all_available_recurrence_violations": 0,
+          "all_available_best_rotation": 99,
+          "passes_numeric_limits": true
+        }
+      },
+      "overall_pass": true,
+      "expected_pass": true,
+      "aws_batch_job_id": "rs-20261217T014441Z-v14w3-s03",
+      "aws_instance_id": "i-065ede32025f1dba8",
+      "aws_instance_type": "c6i.4xlarge",
+      "aws_ami_id": "ami-001472b34c8e75632",
+      "aws_lifecycle": "on-demand"
+    },
+    "v14_sigrc_band1_10000": {
+      "case_id": "v14_sigrc_band1_10000",
+      "chip_version": "v14",
+      "rc_extraction_mode": "ring:sigrc+slicer:sigrc+cdr:conly",
+      "stimulus": "max_FE_tt",
+      "stimulus_npz_sha256": "cabb1e5add2c092f2ebad174cfcc0afd14eb0a96c8312041ce32bc709ebbb77e",
+      "swap_polarity_negative_control": false,
+      "bits_limit": 10000,
+      "pwl_points_per_ui": 4,
+      "tran_tmax_ps": 35.0,
+      "stop_s": 4.885e-06,
+      "t_eval_end_s": 4.885e-06,
+      "band_pin": "vreg (c_pll_cdr_band = 1)",
+      "vstart_cal_V": 1.20841,
+      "calibration_trace": [
+        {
+          "note": "directly calibrated on in-situ toggling 10000-bit tb.cir from vc=1.21200V->604.431003MHz with Kvco=1185.071MHz/V"
+        }
+      ],
+      "ngspice_bin": "/opt/eda/ngspice/bin/ngspice",
+      "physical_cores": 8,
+      "omp_threads": 8,
+      "wall_seconds": 5817.53,
+      "netlists": {
+        "pt_pll_ring": {
+          "source_gz": "v14_chip_pt_pll_ring.sigrc.spice.gz",
+          "gz_sha256": "8bd24df1f3330bd486ad3088d29b079c79ebb75297ee78ea5d1c1f21385b2095",
+          "uncompressed_sha256": "76039412a5a4fb07a45cd026853c10908f2a0c7df0f88710af1b7576434294d7"
+        },
+        "pt_cdr": {
+          "source_gz": "v14_chip_pt_cdr.conly.spice.gz",
+          "gz_sha256": "18007f4b6a2bbe9e6ac84611cde6d4f7e69c70d4d1144a2296b82fa187eaca97",
+          "uncompressed_sha256": "5129bb2fbff1610a7d6b6f2038c8378e3327c37546030ee5f264ab94bdde2fb0"
+        },
+        "pt_ptrim": {
+          "source_gz": "v14_chip_pt_ptrim.conly.spice.gz",
+          "gz_sha256": "50975f7b07f52de4df594233cf69a0ff7bd192ac5c669e14dc6aaf3964f48b53",
+          "uncompressed_sha256": "154b26d54914555454b7d08897d28dbdac425ebfc1f91bd17809e94b28d2f202"
+        },
+        "pt_slicer": {
+          "source_gz": "v14_chip_pt_slicer.sigrc.spice.gz",
+          "gz_sha256": "967850d8ffd9b577719c5d2d107c42e0fbea018ac815b907a3965202fbcf9499",
+          "uncompressed_sha256": "5c0c6d05920eb80f045493e4de998a1dcef0f88fba23d33eafe7ca266dcf54bd"
+        }
+      },
+      "artifacts": {
+        "tb_cir_sha256": "4734babf1fe6cb1bb9adcc25473d66cf293398ec721e4371918a5b3365ef345f",
+        "raw_tran_txt_sha256": "72d8a7f8c6eb3473c0974925fbef7db3a5e5307169219bc8434e938975c5b6ce",
+        "events_npz_sha256": "18b987be64c72910c5f8819428d89262232e2ddb4bafd7e2fbc9a211f49043d7"
+      },
+      "committed_events_npz": "events/v14_sigrc_band1_10000_events.npz",
+      "time_audit": {
+        "rows": 416311,
+        "endpoint_s": 4.885e-06,
+        "tied_rows": 0,
+        "max_step_ps": 35.0
+      },
+      "loop_tracking": {
+        "available_settled_bits": 10096,
+        "ckp0_edges_checked": 2526,
+        "f_target_ring_MHz": 600.18,
+        "f_prevote_350_450ns_MHz": 600.163326,
+        "f_prevote_err_ppm": -27.781,
+        "f_end_last400ns_MHz": 600.223418,
+        "f_end_err_ppm": 72.342,
+        "sample_phase_span_pkpk_ui": 0.30443,
+        "sample_phase_rms_ui": 0.09235,
+        "hold_min_after_75ns_V": 3.25313,
+        "cold_hold1_lock_max_V": 0.10283,
+        "vfg_min_V": 0.0684,
+        "vctrl_at_25ns_hold_V": 1.20825,
+        "vctrl_at_450ns_vote_V": 1.18157,
+        "vctrl_end_V": 1.1788,
+        "vctrl_span_after_settle_mV": 4.292
+      },
+      "scoring": {
+        "direct": {
+          "checked_bits": 10000,
+          "prbs7_mismatches": 0,
+          "prbs7_ber": 0.0,
+          "best_prbs7_rotation": 102,
+          "recurrence_violations": 0,
+          "ones_count": 5038,
+          "zeros_count": 4962,
+          "all_available_bits": 10096,
+          "all_available_prbs7_mismatches": 0,
+          "all_available_recurrence_violations": 0,
+          "all_available_best_rotation": 102,
+          "passes_numeric_limits": true
+        },
+        "linear": {
+          "checked_bits": 10000,
+          "prbs7_mismatches": 0,
+          "prbs7_ber": 0.0,
+          "best_prbs7_rotation": 102,
+          "recurrence_violations": 0,
+          "ones_count": 5038,
+          "zeros_count": 4962,
+          "all_available_bits": 10096,
+          "all_available_prbs7_mismatches": 0,
+          "all_available_recurrence_violations": 0,
+          "all_available_best_rotation": 102,
+          "passes_numeric_limits": true
+        }
+      },
+      "overall_pass": true,
+      "expected_pass": true,
+      "aws_batch_job_id": "rs-20261217T014441Z-v14w3-s02",
+      "aws_instance_id": "i-0a8a5965686525ad2",
+      "aws_instance_type": "m6i.4xlarge",
+      "aws_ami_id": "ami-001472b34c8e75632",
+      "aws_lifecycle": "on-demand"
+    },
+    "v14_sigrc_swap_2092": {
+      "case_id": "v14_sigrc_swap_2092",
+      "chip_version": "v14",
+      "rc_extraction_mode": "ring:sigrc+slicer:sigrc+cdr:sigrc",
+      "stimulus": "max_FE_tt",
+      "stimulus_npz_sha256": "cabb1e5add2c092f2ebad174cfcc0afd14eb0a96c8312041ce32bc709ebbb77e",
+      "swap_polarity_negative_control": true,
+      "bits_limit": 2092,
+      "pwl_points_per_ui": 8,
+      "tran_tmax_ps": 20.0,
+      "stop_s": 1.56e-06,
+      "t_eval_end_s": 1.56e-06,
+      "band_pin": "vreg (c_pll_cdr_band = 1)",
+      "vstart_cal_V": 1.20755,
+      "calibration_trace": [
+        {
+          "note": "directly calibrated on in-situ XSL tb.cir from s03 measurement vc=1.20987V->602.803685MHz with Kvco=1133.184MHz/V"
+        }
+      ],
+      "ngspice_bin": "/opt/eda/ngspice/bin/ngspice",
+      "physical_cores": 8,
+      "omp_threads": 3,
+      "wall_seconds": 3405.342,
+      "netlists": {
+        "pt_pll_ring": {
+          "source_gz": "v14_chip_pt_pll_ring.sigrc.spice.gz",
+          "gz_sha256": "8bd24df1f3330bd486ad3088d29b079c79ebb75297ee78ea5d1c1f21385b2095",
+          "uncompressed_sha256": "76039412a5a4fb07a45cd026853c10908f2a0c7df0f88710af1b7576434294d7"
+        },
+        "pt_cdr": {
+          "source_gz": "v14_chip_pt_cdr.sigrc.spice.gz",
+          "gz_sha256": "db663eec69cc093c18fdab2059b65e64b83c126051b2d9547e208ec7765fa598",
+          "uncompressed_sha256": "9f2f785f4aab4b86c25d466fb19412887620601cb72f4a3ddcc99b1a2dbbc7bc"
+        },
+        "pt_ptrim": {
+          "source_gz": "v14_chip_pt_ptrim.conly.spice.gz",
+          "gz_sha256": "50975f7b07f52de4df594233cf69a0ff7bd192ac5c669e14dc6aaf3964f48b53",
+          "uncompressed_sha256": "154b26d54914555454b7d08897d28dbdac425ebfc1f91bd17809e94b28d2f202"
+        },
+        "pt_slicer": {
+          "source_gz": "v14_chip_pt_slicer.sigrc.spice.gz",
+          "gz_sha256": "967850d8ffd9b577719c5d2d107c42e0fbea018ac815b907a3965202fbcf9499",
+          "uncompressed_sha256": "5c0c6d05920eb80f045493e4de998a1dcef0f88fba23d33eafe7ca266dcf54bd"
+        }
+      },
+      "artifacts": {
+        "tb_cir_sha256": "50dc6f5ee6d114c34646fa404a7c0d040516fcc4b15eeb5e05d74f9862c3b21c",
+        "raw_tran_txt_sha256": "116feda62860d8c489db3c57958ebb2c6f11af57dd893a4ef6a498f79930af16",
+        "events_npz_sha256": "85b0ee2fdf7ae41a35f1565565ee98cbcaecfc525e1eba42a4f5ef3abc84fda2"
+      },
+      "committed_events_npz": "events/v14_sigrc_swap_2092_events.npz",
+      "time_audit": {
+        "rows": 198258,
+        "endpoint_s": 1.56e-06,
+        "tied_rows": 0,
+        "max_step_ps": 19.973
+      },
+      "loop_tracking": {
+        "available_settled_bits": 2116,
+        "ckp0_edges_checked": 531,
+        "f_target_ring_MHz": 600.18,
+        "f_prevote_350_450ns_MHz": 600.197036,
+        "f_prevote_err_ppm": 28.384,
+        "f_end_last400ns_MHz": 600.156704,
+        "f_end_err_ppm": -38.814,
+        "sample_phase_span_pkpk_ui": 0.14222,
+        "sample_phase_rms_ui": 0.03102,
+        "hold_min_after_75ns_V": 3.25216,
+        "cold_hold1_lock_max_V": 0.10127,
+        "vfg_min_V": 0.06831,
+        "vctrl_at_25ns_hold_V": 1.20739,
+        "vctrl_at_450ns_vote_V": 1.18087,
+        "vctrl_end_V": 1.18143,
+        "vctrl_span_after_settle_mV": 3.167
+      },
+      "scoring": {
+        "direct": {
+          "checked_bits": 2092,
+          "prbs7_mismatches": 1032,
+          "prbs7_ber": 0.49330784,
+          "best_prbs7_rotation": 14,
+          "recurrence_violations": 2092,
+          "ones_count": 1039,
+          "zeros_count": 1053,
+          "all_available_bits": 2116,
+          "all_available_prbs7_mismatches": 1044,
+          "all_available_recurrence_violations": 2116,
+          "all_available_best_rotation": 16,
+          "passes_numeric_limits": false
+        },
+        "linear": {
+          "checked_bits": 2092,
+          "prbs7_mismatches": 1032,
+          "prbs7_ber": 0.49330784,
+          "best_prbs7_rotation": 14,
+          "recurrence_violations": 2092,
+          "ones_count": 1039,
+          "zeros_count": 1053,
+          "all_available_bits": 2116,
+          "all_available_prbs7_mismatches": 1044,
+          "all_available_recurrence_violations": 2116,
+          "all_available_best_rotation": 16,
+          "passes_numeric_limits": false
+        }
+      },
+      "overall_pass": false,
+      "expected_pass": false,
+      "aws_batch_job_id": "rs-20261216T232443Z-v14w2p2-s03",
+      "aws_instance_id": "i-088cff8081558e41c",
+      "aws_instance_type": "m6i.4xlarge",
+      "aws_ami_id": "ami-001472b34c8e75632",
+      "aws_lifecycle": "on-demand"
+    },
+    "v14_sigrc_swap_10000": {
+      "case_id": "v14_sigrc_swap_10000",
+      "chip_version": "v14",
+      "rc_extraction_mode": "ring:sigrc+slicer:sigrc+cdr:conly",
+      "stimulus": "max_FE_tt",
+      "stimulus_npz_sha256": "cabb1e5add2c092f2ebad174cfcc0afd14eb0a96c8312041ce32bc709ebbb77e",
+      "swap_polarity_negative_control": true,
+      "bits_limit": 10000,
+      "pwl_points_per_ui": 4,
+      "tran_tmax_ps": 35.0,
+      "stop_s": 4.885e-06,
+      "t_eval_end_s": 4.885e-06,
+      "band_pin": "vreg (c_pll_cdr_band = 1)",
+      "vstart_cal_V": 1.20841,
+      "calibration_trace": [
+        {
+          "note": "directly calibrated on in-situ toggling 10000-bit tb.cir from vc=1.21200V->604.431003MHz with Kvco=1185.071MHz/V"
+        }
+      ],
+      "ngspice_bin": "/opt/eda/ngspice/bin/ngspice",
+      "physical_cores": 8,
+      "omp_threads": 8,
+      "wall_seconds": 4973.08,
+      "netlists": {
+        "pt_pll_ring": {
+          "source_gz": "v14_chip_pt_pll_ring.sigrc.spice.gz",
+          "gz_sha256": "8bd24df1f3330bd486ad3088d29b079c79ebb75297ee78ea5d1c1f21385b2095",
+          "uncompressed_sha256": "76039412a5a4fb07a45cd026853c10908f2a0c7df0f88710af1b7576434294d7"
+        },
+        "pt_cdr": {
+          "source_gz": "v14_chip_pt_cdr.conly.spice.gz",
+          "gz_sha256": "18007f4b6a2bbe9e6ac84611cde6d4f7e69c70d4d1144a2296b82fa187eaca97",
+          "uncompressed_sha256": "5129bb2fbff1610a7d6b6f2038c8378e3327c37546030ee5f264ab94bdde2fb0"
+        },
+        "pt_ptrim": {
+          "source_gz": "v14_chip_pt_ptrim.conly.spice.gz",
+          "gz_sha256": "50975f7b07f52de4df594233cf69a0ff7bd192ac5c669e14dc6aaf3964f48b53",
+          "uncompressed_sha256": "154b26d54914555454b7d08897d28dbdac425ebfc1f91bd17809e94b28d2f202"
+        },
+        "pt_slicer": {
+          "source_gz": "v14_chip_pt_slicer.sigrc.spice.gz",
+          "gz_sha256": "967850d8ffd9b577719c5d2d107c42e0fbea018ac815b907a3965202fbcf9499",
+          "uncompressed_sha256": "5c0c6d05920eb80f045493e4de998a1dcef0f88fba23d33eafe7ca266dcf54bd"
+        }
+      },
+      "artifacts": {
+        "tb_cir_sha256": "448378a5aacfb7cce051c947417bd74445fc24afacbd32de1c783d71f10303ee",
+        "raw_tran_txt_sha256": "8a72f1de7b7818b55dc9dcedde3846f7131a736e67b98229c36d2675b47a976e",
+        "events_npz_sha256": "3269297a3a3a725e576b608a36027cd24a5e13ab54c6eaa95e05ffd916788f8d"
+      },
+      "committed_events_npz": "events/v14_sigrc_swap_10000_events.npz",
+      "time_audit": {
+        "rows": 417335,
+        "endpoint_s": 4.885e-06,
+        "tied_rows": 0,
+        "max_step_ps": 35.0
+      },
+      "loop_tracking": {
+        "available_settled_bits": 10096,
+        "ckp0_edges_checked": 2526,
+        "f_target_ring_MHz": 600.18,
+        "f_prevote_350_450ns_MHz": 600.167655,
+        "f_prevote_err_ppm": -20.569,
+        "f_end_last400ns_MHz": 600.231966,
+        "f_end_err_ppm": 86.584,
+        "sample_phase_span_pkpk_ui": 0.32382,
+        "sample_phase_rms_ui": 0.0944,
+        "hold_min_after_75ns_V": 3.25321,
+        "cold_hold1_lock_max_V": 0.1028,
+        "vfg_min_V": 0.0684,
+        "vctrl_at_25ns_hold_V": 1.20825,
+        "vctrl_at_450ns_vote_V": 1.18156,
+        "vctrl_end_V": 1.17877,
+        "vctrl_span_after_settle_mV": 4.311
+      },
+      "scoring": {
+        "direct": {
+          "checked_bits": 10000,
+          "prbs7_mismatches": 4954,
+          "prbs7_ber": 0.4954,
+          "best_prbs7_rotation": 2,
+          "recurrence_violations": 10000,
+          "ones_count": 4962,
+          "zeros_count": 5038,
+          "all_available_bits": 10096,
+          "all_available_prbs7_mismatches": 5003,
+          "all_available_recurrence_violations": 10096,
+          "all_available_best_rotation": 7,
+          "passes_numeric_limits": false
+        },
+        "linear": {
+          "checked_bits": 10000,
+          "prbs7_mismatches": 4954,
+          "prbs7_ber": 0.4954,
+          "best_prbs7_rotation": 2,
+          "recurrence_violations": 10000,
+          "ones_count": 4962,
+          "zeros_count": 5038,
+          "all_available_bits": 10096,
+          "all_available_prbs7_mismatches": 5003,
+          "all_available_recurrence_violations": 10096,
+          "all_available_best_rotation": 7,
+          "passes_numeric_limits": false
+        }
+      },
+      "overall_pass": false,
+      "expected_pass": false,
+      "aws_batch_job_id": "rs-20261217T014441Z-v14w3-s05",
+      "aws_instance_id": "i-0fadd5d3da12ac832",
+      "aws_instance_type": "m6i.4xlarge",
+      "aws_ami_id": "ami-001472b34c8e75632",
+      "aws_lifecycle": "on-demand"
+    },
+    "v13_sigrc_band1_v9cal_ab_2092": {
+      "case_id": "v13_sigrc_band1_v9cal_ab_2092",
+      "chip_version": "v13",
+      "rc_extraction_mode": "ring:conly+slicer:sigrc+cdr:sigrc",
+      "stimulus": "max_FE_tt",
+      "stimulus_npz_sha256": "cabb1e5add2c092f2ebad174cfcc0afd14eb0a96c8312041ce32bc709ebbb77e",
+      "swap_polarity_negative_control": false,
+      "bits_limit": 2092,
+      "pwl_points_per_ui": 8,
+      "tran_tmax_ps": 20.0,
+      "stop_s": 1.56e-06,
+      "t_eval_end_s": 1.56e-06,
+      "band_pin": "vreg (c_pll_cdr_band = 1)",
+      "vstart_cal_V": 1.1388,
+      "calibration_trace": [
+        {
+          "note": "historical v9/v11 BAND=vreg precharge 1.1388V demonstrating pt_vfloor knee clamp on V11/V13"
+        }
+      ],
+      "ngspice_bin": "/opt/eda/ngspice/bin/ngspice",
+      "physical_cores": 8,
+      "omp_threads": 8,
+      "wall_seconds": 2369.677,
+      "netlists": {
+        "pt_pll_ring": {
+          "source_gz": "v13_chip_pt_pll_ring.conly.spice.gz",
+          "gz_sha256": "e903876718921dcefb44c0f20dccd672418a2ed326f6cd324b3c119714e3b52f",
+          "uncompressed_sha256": "3f80edeb97360f810b42f02571eb535d2ba5d434ea34ea3ca9adf5307cd9be60"
+        },
+        "pt_cdr": {
+          "source_gz": "v13_chip_pt_cdr.sigrc.spice.gz",
+          "gz_sha256": "4df1f9c87f1cc3eca553a6a12ac119a254ce729554d66feab7396ebfb7ddda30",
+          "uncompressed_sha256": "983ce678dd8b003f7b804867a72f84393e396b6dfb394b9a4161a366a64e9fd5"
+        },
+        "pt_ptrim": {
+          "source_gz": "v13_chip_pt_ptrim.conly.spice.gz",
+          "gz_sha256": "c7d8ab6fd88d13eebb8dbf8c64c7aceb092eec3390b44da43bab6193456a3317",
+          "uncompressed_sha256": "56a43118c930af3c5ffb9b9ed834c37bef86908da975494f5f8eb94c4ab62b55"
+        },
+        "pt_slicer": {
+          "source_gz": "v13_chip_pt_slicer.sigrc.spice.gz",
+          "gz_sha256": "2aa196655549249df5901f83769f4e502dd3eb2576260f4a80e4933581451f9a",
+          "uncompressed_sha256": "3fb97021fdc702152b7245e48fcb2d02463c37bcf1937fbfe60247ef6e494125"
+        }
+      },
+      "artifacts": {
+        "tb_cir_sha256": "dc9423f050f76282317935be9e78d8d63a874d8c38bdbfd85d86fe3a80f024c8",
+        "raw_tran_txt_sha256": "5c46d3ce719399cb2b81d2a2c98585b1a49b2f599de80435b44858896a9e6e09",
+        "events_npz_sha256": "b71eaa9fef922a63f477d25ef538664322af5844e5abfe8d172adc2c6442d0b8"
+      },
+      "committed_events_npz": "events/v13_sigrc_band1_v9cal_ab_2092_events.npz",
+      "time_audit": {
+        "rows": 197065,
+        "endpoint_s": 1.56e-06,
+        "tied_rows": 0,
+        "max_step_ps": 20.0
+      },
+      "loop_tracking": {
+        "available_settled_bits": 1988,
+        "ckp0_edges_checked": 499,
+        "f_target_ring_MHz": 600.18,
+        "f_prevote_350_450ns_MHz": 551.208398,
+        "f_prevote_err_ppm": -81594.858,
+        "f_end_last400ns_MHz": 567.675799,
+        "f_end_err_ppm": -54157.421,
+        "sample_phase_span_pkpk_ui": 0.99298,
+        "sample_phase_rms_ui": 0.28781,
+        "hold_min_after_75ns_V": 3.2318,
+        "cold_hold1_lock_max_V": 2.96479,
+        "vfg_min_V": -0.2865,
+        "vctrl_at_25ns_hold_V": 1.13864,
+        "vctrl_at_450ns_vote_V": 1.12138,
+        "vctrl_end_V": 1.13608,
+        "vctrl_span_after_settle_mV": 14.201
+      },
+      "scoring": {
+        "direct": {
+          "checked_bits": 1988,
+          "prbs7_mismatches": 944,
+          "prbs7_ber": 0.47484909,
+          "best_prbs7_rotation": 57,
+          "recurrence_violations": 487,
+          "ones_count": 1021,
+          "zeros_count": 967,
+          "all_available_bits": 1988,
+          "all_available_prbs7_mismatches": 944,
+          "all_available_recurrence_violations": 487,
+          "all_available_best_rotation": 57,
+          "passes_numeric_limits": false
+        },
+        "linear": {
+          "checked_bits": 1988,
+          "prbs7_mismatches": 944,
+          "prbs7_ber": 0.47484909,
+          "best_prbs7_rotation": 57,
+          "recurrence_violations": 487,
+          "ones_count": 1021,
+          "zeros_count": 967,
+          "all_available_bits": 1988,
+          "all_available_prbs7_mismatches": 944,
+          "all_available_recurrence_violations": 487,
+          "all_available_best_rotation": 57,
+          "passes_numeric_limits": false
+        }
+      },
+      "overall_pass": false,
+      "expected_pass": false,
+      "aws_batch_job_id": "rs-20261217T014441Z-v14w3-s04",
+      "aws_instance_id": "i-0d6a476fe654749c6",
+      "aws_instance_type": "c6i.4xlarge",
+      "aws_ami_id": "ami-001472b34c8e75632",
+      "aws_lifecycle": "on-demand"
+    }
+  },
+  "v13_ab_baseline_reference_runs": {
+    "v13_fullrc_2092_exact": {
+      "case_id": "v13_fullrc_2092_exact",
+      "chip_version": "v13",
+      "band_pin": "0 (c_pll_cdr_band = 0)",
+      "bits_limit": 2092,
+      "stop_s": 1.56e-06,
+      "committed_events_npz": "../v13_wired_verification/events/v13_fullrc_2092_exact_events.npz",
+      "events_npz_sha256": "9230653f5f1c3317ba805a76e3585a1fa20e8d7c4865222ae1d92bb0475c6792",
+      "prbs7_mismatches": 0,
+      "recurrence_violations": 0,
+      "f_end_err_ppm": -97.296,
+      "sample_phase_span_pkpk_ui": 0.1987
+    },
+    "v13_sigrc_2092_exact_t4p": {
+      "case_id": "v13_sigrc_2092_exact_t4p",
+      "chip_version": "v13",
+      "band_pin": "0 (c_pll_cdr_band = 0)",
+      "bits_limit": 2092,
+      "stop_s": 1.56e-06,
+      "committed_events_npz": "../v13_wired_verification/events/v13_sigrc_2092_exact_t4p_events.npz",
+      "events_npz_sha256": "5ad858fefe51ef9c85f94cd9c060e9796ddc55cf5685f3e4d91dfe064b2e42dd",
+      "prbs7_mismatches": 0,
+      "recurrence_violations": 0,
+      "f_end_err_ppm": -135.996,
+      "sample_phase_span_pkpk_ui": 0.24183
+    },
+    "v13_sigrc_sl_10000_fast": {
+      "case_id": "v13_sigrc_sl_10000_fast",
+      "chip_version": "v13",
+      "band_pin": "0 (c_pll_cdr_band = 0)",
+      "bits_limit": 10000,
+      "stop_s": 4.885e-06,
+      "committed_events_npz": "../v13_wired_verification/events/v13_sigrc_sl_10000_fast_events.npz",
+      "events_npz_sha256": "b50d3f48e39f421aec5fca7a683ef288542e6f3616c874bd5754e7b89ee69d49",
+      "prbs7_mismatches": 0,
+      "recurrence_violations": 0,
+      "f_end_err_ppm": -100.238,
+      "sample_phase_span_pkpk_ui": 0.34132
+    }
+  }
+}
