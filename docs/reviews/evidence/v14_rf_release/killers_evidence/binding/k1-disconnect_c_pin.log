@@ -1,0 +1,3 @@
+K1-EXTRACT rf (seed=disconnect_c_pin): FAIL | bound=263/263 (prov=62) | nets=676 multi + 31 port + 0 non-port | pins=2466 | c_*=278/279 s_*=35/35 | P0=2 errata=0 | 110.6s
+  P0: {"kind": "open_split", "net": "c_biasgen_idac2_source[3]", "pieces": 2, "detail": [{"pins": 1, "sample": ["core_bias.C_core_biasgen_idac2_source_3"], "bbox_um": [1187.57, 3202.06, 1792.56, 4025.47]}, {"pins": 1, "sample": ["digital.c_biasgen_idac2_source[3]"], "bbox_um": [1234.05, 4027.12, 1236.48, 
+  P0: {"kind": "open_missing_pin", "net": "c_aosc_en", "missing_pins": ["digital.c_aosc_en"], "connected_count": 1, "expected_count": 2}

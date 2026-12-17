@@ -1,0 +1,8 @@
+{
+ "cell": "isw_wired",
+ "mos": 3560,
+ "float": [],
+ "ports": 6,
+ "gate_only_ports": [],
+ "diode_protected_gate_ports": []
+}

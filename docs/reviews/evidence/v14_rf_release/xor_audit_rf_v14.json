@@ -1,0 +1,149 @@
+{
+  "chip": "pt_rf",
+  "release": "pt_rf-v14",
+  "v11_unfilled_sha256": "d18467c63650eb33b0c956d12c0dd2f54a4fef5f876d1295dd54c835b0f762bf",
+  "v12_unfilled_sha256": "841d0635dd8799a1898252620b9751a77b76e8351de4723143d44a43d9f2bab8",
+  "v14_trunks_only_sha256": "edec091910f2d916766bf14a926667b7c5caf59129fb06c5d03253e8005d9b1d",
+  "target_unfilled_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_rf_v14_unfilled/chip/pt_chip_top.gds",
+  "target_unfilled_sha256": "5b72c9cb379936a4aa27fd344b6d62dbc8a9ef233a6b2405a08905fdaefee7e8",
+  "total_cells": 2445,
+  "swapped_macros": {
+    "pt_bbfilter_i": "157c104431f9ba221012f63616a532f409d84ac1ccee8f9e592ae0f39e514d31",
+    "pt_bbfilter_q": "6a613b53ea113cadd7ee4345bae5b90021203bde9cf08554b110f5d56be99bd3",
+    "pt_rxmix_i_retained_v11": "98476703f7dd56e9330b1aa373080576199c6dbad97c8e8efb73df7c351b542c",
+    "pt_rxmix_q_retained_v11": "ef37c5d46d3583dd3ba9a5391185ace50c9b7732f8502ea2f0cb8528e404e821",
+    "pt_pll_ring": {
+      "source_gds": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v14-pll-ring/scratch/v14/ring/eco/pll_ring_v14_rf.gds",
+      "source_sha256": "f244bb8373b59b2b9e02eacbd7049af010237c6cd5b9679aeb1da0b84e0f67e0",
+      "renamed_subcells": [],
+      "v11_child_cells": 46,
+      "new_child_cells": 74,
+      "top_pin_labels_verified": 34,
+      "instance_transforms": [
+        "r0 3270920,3984980"
+      ],
+      "die_bboxes_dbu": [
+        [
+          3259000,
+          3856000,
+          3479770,
+          4649530
+        ]
+      ]
+    }
+  },
+  "trunks_applied": {
+    "geometry_sha256": "9efe1e430ddb08b07ffb95f43ba6fa7da30b0b48ea50788096aeb78edc56cb3d",
+    "total_inserted_boxes": 749968,
+    "total_inserted_via_cuts": 659380,
+    "target_nets": [
+      "RAIL_rf_rx",
+      "RAIL_rf_tx",
+      "VSS (rxmix_i.VSS / VSS__HK235, rxmix_q.VSS / VSS__HK236, bbfilter_i.VSS / VSS__HK237, bbfilter_q.VSS / VSS__HK238)"
+    ]
+  },
+  "v12_vs_v14_non_target_layout_diff_0dbu_pass": true,
+  "non_target_layout_diff_0dbu_pass": true,
+  "ring_swap_outside_xor_polygons": 0,
+  "ring_swap_xor_layers": [
+    {
+      "lp": "21/0",
+      "xor_polygons": 27,
+      "xor_area_um2": 460.641,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "22/0",
+      "xor_polygons": 244,
+      "xor_area_um2": 1019.8751,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "30/0",
+      "xor_polygons": 79,
+      "xor_area_um2": 563.0424,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "31/0",
+      "xor_polygons": 183,
+      "xor_area_um2": 580.873,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "32/0",
+      "xor_polygons": 77,
+      "xor_area_um2": 826.1534,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "33/0",
+      "xor_polygons": 2391,
+      "xor_area_um2": 115.26485,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "34/0",
+      "xor_polygons": 317,
+      "xor_area_um2": 417.19285,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "35/0",
+      "xor_polygons": 320,
+      "xor_area_um2": 21.632,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "36/0",
+      "xor_polygons": 318,
+      "xor_area_um2": 332.868,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "38/0",
+      "xor_polygons": 320,
+      "xor_area_um2": 21.632,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "40/0",
+      "xor_polygons": 320,
+      "xor_area_um2": 21.6268,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "41/0",
+      "xor_polygons": 84,
+      "xor_area_um2": 5.6784,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "42/0",
+      "xor_polygons": 315,
+      "xor_area_um2": 1127.8244,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "46/0",
+      "xor_polygons": 89,
+      "xor_area_um2": 1568.9684,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "81/0",
+      "xor_polygons": 21,
+      "xor_area_um2": 1369.5264,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "204/0",
+      "xor_polygons": 50,
+      "xor_area_um2": 1229.7156,
+      "outside_ring_polygons": 0
+    }
+  ],
+  "verify_release_ledger_dryrun": "PASS",
+  "elapsed_seconds": 146.97,
+  "verdict": "PASS"
+}

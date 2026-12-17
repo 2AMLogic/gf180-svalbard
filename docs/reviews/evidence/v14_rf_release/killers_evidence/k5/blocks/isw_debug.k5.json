@@ -1,0 +1,8 @@
+{
+ "cell": "isw_debug",
+ "mos": 1790,
+ "float": [],
+ "ports": 6,
+ "gate_only_ports": [],
+ "diode_protected_gate_ports": []
+}

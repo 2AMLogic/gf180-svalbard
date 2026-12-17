@@ -1,0 +1,30 @@
+{
+ "cell": "pt_rxmix_q",
+ "mos": 964,
+ "float": [],
+ "ports": 20,
+ "gate_only_ports": [
+  "en",
+  "hib",
+  "island_off",
+  "lo_n",
+  "lo_p",
+  "ofs0",
+  "ofs1",
+  "ofs2",
+  "ofs3",
+  "ofs4",
+  "ofs_sign"
+ ],
+ "diode_protected_gate_ports": [
+  "en",
+  "hib",
+  "island_off",
+  "ofs0",
+  "ofs1",
+  "ofs2",
+  "ofs3",
+  "ofs4",
+  "ofs_sign"
+ ]
+}

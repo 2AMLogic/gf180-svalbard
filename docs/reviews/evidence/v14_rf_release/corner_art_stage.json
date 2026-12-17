@@ -1,0 +1,37 @@
+{
+  "input_gds": "/var/tmp/v12-work-rf-RQJiWG/run_rf/fill/analog_filled_pre_art.gds",
+  "input_sha256": "f7138225e7142e38314e99431033c18d09d839ba3730d6ead3bd19d3b7082e08",
+  "placements": [
+    {
+      "macro": "gf180_chip_art__wafer_space_v2_171",
+      "macro_sha256": "78fa86bffd2868f499018f0588a05ac3f98e1efbea523b67ed688343f6863e8e",
+      "origin_um": [
+        28.0,
+        4952.0
+      ],
+      "removed_non_comp_fill_tiles": 10405
+    },
+    {
+      "macro": "gf180_chip_art__deepai_166",
+      "macro_sha256": "0229a2b8c057c0f732e934c7ef119a8009a30cb3107da7ba069a8c612b88f20b",
+      "origin_um": [
+        3737.0,
+        29.0
+      ],
+      "removed_non_comp_fill_tiles": 10283
+    }
+  ],
+  "output_gds": "/var/tmp/v12-work-rf-RQJiWG/run_rf/fill/analog_filled.gds",
+  "output_sha256": "36467d2bfd755b690744032375860d232cf9583343177e1b714a2256995e69ef",
+  "verification": {
+    "top_cells": [
+      "pt_chip_top"
+    ],
+    "non_comp_fill_area_in_guard_um2": {
+      "gf180_chip_art__wafer_space_v2_171": 0.0,
+      "gf180_chip_art__deepai_166": 0.0
+    },
+    "xor_outside_pockets_um2_by_layer": {},
+    "pass": true
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "sha256": "5b72c9cb379936a4aa27fd344b6d62dbc8a9ef233a6b2405a08905fdaefee7e8",
+    "edge_nm": "(3440080,2407360;3440080,2407640) props={}",
+    "tests": {
+      "actual": {
+        "shared_nm": 280,
+        "status": "edge"
+      },
+      "gap": {
+        "shared_nm": 0,
+        "status": "NO JOINT"
+      },
+      "corner": {
+        "shared_nm": 0,
+        "status": "NO JOINT"
+      }
+    }
+  },
+  {
+    "sha256": "36467d2bfd755b690744032375860d232cf9583343177e1b714a2256995e69ef",
+    "edge_nm": "(3440080,2407360;3440080,2407640) props={}",
+    "tests": {
+      "actual": {
+        "shared_nm": 280,
+        "status": "edge"
+      },
+      "gap": {
+        "shared_nm": 0,
+        "status": "NO JOINT"
+      },
+      "corner": {
+        "shared_nm": 0,
+        "status": "NO JOINT"
+      }
+    }
+  }
+]

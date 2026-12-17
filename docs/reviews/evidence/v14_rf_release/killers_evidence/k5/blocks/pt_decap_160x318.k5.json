@@ -1,0 +1,8 @@
+{
+ "cell": "pt_decap_160x318",
+ "mos": 616,
+ "float": [],
+ "ports": 5,
+ "gate_only_ports": [],
+ "diode_protected_gate_ports": []
+}

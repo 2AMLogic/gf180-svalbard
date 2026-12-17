@@ -1,0 +1,5 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 16/12/2026 20:29
+
+.SUBCKT iso_pd ISO VSS Y
+M$1 VSS ISO Y VSS nfet_03v3 L=0.28U W=0.5U AS=0.22P AD=0.22P PS=1.88U PD=1.88U
+.ENDS iso_pd

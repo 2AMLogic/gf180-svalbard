@@ -1,0 +1,19 @@
+{
+ "cell": "pt_lo_ext",
+ "mos": 419,
+ "float": [],
+ "ports": 18,
+ "gate_only_ports": [
+  "CMLSEL",
+  "EXT",
+  "INT",
+  "LOI_IN",
+  "LOI_IP",
+  "LOI_QN",
+  "LOI_QP"
+ ],
+ "diode_protected_gate_ports": [
+  "EXT",
+  "INT"
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "tool": "audit_whole_die_wells.py",
+ "gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_rf_v14_unfilled/chip/pt_chip_top.gds",
+ "top": "pt_chip_top",
+ "result": "PASS",
+ "layer_map": {
+  "COMP": [
+   22,
+   0
+  ],
+  "POLY2": [
+   30,
+   0
+  ],
+  "NWELL": [
+   21,
+   0
+  ],
+  "DNWELL": [
+   12,
+   0
+  ],
+  "LVPWELL": [
+   204,
+   0
+  ],
+  "NPLUS": [
+   32,
+   0
+  ],
+  "PPLUS": [
+   31,
+   0
+  ],
+  "CONTACT": [
+   33,
+   0
+  ],
+  "METAL1": [
+   34,
+   0
+  ],
+  "VIA1": [
+   35,
+   0
+  ],
+  "METAL2": [
+   36,
+   0
+  ],
+  "VIA2": [
+   38,
+   0
+  ],
+  "METAL3": [
+   42,
+   0
+  ],
+  "VIA3": [
+   40,
+   0
+  ],
+  "METAL4": [
+   46,
+   0
+  ],
+  "VIA4": [
+   41,
+   0
+  ],
+  "METAL5": [
+   81,
+   0
+  ],
+  "VIA5": [
+   82,
+   0
+  ]
+ },
+ "layer_map_sources": [
+  "integration/signoff/precheck/cup_audit.py:LAYERS",
+  "verification/digital_hardening/decap/gen_decap.py:L",
+  "integration/killers/run_k8.py:KL_SCAN_CODE",
+  "integration/killers/k2_hookir.py:MET/VIA"
+ ],
+ "findings": [],
+ "findings_truncated": 0,
+ "dbu": 0.001,
+ "layers_absent": [],
+ "layer_shapes": {
+  "NWELL": 5556,
+  "DNWELL": 2,
+  "LVPWELL": 28601,
+  "COMP": 361295,
+  "NPLUS": 36916,
+  "PPLUS": 40257,
+  "CONTACT": 8944651
+ },
+ "ntap_count": 3123134,
+ "ptap_count": 4450451,
+ "tubs": {
+  "total": 5556,
+  "untapped": 0
+ },
+ "pockets": {
+  "total": 2,
+  "untapped": 0
+ },
+ "coverage_pct": {
+  "NWELL_DNWELL_tubs": 100.0,
+  "iso_LVPWELL_pockets": 100.0
+ }
+}

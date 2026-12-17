@@ -1,0 +1,47 @@
+DC EM AUDIT rf @ 110 C FAIL: hook joints 230 audited, 34 over the continuous limit, 130 without geometry; rails 7 rows, 0 over
+USED at 110 C (unidirectional): Metal1 1, Metal2 1, Metal3 1, Metal4 1, Metal5 2.2 mA/um; Via1 0.28, Via2 0.28, Via3 0.28, Via4 0.28, Via5 0.28 mA/cut
+LIMIT FLAGS (in circulation, NOT supported by DRM 14.2 for this stack, not used):
+  - 0.40 mA/cut for Via1..3 at 110 C: Table 14.4 has one row for all of Via1/2/3/4/5 (no per-via split): unidirectional 0.28 mA, bi-directional 0.42 mA at 110 C. 0.40 appears nowhere in the table.
+  - 0.60 mA/cut for Via4 at 110 C: Table 14.4 has no Via4-specific row. 0.58 mA is the 85 C unidirectional value for every via, not a 110 C Via4 value.
+  - 2.4 mA/um for Metal5 at 110 C: 2.4 mA/um is the 'MetalTop (6kA thick)' bi-directional row at 110 C. The selected top metal is 11 kA and supply current is unidirectional: 2.2 mA/um.
+  FAIL obs_pre4_ref.VSS (VSS) 3.6 mA vs dc cap 0.2 mA (0 cuts + 0.04 um2; k2 short-life cap 3.9 mA): derate x0.056
+  FAIL core_bias.VSS (VSS) 1.944 mA vs dc cap 0.264575 mA (0 cuts + 0.07 um2; k2 short-life cap 5.7 mA): derate x0.136
+  FAIL rfdriver.VSS (VSS) 74.04 mA vs dc cap 12.3516 mA (9 cuts + 96.66 um2; k2 short-life cap 255.9 mA): derate x0.167
+  FAIL obs_pre4_aux.VSS (VSS) 3.6 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.170
+  FAIL obs_pre4_cdr.VSS (VSS) 3.6 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.170
+  FAIL obs_pre4_pll.VSS (VSS) 3.6 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.170
+  FAIL obs_pre4_wsmp.VSS (VSS) 3.6 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.170
+  FAIL lo_txbuf.VSS (VSS) 71.16 mA vs dc cap 15.266 mA (4 cuts + 200.11 um2; k2 short-life cap 318.1 mA): derate x0.215
+  FAIL dac_q.VSS (VSS) 2.736 mA vs dc cap 0.654166 mA (1 cuts + 0.14 um2; k2 short-life cap 13.5 mA): derate x0.239
+  FAIL lo_ext.VSS (VSS) 16.488 mA vs dc cap 3.94558 mA (5 cuts + 6.48 um2; k2 short-life cap 81.2 mA): derate x0.239
+  FAIL txmix_q.VSS (VSS) 2.436 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.251
+  FAIL txsum.VSS (VSS) 2.436 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.251
+  FAIL cdr.VSS (VSS) 2.4 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.255
+  FAIL qvco.VSS (VSS) 34.8 mA vs dc cap 11.1813 mA (4 cuts + 101.23 um2; k2 short-life cap 232.7 mA): derate x0.321
+  FAIL refbuf.VSS (VSS) 1.872 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.327
+  FAIL clockmux.VSS (VSS) 1.86 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.329
+  FAIL lo_pfdcp.VSS (VSS) 1.8 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.340
+  FAIL clk_obs.VSS (VSS) 6.168 mA vs dc cap 2.66271 mA (0 cuts + 7.09 um2; k2 short-life cap 55.7 mA): derate x0.432
+  FAIL bb_tap_i.VSS (VSS) 1.236 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.495
+  FAIL bb_tap_q.VSS (VSS) 1.236 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.495
+  FAIL lo_mmd.VSS (VSS) 41.76 mA vs dc cap 20.6817 mA (70 cuts + 1.17 um2; k2 short-life cap 414.6 mA): derate x0.495
+  FAIL obs_pre4_wire.VSS (VSS) 3.6 mA vs dc cap 2.02 mA (4 cuts + 0.81 um2; k2 short-life cap 41.2 mA): derate x0.561
+  FAIL rx_aux_clk.VSS (VSS) 5.52 mA vs dc cap 3.7 mA (10 cuts + 0.81 um2; k2 short-life cap 74.8 mA): derate x0.670
+  FAIL prescale_conv.VSS (VSS) 2.88 mA vs dc cap 2.18771 mA (4 cuts + 1.14 um2; k2 short-life cap 44.7 mA): derate x0.760
+  FAIL dac_i.VSS (VSS) 2.736 mA vs dc cap 2.18771 mA (4 cuts + 1.14 um2; k2 short-life cap 44.7 mA): derate x0.800
+  FAIL prescale.VSS (VSS) 2.88 mA vs dc cap 2.34947 mA (0 cuts + 5.52 um2; k2 short-life cap 49.1 mA): derate x0.816
+  FAIL prescale_hf.VSS (VSS) 2.88 mA vs dc cap 2.47184 mA (0 cuts + 6.11 um2; k2 short-life cap 51.6 mA): derate x0.858
+  FAIL pll_cdr.VSS (VSS) 12.24 mA vs dc cap 10.5177 mA (1 cuts + 104.81 um2; k2 short-life cap 219.6 mA): derate x0.859
+  FAIL lna.VSS (VSS) 25.68 mA vs dc cap 22.4 mA (80 cuts + 0 um2; k2 short-life cap 448.0 mA): derate x0.872
+  FAIL lo_obs_q.VSS (VSS) 9.636 mA vs dc cap 8.61933 mA (4 cuts + 56.24 um2; k2 short-life cap 179.1 mA): derate x0.894
+  FAIL lo_vreg.VSS (VSS) 2.4 mA vs dc cap 2.20167 mA (4 cuts + 1.17 um2; k2 short-life cap 45.0 mA): derate x0.917
+  FAIL core_bias.VDD (VDD) 0.624 mA vs dc cap 0.611662 mA (1 cuts + 0.11 um2; k2 short-life cap 12.4 mA): derate x0.980
+  FAIL txmix_i.VSS (VSS) 2.436 mA vs dc cap 2.42767 mA (4 cuts + 1.71 um2; k2 short-life cap 49.7 mA): derate x0.997
+  FAIL atb1_leaf17.VSS (VSS) 0.01 mA vs dc cap 0 mA (0 cuts + 0 um2; k2 short-life cap 0.0 mA): derate x0.000
+  sizing-rule design point RAIL_conv: 22.778 mA at 1 mA/um drawn -> Metal4 ZERO MARGIN at 110 C
+  sizing-rule design point RAIL_debug: 50.846 mA at 1 mA/um drawn -> Metal4 ZERO MARGIN at 110 C
+  sizing-rule design point RAIL_lo: 33.264 mA at 1 mA/um drawn -> Metal4 ZERO MARGIN at 110 C
+  sizing-rule design point RAIL_lod: 94.32 mA at 1 mA/um drawn -> Metal4 ZERO MARGIN at 110 C
+  sizing-rule design point RAIL_pll: 38.329 mA at 1 mA/um drawn -> Metal4 ZERO MARGIN at 110 C
+  sizing-rule design point RAIL_rf_rx: 46.128 mA at 1 mA/um drawn -> Metal4 ZERO MARGIN at 110 C
+  sizing-rule design point RAIL_rf_tx: 107.566 mA at 1 mA/um drawn -> Metal4 ZERO MARGIN at 110 C
