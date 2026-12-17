@@ -1,0 +1,414 @@
+{
+  "tool": "verify_v14_connectivity_lvs.py",
+  "chip": "pt_rf-v14",
+  "gds": "/private/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v14-trunks-UkpTGB/run_rf_v14_applied/chip/pt_chip_top.gds",
+  "gds_sha256": "edec091910f2d916766bf14a926667b7c5caf59129fb06c5d03253e8005d9b1d",
+  "result": "PASS",
+  "fails": [],
+  "k1_full_binding_top_lvs": {
+    "result": "PASS",
+    "counts": {
+      "ref_instances": 263,
+      "manifest_instances": 263,
+      "phys_bound_instances": 263,
+      "l2n_active_bound_instances": 260,
+      "phys_zero_pin_l2n_instances": [
+        "char_rffet",
+        "char_rffet_open",
+        "char_rffet_short"
+      ],
+      "provider_pad_instances": 62,
+      "provider_pad_pins_verified": 468,
+      "provider_pad_pins_expected": 468,
+      "passive_ring_cells": {
+        "gf180mcu_fd_io__fill10$1": 906,
+        "gf180mcu_fd_io__fill1$1": 58,
+        "gf180mcu_fd_io__fill5$1": 78,
+        "gf180mcu_fd_io__cor$1": 4,
+        "gf180mcu_fd_io__fillnc": 20,
+        "5LM_METAL_RAIL$2": 12
+      },
+      "passive_shuttle_cells": {
+        "sealring": 1,
+        "gf180mcu_ws_ip__marker": 1,
+        "gf180mcu_ws_ip__shuttle_id": 1,
+        "gf180mcu_ws_ip__qrcode_id": 1,
+        "gf180mcu_ws_ip__project_id": 1
+      },
+      "ref_nets_merged_non_nc": 707,
+      "multi_pin_nets_checked": 676,
+      "single_pin_port_nets": 31,
+      "single_pin_non_port_nets": 0,
+      "nc_pins_total": 481,
+      "layout_nets_extracted": 1518,
+      "pins_verified_connected": 2467,
+      "digital_c_total": 570,
+      "digital_c_connected": 279,
+      "digital_c_verified": 279,
+      "digital_c_nc_isolated": 291,
+      "digital_s_total": 35,
+      "digital_s_verified": 35,
+      "digital_vdd_verified": true,
+      "digital_vss_verified": true,
+      "p0_findings": 0,
+      "errata_findings": 0
+    },
+    "p0_findings": [],
+    "ref_matches_run_ref_spice": true,
+    "digital_lef_check": {
+      "lef_signal_pins": 966,
+      "lef_pg_pins": [
+        "VDD",
+        "VSS"
+      ],
+      "ref_signal_pins": 966,
+      "lef_c_pins": 570,
+      "lef_s_pins": 35,
+      "missing_in_ref": [],
+      "extra_in_ref": [],
+      "ok": true
+    },
+    "known_errata_observed": [],
+    "negative_controls": {
+      "disconnect_c_pin": {
+        "expected": "FAIL",
+        "observed_pass": false,
+        "p0_findings_count": 2,
+        "p0_findings_sample": [
+          {
+            "kind": "open_split",
+            "net": "c_biasgen_idac2_source[3]",
+            "pieces": 2,
+            "detail": [
+              {
+                "pins": 1,
+                "sample": [
+                  "core_bias.C_core_biasgen_idac2_source_3"
+                ],
+                "bbox_um": [
+                  1187.57,
+                  3202.06,
+                  1792.56,
+                  4025.47
+                ]
+              },
+              {
+                "pins": 1,
+                "sample": [
+                  "digital.c_biasgen_idac2_source[3]"
+                ],
+                "bbox_um": [
+                  1234.05,
+                  4027.12,
+                  1236.48,
+                  4075.31
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "open_missing_pin",
+            "net": "c_aosc_en",
+            "missing_pins": [
+              "digital.c_aosc_en"
+            ],
+            "connected_count": 1,
+            "expected_count": 2
+          }
+        ],
+        "caught": true,
+        "elapsed_s": 57.02
+      },
+      "unbind_provider_pad": {
+        "expected": "FAIL",
+        "observed_pass": false,
+        "p0_findings_count": 4,
+        "p0_findings_sample": [
+          {
+            "kind": "open_missing_pin",
+            "net": "VDD",
+            "missing_pins": [
+              "io_bidir_16.DVDD",
+              "io_bidir_16.PD",
+              "io_bidir_16.VDD"
+            ],
+            "connected_count": 289,
+            "expected_count": 292
+          },
+          {
+            "kind": "open_missing_pin",
+            "net": "VSS",
+            "missing_pins": [
+              "io_bidir_16.DVSS",
+              "io_bidir_16.PU",
+              "io_bidir_16.VSS"
+            ],
+            "connected_count": 528,
+            "expected_count": 531
+          },
+          {
+            "kind": "open_missing_pin",
+            "net": "por_bypass",
+            "missing_pins": [
+              "io_bidir_16.Y"
+            ],
+            "connected_count": 1,
+            "expected_count": 2
+          },
+          {
+            "kind": "unbound_ref_instances",
+            "count": 1,
+            "instances": [
+              "io_bidir_16"
+            ]
+          }
+        ],
+        "caught": true,
+        "elapsed_s": 49.14
+      },
+      "non_bond_single_pin": {
+        "expected": "FAIL",
+        "observed_pass": false,
+        "p0_findings_count": 3,
+        "p0_findings_sample": [
+          {
+            "kind": "short",
+            "nets": [
+              "SEED_SINGLE_PIN_NET",
+              "c_aosc_en"
+            ],
+            "pins": {
+              "c_aosc_en": [
+                1,
+                [
+                  "aosc.EN"
+                ]
+              ],
+              "SEED_SINGLE_PIN_NET": [
+                1,
+                [
+                  "digital.c_aosc_en"
+                ]
+              ]
+            },
+            "bbox_um": [
+              1215.01,
+              3103.74,
+              2387.5,
+              4024.91
+            ]
+          },
+          {
+            "kind": "non_bond_single_pin_net",
+            "net": "SEED_SINGLE_PIN_NET",
+            "pin": "digital.c_aosc_en"
+          },
+          {
+            "kind": "non_bond_single_pin_net",
+            "net": "c_aosc_en",
+            "pin": "aosc.EN"
+          }
+        ],
+        "caught": true,
+        "elapsed_s": 48.02
+      }
+    },
+    "elapsed_s": 49.34
+  },
+  "k2_supply_and_island_isolation": {
+    "result": "PASS",
+    "counts": {
+      "gds_block_instances_matched": 201,
+      "gds_instances_unmatched": 565,
+      "supply_pads": 29,
+      "hook_pins": {
+        "label": 316,
+        "NOINST": 166
+      },
+      "supply_net_pins": 58,
+      "supply_nets": 8,
+      "custom_pad_supply_pins": 11,
+      "island_switches": 8,
+      "extracted_supply_nets": 10
+    },
+    "fails": [],
+    "warn_count": 173,
+    "island_switches": {
+      "RAIL_pll": [
+        "isw_pll"
+      ],
+      "RAIL_debug": [
+        "isw_debug"
+      ],
+      "RAIL_rf_rx": [
+        "isw_rf_rx"
+      ],
+      "RAIL_conv": [
+        "isw_conv"
+      ],
+      "RAIL_lo": [
+        "isw_lo"
+      ],
+      "RAIL_rf_tx": [
+        "isw_rf_tx",
+        "isw_rf_tx_b"
+      ],
+      "RAIL_lod": [
+        "isw_lod"
+      ]
+    },
+    "negative_controls": {
+      "break": {
+        "expected": "FAIL",
+        "observed_result": "FAIL",
+        "fails_count": 2,
+        "fails_sample": [
+          "CONT VDD__HK0 por.vdd3v3 not on pad VDD (pin nets [('pt_chip_top', 18446744073709549947)]; via label)",
+          "CONT VDD__HK1 por.ena not on pad VDD (pin nets [('por', 104)]; via label)"
+        ],
+        "seed": {
+          "net": "VDD__HK0",
+          "inst": "por",
+          "pin": "vdd3v3",
+          "at": [
+            2233.38,
+            3152.765
+          ]
+        },
+        "caught": true,
+        "elapsed_s": 330.52
+      },
+      "short": {
+        "expected": "FAIL",
+        "observed_result": "FAIL",
+        "fails_count": 10,
+        "fails_sample": [
+          "PAD pad VDD/VSS nets {'VDD': ('pt_chip_top', 18446744073709549819), 'VSS': ('pt_chip_top', 18446744073709549819)}",
+          "ISLAND switch isw_rf_rx VISL is on VDD (switch bypassed)",
+          "ISLAND switch isw_pll VISL is on VDD (switch bypassed)",
+          "ISLAND switch isw_debug VISL is on VDD (switch bypassed)",
+          "ISLAND switch isw_lo VISL is on VDD (switch bypassed)"
+        ],
+        "seed": {
+          "rail": "RAIL_pll",
+          "rail_pin": [
+            "isw_pll",
+            "VISL"
+          ],
+          "vdd_pin": [
+            "por",
+            "vdd3v3"
+          ]
+        },
+        "caught": true,
+        "elapsed_s": 360.67
+      }
+    },
+    "elapsed_s": 341.92
+  },
+  "k2_hook_joint_ir": {
+    "result": "PASS",
+    "pins_audited": 497,
+    "fails": [],
+    "k2_ir_json": "scratch/v14/trunks/evidence/k2_rf_v14_ir.json",
+    "k2_ir_sha256": "4769ff6d0c9ca70fdee6753300f1b0ce5b8ddec9df9a93e0163ce8b7520e0f2c",
+    "target_supply_pins_summary": [
+      {
+        "pin": "rxmix_i.VSS",
+        "net": "VSS",
+        "via": "label",
+        "mA": 3.1,
+        "joint_cuts": 18,
+        "direct_um2": 14.77,
+        "neg": false,
+        "joint_cap_mA": 181.1,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      {
+        "pin": "rxmix_q.VSS",
+        "net": "VSS",
+        "via": "label",
+        "mA": 3.1,
+        "joint_cuts": 43,
+        "direct_um2": 22.03,
+        "neg": false,
+        "joint_cap_mA": 338.9,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      {
+        "pin": "bbfilter_i.VSS",
+        "net": "VSS",
+        "via": "label",
+        "mA": 5.3,
+        "joint_cuts": 138,
+        "direct_um2": 125.04,
+        "neg": false,
+        "joint_cap_mA": 1006.5,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      {
+        "pin": "bbfilter_q.VSS",
+        "net": "VSS",
+        "via": "label",
+        "mA": 5.3,
+        "joint_cuts": 35,
+        "direct_um2": 13.49,
+        "neg": false,
+        "joint_cap_mA": 272.8,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      {
+        "pin": "isw_rf_rx.VDD",
+        "net": "VDD",
+        "via": "label",
+        "mA": 43.6,
+        "joint_cuts": 323,
+        "direct_um2": 288.12,
+        "neg": false,
+        "joint_cap_mA": 2163.6,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      {
+        "pin": "isw_rf_tx.VDD",
+        "net": "VDD",
+        "via": "label",
+        "mA": 45.8,
+        "joint_cuts": 527,
+        "direct_um2": 475.48,
+        "neg": false,
+        "joint_cap_mA": 3406.9,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      {
+        "pin": "isw_rf_tx_b.VDD",
+        "net": "VDD",
+        "via": "label",
+        "mA": 45.8,
+        "joint_cuts": 442,
+        "direct_um2": 405.88,
+        "neg": false,
+        "joint_cap_mA": 2896.3,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      }
+    ],
+    "negative_control_onecut": {
+      "expected": "FAIL",
+      "observed_result": "FAIL",
+      "fails_count": 1,
+      "fails_sample": [
+        "OVER rx_ref_in.VDD (VDD) 4.6 mA, 1 cuts, direct 0.0 um2"
+      ],
+      "caught": true,
+      "elapsed_s": 181.9
+    },
+    "elapsed_s": 182.67
+  },
+  "elapsed_s": 1601.54
+}

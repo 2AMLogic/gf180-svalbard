@@ -1,0 +1,65 @@
+[
+  {
+    "net": "RAIL_wired_tx",
+    "layer": "Metal1",
+    "width_um": 0.27,
+    "current_ma": 0.18,
+    "where": "X=2173.3 um, span=[2202.34, 2202.61] um (2D mesh worst M1 cross-section)"
+  },
+  {
+    "net": "RAIL_wired_tx",
+    "layer": "Metal2",
+    "width_um": 0.7,
+    "current_ma": 0.336,
+    "where": "Y=2304.825 um, span=[2914.3, 2915.0] um (2D mesh worst M2 cross-section)"
+  },
+  {
+    "net": "RAIL_wired_tx",
+    "layer": "Metal3",
+    "width_um": 1.4,
+    "current_ma": 1.317,
+    "where": "X=3323.5 um, span=[2625.6, 2627.0] um (2D mesh worst M3 cross-section)"
+  },
+  {
+    "net": "RAIL_wired_tx",
+    "layer": "Metal4",
+    "width_um": 10.0,
+    "current_ma": 7.775,
+    "where": "X=3280.8 um, span=[2642.45, 2652.45] um (2D mesh worst M4 cross-section)"
+  },
+  {
+    "net": "RAIL_wired_tx",
+    "layer": "Metal5",
+    "width_um": 35.725,
+    "current_ma": 72.319,
+    "where": "X=2943.8 um, span=[2249.375, 2285.1] um (2D mesh worst M5 cross-section)"
+  },
+  {
+    "net": "VREG_TX",
+    "layer": "Metal2",
+    "width_um": 2.69,
+    "current_ma": 0.0,
+    "where": "Y=2158.31 um, span=[2118.38, 2121.07] um (2D mesh worst M2 cross-section)"
+  },
+  {
+    "net": "VREG_TX",
+    "layer": "Metal3",
+    "width_um": 0.395,
+    "current_ma": 0.0,
+    "where": "Y=2180.24 um, span=[2130.04, 2130.435] um (2D mesh worst M3 cross-section)"
+  },
+  {
+    "net": "VREG_TX",
+    "layer": "Metal4",
+    "width_um": 20.035,
+    "current_ma": 12.24,
+    "where": "X=2123.32 um, span=[2157.465, 2177.5] um (2D mesh worst M4 cross-section)"
+  },
+  {
+    "net": "VREG_TX",
+    "layer": "Metal5",
+    "width_um": 6.0,
+    "current_ma": 12.24,
+    "where": "X=1458.5 um, span=[2182.5, 2188.5] um (2D mesh worst M5 cross-section)"
+  }
+]
