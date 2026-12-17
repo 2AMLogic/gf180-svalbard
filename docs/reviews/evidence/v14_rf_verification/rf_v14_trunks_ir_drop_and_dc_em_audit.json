@@ -1,0 +1,1532 @@
+{
+  "audit": "Independent Clean-Room 3D Physical Sheet+Via Resistance, IR-Drop & 110 C Continuous DC EM Verification (pt_rf-v14 vs pt_rf-v12)",
+  "status": "PASS",
+  "inputs": {
+    "pt_rf_v14_unfilled_chip_top_gds_sha256": "5b72c9cb379936a4aa27fd344b6d62dbc8a9ef233a6b2405a08905fdaefee7e8",
+    "pt_rf_v14_filled_chip_top_gds_sha256": "36467d2bfd755b690744032375860d232cf9583343177e1b714a2256995e69ef",
+    "pt_rf_v14_pre_art_filled_chip_top_gds_sha256": "f7138225e7142e38314e99431033c18d09d839ba3730d6ead3bd19d3b7082e08",
+    "pt_rf_v12_cnv09_unfilled_chip_top_gds_sha256": "841d0635dd8799a1898252620b9751a77b76e8351de4723143d44a43d9f2bab8",
+    "routed_def_gz_sha256": "1a3db8295d93b39e3aa5463cf912075edec281cf058f5fed3eb66dfc867ce125",
+    "rf_pin_currents_json_sha256": "fac042cfce3352db7dd9384736e4402ebb3cefdd4ea4044285004b86c5c8fbf0",
+    "drm_14_2_limits_json_sha256": "6f30760f3ce1fee4c239ad6807c38581fde0be6aef6ef9f9ac8b6357205f1697"
+  },
+  "rated_active_currents_mA": {
+    "RAIL_rf_rx_loads_x1p2_85C": {
+      "VDD_lna": 25.68,
+      "VDD_bbf_i": 6.384,
+      "VDD_bbf_q": 6.384,
+      "VDD_rxi": 3.708,
+      "VDD_rxq": 3.708,
+      "VDD_cbias": 0.264
+    },
+    "RAIL_rf_rx_total_mA": 46.128,
+    "RAIL_rf_tx_loads_x1p2_85C": {
+      "VDD_lo_txbuf": 71.16,
+      "VDD_rfdriver": 29.098,
+      "VDD_txmix_i": 2.436,
+      "VDD_txmix_q": 2.436,
+      "VDD_txsum": 2.436
+    },
+    "RAIL_rf_tx_total_mA": 107.566,
+    "VSS_HK235_to_HK238_loads_x1p2_85C": {
+      "VSS_rxi": 3.708,
+      "VSS_rxq": 3.708,
+      "VSS_bbf_i": 6.384,
+      "VSS_bbf_q": 6.384
+    }
+  },
+  "ab_headline_summary": {
+    "RAIL_rf_rx_load_weighted_trunk_r_eff_ohm": {
+      "pt_rf_v14_nom_tlef": 0.45914,
+      "pt_rf_v14_max_tlef": 0.59084
+    },
+    "VSS_HK235_to_HK238_load_weighted_r_eff_ohm": {
+      "pt_rf_v14_nom_tlef": 0.05335,
+      "pt_rf_v14_max_tlef": 0.08385
+    },
+    "RAIL_rf_rx_r_eff_nom_tlef_ohm": {
+      "pt_rf_v12": {
+        "VDD_bbf_i": 107.28026,
+        "VDD_bbf_q": 77.51816,
+        "VDD_cbias": 82.55059,
+        "VDD_lna": 86.19394,
+        "VDD_rxi": 114.88552,
+        "VDD_rxq": 112.26822
+      },
+      "pt_rf_v14": {
+        "VDD_bbf_i": 2.01793,
+        "VDD_bbf_q": 0.43438,
+        "VDD_cbias": 78.26035,
+        "VDD_lna": 0.68171,
+        "VDD_rxi": 2.16627,
+        "VDD_rxq": 2.1801
+      }
+    },
+    "RAIL_rf_rx_r_eff_max_tlef_ohm": {
+      "pt_rf_v12": {
+        "VDD_bbf_i": 134.55699,
+        "VDD_bbf_q": 99.83803,
+        "VDD_cbias": 108.39016,
+        "VDD_lna": 109.96279,
+        "VDD_rxi": 143.4361,
+        "VDD_rxq": 140.38209
+      },
+      "pt_rf_v14": {
+        "VDD_bbf_i": 2.51708,
+        "VDD_bbf_q": 0.58838,
+        "VDD_cbias": 98.58515,
+        "VDD_lna": 0.87103,
+        "VDD_rxi": 2.81831,
+        "VDD_rxq": 2.82793
+      }
+    },
+    "RAIL_rf_rx_ir_drop_max_tlef_mV": {
+      "pt_rf_v12": {
+        "VDD_bbf_i": 3342.01,
+        "VDD_bbf_q": 2976.559,
+        "VDD_cbias": 28.615,
+        "VDD_lna": 3738.297,
+        "VDD_rxi": 3300.035,
+        "VDD_rxq": 3263.38
+      },
+      "pt_rf_v14": {
+        "VDD_bbf_i": 35.941,
+        "VDD_bbf_q": 11.506,
+        "VDD_cbias": 26.424,
+        "VDD_lna": 28.17,
+        "VDD_rxi": 30.178,
+        "VDD_rxq": 30.208
+      }
+    },
+    "VSS_HK235_to_HK238_r_eff_nom_tlef_ohm": {
+      "pt_rf_v12": {
+        "VSS_bbf_i": 6.67449,
+        "VSS_bbf_q": 4.62772,
+        "VSS_rxi": 76.7864,
+        "VSS_rxq": 31.67493
+      },
+      "pt_rf_v14": {
+        "VSS_bbf_i": 0.09861,
+        "VSS_bbf_q": 0.06846,
+        "VSS_rxi": 0.42873,
+        "VSS_rxq": 0.65671
+      }
+    },
+    "VSS_HK235_to_HK238_r_eff_max_tlef_ohm": {
+      "pt_rf_v12": {
+        "VSS_bbf_i": 17.50866,
+        "VSS_bbf_q": 7.794,
+        "VSS_rxi": 127.92798,
+        "VSS_rxq": 56.19847
+      },
+      "pt_rf_v14": {
+        "VSS_bbf_i": 0.21204,
+        "VSS_bbf_q": 0.07959,
+        "VSS_rxi": 0.53753,
+        "VSS_rxq": 1.08258
+      }
+    },
+    "RAIL_rf_tx_r_eff_nom_tlef_ohm": {
+      "pt_rf_v12": {
+        "VDD_lo_txbuf": 5.83643,
+        "VDD_rfdriver": 4.71341,
+        "VDD_txmix_i": 107.64123,
+        "VDD_txmix_q": 117.27816,
+        "VDD_txsum": 127.42608
+      },
+      "pt_rf_v14": {
+        "VDD_lo_txbuf": 0.12423,
+        "VDD_rfdriver": 0.20332,
+        "VDD_txmix_i": 0.82716,
+        "VDD_txmix_q": 0.179,
+        "VDD_txsum": 0.24954
+      }
+    },
+    "RAIL_rf_tx_r_eff_max_tlef_ohm": {
+      "pt_rf_v12": {
+        "VDD_lo_txbuf": 7.14356,
+        "VDD_rfdriver": 5.90649,
+        "VDD_txmix_i": 139.60957,
+        "VDD_txmix_q": 158.67223,
+        "VDD_txsum": 177.24884
+      },
+      "pt_rf_v14": {
+        "VDD_lo_txbuf": 0.16788,
+        "VDD_rfdriver": 0.26753,
+        "VDD_txmix_i": 1.20746,
+        "VDD_txmix_q": 0.23554,
+        "VDD_txsum": 0.32523
+      }
+    },
+    "RAIL_rf_tx_ir_drop_max_tlef_mV": {
+      "pt_rf_v12": {
+        "VDD_lo_txbuf": 667.489,
+        "VDD_rfdriver": 561.08,
+        "VDD_txmix_i": 676.885,
+        "VDD_txmix_q": 386.526,
+        "VDD_txsum": 768.575
+      },
+      "pt_rf_v14": {
+        "VDD_lo_txbuf": 16.462,
+        "VDD_rfdriver": 17.884,
+        "VDD_txmix_i": 18.836,
+        "VDD_txmix_q": 12.341,
+        "VDD_txsum": 18.025
+      }
+    },
+    "dc_em_110C_continuous_worst_utilization_v14": {
+      "worst_via_cut_utilization_vs_drm_0p28mA": 0.5899,
+      "worst_via_cut_utilization_vs_0p40mA": 0.4129,
+      "worst_metal_p99_utilization_vs_drm14_2": 0.5809,
+      "all_strapped_rails_and_vias_le_1p0x": true
+    }
+  },
+  "physical_3d_geometry_ab": {
+    "RAIL_rf_rx": {
+      "v12_metal_area_um2": {
+        "Metal1": 0.0,
+        "Metal2": 23978.695,
+        "Metal3": 19828.233,
+        "Metal4": 30268.691,
+        "Metal5": 28872.267
+      },
+      "v14_metal_area_um2": {
+        "Metal1": 0.0,
+        "Metal2": 104821.804,
+        "Metal3": 323772.511,
+        "Metal4": 197199.476,
+        "Metal5": 236080.399
+      },
+      "v12_via_cuts": {
+        "Via1": 0,
+        "Via2": 9895,
+        "Via3": 6035,
+        "Via4": 16632
+      },
+      "v14_via_cuts": {
+        "Via1": 0,
+        "Via2": 63228,
+        "Via3": 157107,
+        "Via4": 197246
+      }
+    },
+    "RAIL_rf_tx": {
+      "v12_metal_area_um2": {
+        "Metal1": 0.0,
+        "Metal2": 28750.75,
+        "Metal3": 27484.476,
+        "Metal4": 46051.509,
+        "Metal5": 194724.3
+      },
+      "v14_metal_area_um2": {
+        "Metal1": 0.0,
+        "Metal2": 86382.171,
+        "Metal3": 148892.163,
+        "Metal4": 234729.746,
+        "Metal5": 280267.359
+      },
+      "v12_via_cuts": {
+        "Via1": 0,
+        "Via2": 20370,
+        "Via3": 19301,
+        "Via4": 38891
+      },
+      "v14_via_cuts": {
+        "Via1": 0,
+        "Via2": 51840,
+        "Via3": 121625,
+        "Via4": 158824
+      }
+    },
+    "VSS_rf_rx_hooks": {
+      "v12_metal_area_um2": {
+        "Metal1": 41.712,
+        "Metal2": 7073.922,
+        "Metal3": 8850.356,
+        "Metal4": 304071.732,
+        "Metal5": 310629.897
+      },
+      "v14_metal_area_um2": {
+        "Metal1": 41.712,
+        "Metal2": 7073.922,
+        "Metal3": 10160.572,
+        "Metal4": 307437.824,
+        "Metal5": 314087.016
+      },
+      "v12_via_cuts": {
+        "Via1": 40,
+        "Via2": 2011,
+        "Via3": 152,
+        "Via4": 124411
+      },
+      "v14_via_cuts": {
+        "Via1": 40,
+        "Via2": 2011,
+        "Via3": 2428,
+        "Via4": 128000
+      }
+    }
+  },
+  "detailed_3d_network_solutions": {
+    "v12": {
+      "nom_tlef": {
+        "RAIL_rf_rx": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 526621,
+          "r_eff_ohm": {
+            "VDD_bbf_i": 107.28026,
+            "VDD_bbf_q": 77.51816,
+            "VDD_cbias": 82.55059,
+            "VDD_lna": 86.19394,
+            "VDD_rxi": 114.88552,
+            "VDD_rxq": 112.26822
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VDD_bbf_i": 2659.887,
+            "VDD_bbf_q": 2346.628,
+            "VDD_cbias": 21.793,
+            "VDD_lna": 2918.916,
+            "VDD_rxi": 2635.055,
+            "VDD_rxq": 2603.638
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 0.0,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0
+            },
+            "Metal2": {
+              "peak_mA_per_um": 0.03,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.03
+            },
+            "Metal3": {
+              "peak_mA_per_um": 1.4711,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 1.4711
+            },
+            "Metal4": {
+              "peak_mA_per_um": 72.5036,
+              "p99_mA_per_um": 45.8648,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 45.8648,
+              "utilization_peak": 72.5036
+            },
+            "Metal5": {
+              "peak_mA_per_um": 62.8561,
+              "p99_mA_per_um": 25.6799,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 11.6727,
+              "utilization_peak": 28.571
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 0,
+              "max_mA_per_cut": 0.0,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0,
+              "utilization_vs_0p40": 0.0,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via2": {
+              "active_via_cuts": 9895,
+              "max_mA_per_cut": 0.0073,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0259,
+              "utilization_vs_0p40": 0.0181,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via3": {
+              "active_via_cuts": 6035,
+              "max_mA_per_cut": 6.4208,
+              "p99_mA_per_cut": 0.0013,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 22.9315,
+              "utilization_vs_0p40": 16.0521,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via4": {
+              "active_via_cuts": 16632,
+              "max_mA_per_cut": 11.6715,
+              "p99_mA_per_cut": 0.0002,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 41.6839,
+              "utilization_vs_0p40": 29.1787,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 VISL_rf_rx VDD_bbf_i 1070.21595\nRfv_2 VDD_bbf_i VDD_bbf_q 96.88951\nRfv_3 VDD_bbf_i VDD_lna 1568.75117\nRfv_4 VDD_bbf_i VDD_rxi 81.58216\nRfv_5 VDD_bbf_i VDD_rxq 106.89597\nRfv_6 VISL_rf_rx VDD_bbf_q 137.93417\nRfv_7 VDD_bbf_q VDD_lna 202.23231\nRfv_8 VDD_bbf_q VDD_rxi 134.08274\nRfv_9 VDD_bbf_q VDD_rxq 106.44314\nRfv_10 VISL_rf_rx VDD_cbias 82.55060\nRfv_11 VISL_rf_rx VDD_lna 130.47574\nRfv_12 VDD_lna VDD_rxi 2170.95173\nRfv_13 VDD_lna VDD_rxq 1723.43528\nRfv_14 VISL_rf_rx VDD_rxi 1480.66578\nRfv_15 VDD_rxi VDD_rxq 147.93040\nRfv_16 VISL_rf_rx VDD_rxq 1175.46407"
+        },
+        "RAIL_rf_tx_trunk_from_VISL": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 1306929,
+          "r_eff_ohm": {
+            "VDD_lo_txbuf": 5.83643,
+            "VDD_rfdriver": 4.71341,
+            "VDD_txmix_i": 107.64123,
+            "VDD_txmix_q": 117.27816,
+            "VDD_txsum": 127.42608
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VDD_lo_txbuf": 543.34,
+            "VDD_rfdriver": 450.226,
+            "VDD_txmix_i": 521.603,
+            "VDD_txmix_q": 285.69,
+            "VDD_txsum": 569.799
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 0.0,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0
+            },
+            "Metal2": {
+              "peak_mA_per_um": 5.2751,
+              "p99_mA_per_um": 2.436,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 2.436,
+              "utilization_peak": 5.2751
+            },
+            "Metal3": {
+              "peak_mA_per_um": 2.5581,
+              "p99_mA_per_um": 2.436,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 2.436,
+              "utilization_peak": 2.5581
+            },
+            "Metal4": {
+              "peak_mA_per_um": 56.3067,
+              "p99_mA_per_um": 16.7177,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 16.7177,
+              "utilization_peak": 56.3067
+            },
+            "Metal5": {
+              "peak_mA_per_um": 53.7598,
+              "p99_mA_per_um": 4.872,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 2.2145,
+              "utilization_peak": 24.4363
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 0,
+              "max_mA_per_cut": 0.0,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0,
+              "utilization_vs_0p40": 0.0,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via2": {
+              "active_via_cuts": 20370,
+              "max_mA_per_cut": 0.6151,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 2.1968,
+              "utilization_vs_0p40": 1.5377,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via3": {
+              "active_via_cuts": 19301,
+              "max_mA_per_cut": 0.6161,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 2.2005,
+              "utilization_vs_0p40": 1.5403,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via4": {
+              "active_via_cuts": 38891,
+              "max_mA_per_cut": 2.158,
+              "p99_mA_per_cut": 0.6482,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 7.7071,
+              "utilization_vs_0p40": 5.395,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 VISL_rf_tx_a VDD_lo_txbuf 25.97957\nRfv_2 VDD_lo_txbuf VDD_rfdriver 1.85317\nRfv_3 VISL_rf_tx_a VDD_rfdriver 5.67436\nRfv_4 VDD_rfdriver VDD_txmix_i 5012630.16326\nRfv_5 VISL_rf_tx_a VDD_txmix_i 113.56505\nRfv_6 VDD_txmix_i VDD_txsum 22.34391\nRfv_7 VISL_rf_tx_a VDD_txmix_q 117.27816\nRfv_8 VISL_rf_tx_a VDD_txsum 2042.33033"
+        },
+        "RAIL_rf_tx_with_dual_isw_wired_sharing": {
+          "switch_ron_ohm_each": 0.248,
+          "switch_sharing_mA": {
+            "VISL_rf_tx_a": 103.082,
+            "VISL_rf_tx_b": 4.484
+          },
+          "total_drop_including_switches_mV": {
+            "VDD_lo_txbuf": 568.904,
+            "VDD_rfdriver": 475.79,
+            "VDD_txmix_i": 545.869,
+            "VDD_txmix_q": 286.802,
+            "VDD_txsum": 594.065
+          }
+        },
+        "VSS_HK235_to_HK238": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 2720645,
+          "r_eff_ohm": {
+            "VSS_bbf_i": 6.67449,
+            "VSS_bbf_q": 4.62772,
+            "VSS_rxi": 76.7864,
+            "VSS_rxq": 31.67493
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VSS_bbf_i": 42.61,
+            "VSS_bbf_q": 29.543,
+            "VSS_rxi": 284.743,
+            "VSS_rxq": 117.47
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 19.1499,
+              "p99_mA_per_um": 16.2685,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 16.2685,
+              "utilization_peak": 19.1499
+            },
+            "Metal2": {
+              "peak_mA_per_um": 5.02,
+              "p99_mA_per_um": 3.09,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 3.09,
+              "utilization_peak": 5.02
+            },
+            "Metal3": {
+              "peak_mA_per_um": 7.0831,
+              "p99_mA_per_um": 2.4809,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 2.4809,
+              "utilization_peak": 7.0831
+            },
+            "Metal4": {
+              "peak_mA_per_um": 5.7164,
+              "p99_mA_per_um": 3.09,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 3.09,
+              "utilization_peak": 5.7164
+            },
+            "Metal5": {
+              "peak_mA_per_um": 0.0,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 40,
+              "max_mA_per_cut": 0.9607,
+              "p99_mA_per_cut": 0.9571,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 3.4312,
+              "utilization_vs_0p40": 2.4019,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via2": {
+              "active_via_cuts": 2011,
+              "max_mA_per_cut": 0.9513,
+              "p99_mA_per_cut": 0.9184,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 3.3976,
+              "utilization_vs_0p40": 2.3783,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via3": {
+              "active_via_cuts": 152,
+              "max_mA_per_cut": 1.6195,
+              "p99_mA_per_cut": 1.6182,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 5.784,
+              "utilization_vs_0p40": 4.0488,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via4": {
+              "active_via_cuts": 124411,
+              "max_mA_per_cut": 1.6116,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 5.7556,
+              "utilization_vs_0p40": 4.0289,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 0 VSS_bbf_i 6.67449\nRfv_2 0 VSS_bbf_q 4.62772\nRfv_3 0 VSS_rxi 76.79876\nRfv_4 VSS_rxi VSS_rxq 477023.64502\nRfv_5 0 VSS_rxq 31.67703"
+        },
+        "solve_sec": 40.86
+      },
+      "max_tlef": {
+        "RAIL_rf_rx": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 526621,
+          "r_eff_ohm": {
+            "VDD_bbf_i": 134.55699,
+            "VDD_bbf_q": 99.83803,
+            "VDD_cbias": 108.39016,
+            "VDD_lna": 109.96279,
+            "VDD_rxi": 143.4361,
+            "VDD_rxq": 140.38209
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VDD_bbf_i": 3342.01,
+            "VDD_bbf_q": 2976.559,
+            "VDD_cbias": 28.615,
+            "VDD_lna": 3738.297,
+            "VDD_rxi": 3300.035,
+            "VDD_rxq": 3263.38
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 0.0,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0
+            },
+            "Metal2": {
+              "peak_mA_per_um": 0.0103,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0103
+            },
+            "Metal3": {
+              "peak_mA_per_um": 1.4538,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 1.4538
+            },
+            "Metal4": {
+              "peak_mA_per_um": 72.5045,
+              "p99_mA_per_um": 45.8645,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 45.8645,
+              "utilization_peak": 72.5045
+            },
+            "Metal5": {
+              "peak_mA_per_um": 62.8558,
+              "p99_mA_per_um": 25.6798,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 11.6726,
+              "utilization_peak": 28.5708
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 0,
+              "max_mA_per_cut": 0.0,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0,
+              "utilization_vs_0p40": 0.0,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via2": {
+              "active_via_cuts": 9895,
+              "max_mA_per_cut": 0.0025,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0089,
+              "utilization_vs_0p40": 0.0062,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via3": {
+              "active_via_cuts": 6035,
+              "max_mA_per_cut": 6.42,
+              "p99_mA_per_cut": 0.0002,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 22.9287,
+              "utilization_vs_0p40": 16.0501,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via4": {
+              "active_via_cuts": 16632,
+              "max_mA_per_cut": 11.5381,
+              "p99_mA_per_cut": 0.0001,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 41.2073,
+              "utilization_vs_0p40": 28.8451,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 VISL_rf_rx VDD_bbf_i 1074.26967\nRfv_2 VDD_bbf_i VDD_bbf_q 138.96584\nRfv_3 VDD_bbf_i VDD_lna 1532.85688\nRfv_4 VDD_bbf_i VDD_rxi 115.16501\nRfv_5 VDD_bbf_i VDD_rxq 146.34014\nRfv_6 VISL_rf_rx VDD_bbf_q 192.48443\nRfv_7 VDD_bbf_q VDD_lna 274.70565\nRfv_8 VDD_bbf_q VDD_rxi 183.06516\nRfv_9 VDD_bbf_q VDD_rxq 150.15269\nRfv_10 VISL_rf_rx VDD_cbias 108.39016\nRfv_11 VISL_rf_rx VDD_lna 168.81176\nRfv_12 VDD_lna VDD_rxi 2019.29266\nRfv_13 VDD_lna VDD_rxq 1656.25302\nRfv_14 VISL_rf_rx VDD_rxi 1414.88463\nRfv_15 VDD_rxi VDD_rxq 192.77963\nRfv_16 VISL_rf_rx VDD_rxq 1160.51715"
+        },
+        "RAIL_rf_tx_trunk_from_VISL": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 1306929,
+          "r_eff_ohm": {
+            "VDD_lo_txbuf": 7.14356,
+            "VDD_rfdriver": 5.90649,
+            "VDD_txmix_i": 139.60957,
+            "VDD_txmix_q": 158.67223,
+            "VDD_txsum": 177.24884
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VDD_lo_txbuf": 667.489,
+            "VDD_rfdriver": 561.08,
+            "VDD_txmix_i": 676.885,
+            "VDD_txmix_q": 386.526,
+            "VDD_txsum": 768.575
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 0.0,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0
+            },
+            "Metal2": {
+              "peak_mA_per_um": 5.2751,
+              "p99_mA_per_um": 2.436,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 2.436,
+              "utilization_peak": 5.2751
+            },
+            "Metal3": {
+              "peak_mA_per_um": 2.5583,
+              "p99_mA_per_um": 2.436,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 2.436,
+              "utilization_peak": 2.5583
+            },
+            "Metal4": {
+              "peak_mA_per_um": 56.3067,
+              "p99_mA_per_um": 16.7187,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 16.7187,
+              "utilization_peak": 56.3067
+            },
+            "Metal5": {
+              "peak_mA_per_um": 54.0686,
+              "p99_mA_per_um": 4.872,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 2.2145,
+              "utilization_peak": 24.5766
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 0,
+              "max_mA_per_cut": 0.0,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0,
+              "utilization_vs_0p40": 0.0,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via2": {
+              "active_via_cuts": 20370,
+              "max_mA_per_cut": 0.6112,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 2.1827,
+              "utilization_vs_0p40": 1.5279,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via3": {
+              "active_via_cuts": 19301,
+              "max_mA_per_cut": 0.6115,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 2.1839,
+              "utilization_vs_0p40": 1.5288,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via4": {
+              "active_via_cuts": 38891,
+              "max_mA_per_cut": 1.7868,
+              "p99_mA_per_cut": 0.7166,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 6.3815,
+              "utilization_vs_0p40": 4.467,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 VISL_rf_tx_a VDD_lo_txbuf 28.09833\nRfv_2 VDD_lo_txbuf VDD_rfdriver 2.24469\nRfv_3 VISL_rf_tx_a VDD_rfdriver 7.33414\nRfv_4 VDD_rfdriver VDD_txmix_i 7107736.65261\nRfv_5 VISL_rf_tx_a VDD_txmix_i 144.42662\nRfv_6 VDD_txmix_i VDD_txsum 40.73766\nRfv_7 VISL_rf_tx_a VDD_txmix_q 158.67223\nRfv_8 VISL_rf_tx_a VDD_txsum 4148.31108"
+        },
+        "RAIL_rf_tx_with_dual_isw_wired_sharing": {
+          "switch_ron_ohm_each": 0.248,
+          "switch_sharing_mA": {
+            "VISL_rf_tx_a": 103.551,
+            "VISL_rf_tx_b": 4.015
+          },
+          "total_drop_including_switches_mV": {
+            "VDD_lo_txbuf": 693.169,
+            "VDD_rfdriver": 586.761,
+            "VDD_txmix_i": 701.421,
+            "VDD_txmix_q": 387.521,
+            "VDD_txsum": 793.111
+          }
+        },
+        "VSS_HK235_to_HK238": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 2720645,
+          "r_eff_ohm": {
+            "VSS_bbf_i": 17.50866,
+            "VSS_bbf_q": 7.794,
+            "VSS_rxi": 127.92798,
+            "VSS_rxq": 56.19847
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VSS_bbf_i": 111.775,
+            "VSS_bbf_q": 49.757,
+            "VSS_rxi": 474.375,
+            "VSS_rxq": 208.402
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 19.1499,
+              "p99_mA_per_um": 16.2694,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 16.2694,
+              "utilization_peak": 19.1499
+            },
+            "Metal2": {
+              "peak_mA_per_um": 5.0193,
+              "p99_mA_per_um": 3.09,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 3.09,
+              "utilization_peak": 5.0193
+            },
+            "Metal3": {
+              "peak_mA_per_um": 7.0821,
+              "p99_mA_per_um": 2.4811,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 2.4811,
+              "utilization_peak": 7.0821
+            },
+            "Metal4": {
+              "peak_mA_per_um": 5.7112,
+              "p99_mA_per_um": 3.09,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 3.09,
+              "utilization_peak": 5.7112
+            },
+            "Metal5": {
+              "peak_mA_per_um": 0.0,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 40,
+              "max_mA_per_cut": 0.9389,
+              "p99_mA_per_cut": 0.9376,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 3.3531,
+              "utilization_vs_0p40": 2.3472,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via2": {
+              "active_via_cuts": 2011,
+              "max_mA_per_cut": 0.9356,
+              "p99_mA_per_cut": 0.924,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 3.3413,
+              "utilization_vs_0p40": 2.3389,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via3": {
+              "active_via_cuts": 152,
+              "max_mA_per_cut": 1.6042,
+              "p99_mA_per_cut": 1.6038,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 5.7294,
+              "utilization_vs_0p40": 4.0106,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            },
+            "Via4": {
+              "active_via_cuts": 124411,
+              "max_mA_per_cut": 1.6015,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 5.7195,
+              "utilization_vs_0p40": 4.0037,
+              "verdict_110C_drm14_2": "FAIL_OVER_LIMIT"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 0 VSS_bbf_i 17.50866\nRfv_2 0 VSS_bbf_q 7.79400\nRfv_3 0 VSS_rxi 127.93878\nRfv_4 VSS_rxi VSS_rxq 1514646.13490\nRfv_5 0 VSS_rxq 56.20056"
+        },
+        "solve_sec": 37.65
+      }
+    },
+    "v14": {
+      "nom_tlef": {
+        "RAIL_rf_rx": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 3712421,
+          "r_eff_ohm": {
+            "VDD_bbf_i": 2.01793,
+            "VDD_bbf_q": 0.43438,
+            "VDD_cbias": 78.26035,
+            "VDD_lna": 0.68171,
+            "VDD_rxi": 2.16627,
+            "VDD_rxq": 2.1801
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VDD_bbf_i": 28.474,
+            "VDD_bbf_q": 8.438,
+            "VDD_cbias": 20.99,
+            "VDD_lna": 22.007,
+            "VDD_rxi": 22.984,
+            "VDD_rxq": 23.031
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 0.0,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0
+            },
+            "Metal2": {
+              "peak_mA_per_um": 1.4624,
+              "p99_mA_per_um": 0.2302,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.2302,
+              "utilization_peak": 1.4624
+            },
+            "Metal3": {
+              "peak_mA_per_um": 2.6368,
+              "p99_mA_per_um": 0.4059,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.4059,
+              "utilization_peak": 2.6368
+            },
+            "Metal4": {
+              "peak_mA_per_um": 1.0833,
+              "p99_mA_per_um": 0.3383,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.3383,
+              "utilization_peak": 1.0833
+            },
+            "Metal5": {
+              "peak_mA_per_um": 3.2569,
+              "p99_mA_per_um": 0.3595,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 0.1634,
+              "utilization_peak": 1.4804
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 0,
+              "max_mA_per_cut": 0.0,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0,
+              "utilization_vs_0p40": 0.0,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via2": {
+              "active_via_cuts": 63228,
+              "max_mA_per_cut": 0.0875,
+              "p99_mA_per_cut": 0.0287,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.3126,
+              "utilization_vs_0p40": 0.2188,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via3": {
+              "active_via_cuts": 157107,
+              "max_mA_per_cut": 0.1706,
+              "p99_mA_per_cut": 0.034,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.6093,
+              "utilization_vs_0p40": 0.4265,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via4": {
+              "active_via_cuts": 197246,
+              "max_mA_per_cut": 0.1745,
+              "p99_mA_per_cut": 0.02,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.6231,
+              "utilization_vs_0p40": 0.4362,
+              "verdict_110C_drm14_2": "PASS"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 VISL_rf_rx VDD_bbf_i 13.59987\nRfv_2 VDD_bbf_i VDD_bbf_q 15.96065\nRfv_3 VDD_bbf_i VDD_cbias 157348.12950\nRfv_4 VDD_bbf_i VDD_lna 2.30996\nRfv_5 VDD_bbf_i VDD_rxi 35.23309\nRfv_6 VDD_bbf_i VDD_rxq 68.69889\nRfv_7 VISL_rf_rx VDD_bbf_q 0.48928\nRfv_8 VDD_bbf_q VDD_cbias 4862.89515\nRfv_9 VDD_bbf_q VDD_lna 5.15578\nRfv_10 VDD_bbf_q VDD_rxi 3.54495\nRfv_11 VDD_bbf_q VDD_rxq 5.08682\nRfv_12 VISL_rf_rx VDD_cbias 80.24295\nRfv_13 VDD_cbias VDD_lna 9915.66337\nRfv_14 VDD_cbias VDD_rxi 585061.05393\nRfv_15 VDD_cbias VDD_rxq 843592.51377\nRfv_16 VISL_rf_rx VDD_lna 0.85127\nRfv_17 VDD_lna VDD_rxi 382.59069\nRfv_18 VDD_lna VDD_rxq 592.59621\nRfv_19 VISL_rf_rx VDD_rxi 57.71169\nRfv_20 VDD_rxi VDD_rxq 0.07324\nRfv_21 VISL_rf_rx VDD_rxq 83.24273"
+        },
+        "RAIL_rf_tx_trunk_from_VISL": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 3189407,
+          "r_eff_ohm": {
+            "VDD_lo_txbuf": 0.12423,
+            "VDD_rfdriver": 0.20332,
+            "VDD_txmix_i": 0.82716,
+            "VDD_txmix_q": 0.179,
+            "VDD_txsum": 0.24954
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VDD_lo_txbuf": 12.223,
+            "VDD_rfdriver": 13.509,
+            "VDD_txmix_i": 13.789,
+            "VDD_txmix_q": 9.211,
+            "VDD_txsum": 13.622
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 0.0,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0
+            },
+            "Metal2": {
+              "peak_mA_per_um": 2.3269,
+              "p99_mA_per_um": 0.5916,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.5916,
+              "utilization_peak": 2.3269
+            },
+            "Metal3": {
+              "peak_mA_per_um": 3.5375,
+              "p99_mA_per_um": 0.511,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.511,
+              "utilization_peak": 3.5375
+            },
+            "Metal4": {
+              "peak_mA_per_um": 2.5713,
+              "p99_mA_per_um": 0.4418,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.4418,
+              "utilization_peak": 2.5713
+            },
+            "Metal5": {
+              "peak_mA_per_um": 3.353,
+              "p99_mA_per_um": 0.4924,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 0.2238,
+              "utilization_peak": 1.5241
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 0,
+              "max_mA_per_cut": 0.0,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0,
+              "utilization_vs_0p40": 0.0,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via2": {
+              "active_via_cuts": 51840,
+              "max_mA_per_cut": 0.229,
+              "p99_mA_per_cut": 0.055,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.8178,
+              "utilization_vs_0p40": 0.5725,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via3": {
+              "active_via_cuts": 121625,
+              "max_mA_per_cut": 0.1187,
+              "p99_mA_per_cut": 0.0374,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.4239,
+              "utilization_vs_0p40": 0.2967,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via4": {
+              "active_via_cuts": 158824,
+              "max_mA_per_cut": 0.1749,
+              "p99_mA_per_cut": 0.0367,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.6247,
+              "utilization_vs_0p40": 0.4373,
+              "verdict_110C_drm14_2": "PASS"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 VISL_rf_tx_a VDD_lo_txbuf 0.16585\nRfv_2 VDD_lo_txbuf VDD_rfdriver 0.21678\nRfv_3 VDD_lo_txbuf VDD_txmix_i 0.74038\nRfv_4 VDD_lo_txbuf VDD_txmix_q 0.54585\nRfv_5 VDD_lo_txbuf VDD_txsum 82.23155\nRfv_6 VISL_rf_tx_a VDD_rfdriver 2.03362\nRfv_7 VDD_rfdriver VDD_txmix_i 47.32545\nRfv_8 VDD_rfdriver VDD_txmix_q 0.22680\nRfv_9 VDD_rfdriver VDD_txsum 0.04657\nRfv_10 VISL_rf_tx_a VDD_txmix_i 44.33896\nRfv_11 VDD_txmix_i VDD_txmix_q 2225.72760\nRfv_12 VDD_txmix_i VDD_txsum 59.81433\nRfv_13 VISL_rf_tx_a VDD_txmix_q 0.34235\nRfv_14 VDD_txmix_q VDD_txsum 176920.33222\nRfv_15 VISL_rf_tx_a VDD_txsum 4943.89681"
+        },
+        "RAIL_rf_tx_with_dual_isw_wired_sharing": {
+          "switch_ron_ohm_each": 0.248,
+          "switch_sharing_mA": {
+            "VISL_rf_tx_a": 72.19,
+            "VISL_rf_tx_b": 35.376
+          },
+          "total_drop_including_switches_mV": {
+            "VDD_lo_txbuf": 30.118,
+            "VDD_rfdriver": 31.401,
+            "VDD_txmix_i": 31.683,
+            "VDD_txmix_q": 27.101,
+            "VDD_txsum": 31.513
+          }
+        },
+        "VSS_HK235_to_HK238": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 2755615,
+          "r_eff_ohm": {
+            "VSS_bbf_i": 0.09861,
+            "VSS_bbf_q": 0.06846,
+            "VSS_rxi": 0.42873,
+            "VSS_rxq": 0.65671
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VSS_bbf_i": 0.63,
+            "VSS_bbf_q": 0.437,
+            "VSS_rxi": 1.59,
+            "VSS_rxq": 2.435
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 0.2906,
+              "p99_mA_per_um": 0.2906,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.2906,
+              "utilization_peak": 0.2906
+            },
+            "Metal2": {
+              "peak_mA_per_um": 0.0621,
+              "p99_mA_per_um": 0.0164,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0164,
+              "utilization_peak": 0.0621
+            },
+            "Metal3": {
+              "peak_mA_per_um": 0.7075,
+              "p99_mA_per_um": 0.1073,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.1073,
+              "utilization_peak": 0.7075
+            },
+            "Metal4": {
+              "peak_mA_per_um": 0.7688,
+              "p99_mA_per_um": 0.2744,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.2744,
+              "utilization_peak": 0.7688
+            },
+            "Metal5": {
+              "peak_mA_per_um": 1.029,
+              "p99_mA_per_um": 0.3163,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 0.1438,
+              "utilization_peak": 0.4677
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 40,
+              "max_mA_per_cut": 0.0173,
+              "p99_mA_per_cut": 0.0172,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0619,
+              "utilization_vs_0p40": 0.0433,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via2": {
+              "active_via_cuts": 2011,
+              "max_mA_per_cut": 0.0171,
+              "p99_mA_per_cut": 0.0049,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0609,
+              "utilization_vs_0p40": 0.0426,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via3": {
+              "active_via_cuts": 2428,
+              "max_mA_per_cut": 0.0621,
+              "p99_mA_per_cut": 0.0362,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.2217,
+              "utilization_vs_0p40": 0.1552,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via4": {
+              "active_via_cuts": 128000,
+              "max_mA_per_cut": 0.1349,
+              "p99_mA_per_cut": 0.004,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.4819,
+              "utilization_vs_0p40": 0.3373,
+              "verdict_110C_drm14_2": "PASS"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 0 VSS_bbf_i 0.09861\nRfv_2 0 VSS_bbf_q 0.06846\nRfv_3 0 VSS_rxi 0.42879\nRfv_4 VSS_rxi VSS_rxq 3201.00817\nRfv_5 0 VSS_rxq 0.65685"
+        },
+        "solve_sec": 122.96
+      },
+      "max_tlef": {
+        "RAIL_rf_rx": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 3712421,
+          "r_eff_ohm": {
+            "VDD_bbf_i": 2.51708,
+            "VDD_bbf_q": 0.58838,
+            "VDD_cbias": 98.58515,
+            "VDD_lna": 0.87103,
+            "VDD_rxi": 2.81831,
+            "VDD_rxq": 2.82793
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VDD_bbf_i": 35.941,
+            "VDD_bbf_q": 11.506,
+            "VDD_cbias": 26.424,
+            "VDD_lna": 28.17,
+            "VDD_rxi": 30.178,
+            "VDD_rxq": 30.208
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 0.0,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0
+            },
+            "Metal2": {
+              "peak_mA_per_um": 1.2327,
+              "p99_mA_per_um": 0.2341,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.2341,
+              "utilization_peak": 1.2327
+            },
+            "Metal3": {
+              "peak_mA_per_um": 2.74,
+              "p99_mA_per_um": 0.4075,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.4075,
+              "utilization_peak": 2.74
+            },
+            "Metal4": {
+              "peak_mA_per_um": 1.151,
+              "p99_mA_per_um": 0.3554,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.3554,
+              "utilization_peak": 1.151
+            },
+            "Metal5": {
+              "peak_mA_per_um": 3.287,
+              "p99_mA_per_um": 0.3748,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 0.1704,
+              "utilization_peak": 1.4941
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 0,
+              "max_mA_per_cut": 0.0,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0,
+              "utilization_vs_0p40": 0.0,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via2": {
+              "active_via_cuts": 63228,
+              "max_mA_per_cut": 0.0612,
+              "p99_mA_per_cut": 0.0233,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.2187,
+              "utilization_vs_0p40": 0.1531,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via3": {
+              "active_via_cuts": 157107,
+              "max_mA_per_cut": 0.0943,
+              "p99_mA_per_cut": 0.0253,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.3367,
+              "utilization_vs_0p40": 0.2357,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via4": {
+              "active_via_cuts": 197246,
+              "max_mA_per_cut": 0.1304,
+              "p99_mA_per_cut": 0.0131,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.4656,
+              "utilization_vs_0p40": 0.326,
+              "verdict_110C_drm14_2": "PASS"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 VISL_rf_rx VDD_bbf_i 16.14798\nRfv_2 VDD_bbf_i VDD_bbf_q 18.51425\nRfv_3 VDD_bbf_i VDD_cbias 192798.03772\nRfv_4 VDD_bbf_i VDD_lna 2.94834\nRfv_5 VDD_bbf_i VDD_rxi 48.74708\nRfv_6 VDD_bbf_i VDD_rxq 67.73028\nRfv_7 VISL_rf_rx VDD_bbf_q 0.66995\nRfv_8 VDD_bbf_q VDD_cbias 7017.17744\nRfv_9 VDD_bbf_q VDD_lna 6.51291\nRfv_10 VDD_bbf_q VDD_rxi 5.08814\nRfv_11 VDD_bbf_q VDD_rxq 5.77120\nRfv_12 VISL_rf_rx VDD_cbias 100.83172\nRfv_13 VDD_cbias VDD_lna 13132.55552\nRfv_14 VDD_cbias VDD_rxi 861246.53919\nRfv_15 VDD_cbias VDD_rxq 980230.63990\nRfv_16 VISL_rf_rx VDD_lna 1.09335\nRfv_17 VDD_lna VDD_rxi 487.36160\nRfv_18 VDD_lna VDD_rxq 583.99352\nRfv_19 VISL_rf_rx VDD_rxi 80.90098\nRfv_20 VDD_rxi VDD_rxq 0.13576\nRfv_21 VISL_rf_rx VDD_rxq 92.10039"
+        },
+        "RAIL_rf_tx_trunk_from_VISL": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 3189407,
+          "r_eff_ohm": {
+            "VDD_lo_txbuf": 0.16788,
+            "VDD_rfdriver": 0.26753,
+            "VDD_txmix_i": 1.20746,
+            "VDD_txmix_q": 0.23554,
+            "VDD_txsum": 0.32523
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VDD_lo_txbuf": 16.462,
+            "VDD_rfdriver": 17.884,
+            "VDD_txmix_i": 18.836,
+            "VDD_txmix_q": 12.341,
+            "VDD_txsum": 18.025
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 0.0,
+              "p99_mA_per_um": 0.0,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0,
+              "utilization_peak": 0.0
+            },
+            "Metal2": {
+              "peak_mA_per_um": 2.5045,
+              "p99_mA_per_um": 0.5809,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.5809,
+              "utilization_peak": 2.5045
+            },
+            "Metal3": {
+              "peak_mA_per_um": 4.0536,
+              "p99_mA_per_um": 0.548,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.548,
+              "utilization_peak": 4.0536
+            },
+            "Metal4": {
+              "peak_mA_per_um": 2.5317,
+              "p99_mA_per_um": 0.4805,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.4805,
+              "utilization_peak": 2.5317
+            },
+            "Metal5": {
+              "peak_mA_per_um": 3.3752,
+              "p99_mA_per_um": 0.492,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 0.2236,
+              "utilization_peak": 1.5342
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 0,
+              "max_mA_per_cut": 0.0,
+              "p99_mA_per_cut": 0.0,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0,
+              "utilization_vs_0p40": 0.0,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via2": {
+              "active_via_cuts": 51840,
+              "max_mA_per_cut": 0.1652,
+              "p99_mA_per_cut": 0.0476,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.5899,
+              "utilization_vs_0p40": 0.4129,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via3": {
+              "active_via_cuts": 121625,
+              "max_mA_per_cut": 0.0767,
+              "p99_mA_per_cut": 0.0292,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.2739,
+              "utilization_vs_0p40": 0.1917,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via4": {
+              "active_via_cuts": 158824,
+              "max_mA_per_cut": 0.1221,
+              "p99_mA_per_cut": 0.026,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.4361,
+              "utilization_vs_0p40": 0.3052,
+              "verdict_110C_drm14_2": "PASS"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 VISL_rf_tx_a VDD_lo_txbuf 0.22746\nRfv_2 VDD_lo_txbuf VDD_rfdriver 0.29179\nRfv_3 VDD_lo_txbuf VDD_txmix_i 1.07914\nRfv_4 VDD_lo_txbuf VDD_txmix_q 0.70197\nRfv_5 VDD_lo_txbuf VDD_txsum 116.24119\nRfv_6 VISL_rf_tx_a VDD_rfdriver 2.32686\nRfv_7 VDD_rfdriver VDD_txmix_i 95.09244\nRfv_8 VDD_rfdriver VDD_txmix_q 0.29210\nRfv_9 VDD_rfdriver VDD_txsum 0.05803\nRfv_10 VISL_rf_tx_a VDD_txmix_i 86.26156\nRfv_11 VDD_txmix_i VDD_txmix_q 3328.47240\nRfv_12 VDD_txmix_i VDD_txsum 131.20615\nRfv_13 VISL_rf_tx_a VDD_txmix_q 0.45231\nRfv_14 VDD_txmix_q VDD_txsum 26146.20477\nRfv_15 VISL_rf_tx_a VDD_txsum 7371.14129"
+        },
+        "RAIL_rf_tx_with_dual_isw_wired_sharing": {
+          "switch_ron_ohm_each": 0.248,
+          "switch_sharing_mA": {
+            "VISL_rf_tx_a": 74.102,
+            "VISL_rf_tx_b": 33.464
+          },
+          "total_drop_including_switches_mV": {
+            "VDD_lo_txbuf": 34.829,
+            "VDD_rfdriver": 36.248,
+            "VDD_txmix_i": 37.202,
+            "VDD_txmix_q": 30.704,
+            "VDD_txsum": 36.389
+          }
+        },
+        "VSS_HK235_to_HK238": {
+          "grid_pitch_um": 0.5,
+          "active_3d_mesh_nodes": 2755615,
+          "r_eff_ohm": {
+            "VSS_bbf_i": 0.21204,
+            "VSS_bbf_q": 0.07959,
+            "VSS_rxi": 0.53753,
+            "VSS_rxq": 1.08258
+          },
+          "ir_drop_at_rated_loads_mV": {
+            "VSS_bbf_i": 1.354,
+            "VSS_bbf_q": 0.508,
+            "VSS_rxi": 1.993,
+            "VSS_rxq": 4.014
+          },
+          "switch_sharing_mA": {},
+          "em_110C_metals": {
+            "Metal1": {
+              "peak_mA_per_um": 0.3005,
+              "p99_mA_per_um": 0.3005,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.3005,
+              "utilization_peak": 0.3005
+            },
+            "Metal2": {
+              "peak_mA_per_um": 0.0641,
+              "p99_mA_per_um": 0.0125,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.0125,
+              "utilization_peak": 0.0641
+            },
+            "Metal3": {
+              "peak_mA_per_um": 0.7614,
+              "p99_mA_per_um": 0.1129,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.1129,
+              "utilization_peak": 0.7614
+            },
+            "Metal4": {
+              "peak_mA_per_um": 0.7446,
+              "p99_mA_per_um": 0.2778,
+              "limit_110C_drm14_2_mA_per_um": 1.0,
+              "utilization_p99": 0.2778,
+              "utilization_peak": 0.7446
+            },
+            "Metal5": {
+              "peak_mA_per_um": 1.0369,
+              "p99_mA_per_um": 0.3338,
+              "limit_110C_drm14_2_mA_per_um": 2.2,
+              "utilization_p99": 0.1517,
+              "utilization_peak": 0.4713
+            }
+          },
+          "em_110C_vias": {
+            "Via1": {
+              "active_via_cuts": 40,
+              "max_mA_per_cut": 0.0175,
+              "p99_mA_per_cut": 0.0175,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0625,
+              "utilization_vs_0p40": 0.0438,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via2": {
+              "active_via_cuts": 2011,
+              "max_mA_per_cut": 0.0174,
+              "p99_mA_per_cut": 0.0037,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.0622,
+              "utilization_vs_0p40": 0.0435,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via3": {
+              "active_via_cuts": 2428,
+              "max_mA_per_cut": 0.0403,
+              "p99_mA_per_cut": 0.0194,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.1439,
+              "utilization_vs_0p40": 0.1007,
+              "verdict_110C_drm14_2": "PASS"
+            },
+            "Via4": {
+              "active_via_cuts": 128000,
+              "max_mA_per_cut": 0.1078,
+              "p99_mA_per_cut": 0.0045,
+              "limit_110C_drm14_2_mA_per_cut": 0.28,
+              "limit_110C_0p40_benchmark_mA_per_cut": 0.4,
+              "utilization_vs_drm_0p28": 0.385,
+              "utilization_vs_0p40": 0.2695,
+              "verdict_110C_drm14_2": "PASS"
+            }
+          },
+          "exact_schur_spice_network": "Rfv_1 0 VSS_bbf_i 0.21204\nRfv_2 0 VSS_bbf_q 0.07959\nRfv_3 0 VSS_rxi 0.53756\nRfv_4 VSS_rxi VSS_rxq 8762.42361\nRfv_5 0 VSS_rxq 1.08271"
+        },
+        "solve_sec": 120.52
+      }
+    }
+  }
+}

@@ -1,0 +1,3453 @@
+{
+  "audit": "Independent Clean-Room Second-Person End-to-End RF R3 & Monolithic R5 SPICE Verification on Physical 3D Chip-Extracted Rails (pt_rf-v14 vs pt_rf-v12 & pt_rf-v11)",
+  "status": "PASS",
+  "ngspice_binary": "/Users/rwalters/pdks/tools/ngspice/bin/ngspice",
+  "inputs": {
+    "pt_rf_v14_unfilled_chip_top_gds_sha256": "5b72c9cb379936a4aa27fd344b6d62dbc8a9ef233a6b2405a08905fdaefee7e8",
+    "pt_rf_v14_filled_chip_top_gds_sha256": "36467d2bfd755b690744032375860d232cf9583343177e1b714a2256995e69ef",
+    "pt_rf_v14_pre_art_filled_chip_top_gds_sha256": "f7138225e7142e38314e99431033c18d09d839ba3730d6ead3bd19d3b7082e08",
+    "trunks_3d_audit_json_sha256": "66b41f3bf0fff75eba44963c5703bd5e00a168bfb219b40e7a8f899c6b386dbb",
+    "top_max_spef_gz_sha256": "e27229c88ee80b5eeedf04ba23dc6f6929b29066a57b224edd9db223efc06688",
+    "v14_chip_pt_pll_ring_rc_gz_sha256": "b189d78bd607a24b221303b36b77b2616f0bbf77018ed34497858a635efb86b1",
+    "v12_chip_pt_pll_ring_rc_gz_sha256": "da3086c4c5ac0c7c799edd271e261ba194b7f7173823a00e5a21a211fe5e84b2",
+    "v14_chip_pt_bbfilter_i_rc_gz_sha256": "7488e93ef307555592f59655c5c73f805a0a69f396eb1d79846f5f7f747d798e",
+    "v14_chip_pt_bbfilter_q_rc_gz_sha256": "9467d5d8fe58103c6b4e1a64dfe69f460ecc3b6e7992111f278814097d0b85a5",
+    "v14_chip_pt_rxmix_i_rc_gz_sha256": "893b2cde3755f5cb0eda283b8880fc7f3dbd80c17c741627c446bbc27234355e",
+    "v14_chip_pt_rxmix_q_rc_gz_sha256": "b54658888e1886860ba07acb3e2eb4052c7fbdc4653ad033d2908808a9bad459",
+    "v11_chip_pt_bbfilter_i_rc_gz_sha256": "82781ef1b0e252dd03467152e60be2143dbb820683a2a5b6cf7a39a21d3cd4c8",
+    "v11_chip_pt_bbfilter_q_rc_gz_sha256": "2ee83f4bdddbbac0e1c696842bebddd4ea0bf80697948a592eb68acd1f9263da",
+    "pll_conv_clk_playback": {
+      "pt_rf-v14": {
+        "pll_rc_gz": "docs/reviews/evidence/v14_rf_verification/chip_extracted_rcx/v14_chip_pt_pll_ring.rc.spice.gz",
+        "pll_rc_gz_sha256": "b189d78bd607a24b221303b36b77b2616f0bbf77018ed34497858a635efb86b1",
+        "conv_clk_trace_gz_sha256": "fb271c0eb71382d6735cd04d3d6e7a41df9b92724a3f0c4d857c6b478599087d",
+        "phase_shift_ns_for_r5_window": 3.491411,
+        "rising_edges_count": 16,
+        "first_last_rising_edge_ns": [
+          20.8,
+          395.8786
+        ],
+        "simplified_pwl_points": 803
+      },
+      "pt_rf-v12": {
+        "pll_rc_gz": "docs/reviews/evidence/v14_rf_verification/chip_extracted_rcx/v12_chip_pt_pll_ring.rc.spice.gz",
+        "pll_rc_gz_sha256": "da3086c4c5ac0c7c799edd271e261ba194b7f7173823a00e5a21a211fe5e84b2",
+        "conv_clk_trace_gz_sha256": "1932fa8ed6e9bbd3ea2e068d8bae4744bc84884f46200ffaacc0b19a13168ade",
+        "phase_shift_ns_for_r5_window": 0.0,
+        "rising_edges_count": 16,
+        "first_last_rising_edge_ns": [
+          17.5921,
+          392.6406
+        ],
+        "simplified_pwl_points": 761
+      }
+    }
+  },
+  "headline_findings": {
+    "part_a_cnv09_r3_loopback_ab": {
+      "pt_rf_v14_r5_score_compare_failures_by_corner": {
+        "pt_rf-v14_max_tlef_20msps_ss/3.15V/85C": [],
+        "pt_rf-v14_max_tlef_40msps_ff/3.35V/85C": [],
+        "pt_rf-v14_max_tlef_40msps_ss/3.15V/85C": [
+          "plus i missing, overloaded or ambiguous conversion",
+          "plus q missing, overloaded or ambiguous conversion",
+          "minus i missing, overloaded or ambiguous conversion",
+          "minus q missing, overloaded or ambiguous conversion",
+          "mute i missing, overloaded or ambiguous conversion",
+          "mute q missing, overloaded or ambiguous conversion",
+          "plus input_V comparison unavailable",
+          "plus code comparison unavailable",
+          "minus input_V comparison unavailable",
+          "minus code comparison unavailable"
+        ],
+        "pt_rf-v14_max_tlef_40msps_tt/3.3V/27C": [],
+        "pt_rf-v14_nom_tlef_40msps_tt/3.3V/27C": []
+      },
+      "pt_rf_v12_r5_score_compare_failures_by_corner": {
+        "pt_rf-v12_max_tlef_20msps_ss/3.15V/85C": [
+          "plus adc_pin phase",
+          "plus input_V phase",
+          "plus code phase",
+          "minus adc_pin phase",
+          "minus input_V phase",
+          "minus code phase"
+        ],
+        "pt_rf-v12_max_tlef_40msps_ff/3.35V/85C": [],
+        "pt_rf-v12_max_tlef_40msps_ss/3.15V/85C": [
+          "plus i missing, overloaded or ambiguous conversion",
+          "plus q missing, overloaded or ambiguous conversion",
+          "minus i missing, overloaded or ambiguous conversion",
+          "minus q missing, overloaded or ambiguous conversion",
+          "mute i missing, overloaded or ambiguous conversion",
+          "mute q missing, overloaded or ambiguous conversion",
+          "plus mixer phase",
+          "plus filter phase",
+          "plus adc_pin phase",
+          "plus input_V comparison unavailable",
+          "plus code comparison unavailable",
+          "minus mixer phase",
+          "minus filter phase",
+          "minus adc_pin phase",
+          "minus input_V comparison unavailable",
+          "minus code comparison unavailable"
+        ],
+        "pt_rf-v12_max_tlef_40msps_tt/3.3V/27C": [
+          "plus adc_pin phase",
+          "plus input_V phase",
+          "plus code phase",
+          "minus adc_pin phase",
+          "minus input_V phase",
+          "minus code phase"
+        ],
+        "pt_rf-v12_nom_tlef_40msps_tt/3.3V/27C": []
+      },
+      "pt_rf_v11_dead_control_adc_pin_mV": [
+        1.92,
+        1.61
+      ],
+      "v14_eliminates_v12_max_tlef_iq_phase_skew_failures": true
+    },
+    "part_b_monolithic_r5_rx_chain_ab": [
+      {
+        "rail_tlef_corner": "nom_tlef",
+        "pt_rf_v14_headroom_V": {
+          "LNA": 3.263,
+          "rxmix_i": 3.2504,
+          "rxmix_q": 3.2492,
+          "bbfilter_i": 3.2558,
+          "bbfilter_q": 3.2703
+        },
+        "pt_rf_v12_headroom_V": {
+          "LNA": 1.9,
+          "rxmix_i": 1.7749,
+          "rxmix_q": 1.8538,
+          "bbfilter_i": 1.8473,
+          "bbfilter_q": 2.0232
+        },
+        "pt_rf_v14_plus_adc_pin_mV": [
+          131.732,
+          139.536
+        ],
+        "pt_rf_v12_plus_adc_pin_mV": [
+          1.355,
+          1.849
+        ],
+        "pt_rf_v14_plus_code_peak_lsb": [
+          82.28,
+          85.72
+        ],
+        "pt_rf_v12_plus_code_peak_lsb": null,
+        "pt_rf_v14_plus_rf_to_adc_pin_gain_VV": [
+          4.662,
+          4.938
+        ],
+        "pt_rf_v12_plus_rf_to_adc_pin_gain_VV": [
+          0.048,
+          0.065
+        ],
+        "pt_rf_v14_r5_score_failures": [],
+        "pt_rf_v12_r5_score_failures": [
+          "minus i missing, overloaded or ambiguous conversion",
+          "minus q missing, overloaded or ambiguous conversion",
+          "mute i missing, overloaded or ambiguous conversion",
+          "mute q missing, overloaded or ambiguous conversion",
+          "plus i missing, overloaded or ambiguous conversion",
+          "plus q missing, overloaded or ambiguous conversion",
+          "plus input_V comparison unavailable",
+          "plus code comparison unavailable",
+          "minus filter phase",
+          "minus adc_pin phase",
+          "minus input_V comparison unavailable",
+          "minus code comparison unavailable"
+        ],
+        "pt_rf_v14_mixer_switch_misses": 3840,
+        "pt_rf_v12_mixer_switch_misses": 3840
+      },
+      {
+        "rail_tlef_corner": "max_tlef",
+        "pt_rf_v14_headroom_V": {
+          "LNA": 3.2586,
+          "rxmix_i": 3.2419,
+          "rxmix_q": 3.2392,
+          "bbfilter_i": 3.2493,
+          "bbfilter_q": 3.2674
+        },
+        "pt_rf_v12_headroom_V": {
+          "LNA": 1.7494,
+          "rxmix_i": 1.6285,
+          "rxmix_q": 1.7141,
+          "bbfilter_i": 1.6727,
+          "bbfilter_q": 1.8731
+        },
+        "pt_rf_v14_plus_adc_pin_mV": [
+          132.193,
+          139.651
+        ],
+        "pt_rf_v12_plus_adc_pin_mV": [
+          0.837,
+          1.096
+        ],
+        "pt_rf_v14_plus_code_peak_lsb": [
+          78.25,
+          85.07
+        ],
+        "pt_rf_v12_plus_code_peak_lsb": null,
+        "pt_rf_v14_plus_rf_to_adc_pin_gain_VV": [
+          4.678,
+          4.942
+        ],
+        "pt_rf_v12_plus_rf_to_adc_pin_gain_VV": [
+          0.03,
+          0.039
+        ],
+        "pt_rf_v14_r5_score_failures": [],
+        "pt_rf_v12_r5_score_failures": [
+          "minus i missing, overloaded or ambiguous conversion",
+          "minus q missing, overloaded or ambiguous conversion",
+          "mute i missing, overloaded or ambiguous conversion",
+          "mute q missing, overloaded or ambiguous conversion",
+          "plus i missing, overloaded or ambiguous conversion",
+          "plus q missing, overloaded or ambiguous conversion",
+          "plus adc_pin phase",
+          "plus input_V comparison unavailable",
+          "plus code comparison unavailable",
+          "minus mixer phase",
+          "minus filter phase",
+          "minus adc_pin phase",
+          "minus input_V comparison unavailable",
+          "minus code comparison unavailable"
+        ],
+        "pt_rf_v14_mixer_switch_misses": 3840,
+        "pt_rf_v12_mixer_switch_misses": 3840
+      }
+    ]
+  },
+  "part_a_r3_r5_score_compares": {
+    "pt_rf-v12_max_tlef_20msps_ss/3.15V/85C": {
+      "failures": [
+        "plus adc_pin phase",
+        "plus input_V phase",
+        "plus code phase",
+        "minus adc_pin phase",
+        "minus input_V phase",
+        "minus code phase"
+      ],
+      "gain_per_V": {
+        "plus mixer": [
+          0.37402641076513204,
+          0.680573178678551
+        ],
+        "plus filter": [
+          0.37402641076513204,
+          0.680573178678551
+        ],
+        "plus adc_pin": [
+          0.27706161268605417,
+          0.5836321514761056
+        ],
+        "plus input_V": [
+          0.21992060771383665,
+          0.4255580625561139
+        ],
+        "plus code": [
+          127.82479928903342,
+          250.46155196995073
+        ],
+        "minus mixer": [
+          0.37410061135402833,
+          0.680475878477045
+        ],
+        "minus filter": [
+          0.37410061135402833,
+          0.680475878477045
+        ],
+        "minus adc_pin": [
+          0.27497456148996385,
+          0.5884607265556188
+        ],
+        "minus input_V": [
+          0.2224507236319497,
+          0.4304482889194137
+        ],
+        "minus code": [
+          130.15025916715936,
+          256.02432790689835
+        ]
+      }
+    },
+    "pt_rf-v12_max_tlef_40msps_ff/3.35V/85C": {
+      "failures": [],
+      "gain_per_V": {
+        "plus mixer": [
+          0.8197826034000513,
+          0.9520344247590076
+        ],
+        "plus filter": [
+          0.8197826034000513,
+          0.9520344247590076
+        ],
+        "plus adc_pin": [
+          0.7817603049441506,
+          0.9000792846261959
+        ],
+        "plus input_V": [
+          0.5617458272627384,
+          0.9458484358319545
+        ],
+        "plus code": [
+          376.00837166487554,
+          588.6977605756906
+        ],
+        "minus mixer": [
+          0.8198441591590748,
+          0.952004258046318
+        ],
+        "minus filter": [
+          0.8198441591590748,
+          0.952004258046318
+        ],
+        "minus adc_pin": [
+          0.7809138928607285,
+          0.8997948150161278
+        ],
+        "minus input_V": [
+          0.5630317383840189,
+          0.9433082520362887
+        ],
+        "minus code": [
+          374.43518025585587,
+          589.7915225842219
+        ]
+      }
+    },
+    "pt_rf-v12_max_tlef_40msps_ss/3.15V/85C": {
+      "failures": [
+        "plus i missing, overloaded or ambiguous conversion",
+        "plus q missing, overloaded or ambiguous conversion",
+        "minus i missing, overloaded or ambiguous conversion",
+        "minus q missing, overloaded or ambiguous conversion",
+        "mute i missing, overloaded or ambiguous conversion",
+        "mute q missing, overloaded or ambiguous conversion",
+        "plus mixer phase",
+        "plus filter phase",
+        "plus adc_pin phase",
+        "plus input_V comparison unavailable",
+        "plus code comparison unavailable",
+        "minus mixer phase",
+        "minus filter phase",
+        "minus adc_pin phase",
+        "minus input_V comparison unavailable",
+        "minus code comparison unavailable"
+      ],
+      "gain_per_V": {
+        "plus mixer": [
+          0.36395083256454375,
+          0.6787687077960142
+        ],
+        "plus filter": [
+          0.36395083256454375,
+          0.6787687077960142
+        ],
+        "plus adc_pin": [
+          0.2380643329245329,
+          0.4610664041252132
+        ],
+        "minus mixer": [
+          0.36398851819324834,
+          0.6787022491600405
+        ],
+        "minus filter": [
+          0.36398851819324834,
+          0.6787022491600405
+        ],
+        "minus adc_pin": [
+          0.24561189904708983,
+          0.46144613885096436
+        ]
+      }
+    },
+    "pt_rf-v12_max_tlef_40msps_tt/3.3V/27C": {
+      "failures": [
+        "plus adc_pin phase",
+        "plus input_V phase",
+        "plus code phase",
+        "minus adc_pin phase",
+        "minus input_V phase",
+        "minus code phase"
+      ],
+      "gain_per_V": {
+        "plus mixer": [
+          0.5220375572539159,
+          0.8382988281194402
+        ],
+        "plus filter": [
+          0.5220375572539159,
+          0.8382988281194402
+        ],
+        "plus adc_pin": [
+          0.4343243657480483,
+          0.7461365085156968
+        ],
+        "plus input_V": [
+          0.36133362726924184,
+          0.692604594866184
+        ],
+        "plus code": [
+          205.8550046086092,
+          400.6506542332087
+        ],
+        "minus mixer": [
+          0.5221240951360832,
+          0.8382196263346935
+        ],
+        "minus filter": [
+          0.5221240951360832,
+          0.8382196263346935
+        ],
+        "minus adc_pin": [
+          0.4409063296522304,
+          0.7433240012956771
+        ],
+        "minus input_V": [
+          0.35731765156727013,
+          0.6722002891105613
+        ],
+        "minus code": [
+          225.4052062094328,
+          402.07773884592694
+        ]
+      }
+    },
+    "pt_rf-v12_nom_tlef_40msps_tt/3.3V/27C": {
+      "failures": [],
+      "gain_per_V": {
+        "plus mixer": [
+          0.8321905025523321,
+          0.9584838179972052
+        ],
+        "plus filter": [
+          0.8321905025523321,
+          0.9584838179972052
+        ],
+        "plus adc_pin": [
+          0.8001879436997867,
+          0.9167249130564903
+        ],
+        "plus input_V": [
+          0.727843911284329,
+          0.936089612637601
+        ],
+        "plus code": [
+          461.83656646356553,
+          546.9712538687293
+        ],
+        "minus mixer": [
+          0.8322452071776357,
+          0.9584499735826432
+        ],
+        "minus filter": [
+          0.8322452071776357,
+          0.9584499735826432
+        ],
+        "minus adc_pin": [
+          0.7984147848826978,
+          0.9167250413427044
+        ],
+        "minus input_V": [
+          0.7414102727165724,
+          0.935291133521777
+        ],
+        "minus code": [
+          457.9301767123638,
+          552.3337759642548
+        ]
+      }
+    },
+    "pt_rf-v14_max_tlef_20msps_ss/3.15V/85C": {
+      "failures": [],
+      "gain_per_V": {
+        "plus mixer": [
+          0.9893910962783004,
+          0.9894905047406463
+        ],
+        "plus filter": [
+          0.9893910962783004,
+          0.9894905047406463
+        ],
+        "plus adc_pin": [
+          0.947216836291544,
+          0.955099055807882
+        ],
+        "plus input_V": [
+          0.9693625790113419,
+          0.9904828747330618
+        ],
+        "plus code": [
+          558.8855099642636,
+          571.7527556620388
+        ],
+        "minus mixer": [
+          0.9893911416052078,
+          0.9894886453777199
+        ],
+        "minus filter": [
+          0.9893911416052078,
+          0.9894886453777199
+        ],
+        "minus adc_pin": [
+          0.9472172225631152,
+          0.9551090388028383
+        ],
+        "minus input_V": [
+          0.9695579649480354,
+          0.9907284300825097
+        ],
+        "minus code": [
+          558.8881247083258,
+          571.7484668981883
+        ]
+      }
+    },
+    "pt_rf-v14_max_tlef_40msps_ff/3.35V/85C": {
+      "failures": [],
+      "gain_per_V": {
+        "plus mixer": [
+          0.9877010132251796,
+          0.9877706794208924
+        ],
+        "plus filter": [
+          0.9877010132251796,
+          0.9877706794208924
+        ],
+        "plus adc_pin": [
+          0.926564784931311,
+          0.954993020148982
+        ],
+        "plus input_V": [
+          0.9746383609792664,
+          1.0331948603900651
+        ],
+        "plus code": [
+          517.2574628131231,
+          615.2009434389995
+        ],
+        "minus mixer": [
+          0.9877010484458769,
+          0.9877694209433682
+        ],
+        "minus filter": [
+          0.9877010484458769,
+          0.9877694209433682
+        ],
+        "minus adc_pin": [
+          0.9269153918609134,
+          0.955058275242911
+        ],
+        "minus input_V": [
+          0.9736849430717109,
+          1.0316931374023703
+        ],
+        "minus code": [
+          518.7392099962892,
+          609.9167982779308
+        ]
+      }
+    },
+    "pt_rf-v14_max_tlef_40msps_ss/3.15V/85C": {
+      "failures": [
+        "plus i missing, overloaded or ambiguous conversion",
+        "plus q missing, overloaded or ambiguous conversion",
+        "minus i missing, overloaded or ambiguous conversion",
+        "minus q missing, overloaded or ambiguous conversion",
+        "mute i missing, overloaded or ambiguous conversion",
+        "mute q missing, overloaded or ambiguous conversion",
+        "plus input_V comparison unavailable",
+        "plus code comparison unavailable",
+        "minus input_V comparison unavailable",
+        "minus code comparison unavailable"
+      ],
+      "gain_per_V": {
+        "plus mixer": [
+          0.989160982540791,
+          0.9892975752687254
+        ],
+        "plus filter": [
+          0.989160982540791,
+          0.9892975752687254
+        ],
+        "plus adc_pin": [
+          0.9604414126052346,
+          0.9657850635803089
+        ],
+        "minus mixer": [
+          0.9891610796360958,
+          0.9892951643106024
+        ],
+        "minus filter": [
+          0.9891610796360958,
+          0.9892951643106024
+        ],
+        "minus adc_pin": [
+          0.9604451026959832,
+          0.9661241184723451
+        ]
+      }
+    },
+    "pt_rf-v14_max_tlef_40msps_tt/3.3V/27C": {
+      "failures": [],
+      "gain_per_V": {
+        "plus mixer": [
+          0.9902888859604813,
+          0.9903630440758631
+        ],
+        "plus filter": [
+          0.9902888859604813,
+          0.9903630440758631
+        ],
+        "plus adc_pin": [
+          0.9542229780634411,
+          0.9649760770073845
+        ],
+        "plus input_V": [
+          0.9550290156056465,
+          1.0058771929842654
+        ],
+        "plus code": [
+          522.0150788520408,
+          591.3968778812826
+        ],
+        "minus mixer": [
+          0.9902889297353739,
+          0.9903616276281307
+        ],
+        "minus filter": [
+          0.9902889297353739,
+          0.9903616276281307
+        ],
+        "minus adc_pin": [
+          0.954309097769087,
+          0.9648322656276109
+        ],
+        "minus input_V": [
+          0.9427736486346602,
+          0.9853901498946251
+        ],
+        "minus code": [
+          523.4945158337267,
+          598.7269822283722
+        ]
+      }
+    },
+    "pt_rf-v14_nom_tlef_40msps_tt/3.3V/27C": {
+      "failures": [],
+      "gain_per_V": {
+        "plus mixer": [
+          0.9903008276437164,
+          0.9903675092164442
+        ],
+        "plus filter": [
+          0.9903008276437164,
+          0.9903675092164442
+        ],
+        "plus adc_pin": [
+          0.9535838752264707,
+          0.9641900098783914
+        ],
+        "plus input_V": [
+          0.9733048225556861,
+          1.040125993566011
+        ],
+        "plus code": [
+          525.8902847606184,
+          575.947645692547
+        ],
+        "minus mixer": [
+          0.990301067791932,
+          0.9903660982659535
+        ],
+        "minus filter": [
+          0.990301067791932,
+          0.9903660982659535
+        ],
+        "minus adc_pin": [
+          0.9541050419553976,
+          0.9646603284407542
+        ],
+        "minus input_V": [
+          0.9426297706988868,
+          0.9946074370981752
+        ],
+        "minus code": [
+          523.4929166161226,
+          596.2761449506905
+        ]
+      }
+    }
+  },
+  "part_a_r3_transient_runs": [
+    {
+      "tag": "r3_v14_railv14_max_tlef_40msps_tt_3.3V_27C_plus",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2941,
+      "vdd_bbfilter_i_avg_V": 3.2804,
+      "vss_bbfilter_i_avg_V": 0.0011,
+      "vheadroom_bbfilter_i_avg_V": 3.2794,
+      "total_ir_drop_bbfilter_i_mV": 20.63,
+      "vdd_bbfilter_q_avg_V": 3.2902,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.2898,
+      "total_ir_drop_bbfilter_q_mV": 10.2,
+      "iq_headroom_asymmetry_mV": 10.43,
+      "i_bbfilter_i_avg_mA": 5.0649,
+      "i_bbfilter_q_avg_mA": 5.0753,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        297.09,
+        297.11
+      ],
+      "tx_out_mV": [
+        289.8,
+        295.92
+      ],
+      "adc_pin_mV": [
+        286.27,
+        289.49
+      ],
+      "adc_pin_qi_deg": 88.81,
+      "code_peak": [
+        156.6,
+        177.42
+      ],
+      "code_qi_deg": 91.15,
+      "code_residual_rms_lsb": [
+        13.3,
+        3.75
+      ],
+      "sec": 2169.5
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_40msps_tt_3.3V_27C_minus",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "minus",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2941,
+      "vdd_bbfilter_i_avg_V": 3.2804,
+      "vss_bbfilter_i_avg_V": 0.0011,
+      "vheadroom_bbfilter_i_avg_V": 3.2794,
+      "total_ir_drop_bbfilter_i_mV": 20.63,
+      "vdd_bbfilter_q_avg_V": 3.2902,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.2898,
+      "total_ir_drop_bbfilter_q_mV": 10.19,
+      "iq_headroom_asymmetry_mV": 10.43,
+      "i_bbfilter_i_avg_mA": 5.0649,
+      "i_bbfilter_q_avg_mA": 5.0734,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        297.09,
+        297.11
+      ],
+      "tx_out_mV": [
+        289.84,
+        295.9
+      ],
+      "adc_pin_mV": [
+        286.29,
+        289.45
+      ],
+      "adc_pin_qi_deg": -91.16,
+      "code_peak": [
+        157.05,
+        179.62
+      ],
+      "code_qi_deg": -91.38,
+      "code_residual_rms_lsb": [
+        13.63,
+        4.01
+      ],
+      "sec": 2186.1
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_40msps_tt_3.3V_27C_mute",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "mute",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2941,
+      "vdd_bbfilter_i_avg_V": 3.2804,
+      "vss_bbfilter_i_avg_V": 0.0011,
+      "vheadroom_bbfilter_i_avg_V": 3.2794,
+      "total_ir_drop_bbfilter_i_mV": 20.65,
+      "vdd_bbfilter_q_avg_V": 3.2902,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.2898,
+      "total_ir_drop_bbfilter_q_mV": 10.2,
+      "iq_headroom_asymmetry_mV": 10.45,
+      "i_bbfilter_i_avg_mA": 5.0709,
+      "i_bbfilter_q_avg_mA": 5.0745,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.0,
+        0.0
+      ],
+      "tx_out_mV": [
+        0.01,
+        0.0
+      ],
+      "adc_pin_mV": [
+        0.1,
+        0.17
+      ],
+      "adc_pin_qi_deg": 41.71,
+      "code_peak": [
+        3.98,
+        2.88
+      ],
+      "code_qi_deg": 40.58,
+      "code_residual_rms_lsb": [
+        2.97,
+        5.27
+      ],
+      "sec": 2095.9
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_40msps_ss_3.15V_85C_plus",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1438,
+      "vdd_bbfilter_i_avg_V": 3.1306,
+      "vss_bbfilter_i_avg_V": 0.001,
+      "vheadroom_bbfilter_i_avg_V": 3.1295,
+      "total_ir_drop_bbfilter_i_mV": 20.48,
+      "vdd_bbfilter_q_avg_V": 3.14,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.1396,
+      "total_ir_drop_bbfilter_q_mV": 10.4,
+      "iq_headroom_asymmetry_mV": 10.08,
+      "i_bbfilter_i_avg_mA": 4.8965,
+      "i_bbfilter_q_avg_mA": 4.9099,
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        296.75,
+        296.79
+      ],
+      "tx_out_mV": [
+        292.32,
+        297.09
+      ],
+      "adc_pin_mV": [
+        288.13,
+        289.74
+      ],
+      "adc_pin_qi_deg": 88.79,
+      "code_peak": null,
+      "code_qi_deg": null,
+      "code_residual_rms_lsb": null,
+      "sec": 1725.5
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_40msps_ss_3.15V_85C_minus",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "minus",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1438,
+      "vdd_bbfilter_i_avg_V": 3.1306,
+      "vss_bbfilter_i_avg_V": 0.001,
+      "vheadroom_bbfilter_i_avg_V": 3.1295,
+      "total_ir_drop_bbfilter_i_mV": 20.48,
+      "vdd_bbfilter_q_avg_V": 3.14,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.1396,
+      "total_ir_drop_bbfilter_q_mV": 10.39,
+      "iq_headroom_asymmetry_mV": 10.08,
+      "i_bbfilter_i_avg_mA": 4.8965,
+      "i_bbfilter_q_avg_mA": 4.9085,
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        296.75,
+        296.79
+      ],
+      "tx_out_mV": [
+        292.32,
+        297.09
+      ],
+      "adc_pin_mV": [
+        288.13,
+        289.84
+      ],
+      "adc_pin_qi_deg": -91.19,
+      "code_peak": null,
+      "code_qi_deg": null,
+      "code_residual_rms_lsb": null,
+      "sec": 1702.0
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_40msps_ss_3.15V_85C_mute",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "mute",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1437,
+      "vdd_bbfilter_i_avg_V": 3.1305,
+      "vss_bbfilter_i_avg_V": 0.001,
+      "vheadroom_bbfilter_i_avg_V": 3.1295,
+      "total_ir_drop_bbfilter_i_mV": 20.5,
+      "vdd_bbfilter_q_avg_V": 3.14,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.1396,
+      "total_ir_drop_bbfilter_q_mV": 10.4,
+      "iq_headroom_asymmetry_mV": 10.1,
+      "i_bbfilter_i_avg_mA": 4.9009,
+      "i_bbfilter_q_avg_mA": 4.9093,
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.0,
+        0.0
+      ],
+      "tx_out_mV": [
+        0.02,
+        0.03
+      ],
+      "adc_pin_mV": [
+        0.05,
+        0.03
+      ],
+      "adc_pin_qi_deg": 122.61,
+      "code_peak": null,
+      "code_qi_deg": null,
+      "code_residual_rms_lsb": null,
+      "sec": 1677.4
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_40msps_ff_3.35V_85C_plus",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ff/3.35V/85C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.35,
+      "visl_rf_rx_avg_V": 3.344,
+      "vdd_bbfilter_i_avg_V": 3.3301,
+      "vss_bbfilter_i_avg_V": 0.0011,
+      "vheadroom_bbfilter_i_avg_V": 3.329,
+      "total_ir_drop_bbfilter_i_mV": 21.02,
+      "vdd_bbfilter_q_avg_V": 3.34,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.3396,
+      "total_ir_drop_bbfilter_q_mV": 10.38,
+      "iq_headroom_asymmetry_mV": 10.64,
+      "i_bbfilter_i_avg_mA": 5.1642,
+      "i_bbfilter_q_avg_mA": 5.1746,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        296.31,
+        296.33
+      ],
+      "tx_out_mV": [
+        281.26,
+        292.62
+      ],
+      "adc_pin_mV": [
+        277.97,
+        286.5
+      ],
+      "adc_pin_qi_deg": 88.94,
+      "code_peak": [
+        155.18,
+        184.56
+      ],
+      "code_qi_deg": 88.68,
+      "code_residual_rms_lsb": [
+        14.72,
+        1.84
+      ],
+      "sec": 2166.4
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_40msps_ff_3.35V_85C_minus",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ff/3.35V/85C",
+      "stimulus": "minus",
+      "vdd_pad_V": 3.35,
+      "visl_rf_rx_avg_V": 3.344,
+      "vdd_bbfilter_i_avg_V": 3.3301,
+      "vss_bbfilter_i_avg_V": 0.0011,
+      "vheadroom_bbfilter_i_avg_V": 3.329,
+      "total_ir_drop_bbfilter_i_mV": 21.02,
+      "vdd_bbfilter_q_avg_V": 3.34,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.3396,
+      "total_ir_drop_bbfilter_q_mV": 10.38,
+      "iq_headroom_asymmetry_mV": 10.64,
+      "i_bbfilter_i_avg_mA": 5.1642,
+      "i_bbfilter_q_avg_mA": 5.1725,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        296.31,
+        296.33
+      ],
+      "tx_out_mV": [
+        281.35,
+        292.63
+      ],
+      "adc_pin_mV": [
+        278.07,
+        286.52
+      ],
+      "adc_pin_qi_deg": -91.05,
+      "code_peak": [
+        155.62,
+        182.98
+      ],
+      "code_qi_deg": -90.44,
+      "code_residual_rms_lsb": [
+        14.89,
+        1.44
+      ],
+      "sec": 2168.2
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_40msps_ff_3.35V_85C_mute",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ff/3.35V/85C",
+      "stimulus": "mute",
+      "vdd_pad_V": 3.35,
+      "visl_rf_rx_avg_V": 3.344,
+      "vdd_bbfilter_i_avg_V": 3.3301,
+      "vss_bbfilter_i_avg_V": 0.0011,
+      "vheadroom_bbfilter_i_avg_V": 3.329,
+      "total_ir_drop_bbfilter_i_mV": 21.04,
+      "vdd_bbfilter_q_avg_V": 3.34,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.3396,
+      "total_ir_drop_bbfilter_q_mV": 10.38,
+      "iq_headroom_asymmetry_mV": 10.65,
+      "i_bbfilter_i_avg_mA": 5.1709,
+      "i_bbfilter_q_avg_mA": 5.1737,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.0,
+        0.0
+      ],
+      "tx_out_mV": [
+        0.02,
+        0.01
+      ],
+      "adc_pin_mV": [
+        0.03,
+        0.0
+      ],
+      "adc_pin_qi_deg": -34.68,
+      "code_peak": [
+        0.71,
+        0.0
+      ],
+      "code_qi_deg": -90.17,
+      "code_residual_rms_lsb": [
+        0.5,
+        0.0
+      ],
+      "sec": 2031.2
+    },
+    {
+      "tag": "r3_v14_railv14_nom_tlef_40msps_tt_3.3V_27C_plus",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2941,
+      "vdd_bbfilter_i_avg_V": 3.2832,
+      "vss_bbfilter_i_avg_V": 0.0005,
+      "vheadroom_bbfilter_i_avg_V": 3.2827,
+      "total_ir_drop_bbfilter_i_mV": 17.28,
+      "vdd_bbfilter_q_avg_V": 3.2912,
+      "vss_bbfilter_q_avg_V": 0.0003,
+      "vheadroom_bbfilter_q_avg_V": 3.2909,
+      "total_ir_drop_bbfilter_q_mV": 9.1,
+      "iq_headroom_asymmetry_mV": 8.17,
+      "i_bbfilter_i_avg_mA": 5.0659,
+      "i_bbfilter_q_avg_mA": 5.0757,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        297.09,
+        297.11
+      ],
+      "tx_out_mV": [
+        289.8,
+        295.9
+      ],
+      "adc_pin_mV": [
+        286.08,
+        289.26
+      ],
+      "adc_pin_qi_deg": 88.95,
+      "code_peak": [
+        157.77,
+        172.78
+      ],
+      "code_qi_deg": 87.92,
+      "code_residual_rms_lsb": [
+        16.27,
+        3.1
+      ],
+      "sec": 2164.4
+    },
+    {
+      "tag": "r3_v14_railv14_nom_tlef_40msps_tt_3.3V_27C_minus",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "minus",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2941,
+      "vdd_bbfilter_i_avg_V": 3.2832,
+      "vss_bbfilter_i_avg_V": 0.0005,
+      "vheadroom_bbfilter_i_avg_V": 3.2827,
+      "total_ir_drop_bbfilter_i_mV": 17.27,
+      "vdd_bbfilter_q_avg_V": 3.2912,
+      "vss_bbfilter_q_avg_V": 0.0003,
+      "vheadroom_bbfilter_q_avg_V": 3.2909,
+      "total_ir_drop_bbfilter_q_mV": 9.1,
+      "iq_headroom_asymmetry_mV": 8.17,
+      "i_bbfilter_i_avg_mA": 5.066,
+      "i_bbfilter_q_avg_mA": 5.0738,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        297.09,
+        297.11
+      ],
+      "tx_out_mV": [
+        289.79,
+        295.9
+      ],
+      "adc_pin_mV": [
+        286.23,
+        289.4
+      ],
+      "adc_pin_qi_deg": -91.13,
+      "code_peak": [
+        157.05,
+        178.88
+      ],
+      "code_qi_deg": -92.17,
+      "code_residual_rms_lsb": [
+        13.63,
+        5.3
+      ],
+      "sec": 2153.6
+    },
+    {
+      "tag": "r3_v14_railv14_nom_tlef_40msps_tt_3.3V_27C_mute",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "mute",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2941,
+      "vdd_bbfilter_i_avg_V": 3.2832,
+      "vss_bbfilter_i_avg_V": 0.0005,
+      "vheadroom_bbfilter_i_avg_V": 3.2827,
+      "total_ir_drop_bbfilter_i_mV": 17.29,
+      "vdd_bbfilter_q_avg_V": 3.2912,
+      "vss_bbfilter_q_avg_V": 0.0003,
+      "vheadroom_bbfilter_q_avg_V": 3.2909,
+      "total_ir_drop_bbfilter_q_mV": 9.11,
+      "iq_headroom_asymmetry_mV": 8.18,
+      "i_bbfilter_i_avg_mA": 5.072,
+      "i_bbfilter_q_avg_mA": 5.0749,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.0,
+        0.0
+      ],
+      "tx_out_mV": [
+        0.01,
+        0.0
+      ],
+      "adc_pin_mV": [
+        0.1,
+        0.07
+      ],
+      "adc_pin_qi_deg": -0.84,
+      "code_peak": [
+        4.45,
+        1.65
+      ],
+      "code_qi_deg": 33.49,
+      "code_residual_rms_lsb": [
+        2.82,
+        3.52
+      ],
+      "sec": 2029.3
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_20msps_ss_3.15V_85C_plus",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 20.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1437,
+      "vdd_bbfilter_i_avg_V": 3.1305,
+      "vss_bbfilter_i_avg_V": 0.001,
+      "vheadroom_bbfilter_i_avg_V": 3.1295,
+      "total_ir_drop_bbfilter_i_mV": 20.49,
+      "vdd_bbfilter_q_avg_V": 3.14,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.1396,
+      "total_ir_drop_bbfilter_q_mV": 10.4,
+      "iq_headroom_asymmetry_mV": 10.09,
+      "i_bbfilter_i_avg_mA": 4.8997,
+      "i_bbfilter_q_avg_mA": 4.9097,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        20.0,
+        20.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        296.82,
+        296.85
+      ],
+      "tx_out_mV": [
+        286.55,
+        290.53
+      ],
+      "adc_pin_mV": [
+        284.17,
+        286.53
+      ],
+      "adc_pin_qi_deg": 89.44,
+      "code_peak": [
+        167.67,
+        171.53
+      ],
+      "code_qi_deg": 89.51,
+      "code_residual_rms_lsb": [
+        1.01,
+        0.6
+      ],
+      "sec": 2695.9
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_20msps_ss_3.15V_85C_minus",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 20.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "minus",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1437,
+      "vdd_bbfilter_i_avg_V": 3.1305,
+      "vss_bbfilter_i_avg_V": 0.001,
+      "vheadroom_bbfilter_i_avg_V": 3.1295,
+      "total_ir_drop_bbfilter_i_mV": 20.49,
+      "vdd_bbfilter_q_avg_V": 3.14,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.1396,
+      "total_ir_drop_bbfilter_q_mV": 10.4,
+      "iq_headroom_asymmetry_mV": 10.09,
+      "i_bbfilter_i_avg_mA": 4.8997,
+      "i_bbfilter_q_avg_mA": 4.909,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        20.0,
+        20.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        296.82,
+        296.85
+      ],
+      "tx_out_mV": [
+        286.55,
+        290.53
+      ],
+      "adc_pin_mV": [
+        284.17,
+        286.53
+      ],
+      "adc_pin_qi_deg": -90.56,
+      "code_peak": [
+        167.67,
+        171.52
+      ],
+      "code_qi_deg": -90.49,
+      "code_residual_rms_lsb": [
+        1.01,
+        0.6
+      ],
+      "sec": 2710.0
+    },
+    {
+      "tag": "r3_v14_railv14_max_tlef_20msps_ss_3.15V_85C_mute",
+      "chip_version": "pt_rf-v14",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 20.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "mute",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1437,
+      "vdd_bbfilter_i_avg_V": 3.1305,
+      "vss_bbfilter_i_avg_V": 0.001,
+      "vheadroom_bbfilter_i_avg_V": 3.1295,
+      "total_ir_drop_bbfilter_i_mV": 20.5,
+      "vdd_bbfilter_q_avg_V": 3.14,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.1396,
+      "total_ir_drop_bbfilter_q_mV": 10.4,
+      "iq_headroom_asymmetry_mV": 10.1,
+      "i_bbfilter_i_avg_mA": 4.9011,
+      "i_bbfilter_q_avg_mA": 4.9094,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        20.0,
+        20.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.0,
+        0.0
+      ],
+      "tx_out_mV": [
+        0.0,
+        0.0
+      ],
+      "adc_pin_mV": [
+        0.01,
+        0.01
+      ],
+      "adc_pin_qi_deg": 1.97,
+      "code_peak": [
+        0.0,
+        0.0
+      ],
+      "code_qi_deg": 3.58,
+      "code_residual_rms_lsb": [
+        0.0,
+        0.0
+      ],
+      "sec": 2577.0
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_40msps_tt_3.3V_27C_plus",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2953,
+      "vdd_bbfilter_i_avg_V": 2.4241,
+      "vss_bbfilter_i_avg_V": 0.0677,
+      "vheadroom_bbfilter_i_avg_V": 2.3564,
+      "total_ir_drop_bbfilter_i_mV": 943.64,
+      "vdd_bbfilter_q_avg_V": 2.5558,
+      "vss_bbfilter_q_avg_V": 0.0318,
+      "vheadroom_bbfilter_q_avg_V": 2.524,
+      "total_ir_drop_bbfilter_q_mV": 776.02,
+      "iq_headroom_asymmetry_mV": 167.62,
+      "i_bbfilter_i_avg_mA": 3.882,
+      "i_bbfilter_q_avg_mA": 4.0941,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        156.61,
+        251.49
+      ],
+      "tx_out_mV": [
+        168.5,
+        260.31
+      ],
+      "adc_pin_mV": [
+        130.3,
+        223.84
+      ],
+      "adc_pin_qi_deg": 105.7,
+      "code_peak": [
+        61.76,
+        120.2
+      ],
+      "code_qi_deg": 115.42,
+      "code_residual_rms_lsb": [
+        10.31,
+        4.64
+      ],
+      "sec": 2200.6
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_40msps_tt_3.3V_27C_minus",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "minus",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2953,
+      "vdd_bbfilter_i_avg_V": 2.4241,
+      "vss_bbfilter_i_avg_V": 0.0677,
+      "vheadroom_bbfilter_i_avg_V": 2.3564,
+      "total_ir_drop_bbfilter_i_mV": 943.62,
+      "vdd_bbfilter_q_avg_V": 2.5558,
+      "vss_bbfilter_q_avg_V": 0.0318,
+      "vheadroom_bbfilter_q_avg_V": 2.524,
+      "total_ir_drop_bbfilter_q_mV": 775.99,
+      "iq_headroom_asymmetry_mV": 167.63,
+      "i_bbfilter_i_avg_mA": 3.882,
+      "i_bbfilter_q_avg_mA": 4.0937,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        156.64,
+        251.47
+      ],
+      "tx_out_mV": [
+        168.58,
+        260.32
+      ],
+      "adc_pin_mV": [
+        132.27,
+        223.0
+      ],
+      "adc_pin_qi_deg": -74.15,
+      "code_peak": [
+        67.62,
+        120.62
+      ],
+      "code_qi_deg": -70.52,
+      "code_residual_rms_lsb": [
+        12.9,
+        5.33
+      ],
+      "sec": 2166.4
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_40msps_tt_3.3V_27C_mute",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "mute",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2954,
+      "vdd_bbfilter_i_avg_V": 2.4318,
+      "vss_bbfilter_i_avg_V": 0.0669,
+      "vheadroom_bbfilter_i_avg_V": 2.365,
+      "total_ir_drop_bbfilter_i_mV": 935.03,
+      "vdd_bbfilter_q_avg_V": 2.5612,
+      "vss_bbfilter_q_avg_V": 0.0317,
+      "vheadroom_bbfilter_q_avg_V": 2.5294,
+      "total_ir_drop_bbfilter_q_mV": 770.57,
+      "iq_headroom_asymmetry_mV": 164.46,
+      "i_bbfilter_i_avg_mA": 3.8313,
+      "i_bbfilter_q_avg_mA": 4.0839,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.0,
+        0.0
+      ],
+      "tx_out_mV": [
+        2.77,
+        0.05
+      ],
+      "adc_pin_mV": [
+        0.79,
+        0.02
+      ],
+      "adc_pin_qi_deg": 115.15,
+      "code_peak": [
+        1.63,
+        0.0
+      ],
+      "code_qi_deg": -103.74,
+      "code_residual_rms_lsb": [
+        4.85,
+        0.0
+      ],
+      "sec": 2105.9
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_40msps_ss_3.15V_85C_plus",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1452,
+      "vdd_bbfilter_i_avg_V": 2.3187,
+      "vss_bbfilter_i_avg_V": 0.0646,
+      "vheadroom_bbfilter_i_avg_V": 2.2541,
+      "total_ir_drop_bbfilter_i_mV": 895.86,
+      "vdd_bbfilter_q_avg_V": 2.4449,
+      "vss_bbfilter_q_avg_V": 0.03,
+      "vheadroom_bbfilter_q_avg_V": 2.4149,
+      "total_ir_drop_bbfilter_q_mV": 735.09,
+      "iq_headroom_asymmetry_mV": 160.78,
+      "i_bbfilter_i_avg_mA": 3.6998,
+      "i_bbfilter_q_avg_mA": 3.8563,
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        109.19,
+        203.63
+      ],
+      "tx_out_mV": [
+        151.77,
+        227.7
+      ],
+      "adc_pin_mV": [
+        71.42,
+        138.32
+      ],
+      "adc_pin_qi_deg": 132.56,
+      "code_peak": null,
+      "code_qi_deg": null,
+      "code_residual_rms_lsb": null,
+      "sec": 1681.6
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_40msps_ss_3.15V_85C_minus",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "minus",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1452,
+      "vdd_bbfilter_i_avg_V": 2.3187,
+      "vss_bbfilter_i_avg_V": 0.0646,
+      "vheadroom_bbfilter_i_avg_V": 2.2542,
+      "total_ir_drop_bbfilter_i_mV": 895.85,
+      "vdd_bbfilter_q_avg_V": 2.4449,
+      "vss_bbfilter_q_avg_V": 0.03,
+      "vheadroom_bbfilter_q_avg_V": 2.4149,
+      "total_ir_drop_bbfilter_q_mV": 735.06,
+      "iq_headroom_asymmetry_mV": 160.78,
+      "i_bbfilter_i_avg_mA": 3.6998,
+      "i_bbfilter_q_avg_mA": 3.8561,
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        109.2,
+        203.61
+      ],
+      "tx_out_mV": [
+        151.7,
+        226.32
+      ],
+      "adc_pin_mV": [
+        73.68,
+        138.43
+      ],
+      "adc_pin_qi_deg": -47.19,
+      "code_peak": null,
+      "code_qi_deg": null,
+      "code_residual_rms_lsb": null,
+      "sec": 1657.3
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_40msps_ss_3.15V_85C_mute",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "mute",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1452,
+      "vdd_bbfilter_i_avg_V": 2.3261,
+      "vss_bbfilter_i_avg_V": 0.0639,
+      "vheadroom_bbfilter_i_avg_V": 2.2622,
+      "total_ir_drop_bbfilter_i_mV": 887.76,
+      "vdd_bbfilter_q_avg_V": 2.4506,
+      "vss_bbfilter_q_avg_V": 0.0298,
+      "vheadroom_bbfilter_q_avg_V": 2.4209,
+      "total_ir_drop_bbfilter_q_mV": 729.15,
+      "iq_headroom_asymmetry_mV": 158.61,
+      "i_bbfilter_i_avg_mA": 3.6597,
+      "i_bbfilter_q_avg_mA": 3.8333,
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.01,
+        0.0
+      ],
+      "tx_out_mV": [
+        4.46,
+        0.17
+      ],
+      "adc_pin_mV": [
+        2.39,
+        1.51
+      ],
+      "adc_pin_qi_deg": 11.13,
+      "code_peak": null,
+      "code_qi_deg": null,
+      "code_residual_rms_lsb": null,
+      "sec": 1654.5
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_40msps_ff_3.35V_85C_plus",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ff/3.35V/85C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.35,
+      "visl_rf_rx_avg_V": 3.345,
+      "vdd_bbfilter_i_avg_V": 2.4111,
+      "vss_bbfilter_i_avg_V": 0.0723,
+      "vheadroom_bbfilter_i_avg_V": 2.3388,
+      "total_ir_drop_bbfilter_i_mV": 1011.23,
+      "vdd_bbfilter_q_avg_V": 2.5509,
+      "vss_bbfilter_q_avg_V": 0.0343,
+      "vheadroom_bbfilter_q_avg_V": 2.5165,
+      "total_ir_drop_bbfilter_q_mV": 833.45,
+      "iq_headroom_asymmetry_mV": 177.78,
+      "i_bbfilter_i_avg_mA": 4.1429,
+      "i_bbfilter_q_avg_mA": 4.4181,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        245.93,
+        285.61
+      ],
+      "tx_out_mV": [
+        246.18,
+        285.87
+      ],
+      "adc_pin_mV": [
+        234.53,
+        270.02
+      ],
+      "adc_pin_qi_deg": 95.18,
+      "code_peak": [
+        112.8,
+        176.61
+      ],
+      "code_qi_deg": 82.87,
+      "code_residual_rms_lsb": [
+        7.32,
+        5.59
+      ],
+      "sec": 2140.5
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_40msps_ff_3.35V_85C_minus",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ff/3.35V/85C",
+      "stimulus": "minus",
+      "vdd_pad_V": 3.35,
+      "visl_rf_rx_avg_V": 3.345,
+      "vdd_bbfilter_i_avg_V": 2.4111,
+      "vss_bbfilter_i_avg_V": 0.0723,
+      "vheadroom_bbfilter_i_avg_V": 2.3388,
+      "total_ir_drop_bbfilter_i_mV": 1011.21,
+      "vdd_bbfilter_q_avg_V": 2.5509,
+      "vss_bbfilter_q_avg_V": 0.0343,
+      "vheadroom_bbfilter_q_avg_V": 2.5166,
+      "total_ir_drop_bbfilter_q_mV": 833.41,
+      "iq_headroom_asymmetry_mV": 177.8,
+      "i_bbfilter_i_avg_mA": 4.143,
+      "i_bbfilter_q_avg_mA": 4.4177,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        245.95,
+        285.6
+      ],
+      "tx_out_mV": [
+        246.24,
+        285.79
+      ],
+      "adc_pin_mV": [
+        234.27,
+        269.94
+      ],
+      "adc_pin_qi_deg": -84.78,
+      "code_peak": [
+        112.33,
+        176.94
+      ],
+      "code_qi_deg": -96.94,
+      "code_residual_rms_lsb": [
+        7.31,
+        2.8
+      ],
+      "sec": 2149.6
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_40msps_ff_3.35V_85C_mute",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "ff/3.35V/85C",
+      "stimulus": "mute",
+      "vdd_pad_V": 3.35,
+      "visl_rf_rx_avg_V": 3.345,
+      "vdd_bbfilter_i_avg_V": 2.4134,
+      "vss_bbfilter_i_avg_V": 0.072,
+      "vheadroom_bbfilter_i_avg_V": 2.3414,
+      "total_ir_drop_bbfilter_i_mV": 1008.64,
+      "vdd_bbfilter_q_avg_V": 2.5524,
+      "vss_bbfilter_q_avg_V": 0.0343,
+      "vheadroom_bbfilter_q_avg_V": 2.5181,
+      "total_ir_drop_bbfilter_q_mV": 831.88,
+      "iq_headroom_asymmetry_mV": 176.76,
+      "i_bbfilter_i_avg_mA": 4.127,
+      "i_bbfilter_q_avg_mA": 4.4162,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.0,
+        0.0
+      ],
+      "tx_out_mV": [
+        1.67,
+        0.03
+      ],
+      "adc_pin_mV": [
+        4.78,
+        0.08
+      ],
+      "adc_pin_qi_deg": 132.04,
+      "code_peak": [
+        19.46,
+        1.73
+      ],
+      "code_qi_deg": -77.32,
+      "code_residual_rms_lsb": [
+        7.11,
+        1.41
+      ],
+      "sec": 2100.3
+    },
+    {
+      "tag": "r3_v12_railv12_nom_tlef_40msps_tt_3.3V_27C_plus",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2951,
+      "vdd_bbfilter_i_avg_V": 2.5558,
+      "vss_bbfilter_i_avg_V": 0.0273,
+      "vheadroom_bbfilter_i_avg_V": 2.5285,
+      "total_ir_drop_bbfilter_i_mV": 771.47,
+      "vdd_bbfilter_q_avg_V": 2.6759,
+      "vss_bbfilter_q_avg_V": 0.02,
+      "vheadroom_bbfilter_q_avg_V": 2.6559,
+      "total_ir_drop_bbfilter_q_mV": 644.12,
+      "iq_headroom_asymmetry_mV": 127.35,
+      "i_bbfilter_i_avg_mA": 4.099,
+      "i_bbfilter_q_avg_mA": 4.331,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        249.66,
+        287.55
+      ],
+      "tx_out_mV": [
+        257.49,
+        291.77
+      ],
+      "adc_pin_mV": [
+        240.06,
+        275.02
+      ],
+      "adc_pin_qi_deg": 95.56,
+      "code_peak": [
+        138.55,
+        164.09
+      ],
+      "code_qi_deg": 94.92,
+      "code_residual_rms_lsb": [
+        10.53,
+        8.18
+      ],
+      "sec": 2207.8
+    },
+    {
+      "tag": "r3_v12_railv12_nom_tlef_40msps_tt_3.3V_27C_minus",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "minus",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2951,
+      "vdd_bbfilter_i_avg_V": 2.5558,
+      "vss_bbfilter_i_avg_V": 0.0273,
+      "vheadroom_bbfilter_i_avg_V": 2.5285,
+      "total_ir_drop_bbfilter_i_mV": 771.45,
+      "vdd_bbfilter_q_avg_V": 2.6759,
+      "vss_bbfilter_q_avg_V": 0.02,
+      "vheadroom_bbfilter_q_avg_V": 2.6559,
+      "total_ir_drop_bbfilter_q_mV": 644.09,
+      "iq_headroom_asymmetry_mV": 127.36,
+      "i_bbfilter_i_avg_mA": 4.0991,
+      "i_bbfilter_q_avg_mA": 4.3305,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        249.67,
+        287.53
+      ],
+      "tx_out_mV": [
+        257.51,
+        291.74
+      ],
+      "adc_pin_mV": [
+        239.52,
+        275.02
+      ],
+      "adc_pin_qi_deg": -84.62,
+      "code_peak": [
+        137.38,
+        165.7
+      ],
+      "code_qi_deg": -85.31,
+      "code_residual_rms_lsb": [
+        10.13,
+        9.49
+      ],
+      "sec": 2227.2
+    },
+    {
+      "tag": "r3_v12_railv12_nom_tlef_40msps_tt_3.3V_27C_mute",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "mute",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2951,
+      "vdd_bbfilter_i_avg_V": 2.5581,
+      "vss_bbfilter_i_avg_V": 0.0271,
+      "vheadroom_bbfilter_i_avg_V": 2.5309,
+      "total_ir_drop_bbfilter_i_mV": 769.07,
+      "vdd_bbfilter_q_avg_V": 2.6774,
+      "vss_bbfilter_q_avg_V": 0.02,
+      "vheadroom_bbfilter_q_avg_V": 2.6574,
+      "total_ir_drop_bbfilter_q_mV": 642.6,
+      "iq_headroom_asymmetry_mV": 126.47,
+      "i_bbfilter_i_avg_mA": 4.0789,
+      "i_bbfilter_q_avg_mA": 4.3295,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.0,
+        0.0
+      ],
+      "tx_out_mV": [
+        0.04,
+        0.03
+      ],
+      "adc_pin_mV": [
+        0.02,
+        0.03
+      ],
+      "adc_pin_qi_deg": -143.92,
+      "code_peak": [
+        0.0,
+        0.0
+      ],
+      "code_qi_deg": -168.07,
+      "code_residual_rms_lsb": [
+        0.0,
+        0.0
+      ],
+      "sec": 2178.8
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_20msps_ss_3.15V_85C_plus",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 20.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1452,
+      "vdd_bbfilter_i_avg_V": 2.3189,
+      "vss_bbfilter_i_avg_V": 0.0647,
+      "vheadroom_bbfilter_i_avg_V": 2.2542,
+      "total_ir_drop_bbfilter_i_mV": 895.83,
+      "vdd_bbfilter_q_avg_V": 2.4449,
+      "vss_bbfilter_q_avg_V": 0.0301,
+      "vheadroom_bbfilter_q_avg_V": 2.4149,
+      "total_ir_drop_bbfilter_q_mV": 735.11,
+      "iq_headroom_asymmetry_mV": 160.72,
+      "i_bbfilter_i_avg_mA": 3.6976,
+      "i_bbfilter_q_avg_mA": 3.8574,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        20.0,
+        20.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        112.21,
+        204.17
+      ],
+      "tx_out_mV": [
+        109.01,
+        206.27
+      ],
+      "adc_pin_mV": [
+        83.12,
+        175.09
+      ],
+      "adc_pin_qi_deg": 114.93,
+      "code_peak": [
+        38.35,
+        75.14
+      ],
+      "code_qi_deg": 122.42,
+      "code_residual_rms_lsb": [
+        14.37,
+        6.13
+      ],
+      "sec": 2759.2
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_20msps_ss_3.15V_85C_minus",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 20.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "minus",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1452,
+      "vdd_bbfilter_i_avg_V": 2.3189,
+      "vss_bbfilter_i_avg_V": 0.0647,
+      "vheadroom_bbfilter_i_avg_V": 2.2542,
+      "total_ir_drop_bbfilter_i_mV": 895.81,
+      "vdd_bbfilter_q_avg_V": 2.445,
+      "vss_bbfilter_q_avg_V": 0.0301,
+      "vheadroom_bbfilter_q_avg_V": 2.4149,
+      "total_ir_drop_bbfilter_q_mV": 735.09,
+      "iq_headroom_asymmetry_mV": 160.72,
+      "i_bbfilter_i_avg_mA": 3.6976,
+      "i_bbfilter_q_avg_mA": 3.8573,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        20.0,
+        20.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        112.23,
+        204.14
+      ],
+      "tx_out_mV": [
+        109.19,
+        206.54
+      ],
+      "adc_pin_mV": [
+        82.49,
+        176.54
+      ],
+      "adc_pin_qi_deg": -65.11,
+      "code_peak": [
+        39.05,
+        76.81
+      ],
+      "code_qi_deg": -59.92,
+      "code_residual_rms_lsb": [
+        14.19,
+        4.71
+      ],
+      "sec": 2756.7
+    },
+    {
+      "tag": "r3_v12_railv12_max_tlef_20msps_ss_3.15V_85C_mute",
+      "chip_version": "pt_rf-v12",
+      "rail_network_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 20.0,
+      "corner": "ss/3.15V/85C",
+      "stimulus": "mute",
+      "vdd_pad_V": 3.15,
+      "visl_rf_rx_avg_V": 3.1452,
+      "vdd_bbfilter_i_avg_V": 2.3261,
+      "vss_bbfilter_i_avg_V": 0.0641,
+      "vheadroom_bbfilter_i_avg_V": 2.2621,
+      "total_ir_drop_bbfilter_i_mV": 887.91,
+      "vdd_bbfilter_q_avg_V": 2.4507,
+      "vss_bbfilter_q_avg_V": 0.0299,
+      "vheadroom_bbfilter_q_avg_V": 2.4208,
+      "total_ir_drop_bbfilter_q_mV": 729.21,
+      "iq_headroom_asymmetry_mV": 158.7,
+      "i_bbfilter_i_avg_mA": 3.6594,
+      "i_bbfilter_q_avg_mA": 3.8333,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        20.0,
+        20.0
+      ],
+      "dac_peak_mV": [
+        0.0,
+        0.0
+      ],
+      "filter_core_mV": [
+        0.0,
+        0.0
+      ],
+      "tx_out_mV": [
+        0.59,
+        0.33
+      ],
+      "adc_pin_mV": [
+        1.63,
+        0.42
+      ],
+      "adc_pin_qi_deg": -159.02,
+      "code_peak": [
+        1.89,
+        0.5
+      ],
+      "code_qi_deg": -10.79,
+      "code_residual_rms_lsb": [
+        1.4,
+        0.87
+      ],
+      "sec": 2736.1
+    },
+    {
+      "tag": "r3_v11_railv14_max_tlef_40msps_tt_3.3V_27C_plus",
+      "chip_version": "pt_rf-v11",
+      "rail_network_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_sample_rate_MSps": 40.0,
+      "corner": "tt/3.3V/27C",
+      "stimulus": "plus",
+      "vdd_pad_V": 3.3,
+      "visl_rf_rx_avg_V": 3.2941,
+      "vdd_bbfilter_i_avg_V": 3.2804,
+      "vss_bbfilter_i_avg_V": 0.0011,
+      "vheadroom_bbfilter_i_avg_V": 3.2794,
+      "total_ir_drop_bbfilter_i_mV": 20.63,
+      "vdd_bbfilter_q_avg_V": 3.2902,
+      "vss_bbfilter_q_avg_V": 0.0004,
+      "vheadroom_bbfilter_q_avg_V": 3.2898,
+      "total_ir_drop_bbfilter_q_mV": 10.2,
+      "iq_headroom_asymmetry_mV": 10.44,
+      "i_bbfilter_i_avg_mA": 5.0651,
+      "i_bbfilter_q_avg_mA": 5.0754,
+      "failures": [],
+      "adc_rises": [
+        15,
+        15
+      ],
+      "adc_rate_MHz": [
+        40.0,
+        40.0
+      ],
+      "dac_peak_mV": [
+        300.0,
+        300.0
+      ],
+      "filter_core_mV": [
+        297.09,
+        297.11
+      ],
+      "tx_out_mV": [
+        290.96,
+        296.21
+      ],
+      "adc_pin_mV": [
+        1.92,
+        1.61
+      ],
+      "adc_pin_qi_deg": 80.88,
+      "code_peak": [
+        2.14,
+        3.65
+      ],
+      "code_qi_deg": -35.94,
+      "code_residual_rms_lsb": [
+        1.86,
+        2.08
+      ],
+      "sec": 2071.3
+    }
+  ],
+  "part_b_monolithic_r5_r5_score_compares": {
+    "pt_rf-v14_nom_tlef": {
+      "failures": [],
+      "gain_per_V": {
+        "plus mixer": [
+          4.840590944843793,
+          5.199842046960665
+        ],
+        "plus filter": [
+          4.745171698182614,
+          5.073457081662648
+        ],
+        "plus adc_pin": [
+          4.66214255515001,
+          4.938334498776378
+        ],
+        "plus input_V": [
+          4.693102340862839,
+          5.096244164147202
+        ],
+        "plus code": [
+          2911.834596364929,
+          3033.775752427375
+        ],
+        "minus mixer": [
+          4.814904456475108,
+          5.167437893435493
+        ],
+        "minus filter": [
+          4.720151361414133,
+          5.04165298570449
+        ],
+        "minus adc_pin": [
+          4.635954228291113,
+          4.906273998091871
+        ],
+        "minus input_V": [
+          4.720813916727045,
+          5.117469043725176
+        ],
+        "minus code": [
+          2845.255796442586,
+          2892.342329317745
+        ]
+      }
+    },
+    "pt_rf-v14_max_tlef": {
+      "failures": [],
+      "gain_per_V": {
+        "plus mixer": [
+          4.854224924841097,
+          5.208257347794211
+        ],
+        "plus filter": [
+          4.758400062290844,
+          5.081615484349721
+        ],
+        "plus adc_pin": [
+          4.678314706546818,
+          4.942250638294532
+        ],
+        "plus input_V": [
+          4.88871401018362,
+          4.961623456575585
+        ],
+        "plus code": [
+          2769.2472053332467,
+          3010.53717644142
+        ],
+        "minus mixer": [
+          4.829112604571682,
+          5.176724263227144
+        ],
+        "minus filter": [
+          4.7339504284017115,
+          5.050649375206963
+        ],
+        "minus adc_pin": [
+          4.65459172807961,
+          4.91048095444352
+        ],
+        "minus input_V": [
+          4.663989591118381,
+          5.0883769585563075
+        ],
+        "minus code": [
+          2773.3484095166973,
+          3080.511768930432
+        ]
+      }
+    },
+    "pt_rf-v12_nom_tlef": {
+      "failures": [
+        "minus i missing, overloaded or ambiguous conversion",
+        "minus q missing, overloaded or ambiguous conversion",
+        "mute i missing, overloaded or ambiguous conversion",
+        "mute q missing, overloaded or ambiguous conversion",
+        "plus i missing, overloaded or ambiguous conversion",
+        "plus q missing, overloaded or ambiguous conversion",
+        "plus input_V comparison unavailable",
+        "plus code comparison unavailable",
+        "minus filter phase",
+        "minus adc_pin phase",
+        "minus input_V comparison unavailable",
+        "minus code comparison unavailable"
+      ],
+      "gain_per_V": {
+        "plus mixer": [
+          0.053408159181301464,
+          0.06927626630541005
+        ],
+        "plus filter": [
+          0.049209449564957715,
+          0.06637067793212376
+        ],
+        "plus adc_pin": [
+          0.0479730755611253,
+          0.06545827295654835
+        ],
+        "minus mixer": [
+          0.05247453680577331,
+          0.06857175556250406
+        ],
+        "minus filter": [
+          0.04849344173046775,
+          0.06520234638267347
+        ],
+        "minus adc_pin": [
+          0.04810522296199717,
+          0.0572980721567009
+        ]
+      }
+    },
+    "pt_rf-v12_max_tlef": {
+      "failures": [
+        "minus i missing, overloaded or ambiguous conversion",
+        "minus q missing, overloaded or ambiguous conversion",
+        "mute i missing, overloaded or ambiguous conversion",
+        "mute q missing, overloaded or ambiguous conversion",
+        "plus i missing, overloaded or ambiguous conversion",
+        "plus q missing, overloaded or ambiguous conversion",
+        "plus adc_pin phase",
+        "plus input_V comparison unavailable",
+        "plus code comparison unavailable",
+        "minus mixer phase",
+        "minus filter phase",
+        "minus adc_pin phase",
+        "minus input_V comparison unavailable",
+        "minus code comparison unavailable"
+      ],
+      "gain_per_V": {
+        "plus mixer": [
+          0.028758432474658126,
+          0.04023475189791414
+        ],
+        "plus filter": [
+          0.023858126070425444,
+          0.03825982880440923
+        ],
+        "plus adc_pin": [
+          0.02964087188612947,
+          0.038807230177456235
+        ],
+        "minus mixer": [
+          0.02829470494419441,
+          0.03899554132328429
+        ],
+        "minus filter": [
+          0.02379440265779735,
+          0.03651775845458763
+        ],
+        "minus adc_pin": [
+          0.026944834376524802,
+          0.030567439299534944
+        ]
+      }
+    }
+  },
+  "part_b_monolithic_r5_transient_runs": [
+    {
+      "tag": "r5_v12_max_tlef_minus",
+      "chip_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_clock_source": "v12_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "minus",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2884,
+        "vheadroom_lna_V": 1.7494,
+        "vheadroom_rxmix_i_V": 1.6285,
+        "vheadroom_rxmix_q_V": 1.7141,
+        "vheadroom_bbfilter_i_V": 1.6727,
+        "vheadroom_bbfilter_q_V": 1.8731,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 1.7494,
+          "VDD_rxi": 1.7891,
+          "VDD_rxq": 1.798,
+          "VDD_bbf_i": 1.7351,
+          "VDD_bbf_q": 1.9047
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.1606,
+          "VSS_rxq": 0.084,
+          "VSS_bbf_i": 0.0624,
+          "VSS_bbf_q": 0.0316
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 9.722,
+          "i_rxmix_i_mA": 1.249,
+          "i_rxmix_q_mA": 1.488,
+          "i_bbfilter_i_mA": 3.575,
+          "i_bbfilter_q_mA": 4.062,
+          "i_total_5macros_mA": 20.096
+        }
+      },
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9948,
+        39.9948
+      ],
+      "rf_peak_mV": 28.252,
+      "mixer_out_mV": [
+        0.799,
+        1.102
+      ],
+      "filter_core_mV": [
+        0.672,
+        1.032
+      ],
+      "adc_pin_mV": [
+        0.761,
+        0.864
+      ],
+      "adc_pin_qi_deg": -34.82,
+      "code_peak_lsb": null,
+      "code_qi_deg": null,
+      "sec": 3863.8
+    },
+    {
+      "tag": "r5_v12_max_tlef_mute",
+      "chip_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_clock_source": "v12_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "mute",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2884,
+        "vheadroom_lna_V": 1.7494,
+        "vheadroom_rxmix_i_V": 1.6285,
+        "vheadroom_rxmix_q_V": 1.7141,
+        "vheadroom_bbfilter_i_V": 1.6727,
+        "vheadroom_bbfilter_q_V": 1.8731,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 1.7494,
+          "VDD_rxi": 1.7891,
+          "VDD_rxq": 1.798,
+          "VDD_bbf_i": 1.7351,
+          "VDD_bbf_q": 1.9047
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.1606,
+          "VSS_rxq": 0.084,
+          "VSS_bbf_i": 0.0624,
+          "VSS_bbf_q": 0.0316
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 9.722,
+          "i_rxmix_i_mA": 1.249,
+          "i_rxmix_q_mA": 1.488,
+          "i_bbfilter_i_mA": 3.575,
+          "i_bbfilter_q_mA": 4.062,
+          "i_total_5macros_mA": 20.096
+        }
+      },
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9948,
+        39.9948
+      ],
+      "rf_peak_mV": 0.0,
+      "mixer_out_mV": [
+        0.112,
+        0.175
+      ],
+      "filter_core_mV": [
+        0.1,
+        0.168
+      ],
+      "adc_pin_mV": [
+        0.244,
+        0.179
+      ],
+      "adc_pin_qi_deg": 130.44,
+      "code_peak_lsb": null,
+      "code_qi_deg": null,
+      "sec": 3922.4
+    },
+    {
+      "tag": "r5_v12_max_tlef_plus",
+      "chip_version": "pt_rf-v12",
+      "rail_tlef_corner": "max_tlef",
+      "adc_clock_source": "v12_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "plus",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2884,
+        "vheadroom_lna_V": 1.7494,
+        "vheadroom_rxmix_i_V": 1.6285,
+        "vheadroom_rxmix_q_V": 1.7141,
+        "vheadroom_bbfilter_i_V": 1.6727,
+        "vheadroom_bbfilter_q_V": 1.8731,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 1.7494,
+          "VDD_rxi": 1.7891,
+          "VDD_rxq": 1.798,
+          "VDD_bbf_i": 1.7351,
+          "VDD_bbf_q": 1.9047
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.1606,
+          "VSS_rxq": 0.084,
+          "VSS_bbf_i": 0.0624,
+          "VSS_bbf_q": 0.0316
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 9.722,
+          "i_rxmix_i_mA": 1.249,
+          "i_rxmix_q_mA": 1.488,
+          "i_bbfilter_i_mA": 3.575,
+          "i_bbfilter_q_mA": 4.062,
+          "i_total_5macros_mA": 20.096
+        }
+      },
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9948,
+        39.9948
+      ],
+      "rf_peak_mV": 28.252,
+      "mixer_out_mV": [
+        0.812,
+        1.137
+      ],
+      "filter_core_mV": [
+        0.674,
+        1.081
+      ],
+      "adc_pin_mV": [
+        0.837,
+        1.096
+      ],
+      "adc_pin_qi_deg": 123.13,
+      "code_peak_lsb": null,
+      "code_qi_deg": null,
+      "sec": 3913.1
+    },
+    {
+      "tag": "r5_v12_nom_tlef_minus",
+      "chip_version": "pt_rf-v12",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_clock_source": "v12_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "minus",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2867,
+        "vheadroom_lna_V": 1.9,
+        "vheadroom_rxmix_i_V": 1.7749,
+        "vheadroom_rxmix_q_V": 1.8538,
+        "vheadroom_bbfilter_i_V": 1.8473,
+        "vheadroom_bbfilter_q_V": 2.0232,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 1.9,
+          "VDD_rxi": 1.9036,
+          "VDD_rxq": 1.9144,
+          "VDD_bbf_i": 1.8729,
+          "VDD_bbf_q": 2.0431
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.1287,
+          "VSS_rxq": 0.0606,
+          "VSS_bbf_i": 0.0257,
+          "VSS_bbf_q": 0.0199
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 11.328,
+          "i_rxmix_i_mA": 1.669,
+          "i_rxmix_q_mA": 1.908,
+          "i_bbfilter_i_mA": 3.858,
+          "i_bbfilter_q_mA": 4.304,
+          "i_total_5macros_mA": 23.067
+        }
+      },
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9948,
+        39.9948
+      ],
+      "rf_peak_mV": 28.252,
+      "mixer_out_mV": [
+        1.483,
+        1.937
+      ],
+      "filter_core_mV": [
+        1.37,
+        1.842
+      ],
+      "adc_pin_mV": [
+        1.359,
+        1.619
+      ],
+      "adc_pin_qi_deg": -75.16,
+      "code_peak_lsb": null,
+      "code_qi_deg": null,
+      "sec": 3837.3
+    },
+    {
+      "tag": "r5_v12_nom_tlef_mute",
+      "chip_version": "pt_rf-v12",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_clock_source": "v12_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "mute",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2867,
+        "vheadroom_lna_V": 1.9,
+        "vheadroom_rxmix_i_V": 1.7749,
+        "vheadroom_rxmix_q_V": 1.8538,
+        "vheadroom_bbfilter_i_V": 1.8473,
+        "vheadroom_bbfilter_q_V": 2.0232,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 1.9,
+          "VDD_rxi": 1.9036,
+          "VDD_rxq": 1.9144,
+          "VDD_bbf_i": 1.8729,
+          "VDD_bbf_q": 2.0431
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.1287,
+          "VSS_rxq": 0.0606,
+          "VSS_bbf_i": 0.0257,
+          "VSS_bbf_q": 0.0199
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 11.328,
+          "i_rxmix_i_mA": 1.669,
+          "i_rxmix_q_mA": 1.908,
+          "i_bbfilter_i_mA": 3.858,
+          "i_bbfilter_q_mA": 4.304,
+          "i_total_5macros_mA": 23.067
+        }
+      },
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9948,
+        39.9948
+      ],
+      "rf_peak_mV": 0.0,
+      "mixer_out_mV": [
+        0.123,
+        0.176
+      ],
+      "filter_core_mV": [
+        0.115,
+        0.17
+      ],
+      "adc_pin_mV": [
+        0.11,
+        0.184
+      ],
+      "adc_pin_qi_deg": 23.33,
+      "code_peak_lsb": null,
+      "code_qi_deg": null,
+      "sec": 3872.2
+    },
+    {
+      "tag": "r5_v12_nom_tlef_plus",
+      "chip_version": "pt_rf-v12",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_clock_source": "v12_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "plus",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2867,
+        "vheadroom_lna_V": 1.9,
+        "vheadroom_rxmix_i_V": 1.7749,
+        "vheadroom_rxmix_q_V": 1.8538,
+        "vheadroom_bbfilter_i_V": 1.8473,
+        "vheadroom_bbfilter_q_V": 2.0232,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 1.9,
+          "VDD_rxi": 1.9036,
+          "VDD_rxq": 1.9144,
+          "VDD_bbf_i": 1.8729,
+          "VDD_bbf_q": 2.0431
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.1287,
+          "VSS_rxq": 0.0606,
+          "VSS_bbf_i": 0.0257,
+          "VSS_bbf_q": 0.0199
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 11.328,
+          "i_rxmix_i_mA": 1.669,
+          "i_rxmix_q_mA": 1.908,
+          "i_bbfilter_i_mA": 3.858,
+          "i_bbfilter_q_mA": 4.304,
+          "i_total_5macros_mA": 23.067
+        }
+      },
+      "failures": [
+        "i missing, overloaded or ambiguous conversion",
+        "q missing, overloaded or ambiguous conversion"
+      ],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9948,
+        39.9948
+      ],
+      "rf_peak_mV": 28.252,
+      "mixer_out_mV": [
+        1.509,
+        1.957
+      ],
+      "filter_core_mV": [
+        1.39,
+        1.875
+      ],
+      "adc_pin_mV": [
+        1.355,
+        1.849
+      ],
+      "adc_pin_qi_deg": 95.91,
+      "code_peak_lsb": null,
+      "code_qi_deg": null,
+      "sec": 3824.1
+    },
+    {
+      "tag": "r5_v14_max_tlef_minus",
+      "chip_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_clock_source": "v14_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "minus",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2787,
+        "vheadroom_lna_V": 3.2586,
+        "vheadroom_rxmix_i_V": 3.2419,
+        "vheadroom_rxmix_q_V": 3.2392,
+        "vheadroom_bbfilter_i_V": 3.2493,
+        "vheadroom_bbfilter_q_V": 3.2674,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 3.2586,
+          "VDD_rxi": 3.2445,
+          "VDD_rxq": 3.2444,
+          "VDD_bbf_i": 3.2504,
+          "VDD_bbf_q": 3.2678
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.0026,
+          "VSS_rxq": 0.0052,
+          "VSS_bbf_i": 0.0011,
+          "VSS_bbf_q": 0.0004
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 16.973,
+          "i_rxmix_i_mA": 4.841,
+          "i_rxmix_q_mA": 4.84,
+          "i_bbfilter_i_mA": 5.254,
+          "i_bbfilter_q_mA": 5.262,
+          "i_total_5macros_mA": 37.171
+        }
+      },
+      "failures": [],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9916,
+        39.9916
+      ],
+      "rf_peak_mV": 28.257,
+      "mixer_out_mV": [
+        136.455,
+        146.277
+      ],
+      "filter_core_mV": [
+        133.766,
+        142.715
+      ],
+      "adc_pin_mV": [
+        131.524,
+        138.754
+      ],
+      "adc_pin_qi_deg": -93.7,
+      "code_peak_lsb": [
+        78.37,
+        87.05
+      ],
+      "code_qi_deg": -97.86,
+      "sec": 3917.6
+    },
+    {
+      "tag": "r5_v14_max_tlef_mute",
+      "chip_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_clock_source": "v14_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "mute",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2787,
+        "vheadroom_lna_V": 3.2586,
+        "vheadroom_rxmix_i_V": 3.2419,
+        "vheadroom_rxmix_q_V": 3.2392,
+        "vheadroom_bbfilter_i_V": 3.2493,
+        "vheadroom_bbfilter_q_V": 3.2674,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 3.2586,
+          "VDD_rxi": 3.2445,
+          "VDD_rxq": 3.2444,
+          "VDD_bbf_i": 3.2504,
+          "VDD_bbf_q": 3.2678
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.0026,
+          "VSS_rxq": 0.0052,
+          "VSS_bbf_i": 0.0011,
+          "VSS_bbf_q": 0.0004
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 16.973,
+          "i_rxmix_i_mA": 4.841,
+          "i_rxmix_q_mA": 4.84,
+          "i_bbfilter_i_mA": 5.254,
+          "i_bbfilter_q_mA": 5.262,
+          "i_total_5macros_mA": 37.17
+        }
+      },
+      "failures": [],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9916,
+        39.9916
+      ],
+      "rf_peak_mV": 0.0,
+      "mixer_out_mV": [
+        0.001,
+        0.003
+      ],
+      "filter_core_mV": [
+        0.001,
+        0.003
+      ],
+      "adc_pin_mV": [
+        0.021,
+        0.037
+      ],
+      "adc_pin_qi_deg": -30.56,
+      "code_peak_lsb": [
+        0.0,
+        1.0
+      ],
+      "code_qi_deg": -81.74,
+      "sec": 3816.8
+    },
+    {
+      "tag": "r5_v14_max_tlef_plus",
+      "chip_version": "pt_rf-v14",
+      "rail_tlef_corner": "max_tlef",
+      "adc_clock_source": "v14_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "plus",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2787,
+        "vheadroom_lna_V": 3.2586,
+        "vheadroom_rxmix_i_V": 3.2419,
+        "vheadroom_rxmix_q_V": 3.2392,
+        "vheadroom_bbfilter_i_V": 3.2493,
+        "vheadroom_bbfilter_q_V": 3.2674,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 3.2586,
+          "VDD_rxi": 3.2445,
+          "VDD_rxq": 3.2444,
+          "VDD_bbf_i": 3.2504,
+          "VDD_bbf_q": 3.2678
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.0026,
+          "VSS_rxq": 0.0052,
+          "VSS_bbf_i": 0.0011,
+          "VSS_bbf_q": 0.0004
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 16.973,
+          "i_rxmix_i_mA": 4.841,
+          "i_rxmix_q_mA": 4.84,
+          "i_bbfilter_i_mA": 5.254,
+          "i_bbfilter_q_mA": 5.261,
+          "i_total_5macros_mA": 37.169
+        }
+      },
+      "failures": [],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9916,
+        39.9916
+      ],
+      "rf_peak_mV": 28.257,
+      "mixer_out_mV": [
+        137.164,
+        147.168
+      ],
+      "filter_core_mV": [
+        134.456,
+        143.589
+      ],
+      "adc_pin_mV": [
+        132.193,
+        139.651
+      ],
+      "adc_pin_qi_deg": 86.91,
+      "code_peak_lsb": [
+        78.25,
+        85.07
+      ],
+      "code_qi_deg": 83.62,
+      "sec": 3821.4
+    },
+    {
+      "tag": "r5_v14_nom_tlef_minus",
+      "chip_version": "pt_rf-v14",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_clock_source": "v14_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "minus",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2787,
+        "vheadroom_lna_V": 3.263,
+        "vheadroom_rxmix_i_V": 3.2504,
+        "vheadroom_rxmix_q_V": 3.2492,
+        "vheadroom_bbfilter_i_V": 3.2558,
+        "vheadroom_bbfilter_q_V": 3.2703,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 3.263,
+          "VDD_rxi": 3.2525,
+          "VDD_rxq": 3.2524,
+          "VDD_bbf_i": 3.2563,
+          "VDD_bbf_q": 3.2707
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.0021,
+          "VSS_rxq": 0.0032,
+          "VSS_bbf_i": 0.0005,
+          "VSS_bbf_q": 0.0004
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 16.982,
+          "i_rxmix_i_mA": 4.845,
+          "i_rxmix_q_mA": 4.845,
+          "i_bbfilter_i_mA": 5.256,
+          "i_bbfilter_q_mA": 5.263,
+          "i_total_5macros_mA": 37.191
+        }
+      },
+      "failures": [],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9916,
+        39.9916
+      ],
+      "rf_peak_mV": 28.256,
+      "mixer_out_mV": [
+        136.049,
+        146.01
+      ],
+      "filter_core_mV": [
+        133.372,
+        142.456
+      ],
+      "adc_pin_mV": [
+        130.993,
+        138.631
+      ],
+      "adc_pin_qi_deg": -93.79,
+      "code_peak_lsb": [
+        80.4,
+        81.73
+      ],
+      "code_qi_deg": -93.27,
+      "sec": 3825.5
+    },
+    {
+      "tag": "r5_v14_nom_tlef_mute",
+      "chip_version": "pt_rf-v14",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_clock_source": "v14_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "mute",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2787,
+        "vheadroom_lna_V": 3.263,
+        "vheadroom_rxmix_i_V": 3.2504,
+        "vheadroom_rxmix_q_V": 3.2492,
+        "vheadroom_bbfilter_i_V": 3.2558,
+        "vheadroom_bbfilter_q_V": 3.2703,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 3.263,
+          "VDD_rxi": 3.2525,
+          "VDD_rxq": 3.2524,
+          "VDD_bbf_i": 3.2563,
+          "VDD_bbf_q": 3.2707
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.0021,
+          "VSS_rxq": 0.0032,
+          "VSS_bbf_i": 0.0005,
+          "VSS_bbf_q": 0.0004
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 16.981,
+          "i_rxmix_i_mA": 4.845,
+          "i_rxmix_q_mA": 4.845,
+          "i_bbfilter_i_mA": 5.256,
+          "i_bbfilter_q_mA": 5.263,
+          "i_total_5macros_mA": 37.19
+        }
+      },
+      "failures": [],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9916,
+        39.9916
+      ],
+      "rf_peak_mV": 0.0,
+      "mixer_out_mV": [
+        0.001,
+        0.003
+      ],
+      "filter_core_mV": [
+        0.001,
+        0.003
+      ],
+      "adc_pin_mV": [
+        0.052,
+        0.1
+      ],
+      "adc_pin_qi_deg": -156.02,
+      "code_peak_lsb": [
+        1.29,
+        2.39
+      ],
+      "code_qi_deg": -164.15,
+      "sec": 3863.5
+    },
+    {
+      "tag": "r5_v14_nom_tlef_plus",
+      "chip_version": "pt_rf-v14",
+      "rail_tlef_corner": "nom_tlef",
+      "adc_clock_source": "v14_chip_pt_pll_ring_div16_40mhz",
+      "stimulus": "plus",
+      "supply_telemetry": {
+        "vdd_pad_V": 3.3,
+        "visl_rf_rx_avg_V": 3.2787,
+        "vheadroom_lna_V": 3.263,
+        "vheadroom_rxmix_i_V": 3.2504,
+        "vheadroom_rxmix_q_V": 3.2492,
+        "vheadroom_bbfilter_i_V": 3.2558,
+        "vheadroom_bbfilter_q_V": 3.2703,
+        "vdd_pins_avg_V": {
+          "VDD_lna": 3.263,
+          "VDD_rxi": 3.2525,
+          "VDD_rxq": 3.2524,
+          "VDD_bbf_i": 3.2563,
+          "VDD_bbf_q": 3.2707
+        },
+        "vss_pins_avg_V": {
+          "VSS_rxi": 0.0021,
+          "VSS_rxq": 0.0032,
+          "VSS_bbf_i": 0.0005,
+          "VSS_bbf_q": 0.0004
+        },
+        "active_currents_avg_mA": {
+          "i_lna_mA": 16.982,
+          "i_rxmix_i_mA": 4.845,
+          "i_rxmix_q_mA": 4.845,
+          "i_bbfilter_i_mA": 5.256,
+          "i_bbfilter_q_mA": 5.262,
+          "i_total_5macros_mA": 37.189
+        }
+      },
+      "failures": [],
+      "total_mixer_switch_misses": 3840,
+      "adc_rises": [
+        16,
+        16
+      ],
+      "adc_rate_MHz": [
+        39.9916,
+        39.9916
+      ],
+      "rf_peak_mV": 28.256,
+      "mixer_out_mV": [
+        136.774,
+        146.925
+      ],
+      "filter_core_mV": [
+        134.078,
+        143.354
+      ],
+      "adc_pin_mV": [
+        131.732,
+        139.536
+      ],
+      "adc_pin_qi_deg": 86.77,
+      "code_peak_lsb": [
+        82.28,
+        85.72
+      ],
+      "code_qi_deg": 87.79,
+      "sec": 3759.2
+    }
+  ]
+}
