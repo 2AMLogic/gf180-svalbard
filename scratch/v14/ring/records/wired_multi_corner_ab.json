@@ -1,0 +1,1316 @@
+{
+  "benchmark": "V14 Wired Multi-Corner (-40 C, 27 C, 85 C) Unforced Startup & 85 C Handover R+C Signoff (A/B vs V11)",
+  "v14_rc_spice_gz": "scratch/v14/ring/eco/pll_ring_v14.rc.spice.gz",
+  "v14_rc_spice_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+  "v11_rc_spice_gz": "scratch/v11/floor/vf.rc.spice.gz",
+  "v11_rc_spice_gz_sha256": "43eaccd976fb26f55df7d15edcb9363f3d76cd1d65534321b50a00003e1be9a1",
+  "runs": {
+    "v11_600_tt_3v30_27c": {
+      "meta": {
+        "corner": "tt",
+        "temp_c": 27,
+        "v_sup_V": 3.3,
+        "v_ring_V": 2.95,
+        "stop_ns": 1300,
+        "mode": "600_n16",
+        "target_MHz": 600.0,
+        "target_div": 16,
+        "macro": "v11",
+        "rc_gz_sha256": "43eaccd976fb26f55df7d15edcb9363f3d76cd1d65534321b50a00003e1be9a1",
+        "rc_uncompressed_sha256": "fb6d1fbc82aa83f07d0f3ad6e83ff3a6ad2ab43cad9e58b1ccf1833a44ad268d",
+        "tb_sha256": "f07559c931fc7d5d9c2e7a6010c5ae73a83e2611a4f86e5be5b68610ef03d9e0",
+        "probes": {
+          "vfg": "xpll.a_9000_79468#",
+          "lk": "lock",
+          "lkq": "lock",
+          "enb": "xpll.xhf.enb.t11",
+          "holds": "xpll.xhf.q.t3"
+        }
+      },
+      "rows": 104973,
+      "clocks": {
+        "ph0": {
+          "total_rises": 691,
+          "first_rise_ns": 98.7919,
+          "max_gap_including_tail_ns": 4.3809,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 599.9273,
+          "last100_MHz": 599.9038
+        },
+        "ckp0": {
+          "total_rises": 690,
+          "first_rise_ns": 99.2037,
+          "max_gap_including_tail_ns": 4.3857,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 599.9291,
+          "last100_MHz": 599.9154
+        },
+        "fbck": {
+          "total_rises": 44,
+          "first_rise_ns": 21.7166,
+          "max_gap_including_tail_ns": 107.9451,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.5033,
+          "last100_MHz": 37.5026
+        },
+        "refp": {
+          "total_rises": 49,
+          "first_rise_ns": 16.1073,
+          "max_gap_including_tail_ns": 26.6702,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.4997,
+          "last100_MHz": 37.4997
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": -0.0337,
+        "max_after_22ns_V": 1.3395,
+        "end_V": 1.2095,
+        "late100_pp_mV": 22.02
+      },
+      "vfg": {
+        "min_all_V": -0.6241,
+        "min_after_22ns_V": -0.6241,
+        "late100_pp_mV": 349.735,
+        "end_V": 2.0177
+      },
+      "lk_integrator_end_V": 0.0187,
+      "lkq_latch_end_V": 0.0187,
+      "lock": {
+        "rail_V": 2.95,
+        "threshold_V": 1.475,
+        "rises_ns": [
+          727.8694,
+          752.6091,
+          777.4336,
+          802.737,
+          828.5002,
+          854.4056,
+          880.3537,
+          906.3743,
+          932.5822,
+          958.8932,
+          985.277,
+          1011.7145,
+          1038.1973,
+          1064.7134,
+          1091.2651,
+          1117.8431,
+          1144.4445,
+          1171.0611,
+          1197.6901,
+          1224.3278,
+          1250.9735,
+          1277.6195
+        ],
+        "falls_after_rise_ns": [
+          729.9561,
+          756.8961,
+          783.7859,
+          810.6273,
+          837.3955,
+          864.1171,
+          890.834,
+          917.5568,
+          944.2747,
+          970.9857,
+          997.6784,
+          1024.3603,
+          1051.0383,
+          1077.7094,
+          1104.384,
+          1131.0574,
+          1157.7296,
+          1184.4007,
+          1211.0692,
+          1237.7373,
+          1264.4057,
+          1291.0744
+        ],
+        "first_rise_ns": 727.8694,
+        "sustained_pct_after_rise": 43.0266,
+        "duty_after_22ns_pct": 18.5501,
+        "min_after_rise_V": 0.0066,
+        "min_after_rise_ratio_vring": 0.00225,
+        "end_V": 0.0187,
+        "single_clean_rise_100pct": false
+      },
+      "closed_loop_8phase_worst_dev_ps": 31.296,
+      "sim_seconds": 2000.2
+    },
+    "v11_640_tt_3v30_85c": {
+      "meta": {
+        "corner": "tt",
+        "temp_c": 85,
+        "v_sup_V": 3.3,
+        "v_ring_V": 2.95,
+        "stop_ns": 1500,
+        "mode": "640_n16",
+        "target_MHz": 640.0,
+        "target_div": 16,
+        "macro": "v11",
+        "rc_gz_sha256": "43eaccd976fb26f55df7d15edcb9363f3d76cd1d65534321b50a00003e1be9a1",
+        "rc_uncompressed_sha256": "fb6d1fbc82aa83f07d0f3ad6e83ff3a6ad2ab43cad9e58b1ccf1833a44ad268d",
+        "tb_sha256": "a6a881ca77449c920b02eb62215613d4b9c431c4a592765c93aa51363d420e36",
+        "probes": {
+          "vfg": "xpll.a_9000_79468#",
+          "lk": "lock",
+          "lkq": "lock",
+          "enb": "xpll.xhf.enb.t11",
+          "holds": "xpll.xhf.q.t3"
+        }
+      },
+      "rows": 58969,
+      "clocks": {
+        "ph0": {
+          "total_rises": 822,
+          "first_rise_ns": 104.3993,
+          "max_gap_including_tail_ns": 4.6966,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 639.997,
+          "last100_MHz": 639.9851
+        },
+        "ckp0": {
+          "total_rises": 822,
+          "first_rise_ns": 104.8639,
+          "max_gap_including_tail_ns": 4.697,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 639.9972,
+          "last100_MHz": 639.9744
+        },
+        "fbck": {
+          "total_rises": 52,
+          "first_rise_ns": 21.7011,
+          "max_gap_including_tail_ns": 116.1817,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 40.0008,
+          "last100_MHz": 40.0004
+        },
+        "refp": {
+          "total_rises": 60,
+          "first_rise_ns": 16.2078,
+          "max_gap_including_tail_ns": 25.0049,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 40.0,
+          "last100_MHz": 40.0
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": -0.034,
+        "max_after_22ns_V": 1.445,
+        "end_V": 1.2977,
+        "late100_pp_mV": 23.993
+      },
+      "vfg": {
+        "min_all_V": -0.6091,
+        "min_after_22ns_V": -0.6091,
+        "late100_pp_mV": 359.361,
+        "end_V": 1.932
+      },
+      "lk_integrator_end_V": 0.0174,
+      "lkq_latch_end_V": 0.0174,
+      "lock": {
+        "rail_V": 2.95,
+        "threshold_V": 1.475,
+        "rises_ns": [],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": null,
+        "sustained_pct_after_rise": 0.0,
+        "duty_after_22ns_pct": 0.0,
+        "min_after_rise_V": null,
+        "min_after_rise_ratio_vring": null,
+        "end_V": 0.0174,
+        "single_clean_rise_100pct": false
+      },
+      "closed_loop_8phase_worst_dev_ps": 38.415,
+      "sim_seconds": 1225.64
+    },
+    "v14_480_n10_ss_3v15_85c": {
+      "meta": {
+        "corner": "ss",
+        "temp_c": 85,
+        "v_sup_V": 3.15,
+        "v_ring_V": 2.8159,
+        "stop_ns": 2400,
+        "mode": "480_n10",
+        "target_MHz": 480.0,
+        "target_div": 10,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "4b1a5d4e637150e7f061344d7cb9fd1658d72077718897a6ab8677326b784270",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 73878,
+      "clocks": {
+        "ph0": {
+          "total_rises": 935,
+          "first_rise_ns": 208.4885,
+          "max_gap_including_tail_ns": 8.7457,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 480.0249,
+          "last100_MHz": 479.9462
+        },
+        "ckp0": {
+          "total_rises": 935,
+          "first_rise_ns": 209.0762,
+          "max_gap_including_tail_ns": 8.7468,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 480.0235,
+          "last100_MHz": 479.9512
+        },
+        "fbck": {
+          "total_rises": 93,
+          "first_rise_ns": 246.9703,
+          "max_gap_including_tail_ns": 56.7656,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 47.9819,
+          "last100_MHz": 47.9794
+        },
+        "refp": {
+          "total_rises": 114,
+          "first_rise_ns": 26.7582,
+          "max_gap_including_tail_ns": 20.8376,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 47.9999,
+          "last100_MHz": 47.9999
+        }
+      },
+      "division_last150": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "vctrl": {
+        "min_after_22ns_V": -0.0269,
+        "max_after_22ns_V": 1.4101,
+        "end_V": 1.3367,
+        "late100_pp_mV": 21.505
+      },
+      "vfg": {
+        "min_all_V": -0.1101,
+        "min_after_22ns_V": -0.087,
+        "late100_pp_mV": 17.878,
+        "end_V": 1.9333
+      },
+      "lk_integrator_end_V": 2.4085,
+      "lkq_latch_end_V": 2.8013,
+      "lock": {
+        "rail_V": 2.8159,
+        "threshold_V": 1.408,
+        "rises_ns": [
+          1677.2755
+        ],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": 1677.2755,
+        "sustained_pct_after_rise": 100.0,
+        "duty_after_22ns_pct": 34.0451,
+        "min_after_rise_V": 2.5637,
+        "min_after_rise_ratio_vring": 0.91043,
+        "end_V": 2.8007,
+        "single_clean_rise_100pct": true
+      },
+      "closed_loop_8phase_worst_dev_ps": 46.75,
+      "sim_seconds": 1819.31
+    },
+    "v14_600_ff_3v30_27c": {
+      "meta": {
+        "corner": "ff",
+        "temp_c": 27,
+        "v_sup_V": 3.3,
+        "v_ring_V": 2.95,
+        "stop_ns": 1300,
+        "mode": "600_n16",
+        "target_MHz": 600.0,
+        "target_div": 16,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "c95f0b5ebe2bd2a0ce6c949d0827af986ba05748146e08f76aa8333fda777c3d",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 106531,
+      "clocks": {
+        "ph0": {
+          "total_rises": 690,
+          "first_rise_ns": 100.6951,
+          "max_gap_including_tail_ns": 4.056,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 599.7939,
+          "last100_MHz": 599.753
+        },
+        "ckp0": {
+          "total_rises": 690,
+          "first_rise_ns": 101.0439,
+          "max_gap_including_tail_ns": 4.0574,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 599.8195,
+          "last100_MHz": 599.7922
+        },
+        "fbck": {
+          "total_rises": 44,
+          "first_rise_ns": 20.763,
+          "max_gap_including_tail_ns": 108.7507,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.5005,
+          "last100_MHz": 37.4996
+        },
+        "refp": {
+          "total_rises": 49,
+          "first_rise_ns": 15.9791,
+          "max_gap_including_tail_ns": 26.6734,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.5001,
+          "last100_MHz": 37.5002
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": 0.008,
+        "max_after_22ns_V": 1.1252,
+        "end_V": 1.0101,
+        "late100_pp_mV": 27.719
+      },
+      "vfg": {
+        "min_all_V": -0.1525,
+        "min_after_22ns_V": -0.0359,
+        "late100_pp_mV": 20.068,
+        "end_V": 1.6464
+      },
+      "lk_integrator_end_V": 2.7033,
+      "lkq_latch_end_V": 2.9273,
+      "lock": {
+        "rail_V": 2.95,
+        "threshold_V": 1.475,
+        "rises_ns": [
+          668.9525
+        ],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": 668.9525,
+        "sustained_pct_after_rise": 100.0,
+        "duty_after_22ns_pct": 48.7106,
+        "min_after_rise_V": 2.6768,
+        "min_after_rise_ratio_vring": 0.9074,
+        "end_V": 2.9284,
+        "single_clean_rise_100pct": true
+      },
+      "closed_loop_8phase_worst_dev_ps": 36.391,
+      "sim_seconds": 2484.15
+    },
+    "v14_600_ss_3v30_27c": {
+      "meta": {
+        "corner": "ss",
+        "temp_c": 27,
+        "v_sup_V": 3.3,
+        "v_ring_V": 2.95,
+        "stop_ns": 1450,
+        "mode": "600_n16",
+        "target_MHz": 600.0,
+        "target_div": 16,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "a37177514f3773dbb40fc9c267a2db069a4f45c31e801b079f7fa431d077f1d6",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 106796,
+      "clocks": {
+        "ph0": {
+          "total_rises": 701,
+          "first_rise_ns": 155.7799,
+          "max_gap_including_tail_ns": 5.7768,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 600.3394,
+          "last100_MHz": 600.321
+        },
+        "ckp0": {
+          "total_rises": 701,
+          "first_rise_ns": 156.2802,
+          "max_gap_including_tail_ns": 5.777,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 600.3399,
+          "last100_MHz": 600.3191
+        },
+        "fbck": {
+          "total_rises": 45,
+          "first_rise_ns": 22.306,
+          "max_gap_including_tail_ns": 169.0164,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.5123,
+          "last100_MHz": 37.5031
+        },
+        "refp": {
+          "total_rises": 55,
+          "first_rise_ns": 16.3311,
+          "max_gap_including_tail_ns": 26.6707,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.4999,
+          "last100_MHz": 37.5001
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": -0.0358,
+        "max_after_22ns_V": 1.6195,
+        "end_V": 1.4304,
+        "late100_pp_mV": 41.504
+      },
+      "vfg": {
+        "min_all_V": -0.1186,
+        "min_after_22ns_V": -0.1013,
+        "late100_pp_mV": 19.964,
+        "end_V": 2.0909
+      },
+      "lk_integrator_end_V": 2.4152,
+      "lkq_latch_end_V": 2.9311,
+      "lock": {
+        "rail_V": 2.95,
+        "threshold_V": 1.475,
+        "rises_ns": [
+          1238.4646
+        ],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": 1238.4646,
+        "sustained_pct_after_rise": 100.0,
+        "duty_after_22ns_pct": 16.0635,
+        "min_after_rise_V": 2.6798,
+        "min_after_rise_ratio_vring": 0.90841,
+        "end_V": 2.9308,
+        "single_clean_rise_100pct": true
+      },
+      "closed_loop_8phase_worst_dev_ps": 42.77,
+      "sim_seconds": 2452.95
+    },
+    "v14_600_tt_3v30_27c": {
+      "meta": {
+        "corner": "tt",
+        "temp_c": 27,
+        "v_sup_V": 3.3,
+        "v_ring_V": 2.95,
+        "stop_ns": 1300,
+        "mode": "600_n16",
+        "target_MHz": 600.0,
+        "target_div": 16,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "0904ca536e7e06ba5c3621119935775ac830db27c2c03969c7bc4059e567459b",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 101947,
+      "clocks": {
+        "ph0": {
+          "total_rises": 659,
+          "first_rise_ns": 124.5904,
+          "max_gap_including_tail_ns": 4.7695,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 599.958,
+          "last100_MHz": 599.8763
+        },
+        "ckp0": {
+          "total_rises": 658,
+          "first_rise_ns": 125.0067,
+          "max_gap_including_tail_ns": 4.7702,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 599.9506,
+          "last100_MHz": 599.8798
+        },
+        "fbck": {
+          "total_rises": 42,
+          "first_rise_ns": 21.4595,
+          "max_gap_including_tail_ns": 135.8567,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.5083,
+          "last100_MHz": 37.5045
+        },
+        "refp": {
+          "total_rises": 49,
+          "first_rise_ns": 16.1327,
+          "max_gap_including_tail_ns": 26.6714,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.4999,
+          "last100_MHz": 37.5004
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": -0.0204,
+        "max_after_22ns_V": 1.3431,
+        "end_V": 1.2091,
+        "late100_pp_mV": 29.496
+      },
+      "vfg": {
+        "min_all_V": -0.1298,
+        "min_after_22ns_V": -0.0734,
+        "late100_pp_mV": 18.55,
+        "end_V": 1.8681
+      },
+      "lk_integrator_end_V": 2.6718,
+      "lkq_latch_end_V": 2.9302,
+      "lock": {
+        "rail_V": 2.95,
+        "threshold_V": 1.475,
+        "rises_ns": [
+          813.6023
+        ],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": 813.6023,
+        "sustained_pct_after_rise": 100.0,
+        "duty_after_22ns_pct": 38.4314,
+        "min_after_rise_V": 2.6752,
+        "min_after_rise_ratio_vring": 0.90685,
+        "end_V": 2.9356,
+        "single_clean_rise_100pct": true
+      },
+      "closed_loop_8phase_worst_dev_ps": 33.218,
+      "sim_seconds": 2322.79
+    },
+    "v14_640_ff_3v35_85c": {
+      "meta": {
+        "corner": "ff",
+        "temp_c": 85,
+        "v_sup_V": 3.35,
+        "v_ring_V": 2.9947,
+        "stop_ns": 1350,
+        "mode": "640_n16",
+        "target_MHz": 640.0,
+        "target_div": 16,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "08fa24f5345f75b73613ccccaa4c3f1b7be20715ce28241a08060971ef5c31cb",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 54459,
+      "clocks": {
+        "ph0": {
+          "total_rises": 758,
+          "first_rise_ns": 103.4922,
+          "max_gap_including_tail_ns": 4.5066,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 639.9744,
+          "last100_MHz": 639.9639
+        },
+        "ckp0": {
+          "total_rises": 758,
+          "first_rise_ns": 103.8784,
+          "max_gap_including_tail_ns": 4.508,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 639.973,
+          "last100_MHz": 639.9585
+        },
+        "fbck": {
+          "total_rises": 48,
+          "first_rise_ns": 20.6608,
+          "max_gap_including_tail_ns": 114.4861,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 39.9998,
+          "last100_MHz": 40.0004
+        },
+        "refp": {
+          "total_rises": 54,
+          "first_rise_ns": 16.0688,
+          "max_gap_including_tail_ns": 25.0043,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 40.0001,
+          "last100_MHz": 40.0
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": -0.0115,
+        "max_after_22ns_V": 1.1882,
+        "end_V": 1.0548,
+        "late100_pp_mV": 27.235
+      },
+      "vfg": {
+        "min_all_V": -0.1768,
+        "min_after_22ns_V": -0.0698,
+        "late100_pp_mV": 20.256,
+        "end_V": 1.5284
+      },
+      "lk_integrator_end_V": 2.6768,
+      "lkq_latch_end_V": 2.976,
+      "lock": {
+        "rail_V": 2.9947,
+        "threshold_V": 1.4973,
+        "rises_ns": [
+          778.4298
+        ],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": 778.4298,
+        "sustained_pct_after_rise": 100.0,
+        "duty_after_22ns_pct": 45.881,
+        "min_after_rise_V": 2.7209,
+        "min_after_rise_ratio_vring": 0.90858,
+        "end_V": 2.9757,
+        "single_clean_rise_100pct": true
+      },
+      "closed_loop_8phase_worst_dev_ps": 32.497,
+      "sim_seconds": 1340.65
+    },
+    "v14_640_ff_3v35_m40c": {
+      "meta": {
+        "corner": "ff",
+        "temp_c": -40,
+        "v_sup_V": 3.35,
+        "v_ring_V": 2.9947,
+        "stop_ns": 1350,
+        "mode": "640_n16",
+        "target_MHz": 640.0,
+        "target_div": 16,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "ae9e2ea6cb0d330a3ea893ce0aecf2d157753319fc4cc9c1169a7637eba925c8",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 65359,
+      "clocks": {
+        "ph0": {
+          "total_rises": 790,
+          "first_rise_ns": 89.5243,
+          "max_gap_including_tail_ns": 3.57,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 639.9886,
+          "last100_MHz": 640.003
+        },
+        "ckp0": {
+          "total_rises": 790,
+          "first_rise_ns": 89.8275,
+          "max_gap_including_tail_ns": 3.5683,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 639.991,
+          "last100_MHz": 640.0034
+        },
+        "fbck": {
+          "total_rises": 50,
+          "first_rise_ns": 20.0117,
+          "max_gap_including_tail_ns": 94.7623,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 40.0011,
+          "last100_MHz": 40.0027
+        },
+        "refp": {
+          "total_rises": 54,
+          "first_rise_ns": 15.8773,
+          "max_gap_including_tail_ns": 25.0021,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 40.0001,
+          "last100_MHz": 39.9998
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": 0.0172,
+        "max_after_22ns_V": 1.1257,
+        "end_V": 1.0155,
+        "late100_pp_mV": 27.327
+      },
+      "vfg": {
+        "min_all_V": -0.1503,
+        "min_after_22ns_V": 0.0314,
+        "late100_pp_mV": 20.342,
+        "end_V": 1.7899
+      },
+      "lk_integrator_end_V": 2.7887,
+      "lkq_latch_end_V": 2.9766,
+      "lock": {
+        "rail_V": 2.9947,
+        "threshold_V": 1.4973,
+        "rises_ns": [
+          629.5393
+        ],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": 629.5393,
+        "sustained_pct_after_rise": 100.0,
+        "duty_after_22ns_pct": 56.7317,
+        "min_after_rise_V": 2.7197,
+        "min_after_rise_ratio_vring": 0.90819,
+        "end_V": 2.9768,
+        "single_clean_rise_100pct": true
+      },
+      "closed_loop_8phase_worst_dev_ps": 33.492,
+      "sim_seconds": 1701.62
+    },
+    "v14_640_ss_3v15_85c_headroom_guard": {
+      "meta": {
+        "corner": "ss",
+        "temp_c": 85,
+        "v_sup_V": 3.15,
+        "v_ring_V": 2.8159,
+        "stop_ns": 2200,
+        "mode": "640_n16",
+        "target_MHz": 640.0,
+        "target_div": 16,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "7e1b739271d6912cdff975e961904685c9cbf3f10705b3d1f001cce1f137c167",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 78161,
+      "clocks": {
+        "ph0": {
+          "total_rises": 1137,
+          "first_rise_ns": 174.2156,
+          "max_gap_including_tail_ns": 5.608,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 642.2082,
+          "last100_MHz": 642.7149
+        },
+        "ckp0": {
+          "total_rises": 1136,
+          "first_rise_ns": 174.8055,
+          "max_gap_including_tail_ns": 5.6024,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 642.1926,
+          "last100_MHz": 642.6959
+        },
+        "fbck": {
+          "total_rises": 72,
+          "first_rise_ns": 22.4753,
+          "max_gap_including_tail_ns": 190.5451,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 40.1416,
+          "last100_MHz": 40.173
+        },
+        "refp": {
+          "total_rises": 88,
+          "first_rise_ns": 16.5024,
+          "max_gap_including_tail_ns": 25.0063,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 39.9998,
+          "last100_MHz": 40.0007
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": -0.0349,
+        "max_after_22ns_V": 2.4113,
+        "end_V": 2.3851,
+        "late100_pp_mV": 129.214
+      },
+      "vfg": {
+        "min_all_V": -0.1189,
+        "min_after_22ns_V": -0.1104,
+        "late100_pp_mV": 14.147,
+        "end_V": 1.9342
+      },
+      "lk_integrator_end_V": 0.0941,
+      "lkq_latch_end_V": 0.0191,
+      "lock": {
+        "rail_V": 2.8159,
+        "threshold_V": 1.408,
+        "rises_ns": [],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": null,
+        "sustained_pct_after_rise": 0.0,
+        "duty_after_22ns_pct": 0.0,
+        "min_after_rise_V": null,
+        "min_after_rise_ratio_vring": null,
+        "end_V": 0.0185,
+        "single_clean_rise_100pct": false
+      },
+      "closed_loop_8phase_worst_dev_ps": 50.042,
+      "sim_seconds": 1862.6
+    },
+    "v14_640_ss_3v50_85c": {
+      "meta": {
+        "corner": "ss",
+        "temp_c": 85,
+        "v_sup_V": 3.5,
+        "v_ring_V": 3.1288,
+        "stop_ns": 3200,
+        "mode": "640_n16",
+        "target_MHz": 640.0,
+        "target_div": 16,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "bca8ec94f85c1f2f8a1841e4c03edc882825df7b876381ad5884826c8cab75db",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 127329,
+      "clocks": {
+        "ph0": {
+          "total_rises": 1847,
+          "first_rise_ns": 148.4035,
+          "max_gap_including_tail_ns": 5.6405,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 639.8862,
+          "last100_MHz": 639.9178
+        },
+        "ckp0": {
+          "total_rises": 1846,
+          "first_rise_ns": 148.9401,
+          "max_gap_including_tail_ns": 5.6389,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 639.8822,
+          "last100_MHz": 639.9121
+        },
+        "fbck": {
+          "total_rises": 116,
+          "first_rise_ns": 21.9908,
+          "max_gap_including_tail_ns": 165.1917,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 39.9929,
+          "last100_MHz": 39.9951
+        },
+        "refp": {
+          "total_rises": 128,
+          "first_rise_ns": 16.3849,
+          "max_gap_including_tail_ns": 25.0054,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 40.0002,
+          "last100_MHz": 39.9998
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": -0.0368,
+        "max_after_22ns_V": 1.9068,
+        "end_V": 1.6792,
+        "late100_pp_mV": 36.279
+      },
+      "vfg": {
+        "min_all_V": -0.1362,
+        "min_after_22ns_V": -0.1076,
+        "late100_pp_mV": 21.398,
+        "end_V": 2.008
+      },
+      "lk_integrator_end_V": 2.7201,
+      "lkq_latch_end_V": 3.1075,
+      "lock": {
+        "rail_V": 3.1288,
+        "threshold_V": 1.5644,
+        "rises_ns": [
+          2060.2622
+        ],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": 2060.2622,
+        "sustained_pct_after_rise": 100.0,
+        "duty_after_22ns_pct": 38.3534,
+        "min_after_rise_V": 2.8453,
+        "min_after_rise_ratio_vring": 0.90937,
+        "end_V": 3.1079,
+        "single_clean_rise_100pct": true
+      },
+      "closed_loop_8phase_worst_dev_ps": 46.511,
+      "sim_seconds": 3052.49
+    },
+    "v14_640_tt_3v30_85c": {
+      "meta": {
+        "corner": "tt",
+        "temp_c": 85,
+        "v_sup_V": 3.3,
+        "v_ring_V": 2.95,
+        "stop_ns": 1500,
+        "mode": "640_n16",
+        "target_MHz": 640.0,
+        "target_div": 16,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "73f8e496b96ad9767c9f372fee08626fd0acc78cd1249b2ba5141037c6ab7d29",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 58304,
+      "clocks": {
+        "ph0": {
+          "total_rises": 806,
+          "first_rise_ns": 131.0046,
+          "max_gap_including_tail_ns": 5.2374,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 639.928,
+          "last100_MHz": 639.9219
+        },
+        "ckp0": {
+          "total_rises": 806,
+          "first_rise_ns": 131.4692,
+          "max_gap_including_tail_ns": 5.2381,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 639.9464,
+          "last100_MHz": 639.961
+        },
+        "fbck": {
+          "total_rises": 51,
+          "first_rise_ns": 21.3643,
+          "max_gap_including_tail_ns": 145.4247,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 39.998,
+          "last100_MHz": 39.9993
+        },
+        "refp": {
+          "total_rises": 60,
+          "first_rise_ns": 16.2367,
+          "max_gap_including_tail_ns": 25.0031,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 40.0,
+          "last100_MHz": 40.0002
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": -0.0283,
+        "max_after_22ns_V": 1.4414,
+        "end_V": 1.2973,
+        "late100_pp_mV": 32.541
+      },
+      "vfg": {
+        "min_all_V": -0.1517,
+        "min_after_22ns_V": -0.0986,
+        "late100_pp_mV": 19.932,
+        "end_V": 1.7447
+      },
+      "lk_integrator_end_V": 2.5347,
+      "lkq_latch_end_V": 2.9307,
+      "lock": {
+        "rail_V": 2.95,
+        "threshold_V": 1.475,
+        "rises_ns": [
+          1117.7688
+        ],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": 1117.7688,
+        "sustained_pct_after_rise": 100.0,
+        "duty_after_22ns_pct": 28.5717,
+        "min_after_rise_V": 2.6781,
+        "min_after_rise_ratio_vring": 0.90782,
+        "end_V": 2.9313,
+        "single_clean_rise_100pct": true
+      },
+      "closed_loop_8phase_worst_dev_ps": 38.545,
+      "sim_seconds": 1432.52
+    },
+    "v14_handover_hold1_ff_3v35_85c": {
+      "meta": {
+        "corner": "ff",
+        "temp_c": 85,
+        "v_sup_V": 3.35,
+        "v_ring_V": 2.9947,
+        "stop_ns": 2750,
+        "mode": "handover_hold1_85c",
+        "target_MHz": 600.0,
+        "target_div": 16,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "314d9c6c0e729ee02f492fb6d27f801c1f278e2bb8a446783736744b3497e72c",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 113496,
+      "clocks": {
+        "ph0": {
+          "total_rises": 1556,
+          "first_rise_ns": 103.802,
+          "max_gap_including_tail_ns": 4.4638,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 595.7539,
+          "last100_MHz": 595.729
+        },
+        "ckp0": {
+          "total_rises": 1555,
+          "first_rise_ns": 104.1895,
+          "max_gap_including_tail_ns": 4.4624,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 595.755,
+          "last100_MHz": 595.7296
+        },
+        "fbck": {
+          "total_rises": 98,
+          "first_rise_ns": 21.0714,
+          "max_gap_including_tail_ns": 114.279,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.2334,
+          "last100_MHz": 37.2316
+        },
+        "refp": {
+          "total_rises": 103,
+          "first_rise_ns": 16.0688,
+          "max_gap_including_tail_ns": 26.6701,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.4989,
+          "last100_MHz": 37.4998
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": 0.0005,
+        "max_after_22ns_V": 1.1452,
+        "end_V": 1.0106,
+        "late100_pp_mV": 9.603
+      },
+      "vfg": {
+        "min_all_V": -0.1687,
+        "min_after_22ns_V": -0.0714,
+        "late100_pp_mV": 21.982,
+        "end_V": 1.5286
+      },
+      "lk_integrator_end_V": 2.969,
+      "lkq_latch_end_V": 2.9765,
+      "lock": {
+        "rail_V": 2.9947,
+        "threshold_V": 1.4973,
+        "rises_ns": [
+          725.0827
+        ],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": 725.0827,
+        "sustained_pct_after_rise": 100.0,
+        "duty_after_22ns_pct": 76.615,
+        "min_after_rise_V": 2.7222,
+        "min_after_rise_ratio_vring": 0.909,
+        "end_V": 2.9768,
+        "single_clean_rise_100pct": true
+      },
+      "closed_loop_8phase_worst_dev_ps": 35.327,
+      "handover_85c_window": {
+        "holds_min_V": 2.9477,
+        "lk_min_V": 2.952,
+        "lk_end_V": 2.96895,
+        "lock_min_V": 2.7596,
+        "lock_end_V": 2.97681,
+        "lock_droop_V": 0.0,
+        "lock_falls_ns": []
+      },
+      "sim_seconds": 2847.79
+    },
+    "v14_handover_hold1_tt_3v30_85c": {
+      "meta": {
+        "corner": "tt",
+        "temp_c": 85,
+        "v_sup_V": 3.3,
+        "v_ring_V": 2.95,
+        "stop_ns": 2750,
+        "mode": "handover_hold1_85c",
+        "target_MHz": 600.0,
+        "target_div": 16,
+        "macro": "v14",
+        "rc_gz_sha256": "abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673",
+        "rc_uncompressed_sha256": "59c2dca82e89d6f239ee199e5bca17065da671f50fe5c5edfe69dc3b6628ead1",
+        "tb_sha256": "807d7d588bf16537ad224ef76fa1ffb9c315dd9f03d06f0e1b7caa8ec2bc25fc",
+        "probes": {
+          "vfg": "xpll.a_9350_79612#",
+          "lk": "xpll.a_1200_91220.t3",
+          "lkq": "xpll.a_24992_62760.t3",
+          "enb": "xpll.XHF.ENB.t13",
+          "holds": "xpll.XHF.Q.t0"
+        }
+      },
+      "rows": 106653,
+      "clocks": {
+        "ph0": {
+          "total_rises": 1511,
+          "first_rise_ns": 131.1692,
+          "max_gap_including_tail_ns": 5.1719,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 597.8245,
+          "last100_MHz": 597.8191
+        },
+        "ckp0": {
+          "total_rises": 1510,
+          "first_rise_ns": 131.6336,
+          "max_gap_including_tail_ns": 5.1735,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 597.8169,
+          "last100_MHz": 597.786
+        },
+        "fbck": {
+          "total_rises": 95,
+          "first_rise_ns": 21.8226,
+          "max_gap_including_tail_ns": 145.0568,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.3758,
+          "last100_MHz": 37.3762
+        },
+        "refp": {
+          "total_rises": 103,
+          "first_rise_ns": 16.2367,
+          "max_gap_including_tail_ns": 26.6699,
+          "abrupt_stalls_ns": [],
+          "last150_MHz": 37.4998,
+          "last100_MHz": 37.4999
+        }
+      },
+      "division_last150": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "vctrl": {
+        "min_after_22ns_V": -0.0218,
+        "max_after_22ns_V": 1.3918,
+        "end_V": 1.2363,
+        "late100_pp_mV": 8.663
+      },
+      "vfg": {
+        "min_all_V": -0.1424,
+        "min_after_22ns_V": -0.1051,
+        "late100_pp_mV": 17.911,
+        "end_V": 1.7447
+      },
+      "lk_integrator_end_V": 2.9244,
+      "lkq_latch_end_V": 2.932,
+      "lock": {
+        "rail_V": 2.95,
+        "threshold_V": 1.475,
+        "rises_ns": [
+          992.9228
+        ],
+        "falls_after_rise_ns": [],
+        "first_rise_ns": 992.9228,
+        "sustained_pct_after_rise": 100.0,
+        "duty_after_22ns_pct": 67.4142,
+        "min_after_rise_V": 2.68,
+        "min_after_rise_ratio_vring": 0.90849,
+        "end_V": 2.9325,
+        "single_clean_rise_100pct": true
+      },
+      "closed_loop_8phase_worst_dev_ps": 37.79,
+      "handover_85c_window": {
+        "holds_min_V": 2.9066,
+        "lk_min_V": 2.89989,
+        "lk_end_V": 2.92442,
+        "lock_min_V": 2.7215,
+        "lock_end_V": 2.93251,
+        "lock_droop_V": 0.0,
+        "lock_falls_ns": []
+      },
+      "sim_seconds": 2665.75
+    }
+  },
+  "pass": true
+}

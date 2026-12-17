@@ -1,0 +1,178 @@
+{
+  "recipe": "diag",
+  "magic_tool": "Magic 8.3.678",
+  "magic_selection": [
+    "extresist threshold 0",
+    "extresist mindelay 0",
+    "extresist minresist 0"
+  ],
+  "extract_seconds": 0.95,
+  "gds": "scratch/v14/ring/eco/pll_ring_v14_rf.gds",
+  "gds_sha256": "f244bb8373b59b2b9e02eacbd7049af010237c6cd5b9679aeb1da0b84e0f67e0",
+  "rc_spice_gz": "scratch/v14/ring/eco/pll_ring_v14_rf.rc.spice.gz",
+  "rc_spice_gz_sha256": "9e602e1426230c772bedb6e84d6f473ab3a98ba09df1f4043e2adf5837ebd127",
+  "rc_spice_uncompressed_sha256": "32d6ef2145e383a27a0e3236c3df2edb0bb673564a713a979e763fdcb27580dc",
+  "rc_spice_bytes": 731200,
+  "top": "pt_pll_ring",
+  "ports_count": 34,
+  "ports_exact_order_match_ref": true,
+  "supplies_resisted": true,
+  "resistor_hygiene": {
+    "count": 7803,
+    "min_ohm": 0.0014,
+    "max_ohm": 140589.0,
+    "sub_milliohm_count": 0,
+    "zero_ohm_count": 0
+  },
+  "fixcap": {
+    "ground_c_before_pf": 12.514,
+    "ground_c_after_pf": 5.928,
+    "ground_c_ref_pf": 5.928,
+    "coupling_pairs_added": 2648,
+    "coupling_added_pf": 2.104,
+    "coupling_pairs_without_node": 0,
+    "nets_given_ground_cap": 0
+  },
+  "stats": {
+    "signal_nets": 374,
+    "nets_with_r": 359,
+    "resistors": 7803,
+    "r_total_ohm": 5696063.5,
+    "coupling_pf": 4.018
+  },
+  "coverage_routed": {
+    "nets": 253,
+    "with_r": 247,
+    "without_r": [
+      [
+        187.5,
+        "XFT.VPBF"
+      ],
+      [
+        26.0,
+        "a_9350_79612"
+      ],
+      [
+        22.4,
+        "a_13178_77156"
+      ],
+      [
+        5.0,
+        "a_22712_n10260"
+      ],
+      [
+        2.5,
+        "a_3712_91220"
+      ],
+      [
+        2.0,
+        "a_912_91220"
+      ]
+    ]
+  },
+  "ground_c_check": {
+    "nets": 281,
+    "max_rel_err": 3e-06,
+    "worst": [
+      [
+        "XFT.XFOL.VHD",
+        3e-06
+      ],
+      [
+        "a_4186_42096",
+        2e-06
+      ],
+      [
+        "XD5.CK",
+        2e-06
+      ],
+      [
+        "XD5.XB",
+        2e-06
+      ],
+      [
+        "REFO",
+        2e-06
+      ]
+    ]
+  },
+  "key_extracted_nodes": {
+    "VFG": "a_9350_79612",
+    "VFG_probe": "a_9350_79612#",
+    "VFP": "a_9022_77156",
+    "VFP_probe": "a_9022_77156.t0",
+    "LK": "a_1200_91220",
+    "LK_probe": "a_1200_91220.t0",
+    "LHOLD": "a_17056_97996",
+    "LHOLD_probe": "a_17056_97996.t4",
+    "LPEN": "a_16992_97840",
+    "PENB": "a_992_15076",
+    "PENB_probe": "a_992_15076.t4",
+    "ENB": "XHF.ENB",
+    "ENB_probe": "XHF.ENB.t13",
+    "DN": "a_3504_88160",
+    "DN_probe": "a_3504_88160.t4",
+    "UPB": "a_7960_35932",
+    "UP": "a_992_35932",
+    "UP_probe": "a_992_35932.t3",
+    "PEN": "a_1056_15232",
+    "PEN_probe": "a_1056_15232.t4",
+    "LKQB": "a_25056_62916",
+    "LKQB_probe": "a_25056_62916.t6",
+    "LKB": "a_26312_57536",
+    "LKB_probe": "a_26312_57536.t1",
+    "LKQ": "a_24992_62760",
+    "LKQ_probe": "a_24992_62760.t1",
+    "HOLDS": "XHF.Q",
+    "HOLDS_probe": "XHF.Q.t1"
+  },
+  "key_net_capacitance_ff": {
+    "ATB_VCTRL": {
+      "ground_ff": 93.979,
+      "coupling_ff": 80.362,
+      "total_ff": 174.341
+    },
+    "VFG": {
+      "ground_ff": 26.026,
+      "coupling_ff": 17.983,
+      "total_ff": 44.009
+    },
+    "LK": {
+      "ground_ff": 51.149,
+      "coupling_ff": 51.267,
+      "total_ff": 102.416
+    },
+    "LKQ": {
+      "ground_ff": 7.209,
+      "coupling_ff": 56.961,
+      "total_ff": 64.17
+    },
+    "DN": {
+      "ground_ff": 21.636,
+      "coupling_ff": 91.169,
+      "total_ff": 112.805
+    },
+    "UP": {
+      "ground_ff": 10.018,
+      "coupling_ff": 38.033,
+      "total_ff": 48.051
+    }
+  },
+  "tim39_coupling_audit_ff": {
+    "limit_dn_atb_vctrl_ff": 7.6,
+    "v14_dn_atb_vctrl_rc_ff": 4.7101,
+    "v14_dn_atb_vctrl_conly_ff": 4.7101,
+    "v14_up_atb_vctrl_rc_ff": 1.9478,
+    "v14_lk_atb_vctrl_rc_ff": 0.0723,
+    "v14_enb_atb_vctrl_rc_ff": 1.1756,
+    "v11_baseline": {
+      "v11_conly": "scratch/v11/ring/rcx-vf/rcx/pt_pll_ring.conly.spice",
+      "dn_atb_vctrl_ff": 7.6784,
+      "up_atb_vctrl_ff": 1.9478,
+      "orud_atb_vctrl_ff": 0.1281,
+      "enb_atb_vctrl_ff": 1.0296
+    },
+    "tim39_non_regression_pass": true
+  },
+  "pass": true
+}
