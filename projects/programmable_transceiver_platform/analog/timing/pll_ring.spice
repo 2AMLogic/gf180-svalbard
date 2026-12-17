@@ -173,6 +173,9 @@ XFB FB FBB VDD VSS pt_t_inv1
 XFB2 FBB FBCK VDD VSS pt_t_inv2
 * analog lock indicator (demoted: informative only; the qualified lock check is
 * the standard-cell REFO-vs-FBCK counter in the register-file RTL)
+* In this V11 ring, also used for V12 silicon, XLU keeps charging LK while
+* HOLD resets the PFD. LOCK can therefore rise during HOLD even if the loop
+* was unlocked at hand-over. V14's static HOLD latch is in scratch/v14/ring/.
 XLO UP DN UDN VDD VSS pt_t_nor2
 XLOI UDN ORUD VDD VSS pt_t_inv1
 * lock qualification: LK charges at ~3 uA and is discharged at ~15x that
