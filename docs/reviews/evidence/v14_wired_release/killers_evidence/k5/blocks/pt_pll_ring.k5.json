@@ -1,0 +1,36 @@
+{
+ "cell": "pt_pll_ring",
+ "mos": 824,
+ "float": [],
+ "ports": 34,
+ "gate_only_ports": [
+  "BAND",
+  "EN",
+  "FD0",
+  "FD1",
+  "FD2",
+  "FD3",
+  "FU0",
+  "FU1",
+  "FU2",
+  "FU3",
+  "HOLD",
+  "KP0",
+  "KP1",
+  "KP2",
+  "N10",
+  "N4",
+  "N5",
+  "N8",
+  "REF"
+ ],
+ "diode_protected_gate_ports": [
+  "BAND",
+  "EN",
+  "HOLD",
+  "N10",
+  "N4",
+  "N5",
+  "REF"
+ ]
+}

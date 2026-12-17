@@ -1,0 +1,9 @@
+K1-EXTRACT wired (seed=unbind_provider_pad): FAIL | bound=294/295 (prov=60) | nets=837 multi + 36 port + 0 non-port | pins=2819 | c_*=409/409 s_*=35/35 | P0=4 errata=4 | 89.1s
+  P0: {"kind": "open_missing_pin", "net": "VDD", "missing_pins": ["io_bidir_16.DVDD", "io_bidir_16.PD", "io_bidir_16.VDD"], "connected_count": 322, "expected_count": 326}
+  P0: {"kind": "open_missing_pin", "net": "VSS", "missing_pins": ["io_bidir_16.DVSS", "io_bidir_16.PU", "io_bidir_16.VSS"], "connected_count": 562, "expected_count": 566}
+  P0: {"kind": "open_missing_pin", "net": "por_bypass", "missing_pins": ["io_bidir_16.Y"], "connected_count": 1, "expected_count": 2}
+  P0: {"kind": "unbound_ref_instances", "count": 1, "instances": ["io_bidir_16"]}
+  ERRATUM: {"kind": "internal_accepted", "erratum": "PAD-15", "reason": "pad_txpad p+ substrate tap on VSS missing VSS label", "net": ["VSS"], "pin": "pad_wire_tx.DNV0.SUB|DNV1.SUB", "contact_um": []}
+  ERRATUM: {"kind": "internal_accepted", "erratum": "PAD-15", "reason": "pad_txpad p+ substrate tap on VSS missing VSS label", "net": ["VSS"], "pin": "pad_wire_tx.DPV0.SUB|DPV1.SUB", "contact_um": []}
+  ERRATUM: {"kind": "intentional_float_pin", "erratum": "PAD-19", "net": "VDD", "pin": "pad_tlp.VDD", "isolated": true, "reason": "pad_tlp VDD/VSS floating test structure (isolated from rails and grid)"}
+  ERRATUM: {"kind": "intentional_float_pin", "erratum": "PAD-19", "net": "VSS", "pin": "pad_tlp.VSS", "isolated": true, "reason": "pad_tlp VDD/VSS floating test structure (isolated from rails and grid)"}

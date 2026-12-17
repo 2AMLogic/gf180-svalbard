@@ -1,0 +1,194 @@
+{
+  "chip": "pt_wired",
+  "release": "pt_wired-v14",
+  "version": "v14",
+  "pt_pll_ring_sha256": "a9692f18117bc1f3fbb4a80e6ea493bef9ea57a33582df758271b4a583bc2ca2",
+  "unfilled_gds_sha256": "5fc682a983236cefbd20947f1054949b8d00be5d15facd9d5763a108322946d1",
+  "pre_art_filled_gds_sha256": "4da5bff196898d60a8d65474509d9650a7aa7fd64cb5a3caee58813b1c2d4176",
+  "filled_gds_sha256": "07da02e8caf6af659fde47a079064b4eda20b87c267c14b4368d01dbd1ca049d",
+  "verify_release_ready_line": "READY: pt_wired v14 /private/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/_local_merge_wired14-merge/work/release/pt_wired/v14 07da02e8caf6af659fde47a079064b4eda20b87c267c14b4368d01dbd1ca049d",
+  "corner_art_0dbu_xor": {
+    "pass": true,
+    "outside_pocket_xor_polygons": 0,
+    "outside_pocket_xor_area_dbu2": 0,
+    "outside_pocket_text_diffs": 0,
+    "comp_fill_22_4_untouched": true,
+    "verified_0dbu_identical_existing_cells": 2209
+  },
+  "precheck_1_8_3": {
+    "exit_code": 0,
+    "completed": true,
+    "input_sha256": "07da02e8caf6af659fde47a079064b4eda20b87c267c14b4368d01dbd1ca049d",
+    "steps_finished": 17,
+    "steps_total": 17,
+    "total_violations": 0
+  },
+  "signoff": {
+    "pass_": true,
+    "checks": {
+      "check_top": "pass",
+      "drt": "pass",
+      "macro_supply": "pass",
+      "check_conn": "pass",
+      "lvs_name": "pass",
+      "padsup": "pass",
+      "cup": "pass",
+      "shortcheck": "pass",
+      "grid_conn": "pass",
+      "chip_smoke": "pass",
+      "density": "info",
+      "density_filled": "pass",
+      "antenna": "pass",
+      "drc_main": "pass",
+      "lvs_bb": "pass"
+    }
+  },
+  "chip_smoke_layout": {
+    "pass": true,
+    "selftest": true,
+    "faults_by_check": {}
+  },
+  "route_regress_vs_v11": {
+    "errors": [],
+    "alarms": [],
+    "waived": [],
+    "missing": [],
+    "reported": [],
+    "ok": true
+  },
+  "killers": {
+    "K1_full_binding_lvs": {
+      "pass_": true,
+      "counts": {
+        "ref_instances": 295,
+        "manifest_instances": 295,
+        "phys_bound_instances": 295,
+        "l2n_active_bound_instances": 294,
+        "phys_zero_pin_l2n_instances": [
+          "pad_tlp"
+        ],
+        "provider_pad_instances": 60,
+        "provider_pad_pins_verified": 462,
+        "provider_pad_pins_expected": 462,
+        "passive_ring_cells": {
+          "gf180mcu_fd_io__fill10$1": 906,
+          "gf180mcu_fd_io__fill1$1": 58,
+          "gf180mcu_fd_io__fill5$1": 78,
+          "gf180mcu_fd_io__cor$1": 4,
+          "gf180mcu_fd_io__fillnc": 20,
+          "5LM_METAL_RAIL$2": 14
+        },
+        "passive_shuttle_cells": {
+          "sealring": 1,
+          "gf180mcu_ws_ip__marker": 1,
+          "gf180mcu_ws_ip__project_id": 1,
+          "gf180mcu_ws_ip__shuttle_id": 1,
+          "gf180mcu_ws_ip__qrcode_id": 1
+        },
+        "ref_nets_merged_non_nc": 873,
+        "multi_pin_nets_checked": 837,
+        "single_pin_port_nets": 36,
+        "single_pin_non_port_nets": 0,
+        "nc_pins_total": 310,
+        "layout_nets_extracted": 1632,
+        "pins_verified_connected": 2826,
+        "digital_c_total": 570,
+        "digital_c_connected": 409,
+        "digital_c_verified": 409,
+        "digital_c_nc_isolated": 161,
+        "digital_s_total": 35,
+        "digital_s_verified": 35,
+        "digital_vdd_verified": true,
+        "digital_vss_verified": true,
+        "p0_findings": 0,
+        "errata_findings": 4
+      },
+      "negctls_caught": 3
+    },
+    "K2_supply_and_ir": {
+      "supply": "PASS",
+      "ir": "PASS",
+      "negctls_caught": 3
+    },
+    "K3_padring_vs_cob": {
+      "pass": true,
+      "negctls_caught": 4
+    },
+    "K4_live_bootpath_ngspice": {
+      "k4_pass": true,
+      "all_hashes_match": true,
+      "all_positive_checks_pass": true,
+      "all_negative_controls_caught": true,
+      "positive_decks_run": 27,
+      "negative_controls_caught": 4
+    },
+    "K5_hardened_floating_gates": {
+      "bound": 294,
+      "cells": 71,
+      "mos": 900984,
+      "float_findings": 0,
+      "negctls_caught": 3
+    },
+    "K6_shuttle_format": {
+      "filled": "PASS",
+      "unfilled": "PASS",
+      "negctls_caught": 12
+    },
+    "K7_stale_errata": {
+      "verdict": "PASS",
+      "negctls_caught": 3
+    },
+    "K8_wells_and_latchup": {
+      "pass_": true,
+      "counts": {
+        "spice_blocks_scanned": 53,
+        "spice_mos_scanned": 21153,
+        "gds_cells_scanned": 66,
+        "gds_nwell_total": 3920,
+        "gds_nwell_active_total": 3286,
+        "gds_dnwell_total": 3,
+        "gds_lvpwell_total": 5,
+        "gds_pad_cells_checked": 7,
+        "wellmerge_findings": 0,
+        "p0_findings": 0,
+        "errata_findings": 0
+      },
+      "negctls_caught": 2
+    },
+    "K9_polarity_and_reset": {
+      "pass": true,
+      "negctls_caught": 4
+    },
+    "K10_fill_shorts": {
+      "fail": 0,
+      "dummies": {
+        "COMP": 84723,
+        "Poly2": 44996,
+        "Metal1": 397416,
+        "Metal2": 336378,
+        "Metal3": 189211,
+        "Metal4": 140655,
+        "Metal5": 110751
+      },
+      "negctl_caught": true
+    },
+    "K11_backpower_ngspice": {
+      "verdict": "PASS",
+      "negctls_caught": 3
+    }
+  },
+  "whole_die_wells": {
+    "result": "PASS",
+    "tubs": {
+      "total": 4280,
+      "untapped": 0
+    },
+    "pockets": {
+      "total": 3,
+      "untapped": 0
+    },
+    "ntap_count": 3027058,
+    "ptap_count": 4311663,
+    "findings_count": 0
+  }
+}

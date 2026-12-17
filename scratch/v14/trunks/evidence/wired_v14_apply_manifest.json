@@ -1,0 +1,146 @@
+{
+  "tool": "apply_wired_v14_trunks.py",
+  "chip": "pt_wired-v14",
+  "router_retries": 0,
+  "input_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired_v13_unfilled/chip/pt_chip_top.gds",
+  "input_sha256": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331",
+  "geometry_json": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v14-predrawn-trunks/scratch/v14/trunks/wired_v14_trunks_geometry.json",
+  "geometry_sha256": "82d8c81145f808a0c4417ae68df3ce33fc07c366f86dba856653f99bcc97daa1",
+  "output_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v14-trunks-UkpTGB/run_wired_v14_applied/chip/pt_chip_top.gds",
+  "output_sha256": "48d34dc1b13852f5627f9220dd89be21fc91c7e1c99f7d5ee9b48c946ab5d76e",
+  "target_nets": [
+    "TX_MAIN_P",
+    "TX_MAIN_N",
+    "TX_POST_P",
+    "TX_POST_N",
+    "RAIL_wired_tx",
+    "VREG_TX"
+  ],
+  "untouched_bond_nets_verified": [
+    "WIRE_TX_P",
+    "WIRE_TX_N"
+  ],
+  "total_inserted_boxes": 601502,
+  "total_inserted_via_cuts": 535785,
+  "per_cell_layer_stats": {
+    "pt_direct_land": {
+      "M2": {
+        "gds_layer": [
+          36,
+          0
+        ],
+        "box_count": 121,
+        "merged_area_um2": 289.517
+      },
+      "M3": {
+        "gds_layer": [
+          42,
+          0
+        ],
+        "box_count": 1204,
+        "merged_area_um2": 2491.58
+      },
+      "M4": {
+        "gds_layer": [
+          46,
+          0
+        ],
+        "box_count": 2811,
+        "merged_area_um2": 8775.256
+      },
+      "M5": {
+        "gds_layer": [
+          81,
+          0
+        ],
+        "box_count": 3391,
+        "merged_area_um2": 13356.547
+      },
+      "V2": {
+        "gds_layer": [
+          38,
+          0
+        ],
+        "box_count": 243,
+        "merged_area_um2": 16.427
+      },
+      "V3": {
+        "gds_layer": [
+          40,
+          0
+        ],
+        "box_count": 622,
+        "merged_area_um2": 42.047
+      },
+      "V4": {
+        "gds_layer": [
+          41,
+          0
+        ],
+        "box_count": 3577,
+        "merged_area_um2": 241.805
+      }
+    },
+    "pt_island_bar": {
+      "M2": {
+        "gds_layer": [
+          36,
+          0
+        ],
+        "box_count": 628,
+        "merged_area_um2": 20859.768
+      },
+      "M3": {
+        "gds_layer": [
+          42,
+          0
+        ],
+        "box_count": 23853,
+        "merged_area_um2": 467929.809
+      },
+      "M4": {
+        "gds_layer": [
+          46,
+          0
+        ],
+        "box_count": 15409,
+        "merged_area_um2": 305806.869
+      },
+      "M5": {
+        "gds_layer": [
+          81,
+          0
+        ],
+        "box_count": 18300,
+        "merged_area_um2": 393293.319
+      },
+      "V2": {
+        "gds_layer": [
+          38,
+          0
+        ],
+        "box_count": 20319,
+        "merged_area_um2": 1373.564
+      },
+      "V3": {
+        "gds_layer": [
+          40,
+          0
+        ],
+        "box_count": 275680,
+        "merged_area_um2": 18635.968
+      },
+      "V4": {
+        "gds_layer": [
+          41,
+          0
+        ],
+        "box_count": 235344,
+        "merged_area_um2": 15909.254
+      }
+    }
+  },
+  "elapsed_s": 6.67,
+  "determinism_second_run_sha256": "48d34dc1b13852f5627f9220dd89be21fc91c7e1c99f7d5ee9b48c946ab5d76e",
+  "determinism_bit_identical": true
+}

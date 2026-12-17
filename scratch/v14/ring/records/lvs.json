@@ -1,0 +1,101 @@
+{
+  "block": "pt_pll_ring",
+  "gds": "scratch/v14/ring/eco/pll_ring_v14.gds",
+  "gds_sha256": "a9692f18117bc1f3fbb4a80e6ea493bef9ea57a33582df758271b4a583bc2ca2",
+  "schematic_hier_source": "scratch/v14/ring/eco/pll_ring_v14_hier.spice",
+  "schematic_hier_sha256": "56482c48112651898946dc18b27a7b2004195c4755988fd18c90ccbd6698df6c",
+  "schematic_lvs_spice": "scratch/v14/ring/eco/pll_ring_v14.lvs.spice",
+  "schematic_lvs_sha256": "f6733be9b88d01c7a1ab52648ec3194048f136d7653e319b673698c4cbfd0f82",
+  "vfloor_source": "projects/programmable_transceiver_platform/analog/timing/vfloor.spice",
+  "vfloor_sha256": "5a479d6d6bb18702d0c001d9fdadc532d040848c438ee99de8bcc97d95dedf8a",
+  "schematic_census": {
+    "ports": 34,
+    "total_leaf_devices": 846,
+    "by_model": {
+      "pfet_03v3": 428,
+      "nfet_03v3": 396,
+      "ppolyf_u_1k": 2,
+      "diode_nd2ps_03v3": 20
+    }
+  },
+  "magic_extract": {
+    "tool": "Magic 8.3.678",
+    "exit": 0,
+    "seconds": 2.82,
+    "magic_lvs_spice": "scratch/v14/ring/eco/pll_ring_v14.magic_lvs.spice",
+    "magic_lvs_spice_sha256": "89a42fbac12cdb1cb6d5e44f05e1c7a17c9abf2369fa7317ec539d361a635b1c",
+    "ext_spice": "scratch/v14/ring/eco/pll_ring_v14.ext.spice",
+    "ext_spice_sha256": "5133ebfe03df454bd52e49c25643fa63844d4604aeb4a56fe178348e065355e7",
+    "ports_count": 34,
+    "ports_exact_order_match_ref": true
+  },
+  "netgen_lvs": {
+    "tool": "Netgen 1.5.323",
+    "exit": 0,
+    "seconds": 0.09,
+    "final_result": "Final result: Circuits match uniquely.",
+    "pin_lists_equivalent": true,
+    "property_errors": false,
+    "pin_matching_failed": false,
+    "unique_match": true,
+    "summary": [
+      "Subcircuit summary:",
+      "Circuit 1: pt_pll_ring                     |Circuit 2: pt_pll_ring                     ",
+      "-------------------------------------------|-------------------------------------------",
+      "pfet_03v3 (428->387)                       |pfet_03v3 (428->387)                       ",
+      "nfet_03v3 (396->353)                       |nfet_03v3 (396->353)                       ",
+      "ppolyf_u_1k (2)                            |ppolyf_u_1k (2)                            ",
+      "diode_nd2ps_03v3 (20->19)                  |diode_nd2ps_03v3 (20->19)                  ",
+      "Number of devices: 761                     |Number of devices: 761                     ",
+      "Number of nets: 375                        |Number of nets: 375                        ",
+      "---------------------------------------------------------------------------------------",
+      "Resolving symmetries by property value.",
+      "Resolving symmetries by pin name.",
+      "Netlists match uniquely."
+    ]
+  },
+  "klayout_lvs": {
+    "tool": "KLayout 0.30.12",
+    "exit": 0,
+    "seconds": 5.86,
+    "net_only": false,
+    "top_lvl_pins": true,
+    "netlists_match": true,
+    "messages": [
+      "2026-12-15 17:03:44 -0800: Memory Usage (100000K) : INFO : Congratulations! Netlists match."
+    ]
+  },
+  "negative_controls": {
+    "neg_width_mutation": {
+      "mutation": "XLF_P1 width w=3u -> w=1.5u",
+      "netgen_rejected": true,
+      "klayout_rejected": true,
+      "netgen_final": "Final result: Circuits match uniquely.",
+      "netgen_property_errors": true,
+      "klayout_messages": [
+        "2026-12-15 17:03:49 -0800: Memory Usage (100000K) : ERROR : Netlists don't match"
+      ]
+    },
+    "neg_net_open": {
+      "mutation": "XLNAND static latch input LKQ -> LKQ_OPEN_NEG",
+      "netgen_rejected": true,
+      "klayout_rejected": true,
+      "netgen_final": "Final result: Netlists do not match.",
+      "netgen_property_errors": false,
+      "klayout_messages": [
+        "2026-12-15 17:03:55 -0800: Memory Usage (100000K) : ERROR : Netlists don't match"
+      ]
+    },
+    "neg_wiring_swap": {
+      "mutation": "XLDE gate PEN -> EN",
+      "netgen_rejected": true,
+      "klayout_rejected": true,
+      "netgen_final": "Final result: Netlists do not match.",
+      "netgen_property_errors": false,
+      "klayout_messages": [
+        "2026-12-15 17:04:01 -0800: Memory Usage (100000K) : ERROR : Netlists don't match"
+      ]
+    }
+  },
+  "pass": true
+}

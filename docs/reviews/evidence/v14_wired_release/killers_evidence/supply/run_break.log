@@ -1,0 +1,15 @@
+{"gds_block_instances_matched": 235, "gds_instances_unmatched": 712, "supply_pads": 27, "hook_pins": {"label": 299, "NOINST": 166}, "supply_net_pins": 63, "supply_nets": 5, "custom_pad_supply_pins": 20, "island_switches": 6, "extracted_supply_nets": 13}
+CONT VDD__HK0 por.vdd3v3 not on pad VDD (pin nets [('pt_chip_top', 18446744073709549467)]; via label)
+CONT VDD__HK1 por.ena not on pad VDD (pin nets [('por', 104)]; via label)
+CONT VSS__HK90 obs_pre4_ref.VSS not on pad VSS (pin nets [('pt_chip_top', 18446744073709549494)]; via label)
+CONT RAIL_debug atb1_leaf12.NODE not joined to the rest of RAIL_debug (pin nets [('pt_chip_top', 18446744073709549499)])
+CONT RAIL_debug bb_tap_wmon.VDD not joined to the rest of RAIL_debug (pin nets [('pt_chip_top', 18446744073709549499)])
+CONT RAIL_debug core_bias.RAIL_debug not joined to the rest of RAIL_debug (pin nets [('pt_chip_top', 18446744073709549499)])
+CONT RAIL_debug isw_debug.VISL not joined to the rest of RAIL_debug (pin nets [('pt_chip_top', 18446744073709549499)])
+CONT RAIL_debug obs_pre4_aux.VDD not joined to the rest of RAIL_debug (pin nets [('pt_chip_top', 18446744073709549499)])
+CONT RAIL_debug obs_pre4_ref.VDD not joined to the rest of RAIL_debug (pin nets [('pt_chip_top', 18446744073709549499)])
+CONT RAIL_debug rx_aux_clk.VDD not joined to the rest of RAIL_debug (pin nets [('pt_chip_top', 18446744073709549499)])
+ISLAND RAIL_debug has no isw_* whose VISL is on it and VDD on pad VDD
+warn 173
+K2 wired break FAIL 11
+NEG break DETECTED

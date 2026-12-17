@@ -1,0 +1,61 @@
+{
+  "tool": "verify_v14_drc.py",
+  "chip": "pt_rf-v14",
+  "variant": "gf180mcuD",
+  "topcell": "pt_chip_top",
+  "run_mode": "deep",
+  "drc_deck": "/Users/rwalters/2am/gf180-svalbard/scratch/integration/signoff-gap/precheck/pdk_792ef67/drc/gf180mcu.drc",
+  "drc_deck_sha256": "e7c7d2597890cfcb4cf0e5312f5652051a119fb3e1cc1772a6e5c04594bc65d8",
+  "baseline_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_rf_v12_cnv09_unfilled/chip/pt_chip_top.gds",
+  "baseline_sha256": "841d0635dd8799a1898252620b9751a77b76e8351de4723143d44a43d9f2bab8",
+  "v14_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v14-trunks-UkpTGB/run_rf_v14_applied/chip/pt_chip_top.gds",
+  "v14_sha256": "edec091910f2d916766bf14a926667b7c5caf59129fb06c5d03253e8005d9b1d",
+  "result": "PASS",
+  "total_new_violations": 0,
+  "suites": {
+    "main_beol_feol_mslot": {
+      "decks": "all,-antenna,-density,-cup",
+      "v14_total_items": 0,
+      "v14_by_category": {},
+      "baseline_checked": false,
+      "baseline_by_category": {},
+      "new_violations": 0,
+      "new_by_category": {},
+      "resolved_vs_baseline": 0,
+      "new_violation_samples": [],
+      "v14_elapsed_s": 0.0,
+      "baseline_elapsed_s": 0.0
+    },
+    "antenna": {
+      "decks": "antenna",
+      "v14_total_items": 0,
+      "v14_by_category": {},
+      "baseline_checked": false,
+      "baseline_by_category": {},
+      "new_violations": 0,
+      "new_by_category": {},
+      "resolved_vs_baseline": 0,
+      "new_violation_samples": [],
+      "v14_elapsed_s": 0.0,
+      "baseline_elapsed_s": 0.0
+    },
+    "cup": {
+      "decks": "cup",
+      "v14_total_items": 1450,
+      "v14_by_category": {
+        "CUP.3": 1711
+      },
+      "baseline_checked": true,
+      "baseline_by_category": {
+        "CUP.3": 1711
+      },
+      "new_violations": 0,
+      "new_by_category": {},
+      "resolved_vs_baseline": 0,
+      "new_violation_samples": [],
+      "v14_elapsed_s": 0.0,
+      "baseline_elapsed_s": 34.93
+    }
+  },
+  "elapsed_s": 35.35
+}

@@ -1,0 +1,16 @@
+atb_pad 37 MOS
+gf180mcu_fd_io__asig_5p0_1 0 MOS
+gf180mcu_fd_io__bi_24t_1 271 MOS
+gf180mcu_fd_io__dvdd_1 124 MOS
+gf180mcu_fd_io__dvss_1 124 MOS
+gf180mcu_fd_io__in_c_1 271 MOS
+gf180mcu_fd_io__in_s 271 MOS
+neg_oxide 272 MOS
+pad_hspad 404 MOS
+pad_refpad 0 MOS
+pad_rf_pair 348 MOS
+pad_single_leg 348 MOS
+pad_tlp 0 MOS
+pad_txpad 346 MOS
+pad_wirepad 267 MOS
+selected_host_output_1 271 MOS

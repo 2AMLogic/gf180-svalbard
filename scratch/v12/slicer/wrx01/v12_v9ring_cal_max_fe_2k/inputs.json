@@ -1,0 +1,28 @@
+{
+  "case": "v12_v9ring_cal_max_fe_2k",
+  "bench": "v6/v9/v11 wired_match.py loop bench (FL_tt_slrc.cir.gz structure, VCM=0.4 V, settle=675 ns)",
+  "slicer_kind": "v12",
+  "ring_mode": "v9_b1_cal",
+  "c_pll_cdr_band": 1,
+  "c_pll_cdr_kp": 4,
+  "c_cdr_otr": 0,
+  "all_80_trim_pins_zero": true,
+  "swap_inputs": false,
+  "front_end_key": "v9max_fe",
+  "front_end_npz": "scratch/v9/cross-verification/wired-front-end/max-FE_tt/sl_FE_tt.npz",
+  "front_end_npz_sha256": "cabb1e5add2c092f2ebad174cfcc0afd14eb0a96c8312041ce32bc709ebbb77e",
+  "ring_gds_sha256": "f66c85499a016c1b299924cf097e57cf720eb048fb5104248ab3651d20d426c0",
+  "ring_conly_spice": "scratch/v11/peer/pll_ring_v9.spice",
+  "ring_conly_spice_sha256": "5b3d7e23cb9584b33690bdf370349fefebf020db9131cff42404f391619d9c5f",
+  "calibration_V": 1.1378,
+  "limit_bits": 2092,
+  "tstop_s": 1.549e-06,
+  "maxstep_s": 4e-12,
+  "sha256": {
+    "cdr.rcfix.spice": "94f0adfa79b08433b9f1dfcd648116bd4fd7e9201f9a26368641ec3fafff7910",
+    "pll_ring_v9.spice": "5b3d7e23cb9584b33690bdf370349fefebf020db9131cff42404f391619d9c5f",
+    "ptrim.ext.spice": "b9db34f5d30f7c848828206700a9b1ad7a762647533164d46676c51e11840796",
+    "slicer_v12.rc.spice": "683fb29499534c63c9305e884ff69b98973ec9d86699d328c2b1449c5369fadb",
+    "tb.cir": "0be8d122294dab47225431b85da20b78042a839672aa6bdc34e5b0e62e129fc9"
+  }
+}

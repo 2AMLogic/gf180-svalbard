@@ -1,0 +1,61 @@
+{
+  "tool": "verify_v14_drc.py",
+  "chip": "pt_wired-v14",
+  "variant": "gf180mcuD",
+  "topcell": "pt_chip_top",
+  "run_mode": "deep",
+  "drc_deck": "/Users/rwalters/2am/gf180-svalbard/scratch/integration/signoff-gap/precheck/pdk_792ef67/drc/gf180mcu.drc",
+  "drc_deck_sha256": "e7c7d2597890cfcb4cf0e5312f5652051a119fb3e1cc1772a6e5c04594bc65d8",
+  "baseline_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired_v13_unfilled/chip/pt_chip_top.gds",
+  "baseline_sha256": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331",
+  "v14_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v14-trunks-UkpTGB/run_wired_v14_applied/chip/pt_chip_top.gds",
+  "v14_sha256": "48d34dc1b13852f5627f9220dd89be21fc91c7e1c99f7d5ee9b48c946ab5d76e",
+  "result": "PASS",
+  "total_new_violations": 0,
+  "suites": {
+    "main_beol_feol_mslot": {
+      "decks": "all,-antenna,-density,-cup",
+      "v14_total_items": 0,
+      "v14_by_category": {},
+      "baseline_checked": false,
+      "baseline_by_category": {},
+      "new_violations": 0,
+      "new_by_category": {},
+      "resolved_vs_baseline": 0,
+      "new_violation_samples": [],
+      "v14_elapsed_s": 2915.72,
+      "baseline_elapsed_s": 0.0
+    },
+    "antenna": {
+      "decks": "antenna",
+      "v14_total_items": 0,
+      "v14_by_category": {},
+      "baseline_checked": false,
+      "baseline_by_category": {},
+      "new_violations": 0,
+      "new_by_category": {},
+      "resolved_vs_baseline": 0,
+      "new_violation_samples": [],
+      "v14_elapsed_s": 1037.2,
+      "baseline_elapsed_s": 0.0
+    },
+    "cup": {
+      "decks": "cup",
+      "v14_total_items": 1740,
+      "v14_by_category": {
+        "CUP.3": 2175
+      },
+      "baseline_checked": true,
+      "baseline_by_category": {
+        "CUP.3": 2175
+      },
+      "new_violations": 0,
+      "new_by_category": {},
+      "resolved_vs_baseline": 0,
+      "new_violation_samples": [],
+      "v14_elapsed_s": 39.83,
+      "baseline_elapsed_s": 39.14
+    }
+  },
+  "elapsed_s": 4032.26
+}

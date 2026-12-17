@@ -1,0 +1,66 @@
+{
+ "ok": true,
+ "errors": [],
+ "chip": "pt_rf",
+ "version": "v12",
+ "path": "/private/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/_local_merge_rf-merge/work/release/pt_rf/v12",
+ "sha256": "ba307cffe39b40f5cf56d7d08beb63613fa2596aac1815b7d46bee99e5340a73",
+ "errata_rows": 165,
+ "lyrdb_items": {
+  "07-klayout-density-density.klayout.lyrdb.gz": 0,
+  "09-klayout-zeroareapolygons-density.klayout.lyrdb.gz": 0,
+  "11-klayout-antenna-antenna.klayout.lyrdb.gz": 0,
+  "13-magic-drc-drc.magic.lyrdb.gz": 0,
+  "15-klayout-drc-drc.klayout.lyrdb.gz": 0
+ },
+ "chip_smoke": {
+  "present": true,
+  "state": "pass",
+  "mode": "layout",
+  "passed": true,
+  "selftest": true,
+  "faults_by_check": {},
+  "gds_sha256": "841d0635dd8799a1898252620b9751a77b76e8351de4723143d44a43d9f2bab8",
+  "macro_sha": "2953ee1be62ed3df",
+  "detail": "gds=841d0635dd87 macro=2953ee1be62e selftest=pass faults=0"
+ },
+ "gds_info": {
+  "top": "pt_chip_top",
+  "w_um": 3932.0,
+  "h_um": 5122.0,
+  "cells": 2512,
+  "oas_ok": true
+ },
+ "ledger": {
+  "total": 100,
+  "pass": 0,
+  "erratum": 100,
+  "retired": 0,
+  "fail": 0,
+  "block_checks": 188,
+  "written": true
+ },
+ "baseline_check": {
+  "baseline": "/private/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/_local_merge_rf-merge/work/release/pt_rf/v11",
+  "baseline_ledger_source": "LEDGER.md",
+  "baseline_chip_smoke": "pass",
+  "chip_smoke_regression": null,
+  "route_regress": {
+   "errors": [],
+   "alarms": [],
+   "waived": [],
+   "missing": [],
+   "reported": [],
+   "ok": true
+  },
+  "uncommitted_patches": [],
+  "missing_steps": [],
+  "dropped_errata_ids": [],
+  "added_errata_ids": [],
+  "unmitigated_drops": [],
+  "missing_reqs": [],
+  "req_regressions": [],
+  "block_check_regressions": []
+ }
+}
+READY: pt_rf v12 /private/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/_local_merge_rf-merge/work/release/pt_rf/v12 ba307cffe39b40f5cf56d7d08beb63613fa2596aac1815b7d46bee99e5340a73

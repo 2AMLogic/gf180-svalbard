@@ -1,0 +1,12 @@
+{
+ "cell": "atb_leaf_s",
+ "mos": 7,
+ "float": [],
+ "ports": 5,
+ "gate_only_ports": [
+  "SEL"
+ ],
+ "diode_protected_gate_ports": [
+  "SEL"
+ ]
+}

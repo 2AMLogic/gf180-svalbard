@@ -1,0 +1,5517 @@
+{
+  "audit": "Independent Second-Person KLayout 0-DBU Cell & Full-Chip Hierarchical LayoutDiff Audit (pt_wired-v14 vs pt_wired-v13)",
+  "dbu_um": 0.001,
+  "layer_map_sources": [
+    "integration/signoff/precheck/cup_audit.py:LAYERS",
+    "verification/digital_hardening/decap/gen_decap.py:L",
+    "integration/killers/run_k8.py:KL_SCAN_CODE",
+    "integration/killers/k2_hookir.py:MET/VIA"
+  ],
+  "canonical_beol_layers": {
+    "COMP": "22/0",
+    "POLY2": "30/0",
+    "NWELL": "21/0",
+    "DNWELL": "12/0",
+    "LVPWELL": "204/0",
+    "NPLUS": "32/0",
+    "PPLUS": "31/0",
+    "CONTACT": "33/0",
+    "METAL1": "34/0",
+    "VIA1": "35/0",
+    "METAL2": "36/0",
+    "VIA2": "38/0",
+    "METAL3": "42/0",
+    "VIA3": "40/0",
+    "METAL4": "46/0",
+    "VIA4": "41/0",
+    "METAL5": "81/0",
+    "VIA5": "82/0"
+  },
+  "input_streams": {
+    "pt_wired_v13_unfilled": {
+      "path": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired_v13_unfilled/chip/pt_chip_top.gds",
+      "sha256": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331"
+    },
+    "pt_wired_v13_filled_post_art": {
+      "path": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired-v13/pt_chip_top.gds",
+      "sha256": "083f6b1d5750c6a8b2ad59e4600f0d8f61e472e03ac793fd3faba081225db2a9"
+    },
+    "pt_wired_v14_unfilled": {
+      "path": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired_v14_unfilled/chip/pt_chip_top.gds",
+      "sha256": "5fc682a983236cefbd20947f1054949b8d00be5d15facd9d5763a108322946d1"
+    },
+    "pt_wired_v14_filled_post_art": {
+      "path": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired-v14/pt_chip_top.gds",
+      "sha256": "07da02e8caf6af659fde47a079064b4eda20b87c267c14b4368d01dbd1ca049d",
+      "corner_art_stage": {
+        "pre_art_filled_sha256": "4da5bff196898d60a8d65474509d9650a7aa7fd64cb5a3caee58813b1c2d4176",
+        "post_art_filled_sha256": "07da02e8caf6af659fde47a079064b4eda20b87c267c14b4368d01dbd1ca049d",
+        "corner_art_placements": [
+          {
+            "macro": "gf180_chip_art__wafer_space_v2_171",
+            "macro_sha256": "78fa86bffd2868f499018f0588a05ac3f98e1efbea523b67ed688343f6863e8e",
+            "origin_um": [
+              28.0,
+              4952.0
+            ],
+            "removed_non_comp_fill_tiles": 12515
+          },
+          {
+            "macro": "gf180_chip_art__deepai_166",
+            "macro_sha256": "0229a2b8c057c0f732e934c7ef119a8009a30cb3107da7ba069a8c612b88f20b",
+            "origin_um": [
+              3737.0,
+              29.0
+            ],
+            "removed_non_comp_fill_tiles": 12376
+          }
+        ],
+        "outside_pocket_xor_pass": true
+      }
+    }
+  },
+  "reference_macro_gds_0dbu_equivalence": {
+    "ref_v14_pll_ring_gds_sha256": "a9692f18117bc1f3fbb4a80e6ea493bef9ea57a33582df758271b4a583bc2ca2",
+    "v14_chip_pll_ring_vs_ref_a9692f18_xor": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "v14_chip_pll_ring_texts_match_ref_a9692f18": true,
+    "v14_filled_chip_pll_ring_vs_ref_a9692f18_xor": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "ref_v11_v13_pll_ring_kx2_vf_gds_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+    "v13_chip_pll_ring_vs_ref_3b2023c9_xor": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    }
+  },
+  "hierarchical_full_chip_diff_v13_unfilled_vs_v14_unfilled": {
+    "v13_cell_count": 2173,
+    "v14_cell_count": 2201,
+    "layouts_identical": false,
+    "top_cell_direct_shapes_or_instances_changed": false,
+    "differing_cells": [
+      "pt_direct_land",
+      "pt_island_bar",
+      "pt_pll_ring",
+      "pt_pll_ring__pt_pll_ring_dcf_taps",
+      "pt_pll_ring__pt_vfloor"
+    ],
+    "cells_only_in_v13": [
+      "pt_pll_ring__p_nfet_03v3_w0p5_l2",
+      "pt_pll_ring__p_nfet_03v3_w4_l10",
+      "pt_pll_ring__p_pfet_03v3_w0p5_l5",
+      "pt_pll_ring__vfloor__p_pfet_03v3_w1_l14"
+    ],
+    "cells_only_in_v14": [
+      "pt_pll_ring__lock2c__p_nfet_03v3_w10_l10",
+      "pt_pll_ring__lock2c__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2c__p_nfet_03v3_w4_l10",
+      "pt_pll_ring__lock2c__p_pfet_03v3_w0p75_l4",
+      "pt_pll_ring__lock2la__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2la__p_nfet_03v3_w1p5_l0p28",
+      "pt_pll_ring__lock2la__p_pfet_03v3_w3_l0p28",
+      "pt_pll_ring__lock2la__p_pfet_03v3_w4_l0p28",
+      "pt_pll_ring__lock2lb__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2lb__p_nfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2lb__p_pfet_03v3_w1p5_l0p28",
+      "pt_pll_ring__lock2lb__p_pfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2lb__p_pfet_03v3_w4_l0p28",
+      "pt_pll_ring__lock2ld__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2ld__p_pfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2s__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2s__p_nfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2s__p_pfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2s__p_pfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2w__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2w__p_nfet_03v3_w1p5_l1",
+      "pt_pll_ring__lock2w__p_nfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2w__p_pfet_03v3_w2_l0p28",
+      "pt_pll_ring__pt_lock2c",
+      "pt_pll_ring__pt_lock2la",
+      "pt_pll_ring__pt_lock2lb",
+      "pt_pll_ring__pt_lock2ld",
+      "pt_pll_ring__pt_lock2s",
+      "pt_pll_ring__pt_lock2w",
+      "pt_pll_ring__vfloor__p_nfet_03v3_w4_l4",
+      "pt_pll_ring__vfloor__p_pfet_03v3_w1p2_l8p5",
+      "pt_pll_ring__vfloor__p_pfet_03v3_w2_l0p28"
+    ],
+    "pt_pll_ring_hierarchy_cells": [
+      "pt_pll_ring",
+      "pt_pll_ring__ct_div5",
+      "pt_pll_ring__ct_mux4",
+      "pt_pll_ring__ct_ring9",
+      "pt_pll_ring__ct_tspc2",
+      "pt_pll_ring__ct_tspcd",
+      "pt_pll_ring__lock2c__p_nfet_03v3_w10_l10",
+      "pt_pll_ring__lock2c__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2c__p_nfet_03v3_w4_l10",
+      "pt_pll_ring__lock2c__p_pfet_03v3_w0p75_l4",
+      "pt_pll_ring__lock2la__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2la__p_nfet_03v3_w1p5_l0p28",
+      "pt_pll_ring__lock2la__p_pfet_03v3_w3_l0p28",
+      "pt_pll_ring__lock2la__p_pfet_03v3_w4_l0p28",
+      "pt_pll_ring__lock2lb__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2lb__p_nfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2lb__p_pfet_03v3_w1p5_l0p28",
+      "pt_pll_ring__lock2lb__p_pfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2lb__p_pfet_03v3_w4_l0p28",
+      "pt_pll_ring__lock2ld__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2ld__p_pfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2s__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2s__p_nfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2s__p_pfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2s__p_pfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2w__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__lock2w__p_nfet_03v3_w1p5_l1",
+      "pt_pll_ring__lock2w__p_nfet_03v3_w2_l0p28",
+      "pt_pll_ring__lock2w__p_pfet_03v3_w2_l0p28",
+      "pt_pll_ring__p_nfet_03v3_w0p5_l2",
+      "pt_pll_ring__p_nfet_03v3_w10_l1",
+      "pt_pll_ring__p_nfet_03v3_w10_l10",
+      "pt_pll_ring__p_nfet_03v3_w1_l0p28",
+      "pt_pll_ring__p_nfet_03v3_w20_l20",
+      "pt_pll_ring__p_nfet_03v3_w2_l0p28",
+      "pt_pll_ring__p_nfet_03v3_w2_l0p5",
+      "pt_pll_ring__p_nfet_03v3_w3_l0p28",
+      "pt_pll_ring__p_nfet_03v3_w3p33_l1",
+      "pt_pll_ring__p_nfet_03v3_w3p34_l1",
+      "pt_pll_ring__p_nfet_03v3_w4_l0p28",
+      "pt_pll_ring__p_nfet_03v3_w4_l10",
+      "pt_pll_ring__p_nfet_03v3_w4_l2",
+      "pt_pll_ring__p_nfet_03v3_w8_l0p28",
+      "pt_pll_ring__p_nfet_03v3_w8_l1",
+      "pt_pll_ring__p_pfet_03v3_w0p44_l0p28",
+      "pt_pll_ring__p_pfet_03v3_w0p44_l1p75",
+      "pt_pll_ring__p_pfet_03v3_w0p5_l5",
+      "pt_pll_ring__p_pfet_03v3_w0p88_l0p28",
+      "pt_pll_ring__p_pfet_03v3_w0p88_l1p75",
+      "pt_pll_ring__p_pfet_03v3_w10_l0p28",
+      "pt_pll_ring__p_pfet_03v3_w1_l0p28",
+      "pt_pll_ring__p_pfet_03v3_w1p76_l0p28",
+      "pt_pll_ring__p_pfet_03v3_w1p76_l1p75",
+      "pt_pll_ring__p_pfet_03v3_w2_l0p28",
+      "pt_pll_ring__p_pfet_03v3_w4_l0p28",
+      "pt_pll_ring__p_pfet_03v3_w4_l0p5",
+      "pt_pll_ring__p_pfet_03v3_w6p5_l0p28",
+      "pt_pll_ring__p_pfet_03v3_w8_l0p28",
+      "pt_pll_ring__p_pfet_03v3_w8_l1",
+      "pt_pll_ring__p_pfet_03v3_w8_l2",
+      "pt_pll_ring__p_ppolyf_u_1k_w1_l20",
+      "pt_pll_ring__pll_ring__ct_phbuf8m",
+      "pt_pll_ring__pll_ring__ct_xc4",
+      "pt_pll_ring__pt_ft_fol",
+      "pt_pll_ring__pt_lock2c",
+      "pt_pll_ring__pt_lock2la",
+      "pt_pll_ring__pt_lock2lb",
+      "pt_pll_ring__pt_lock2ld",
+      "pt_pll_ring__pt_lock2s",
+      "pt_pll_ring__pt_lock2w",
+      "pt_pll_ring__pt_pll_ring_dcf_taps",
+      "pt_pll_ring__pt_pll_ring_ft",
+      "pt_pll_ring__pt_vfloor",
+      "pt_pll_ring__vfloor__p_nfet_03v3_w2_l2",
+      "pt_pll_ring__vfloor__p_nfet_03v3_w4_l4",
+      "pt_pll_ring__vfloor__p_nfet_03v3_w8_l1",
+      "pt_pll_ring__vfloor__p_pfet_03v3_w1_l14",
+      "pt_pll_ring__vfloor__p_pfet_03v3_w1p2_l8p5",
+      "pt_pll_ring__vfloor__p_pfet_03v3_w2_l0p28"
+    ],
+    "non_pll_ring_differing_cells": [
+      "pt_direct_land",
+      "pt_island_bar"
+    ],
+    "non_pll_ring_only_in_v13": [],
+    "non_pll_ring_only_in_v14": []
+  },
+  "hierarchical_full_chip_diff_v14_unfilled_vs_v14_filled": {
+    "unfilled_cell_count": 2201,
+    "filled_cell_count": 2218,
+    "differing_shared_cells_0dbu": [
+      "pt_chip_top"
+    ],
+    "only_pt_chip_top_changed_among_shared_cells": true,
+    "cells_only_in_unfilled_v14": [],
+    "added_fill_and_art_cell_count_in_filled_v14": 17,
+    "corner_art_cells_present_in_filled_v14": [
+      "gf180_chip_art__deepai_166",
+      "gf180_chip_art__wafer_space_v2_171"
+    ],
+    "pt_top_wiring_nonrecursive_xor_unfilled_vs_filled_v14": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    }
+  },
+  "non_pll_ring_differing_cell_details": {
+    "pt_direct_land": {
+      "chip_transforms_v13": [
+        "r0 *1 0,0"
+      ],
+      "chip_transforms_v14": [
+        "r0 *1 0,0"
+      ],
+      "direct_child_instances_identical": true,
+      "direct_child_inst_only_v13": [],
+      "direct_child_inst_only_v14": [],
+      "changed_layer_names": [
+        "METAL2",
+        "VIA2",
+        "VIA3",
+        "VIA4",
+        "METAL3",
+        "METAL4",
+        "METAL5"
+      ],
+      "strictly_m2_to_mt_and_v2_to_v4_only": true,
+      "feol_poly_contact_m1_v1_untouched": true,
+      "direct_nonrecursive_shapes_xor": {
+        "total_xor_polygons": 7881,
+        "total_xor_area_dbu2": 25213179350,
+        "layers": [
+          {
+            "layer": "36/0",
+            "canonical_name": "METAL2",
+            "xor_polygons": 3,
+            "xor_area_dbu2": 289516775,
+            "xor_area_um2": 289.516775,
+            "xor_bbox_dbu": [
+              2644640,
+              2634200,
+              2714800,
+              2659360
+            ]
+          },
+          {
+            "layer": "38/0",
+            "canonical_name": "VIA2",
+            "xor_polygons": 243,
+            "xor_area_dbu2": 16426800,
+            "xor_area_um2": 16.4268,
+            "xor_bbox_dbu": [
+              2644790,
+              2615030,
+              2714490,
+              2658690
+            ]
+          },
+          {
+            "layer": "40/0",
+            "canonical_name": "VIA3",
+            "xor_polygons": 622,
+            "xor_area_dbu2": 42047200,
+            "xor_area_um2": 42.0472,
+            "xor_bbox_dbu": [
+              2296645,
+              2598290,
+              3215450,
+              2831670
+            ]
+          },
+          {
+            "layer": "41/0",
+            "canonical_name": "VIA4",
+            "xor_polygons": 3577,
+            "xor_area_dbu2": 241805200,
+            "xor_area_um2": 241.8052,
+            "xor_bbox_dbu": [
+              1081150,
+              2153750,
+              3175150,
+              2849030
+            ]
+          },
+          {
+            "layer": "42/0",
+            "canonical_name": "METAL3",
+            "xor_polygons": 16,
+            "xor_area_dbu2": 2491580350,
+            "xor_area_um2": 2491.58035,
+            "xor_bbox_dbu": [
+              2475640,
+              2597640,
+              3215900,
+              2832360
+            ]
+          },
+          {
+            "layer": "46/0",
+            "canonical_name": "METAL4",
+            "xor_polygons": 29,
+            "xor_area_dbu2": 8775256050,
+            "xor_area_um2": 8775.25605,
+            "xor_bbox_dbu": [
+              1080500,
+              2153000,
+              3215900,
+              2850360
+            ]
+          },
+          {
+            "layer": "81/0",
+            "canonical_name": "METAL5",
+            "xor_polygons": 3391,
+            "xor_area_dbu2": 13356546975,
+            "xor_area_um2": 13356.546975,
+            "xor_bbox_dbu": [
+              1080500,
+              2153000,
+              3175900,
+              2851360
+            ]
+          }
+        ]
+      },
+      "direct_nonrecursive_texts_only_v13": [],
+      "direct_nonrecursive_texts_only_v14": [],
+      "xor_unfilled_vs_filled_v14_nonrecursive": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14_nonrecursive": true,
+      "direct_child_instances_identical_unfilled_vs_filled_v14": true
+    },
+    "pt_island_bar": {
+      "chip_transforms_v13": [
+        "r0 *1 0,0"
+      ],
+      "chip_transforms_v14": [
+        "r0 *1 0,0"
+      ],
+      "direct_child_instances_identical": true,
+      "direct_child_inst_only_v13": [],
+      "direct_child_inst_only_v14": [],
+      "changed_layer_names": [
+        "METAL2",
+        "VIA2",
+        "VIA3",
+        "VIA4",
+        "METAL3",
+        "METAL4",
+        "METAL5"
+      ],
+      "strictly_m2_to_mt_and_v2_to_v4_only": true,
+      "feol_poly_contact_m1_v1_untouched": true,
+      "direct_nonrecursive_shapes_xor": {
+        "total_xor_polygons": 556308,
+        "total_xor_area_dbu2": 1029970019525,
+        "layers": [
+          {
+            "layer": "36/0",
+            "canonical_name": "METAL2",
+            "xor_polygons": 628,
+            "xor_area_dbu2": 20859767750,
+            "xor_area_um2": 20859.76775,
+            "xor_bbox_dbu": [
+              2888000,
+              2208500,
+              3197500,
+              2538000
+            ]
+          },
+          {
+            "layer": "38/0",
+            "canonical_name": "VIA2",
+            "xor_polygons": 20319,
+            "xor_area_dbu2": 1373564400,
+            "xor_area_um2": 1373.5644,
+            "xor_bbox_dbu": [
+              2189520,
+              2062610,
+              3328910,
+              2635130
+            ]
+          },
+          {
+            "layer": "40/0",
+            "canonical_name": "VIA3",
+            "xor_polygons": 275680,
+            "xor_area_dbu2": 18635968000,
+            "xor_area_um2": 18635.968,
+            "xor_bbox_dbu": [
+              2185370,
+              2029750,
+              3553970,
+              2651870
+            ]
+          },
+          {
+            "layer": "41/0",
+            "canonical_name": "VIA4",
+            "xor_polygons": 235344,
+            "xor_area_dbu2": 15909254400,
+            "xor_area_um2": 15909.2544,
+            "xor_bbox_dbu": [
+              938550,
+              1906370,
+              3553970,
+              2710770
+            ]
+          },
+          {
+            "layer": "42/0",
+            "canonical_name": "METAL3",
+            "xor_polygons": 23853,
+            "xor_area_dbu2": 467929809350,
+            "xor_area_um2": 467929.80935,
+            "xor_bbox_dbu": [
+              2185000,
+              2029000,
+              3555000,
+              2652500
+            ]
+          },
+          {
+            "layer": "46/0",
+            "canonical_name": "METAL4",
+            "xor_polygons": 179,
+            "xor_area_dbu2": 297878669375,
+            "xor_area_um2": 297878.669375,
+            "xor_bbox_dbu": [
+              937950,
+              1906225,
+              3555000,
+              2711000
+            ]
+          },
+          {
+            "layer": "81/0",
+            "canonical_name": "METAL5",
+            "xor_polygons": 305,
+            "xor_area_dbu2": 207382986250,
+            "xor_area_um2": 207382.98625,
+            "xor_bbox_dbu": [
+              938000,
+              1906220,
+              3555000,
+              2711000
+            ]
+          }
+        ]
+      },
+      "direct_nonrecursive_texts_only_v13": [],
+      "direct_nonrecursive_texts_only_v14": [],
+      "xor_unfilled_vs_filled_v14_nonrecursive": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14_nonrecursive": true,
+      "direct_child_instances_identical_unfilled_vs_filled_v14": true
+    }
+  },
+  "top_level_macros_and_children": {
+    "pt_pll_ring": {
+      "v13_cell_gds_sha256": "905fca9b8dc2ef3b3dd2b9a4ee3beef0cf46de2254cb288debcbf296fd3c77b5",
+      "v14_cell_gds_sha256": "dd7b255fc4a58843c0f33b80fa2e0f771959ca8437dfdc6eee1df1de4a34eb1b",
+      "v13_bbox_dbu": [
+        -11920,
+        -128980,
+        208850,
+        664550
+      ],
+      "v14_bbox_dbu": [
+        -11920,
+        -128980,
+        208850,
+        664550
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r270 *1 1188980,808850"
+      ],
+      "transforms_v14": [
+        "r270 *1 1188980,808850"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 75,
+      "subhierarchy_differing_cells_0dbu": [
+        "pt_pll_ring",
+        "pt_pll_ring__lock2c__p_nfet_03v3_w10_l10",
+        "pt_pll_ring__lock2c__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2c__p_nfet_03v3_w4_l10",
+        "pt_pll_ring__lock2c__p_pfet_03v3_w0p75_l4",
+        "pt_pll_ring__lock2la__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2la__p_nfet_03v3_w1p5_l0p28",
+        "pt_pll_ring__lock2la__p_pfet_03v3_w3_l0p28",
+        "pt_pll_ring__lock2la__p_pfet_03v3_w4_l0p28",
+        "pt_pll_ring__lock2lb__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2lb__p_nfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2lb__p_pfet_03v3_w1p5_l0p28",
+        "pt_pll_ring__lock2lb__p_pfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2lb__p_pfet_03v3_w4_l0p28",
+        "pt_pll_ring__lock2ld__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2ld__p_pfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2s__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2s__p_nfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2s__p_pfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2s__p_pfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2w__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2w__p_nfet_03v3_w1p5_l1",
+        "pt_pll_ring__lock2w__p_nfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2w__p_pfet_03v3_w2_l0p28",
+        "pt_pll_ring__p_nfet_03v3_w0p5_l2",
+        "pt_pll_ring__p_nfet_03v3_w4_l10",
+        "pt_pll_ring__p_pfet_03v3_w0p5_l5",
+        "pt_pll_ring__pt_lock2c",
+        "pt_pll_ring__pt_lock2la",
+        "pt_pll_ring__pt_lock2lb",
+        "pt_pll_ring__pt_lock2ld",
+        "pt_pll_ring__pt_lock2s",
+        "pt_pll_ring__pt_lock2w",
+        "pt_pll_ring__pt_pll_ring_dcf_taps",
+        "pt_pll_ring__pt_vfloor",
+        "pt_pll_ring__vfloor__p_nfet_03v3_w4_l4",
+        "pt_pll_ring__vfloor__p_pfet_03v3_w1_l14",
+        "pt_pll_ring__vfloor__p_pfet_03v3_w1p2_l8p5",
+        "pt_pll_ring__vfloor__p_pfet_03v3_w2_l0p28"
+      ],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 5232,
+        "total_xor_area_dbu2": 11003249200,
+        "layers": [
+          {
+            "layer": "0/0",
+            "canonical_name": null,
+            "xor_polygons": 77,
+            "xor_area_dbu2": 1320846600,
+            "xor_area_um2": 1320.8466,
+            "xor_bbox_dbu": [
+              4050,
+              286400,
+              184230,
+              647910
+            ]
+          },
+          {
+            "layer": "21/0",
+            "canonical_name": "NWELL",
+            "xor_polygons": 27,
+            "xor_area_dbu2": 460641000,
+            "xor_area_um2": 460.641,
+            "xor_bbox_dbu": [
+              3750,
+              286100,
+              176770,
+              648210
+            ]
+          },
+          {
+            "layer": "22/0",
+            "canonical_name": "COMP",
+            "xor_polygons": 244,
+            "xor_area_dbu2": 1019875100,
+            "xor_area_um2": 1019.8751,
+            "xor_bbox_dbu": [
+              2780,
+              286220,
+              184410,
+              648090
+            ]
+          },
+          {
+            "layer": "30/0",
+            "canonical_name": "POLY2",
+            "xor_polygons": 79,
+            "xor_area_dbu2": 563042400,
+            "xor_area_um2": 563.0424,
+            "xor_bbox_dbu": [
+              4960,
+              286880,
+              183320,
+              647430
+            ]
+          },
+          {
+            "layer": "31/0",
+            "canonical_name": "PPLUS",
+            "xor_polygons": 183,
+            "xor_area_dbu2": 580873000,
+            "xor_area_um2": 580.873,
+            "xor_bbox_dbu": [
+              2580,
+              286200,
+              184440,
+              648110
+            ]
+          },
+          {
+            "layer": "32/0",
+            "canonical_name": "NPLUS",
+            "xor_polygons": 77,
+            "xor_area_dbu2": 826153400,
+            "xor_area_um2": 826.1534,
+            "xor_bbox_dbu": [
+              3710,
+              286060,
+              183880,
+              648250
+            ]
+          },
+          {
+            "layer": "33/0",
+            "canonical_name": "CONTACT",
+            "xor_polygons": 2391,
+            "xor_area_dbu2": 115264850,
+            "xor_area_um2": 115.26485,
+            "xor_bbox_dbu": [
+              3940,
+              286895,
+              184340,
+              647325
+            ]
+          },
+          {
+            "layer": "34/0",
+            "canonical_name": "METAL1",
+            "xor_polygons": 317,
+            "xor_area_dbu2": 417192850,
+            "xor_area_um2": 417.19285,
+            "xor_bbox_dbu": [
+              3935,
+              286285,
+              184345,
+              648100
+            ]
+          },
+          {
+            "layer": "35/0",
+            "canonical_name": "VIA1",
+            "xor_polygons": 320,
+            "xor_area_dbu2": 21632000,
+            "xor_area_um2": 21.632,
+            "xor_bbox_dbu": [
+              4610,
+              286950,
+              183670,
+              648040
+            ]
+          },
+          {
+            "layer": "36/0",
+            "canonical_name": "METAL2",
+            "xor_polygons": 318,
+            "xor_area_dbu2": 332868000,
+            "xor_area_um2": 332.868,
+            "xor_bbox_dbu": [
+              2250,
+              286880,
+              186030,
+              648110
+            ]
+          },
+          {
+            "layer": "38/0",
+            "canonical_name": "VIA2",
+            "xor_polygons": 320,
+            "xor_area_dbu2": 21632000,
+            "xor_area_um2": 21.632,
+            "xor_bbox_dbu": [
+              2320,
+              286950,
+              185960,
+              648040
+            ]
+          },
+          {
+            "layer": "40/0",
+            "canonical_name": "VIA3",
+            "xor_polygons": 320,
+            "xor_area_dbu2": 21626800,
+            "xor_area_um2": 21.6268,
+            "xor_bbox_dbu": [
+              2320,
+              292530,
+              185960,
+              662160
+            ]
+          },
+          {
+            "layer": "41/0",
+            "canonical_name": "VIA4",
+            "xor_polygons": 84,
+            "xor_area_dbu2": 5678400,
+            "xor_area_um2": 5.6784,
+            "xor_bbox_dbu": [
+              2870,
+              84350,
+              168130,
+              658560
+            ]
+          },
+          {
+            "layer": "42/0",
+            "canonical_name": "METAL3",
+            "xor_polygons": 315,
+            "xor_area_dbu2": 1127824400,
+            "xor_area_um2": 1127.8244,
+            "xor_bbox_dbu": [
+              2250,
+              286880,
+              186030,
+              662230
+            ]
+          },
+          {
+            "layer": "46/0",
+            "canonical_name": "METAL4",
+            "xor_polygons": 89,
+            "xor_area_dbu2": 1568856400,
+            "xor_area_um2": 1568.8564,
+            "xor_bbox_dbu": [
+              1500,
+              169440,
+              186780,
+              662230
+            ]
+          },
+          {
+            "layer": "81/0",
+            "canonical_name": "METAL5",
+            "xor_polygons": 21,
+            "xor_area_dbu2": 1369526400,
+            "xor_area_um2": 1369.5264,
+            "xor_bbox_dbu": [
+              2780,
+              84260,
+              142420,
+              636000
+            ]
+          },
+          {
+            "layer": "204/0",
+            "canonical_name": "LVPWELL",
+            "xor_polygons": 50,
+            "xor_area_dbu2": 1229715600,
+            "xor_area_um2": 1229.7156,
+            "xor_bbox_dbu": [
+              3750,
+              286100,
+              184530,
+              648210
+            ]
+          }
+        ]
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true,
+      "v14_filled_cell_gds_sha256": "dd7b255fc4a58843c0f33b80fa2e0f771959ca8437dfdc6eee1df1de4a34eb1b",
+      "v14_unfilled_vs_filled_cell_gds_byte_identical": true,
+      "transforms_v14_filled": [
+        "r270 *1 1188980,808850"
+      ],
+      "transform_0dbu_identical_unfilled_vs_filled_v14": true,
+      "xor_unfilled_vs_filled_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14": true
+    },
+    "pt_slicer": {
+      "v13_cell_gds_sha256": "f76e2eeb5b16c1e164756a6ca61b8ebd705b87318787b870e12b93302e4620ca",
+      "v14_cell_gds_sha256": "f76e2eeb5b16c1e164756a6ca61b8ebd705b87318787b870e12b93302e4620ca",
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        300300,
+        367800
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        300300,
+        367800
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2129500,640000"
+      ],
+      "transforms_v14": [
+        "r0 *1 2129500,640000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 6,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true,
+      "v14_filled_cell_gds_sha256": "f76e2eeb5b16c1e164756a6ca61b8ebd705b87318787b870e12b93302e4620ca",
+      "v14_unfilled_vs_filled_cell_gds_byte_identical": true,
+      "transforms_v14_filled": [
+        "r0 *1 2129500,640000"
+      ],
+      "transform_0dbu_identical_unfilled_vs_filled_v14": true,
+      "xor_unfilled_vs_filled_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14": true
+    },
+    "pt_cdr": {
+      "v13_cell_gds_sha256": "21b1267d514f6d64a6aff134317f7ba9639d264f35f0d1205fee02e9ab32ef38",
+      "v14_cell_gds_sha256": "21b1267d514f6d64a6aff134317f7ba9639d264f35f0d1205fee02e9ab32ef38",
+      "v13_bbox_dbu": [
+        780,
+        2380,
+        260040,
+        322140
+      ],
+      "v14_bbox_dbu": [
+        780,
+        2380,
+        260040,
+        322140
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 789220,597620"
+      ],
+      "transforms_v14": [
+        "r0 *1 789220,597620"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true,
+      "v14_filled_cell_gds_sha256": "21b1267d514f6d64a6aff134317f7ba9639d264f35f0d1205fee02e9ab32ef38",
+      "v14_unfilled_vs_filled_cell_gds_byte_identical": true,
+      "transforms_v14_filled": [
+        "r0 *1 789220,597620"
+      ],
+      "transform_0dbu_identical_unfilled_vs_filled_v14": true,
+      "xor_unfilled_vs_filled_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14": true
+    },
+    "pt_ptrim": {
+      "v13_cell_gds_sha256": "c8a3e2c1306a373f84df5c24eb865c777e4867045c6777bbb4665e68acd2af65",
+      "v14_cell_gds_sha256": "c8a3e2c1306a373f84df5c24eb865c777e4867045c6777bbb4665e68acd2af65",
+      "v13_bbox_dbu": [
+        -300,
+        -500,
+        201010,
+        235200
+      ],
+      "v14_bbox_dbu": [
+        -300,
+        -500,
+        201010,
+        235200
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1871300,640500"
+      ],
+      "transforms_v14": [
+        "r0 *1 1871300,640500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 8,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true,
+      "v14_filled_cell_gds_sha256": "c8a3e2c1306a373f84df5c24eb865c777e4867045c6777bbb4665e68acd2af65",
+      "v14_unfilled_vs_filled_cell_gds_byte_identical": true,
+      "transforms_v14_filled": [
+        "r0 *1 1871300,640500"
+      ],
+      "transform_0dbu_identical_unfilled_vs_filled_v14": true,
+      "xor_unfilled_vs_filled_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14": true
+    },
+    "pt_ctle": {
+      "v13_cell_gds_sha256": "2fadcdfa7f990f1e2213fd2b193366087e33431fcd2310d011a2a418a7e36cda",
+      "v14_cell_gds_sha256": "2fadcdfa7f990f1e2213fd2b193366087e33431fcd2310d011a2a418a7e36cda",
+      "v13_bbox_dbu": [
+        350,
+        -900,
+        203800,
+        509980
+      ],
+      "v14_bbox_dbu": [
+        350,
+        -900,
+        203800,
+        509980
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 2949980,734650"
+      ],
+      "transforms_v14": [
+        "r90 *1 2949980,734650"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true,
+      "v14_filled_cell_gds_sha256": "2fadcdfa7f990f1e2213fd2b193366087e33431fcd2310d011a2a418a7e36cda",
+      "v14_unfilled_vs_filled_cell_gds_byte_identical": true,
+      "transforms_v14_filled": [
+        "r90 *1 2949980,734650"
+      ],
+      "transform_0dbu_identical_unfilled_vs_filled_v14": true,
+      "xor_unfilled_vs_filled_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14": true
+    },
+    "pt_rxselect": {
+      "v13_cell_gds_sha256": "f3b04490aabcfd42c89d4ea6539679eb9c6c040430bae68c0bce1cab01f0a970",
+      "v14_cell_gds_sha256": "f3b04490aabcfd42c89d4ea6539679eb9c6c040430bae68c0bce1cab01f0a970",
+      "v13_bbox_dbu": [
+        780,
+        2380,
+        48400,
+        86500
+      ],
+      "v14_bbox_dbu": [
+        780,
+        2380,
+        48400,
+        86500
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 793220,3807620"
+      ],
+      "transforms_v14": [
+        "r0 *1 793220,3807620"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true,
+      "v14_filled_cell_gds_sha256": "f3b04490aabcfd42c89d4ea6539679eb9c6c040430bae68c0bce1cab01f0a970",
+      "v14_unfilled_vs_filled_cell_gds_byte_identical": true,
+      "transforms_v14_filled": [
+        "r0 *1 793220,3807620"
+      ],
+      "transform_0dbu_identical_unfilled_vs_filled_v14": true,
+      "xor_unfilled_vs_filled_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14": true
+    },
+    "pt_wiredtx8": {
+      "v13_cell_gds_sha256": "9c9a02b2d4c851f41654fe2525fa07f612ede81cbb1d39863af53c71b200855c",
+      "v14_cell_gds_sha256": "9c9a02b2d4c851f41654fe2525fa07f612ede81cbb1d39863af53c71b200855c",
+      "v13_bbox_dbu": [
+        0,
+        0,
+        744500,
+        431100
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        744500,
+        431100
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1913950,2209000"
+      ],
+      "transforms_v14": [
+        "r0 *1 1913950,2209000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 19,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true,
+      "v14_filled_cell_gds_sha256": "53d8210e837c2e59dba2dd5a620b33a141f80504ce4173f62fef320d667edc70",
+      "v14_unfilled_vs_filled_cell_gds_byte_identical": false,
+      "transforms_v14_filled": [
+        "r0 *1 1913950,2209000"
+      ],
+      "transform_0dbu_identical_unfilled_vs_filled_v14": true,
+      "xor_unfilled_vs_filled_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14": true
+    },
+    "pt_pll_ring_core": {
+      "v13_cell_gds_sha256": "49ff13aaa5c9a34f6b5a62ec1a750e1e071a51d6d41aab2e5923d48b3f8596ae",
+      "v14_cell_gds_sha256": "5c5152fb993bf0aed80f05090336d8e5549b12eaf02b0a03fc0ea09d2c89a537",
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        262100,
+        385560
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        262100,
+        385560
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1948500,1813000"
+      ],
+      "transforms_v14": [
+        "r0 *1 1948500,1813000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 28,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true,
+      "v14_filled_cell_gds_sha256": "5c5152fb993bf0aed80f05090336d8e5549b12eaf02b0a03fc0ea09d2c89a537",
+      "v14_unfilled_vs_filled_cell_gds_byte_identical": true,
+      "transforms_v14_filled": [
+        "r0 *1 1948500,1813000"
+      ],
+      "transform_0dbu_identical_unfilled_vs_filled_v14": true,
+      "xor_unfilled_vs_filled_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14": true
+    },
+    "pt_pll_vreg2": {
+      "v13_cell_gds_sha256": "34cc27f232ab1717bc37d1ebea372884535d533bda195daddc7bfa17c444df2f",
+      "v14_cell_gds_sha256": "34cc27f232ab1717bc37d1ebea372884535d533bda195daddc7bfa17c444df2f",
+      "v13_bbox_dbu": [
+        -62500,
+        900,
+        417920,
+        505050
+      ],
+      "v14_bbox_dbu": [
+        -62500,
+        900,
+        417920,
+        505050
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1125500,1699100"
+      ],
+      "transforms_v14": [
+        "r0 *1 1125500,1699100"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 14,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true,
+      "v14_filled_cell_gds_sha256": "34cc27f232ab1717bc37d1ebea372884535d533bda195daddc7bfa17c444df2f",
+      "v14_unfilled_vs_filled_cell_gds_byte_identical": true,
+      "transforms_v14_filled": [
+        "r0 *1 1125500,1699100"
+      ],
+      "transform_0dbu_identical_unfilled_vs_filled_v14": true,
+      "xor_unfilled_vs_filled_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14": true
+    },
+    "isw_wired": {
+      "v13_cell_gds_sha256": "1e330936bb7e3d1871522fa0c8fcd0c775d21a7e187e81a14c3b096fd3b9e62d",
+      "v14_cell_gds_sha256": "1e330936bb7e3d1871522fa0c8fcd0c775d21a7e187e81a14c3b096fd3b9e62d",
+      "v13_bbox_dbu": [
+        3000,
+        -500,
+        266600,
+        242600
+      ],
+      "v14_bbox_dbu": [
+        3000,
+        -500,
+        266600,
+        242600
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "m0 *1 3213000,694600",
+        "r0 *1 2935000,2209500",
+        "r0 *1 3203000,2209500"
+      ],
+      "transforms_v14": [
+        "m0 *1 3213000,694600",
+        "r0 *1 2935000,2209500",
+        "r0 *1 3203000,2209500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true,
+      "v14_filled_cell_gds_sha256": "1e330936bb7e3d1871522fa0c8fcd0c775d21a7e187e81a14c3b096fd3b9e62d",
+      "v14_unfilled_vs_filled_cell_gds_byte_identical": true,
+      "transforms_v14_filled": [
+        "m0 *1 3213000,694600",
+        "r0 *1 2935000,2209500",
+        "r0 *1 3203000,2209500"
+      ],
+      "transform_0dbu_identical_unfilled_vs_filled_v14": true,
+      "xor_unfilled_vs_filled_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "texts_identical_unfilled_vs_filled_v14": true
+    },
+    "atb_grp": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -9780,
+        -400,
+        96840,
+        75800
+      ],
+      "v14_bbox_dbu": [
+        -9780,
+        -400,
+        96840,
+        75800
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2347780,2720400",
+        "r0 *1 695780,4268400",
+        "r90 *1 2533800,2779780",
+        "r90 *1 773800,4033780",
+        "r90 *1 791800,4159780",
+        "r90 *1 873800,4121780",
+        "r90 *1 873800,4241780"
+      ],
+      "transforms_v14": [
+        "r0 *1 2347780,2720400",
+        "r0 *1 695780,4268400",
+        "r90 *1 2533800,2779780",
+        "r90 *1 773800,4033780",
+        "r90 *1 791800,4159780",
+        "r90 *1 873800,4121780",
+        "r90 *1 873800,4241780"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "atb_leaf_f": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -9780,
+        -400,
+        28300,
+        41400
+      ],
+      "v14_bbox_dbu": [
+        -9780,
+        -400,
+        28300,
+        41400
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2351780,2674400",
+        "r0 *1 2397780,2668400",
+        "r0 *1 2439780,2674400",
+        "r0 *1 2459780,2720400",
+        "r0 *1 2485780,2650400",
+        "r0 *1 2501780,2704400",
+        "r0 *1 2527780,2658400",
+        "r0 *1 2543780,2886400",
+        "r0 *1 2551780,2704400",
+        "r0 *1 2557780,2752400",
+        "r0 *1 2557780,2798400",
+        "r0 *1 2577780,2650400",
+        "r0 *1 2601780,2704400",
+        "r0 *1 2601780,2752400",
+        "r0 *1 3437780,3814400",
+        "r0 *1 913780,2966400",
+        "r90 *1 2583400,2853780",
+        "r90 *1 2655400,2655780"
+      ],
+      "transforms_v14": [
+        "r0 *1 2351780,2674400",
+        "r0 *1 2397780,2668400",
+        "r0 *1 2439780,2674400",
+        "r0 *1 2459780,2720400",
+        "r0 *1 2485780,2650400",
+        "r0 *1 2501780,2704400",
+        "r0 *1 2527780,2658400",
+        "r0 *1 2543780,2886400",
+        "r0 *1 2551780,2704400",
+        "r0 *1 2557780,2752400",
+        "r0 *1 2557780,2798400",
+        "r0 *1 2577780,2650400",
+        "r0 *1 2601780,2704400",
+        "r0 *1 2601780,2752400",
+        "r0 *1 3437780,3814400",
+        "r0 *1 913780,2966400",
+        "r90 *1 2583400,2853780",
+        "r90 *1 2655400,2655780"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "atb_leaf_s": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -9780,
+        -400,
+        28080,
+        33180
+      ],
+      "v14_bbox_dbu": [
+        -9780,
+        -400,
+        28080,
+        33180
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1001780,2012400",
+        "r0 *1 1021780,2602400",
+        "r0 *1 1325780,2215400",
+        "r0 *1 2177780,594400",
+        "r0 *1 2565780,2932400",
+        "r0 *1 2587780,2890400",
+        "r0 *1 2599780,2840400",
+        "r0 *1 2601780,2798400",
+        "r0 *1 2645780,2736400",
+        "r0 *1 2645780,2780400",
+        "r0 *1 2645780,2856400",
+        "r0 *1 2647780,2818400",
+        "r0 *1 2673780,2548400",
+        "r0 *1 2689780,2860400",
+        "r0 *1 2711780,2604400",
+        "r0 *1 2715780,2568400",
+        "r0 *1 3435780,3864400",
+        "r0 *1 603780,4216400",
+        "r0 *1 617780,4086400",
+        "r0 *1 625780,4124400",
+        "r0 *1 633780,4164400",
+        "r0 *1 645780,4202400",
+        "r0 *1 677780,4154400",
+        "r0 *1 703780,2970400",
+        "r0 *1 715780,3010400",
+        "r0 *1 745780,2962400",
+        "r0 *1 819780,2662400",
+        "r0 *1 833780,2986400",
+        "r0 *1 843780,4346400",
+        "r0 *1 859780,925400",
+        "r0 *1 889780,4320400",
+        "r90 *1 1057180,2229780",
+        "r90 *1 2653180,2905780",
+        "r90 *1 2667180,2701780",
+        "r90 *1 2697180,2623780",
+        "r90 *1 2755180,2869780",
+        "r90 *1 611180,4135780",
+        "r90 *1 619180,4179780",
+        "r90 *1 681180,4253780",
+        "r90 *1 695180,2737780",
+        "r90 *1 701180,3017780",
+        "r90 *1 711180,4201780",
+        "r90 *1 781180,3009780",
+        "r90 *1 819180,2993780",
+        "r90 *1 829180,4363780",
+        "r90 *1 899180,2985780"
+      ],
+      "transforms_v14": [
+        "r0 *1 1001780,2012400",
+        "r0 *1 1021780,2602400",
+        "r0 *1 1325780,2215400",
+        "r0 *1 2177780,594400",
+        "r0 *1 2565780,2932400",
+        "r0 *1 2587780,2890400",
+        "r0 *1 2599780,2840400",
+        "r0 *1 2601780,2798400",
+        "r0 *1 2645780,2736400",
+        "r0 *1 2645780,2780400",
+        "r0 *1 2645780,2856400",
+        "r0 *1 2647780,2818400",
+        "r0 *1 2673780,2548400",
+        "r0 *1 2689780,2860400",
+        "r0 *1 2711780,2604400",
+        "r0 *1 2715780,2568400",
+        "r0 *1 3435780,3864400",
+        "r0 *1 603780,4216400",
+        "r0 *1 617780,4086400",
+        "r0 *1 625780,4124400",
+        "r0 *1 633780,4164400",
+        "r0 *1 645780,4202400",
+        "r0 *1 677780,4154400",
+        "r0 *1 703780,2970400",
+        "r0 *1 715780,3010400",
+        "r0 *1 745780,2962400",
+        "r0 *1 819780,2662400",
+        "r0 *1 833780,2986400",
+        "r0 *1 843780,4346400",
+        "r0 *1 859780,925400",
+        "r0 *1 889780,4320400",
+        "r90 *1 1057180,2229780",
+        "r90 *1 2653180,2905780",
+        "r90 *1 2667180,2701780",
+        "r90 *1 2697180,2623780",
+        "r90 *1 2755180,2869780",
+        "r90 *1 611180,4135780",
+        "r90 *1 619180,4179780",
+        "r90 *1 681180,4253780",
+        "r90 *1 695180,2737780",
+        "r90 *1 701180,3017780",
+        "r90 *1 711180,4201780",
+        "r90 *1 781180,3009780",
+        "r90 *1 819180,2993780",
+        "r90 *1 829180,4363780",
+        "r90 *1 899180,2985780"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "atb_pad": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -10260,
+        -500,
+        96860,
+        82300
+      ],
+      "v14_bbox_dbu": [
+        -10260,
+        -500,
+        96860,
+        82300
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2356260,2806500",
+        "r90 *1 862300,4002260"
+      ],
+      "transforms_v14": [
+        "r0 *1 2356260,2806500",
+        "r90 *1 862300,4002260"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "gf180mcu_ws_ip__marker": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        245000,
+        245000
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        245000,
+        245000
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 3651000,4841000"
+      ],
+      "transforms_v14": [
+        "r0 *1 3651000,4841000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "gf180mcu_ws_ip__project_id": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        195500,
+        59500
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        195500,
+        59500
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 175600,26000"
+      ],
+      "transforms_v14": [
+        "r0 *1 175600,26000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "gf180mcu_ws_ip__qrcode_id": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        142800,
+        142800
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        142800,
+        142800
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 26000,26000"
+      ],
+      "transforms_v14": [
+        "r0 *1 26000,26000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "gf180mcu_ws_ip__shuttle_id": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        195500,
+        59500
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        195500,
+        59500
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r270 *1 26000,371100"
+      ],
+      "transforms_v14": [
+        "r270 *1 26000,371100"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "iso_clamp": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -2500,
+        -500,
+        28780,
+        28460
+      ],
+      "v14_bbox_dbu": [
+        -2500,
+        -500,
+        28780,
+        28460
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1070500,864500",
+        "r0 *1 1092500,898500",
+        "r0 *1 1094500,828500",
+        "r0 *1 1114500,864500",
+        "r0 *1 1134500,828500",
+        "r0 *1 2218500,2176500",
+        "r0 *1 756500,800500",
+        "r90 *1 1082460,828500",
+        "r90 *1 784460,722500"
+      ],
+      "transforms_v14": [
+        "r0 *1 1070500,864500",
+        "r0 *1 1092500,898500",
+        "r0 *1 1094500,828500",
+        "r0 *1 1114500,864500",
+        "r0 *1 1134500,828500",
+        "r0 *1 2218500,2176500",
+        "r0 *1 756500,800500",
+        "r90 *1 1082460,828500",
+        "r90 *1 784460,722500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "iso_clamp_x4": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -2500,
+        -500,
+        30380,
+        30680
+      ],
+      "v14_bbox_dbu": [
+        -2500,
+        -500,
+        30380,
+        30680
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 828500,3772500",
+        "r0 *1 966500,1754500",
+        "r90 *1 3016680,4214500",
+        "r90 *1 784680,762500"
+      ],
+      "transforms_v14": [
+        "r0 *1 828500,3772500",
+        "r0 *1 966500,1754500",
+        "r90 *1 3016680,4214500",
+        "r90 *1 784680,762500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "iso_pd": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -2500,
+        -500,
+        6800,
+        9710
+      ],
+      "v14_bbox_dbu": [
+        -2500,
+        -500,
+        6800,
+        9710
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1074500,906500",
+        "r0 *1 3192500,4046500"
+      ],
+      "transforms_v14": [
+        "r0 *1 1074500,906500",
+        "r0 *1 3192500,4046500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "isw_debug": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        3000,
+        -500,
+        186600,
+        200600
+      ],
+      "v14_bbox_dbu": [
+        3000,
+        -500,
+        186600,
+        200600
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1060000,2215500",
+        "r0 *1 2777000,1450500",
+        "r0 *1 453000,2560500"
+      ],
+      "transforms_v14": [
+        "r0 *1 1060000,2215500",
+        "r0 *1 2777000,1450500",
+        "r0 *1 453000,2560500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pad_hspad": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -55,
+        0,
+        492000,
+        912910
+      ],
+      "v14_bbox_dbu": [
+        -55,
+        0,
+        492000,
+        912910
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3906000,941000"
+      ],
+      "transforms_v14": [
+        "r90 *1 3906000,941000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 32,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pad_refpad": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        2780,
+        0,
+        285000,
+        912910
+      ],
+      "v14_bbox_dbu": [
+        2780,
+        0,
+        285000,
+        912910
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "m45 *1 26000,3051000",
+        "m45 *1 26000,3473000"
+      ],
+      "transforms_v14": [
+        "m45 *1 26000,3051000",
+        "m45 *1 26000,3473000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 3,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pad_rf_pair": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -55,
+        0,
+        310000,
+        912910
+      ],
+      "v14_bbox_dbu": [
+        -55,
+        0,
+        310000,
+        912910
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3906000,3262000"
+      ],
+      "transforms_v14": [
+        "r90 *1 3906000,3262000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 25,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pad_single_leg": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -55,
+        0,
+        302140,
+        912910
+      ],
+      "v14_bbox_dbu": [
+        -55,
+        0,
+        302140,
+        912910
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "m45 *1 26000,1785000"
+      ],
+      "transforms_v14": [
+        "m45 *1 26000,1785000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 25,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pad_tlp": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        3500,
+        0,
+        71500,
+        124340
+      ],
+      "v14_bbox_dbu": [
+        3500,
+        0,
+        71500,
+        124340
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "m45 *1 26000,2207000"
+      ],
+      "transforms_v14": [
+        "m45 *1 26000,2207000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pad_txpad": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        3500,
+        0,
+        285000,
+        699760
+      ],
+      "v14_bbox_dbu": [
+        3500,
+        0,
+        285000,
+        699760
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3906000,2629000"
+      ],
+      "transforms_v14": [
+        "r90 *1 3906000,2629000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pad_wirepad": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        2780,
+        0,
+        393370,
+        1434720
+      ],
+      "v14_bbox_dbu": [
+        2780,
+        0,
+        393370,
+        1434720
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3906000,1785000"
+      ],
+      "transforms_v14": [
+        "r90 *1 3906000,1785000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 3,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "por": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        40700,
+        -4600,
+        182710,
+        62080
+      ],
+      "v14_bbox_dbu": [
+        40700,
+        -4600,
+        182710,
+        62080
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 1500080,2781300"
+      ],
+      "transforms_v14": [
+        "r90 *1 1500080,2781300"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 22,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_antdiode": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        9420,
+        7800
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        9420,
+        7800
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1000880,1755240",
+        "r0 *1 1000880,1767320",
+        "r0 *1 1011080,1580240",
+        "r0 *1 1011080,2980240",
+        "r0 *1 1034000,1756210",
+        "r0 *1 1034000,1767320",
+        "r0 *1 1034000,2280240",
+        "r0 *1 1034000,2561210",
+        "r0 *1 1034000,2572320",
+        "r0 *1 1034000,2980240",
+        "r0 *1 1034160,2291350",
+        "r0 *1 1034160,924570",
+        "r0 *1 1045920,2572320",
+        "r0 *1 1045920,2980240",
+        "r0 *1 1046080,2280240",
+        "r0 *1 1046080,2291350",
+        "r0 *1 1046080,2315240",
+        "r0 *1 1046080,2537320",
+        "r0 *1 1046080,2561210",
+        "r0 *1 1046080,924570",
+        "r0 *1 1046080,950240",
+        "r0 *1 1069000,2537320",
+        "r0 *1 1069000,2980240",
+        "r0 *1 1069000,921020",
+        "r0 *1 1069000,950240",
+        "r0 *1 1069000,961350",
+        "r0 *1 1069160,1580240",
+        "r0 *1 1069160,2526210",
+        "r0 *1 1069160,2561210",
+        "r0 *1 1069160,2572320",
+        "r0 *1 1069160,2596210",
+        "r0 *1 1069160,2607320",
+        "r0 *1 1080920,2537320",
+        "r0 *1 1080920,950240",
+        "r0 *1 1081080,1580240",
+        "r0 *1 1081080,2526210",
+        "r0 *1 1081080,2561210",
+        "r0 *1 1081080,2572320",
+        "r0 *1 1081080,2596210",
+        "r0 *1 1081080,2607320",
+        "r0 *1 1081080,2980240",
+        "r0 *1 1104000,2493390",
+        "r0 *1 1104000,2980240",
+        "r0 *1 1104000,950240",
+        "r0 *1 1116080,2493390",
+        "r0 *1 1116080,2980240",
+        "r0 *1 1139000,2467320",
+        "r0 *1 1139000,2493390",
+        "r0 *1 1139000,2980240",
+        "r0 *1 1139000,915240",
+        "r0 *1 1147280,880240",
+        "r0 *1 1147280,891350",
+        "r0 *1 1150920,2467320",
+        "r0 *1 1151080,2456210",
+        "r0 *1 1151080,2493390",
+        "r0 *1 1151080,2980240",
+        "r0 *1 1174000,2467320",
+        "r0 *1 1174000,2980240",
+        "r0 *1 1174000,845240",
+        "r0 *1 1174000,856350",
+        "r0 *1 1174000,880240",
+        "r0 *1 1174160,2493390",
+        "r0 *1 1185920,845240",
+        "r0 *1 1185920,856350",
+        "r0 *1 1186080,2493390",
+        "r0 *1 1186080,2980240",
+        "r0 *1 1209000,2980240",
+        "r0 *1 1209160,2493390",
+        "r0 *1 1221080,2456210",
+        "r0 *1 1221080,2467320",
+        "r0 *1 1221080,2493390",
+        "r0 *1 1221080,2980240",
+        "r0 *1 1244000,2980240",
+        "r0 *1 1315300,2253390",
+        "r0 *1 1315300,2280240",
+        "r0 *1 1357860,2210240",
+        "r0 *1 1396080,2980240",
+        "r0 *1 1396080,2991350",
+        "r0 *1 1529750,2846570",
+        "r0 *1 1635330,3056570",
+        "r0 *1 1664160,1440240",
+        "r0 *1 1670330,2951570",
+        "r0 *1 1670330,2986570",
+        "r0 *1 1670330,3021570",
+        "r0 *1 1670330,3056570",
+        "r0 *1 1676080,1440240",
+        "r0 *1 1676080,1451350",
+        "r0 *1 1699000,1440240",
+        "r0 *1 1705330,2951570",
+        "r0 *1 1705330,2986570",
+        "r0 *1 1705330,3021570",
+        "r0 *1 1705330,3056570",
+        "r0 *1 1740330,2951570",
+        "r0 *1 1740330,2986570",
+        "r0 *1 1740330,3021570",
+        "r0 *1 1740330,3056570",
+        "r0 *1 1775330,2635990",
+        "r0 *1 1775330,2916570",
+        "r0 *1 1775330,2951570",
+        "r0 *1 1775330,2986570",
+        "r0 *1 1775330,3021570",
+        "r0 *1 1775330,3056570",
+        "r0 *1 1781080,1440240",
+        "r0 *1 1781080,1451350",
+        "r0 *1 1804000,1440240",
+        "r0 *1 1804000,1451350",
+        "r0 *1 1809750,2916570",
+        "r0 *1 1810330,2566570",
+        "r0 *1 1810330,2601570",
+        "r0 *1 1810330,2635990",
+        "r0 *1 1810330,2670990",
+        "r0 *1 1810330,2951570",
+        "r0 *1 1810330,2986570",
+        "r0 *1 1810330,3021570",
+        "r0 *1 1810330,3056570",
+        "r0 *1 1815920,1440240",
+        "r0 *1 1816080,1451350",
+        "r0 *1 1816080,577320",
+        "r0 *1 1839000,1440240",
+        "r0 *1 1839000,1451350",
+        "r0 *1 1839000,1475240",
+        "r0 *1 1839000,566210",
+        "r0 *1 1839000,577320",
+        "r0 *1 1844750,2916570",
+        "r0 *1 1844750,3056570",
+        "r0 *1 1845330,2496570",
+        "r0 *1 1845330,2531570",
+        "r0 *1 1845330,2566570",
+        "r0 *1 1845330,2601570",
+        "r0 *1 1845330,2635990",
+        "r0 *1 1845330,2670990",
+        "r0 *1 1845330,2705990",
+        "r0 *1 1845330,2740990",
+        "r0 *1 1845330,2951570",
+        "r0 *1 1845330,2986570",
+        "r0 *1 1845330,3021570",
+        "r0 *1 1850920,1451350",
+        "r0 *1 1850920,577320",
+        "r0 *1 1851080,1440240",
+        "r0 *1 1874000,1440240",
+        "r0 *1 1874000,1451350",
+        "r0 *1 1874000,601210",
+        "r0 *1 1874000,612320",
+        "r0 *1 1874000,881010",
+        "r0 *1 1874000,892120",
+        "r0 *1 1879750,2951570",
+        "r0 *1 1879750,2986570",
+        "r0 *1 1879750,3021570",
+        "r0 *1 1879750,3056570",
+        "r0 *1 1880330,2496570",
+        "r0 *1 1880330,2531570",
+        "r0 *1 1880330,2566570",
+        "r0 *1 1880330,2601570",
+        "r0 *1 1880330,2635990",
+        "r0 *1 1880330,2670990",
+        "r0 *1 1880330,2705990",
+        "r0 *1 1880330,2740990",
+        "r0 *1 1880330,2881570",
+        "r0 *1 1880330,2916570",
+        "r0 *1 1885920,1440240",
+        "r0 *1 1885920,612320",
+        "r0 *1 1885920,880510",
+        "r0 *1 1885920,891620",
+        "r0 *1 1914750,2881570",
+        "r0 *1 1914750,2916570",
+        "r0 *1 1914750,2951570",
+        "r0 *1 1914750,2986570",
+        "r0 *1 1914750,3021570",
+        "r0 *1 1914750,3056570",
+        "r0 *1 1915330,2111570",
+        "r0 *1 1915330,2146570",
+        "r0 *1 1915330,2670990",
+        "r0 *1 1915330,2705990",
+        "r0 *1 1915330,2740990",
+        "r0 *1 1915330,2775990",
+        "r0 *1 1944000,1440240",
+        "r0 *1 1949750,2881570",
+        "r0 *1 1949750,2916570",
+        "r0 *1 1949750,2951570",
+        "r0 *1 1949750,2986570",
+        "r0 *1 1949750,3021570",
+        "r0 *1 1949750,3056570",
+        "r0 *1 1950330,2670990",
+        "r0 *1 1950330,2705990",
+        "r0 *1 1950330,2740990",
+        "r0 *1 1950330,2775990",
+        "r0 *1 1950330,2810990",
+        "r0 *1 1979160,601210",
+        "r0 *1 1979160,612320",
+        "r0 *1 1984750,2775990",
+        "r0 *1 1984750,2810990",
+        "r0 *1 1984750,2916570",
+        "r0 *1 1984750,2951570",
+        "r0 *1 1984750,2986570",
+        "r0 *1 1984750,3021570",
+        "r0 *1 1984750,3056570",
+        "r0 *1 1985330,2670990",
+        "r0 *1 1985330,2705990",
+        "r0 *1 1985330,2740990",
+        "r0 *1 1985330,2845990",
+        "r0 *1 1991080,601210",
+        "r0 *1 1991080,612320",
+        "r0 *1 1991080,880510",
+        "r0 *1 2014160,880510",
+        "r0 *1 2014160,891620",
+        "r0 *1 2019750,2740990",
+        "r0 *1 2019750,2810990",
+        "r0 *1 2019750,2951570",
+        "r0 *1 2019750,2986570",
+        "r0 *1 2019750,3021570",
+        "r0 *1 2019750,3056570",
+        "r0 *1 2020330,2670990",
+        "r0 *1 2020330,2705990",
+        "r0 *1 2020330,2775990",
+        "r0 *1 2026080,880510",
+        "r0 *1 2026080,891620",
+        "r0 *1 2026080,915240",
+        "r0 *1 2026080,926350",
+        "r0 *1 2053580,880510",
+        "r0 *1 2053580,891620",
+        "r0 *1 2053580,915240",
+        "r0 *1 2053580,926350",
+        "r0 *1 2054750,2670990",
+        "r0 *1 2054750,2705990",
+        "r0 *1 2054750,2740990",
+        "r0 *1 2054750,2775990",
+        "r0 *1 2054750,2986570",
+        "r0 *1 2054750,3021570",
+        "r0 *1 2054750,3056570",
+        "r0 *1 2055330,2950990",
+        "r0 *1 2084000,635240",
+        "r0 *1 2084000,670240",
+        "r0 *1 2084000,681350",
+        "r0 *1 2084000,705240",
+        "r0 *1 2084000,716350",
+        "r0 *1 2084000,740240",
+        "r0 *1 2084000,751350",
+        "r0 *1 2084000,775240",
+        "r0 *1 2084000,786350",
+        "r0 *1 2084000,810240",
+        "r0 *1 2084000,821350",
+        "r0 *1 2084000,845240",
+        "r0 *1 2084000,856350",
+        "r0 *1 2084000,880240",
+        "r0 *1 2084000,891350",
+        "r0 *1 2084000,915240",
+        "r0 *1 2084000,926350",
+        "r0 *1 2089750,2670990",
+        "r0 *1 2089750,2740990",
+        "r0 *1 2089750,3021570",
+        "r0 *1 2089750,3056570",
+        "r0 *1 2090330,2706570",
+        "r0 *1 2090330,2811570",
+        "r0 *1 2090330,2846570",
+        "r0 *1 2090330,2880990",
+        "r0 *1 2090330,2916570",
+        "r0 *1 2090330,2950990",
+        "r0 *1 2090330,2985990",
+        "r0 *1 2090880,646350",
+        "r0 *1 2095920,635240",
+        "r0 *1 2095920,670240",
+        "r0 *1 2095920,681350",
+        "r0 *1 2095920,705240",
+        "r0 *1 2095920,716350",
+        "r0 *1 2095920,740240",
+        "r0 *1 2095920,751350",
+        "r0 *1 2095920,775240",
+        "r0 *1 2095920,786350",
+        "r0 *1 2095920,810240",
+        "r0 *1 2095920,821350",
+        "r0 *1 2095920,845240",
+        "r0 *1 2095920,856350",
+        "r0 *1 2095920,880240",
+        "r0 *1 2095920,891350",
+        "r0 *1 2096080,985240",
+        "r0 *1 2096080,996350",
+        "r0 *1 2119160,1020240",
+        "r0 *1 2124750,3056570",
+        "r0 *1 2125330,2985990",
+        "r0 *1 2125330,3020990",
+        "r0 *1 2131080,1020240",
+        "r0 *1 2131080,1031350",
+        "r0 *1 2154000,1440240",
+        "r0 *1 2154160,1020240",
+        "r0 *1 2154160,1031350",
+        "r0 *1 2154160,1055240",
+        "r0 *1 2154160,542320",
+        "r0 *1 2154160,566210",
+        "r0 *1 2154160,577320",
+        "r0 *1 2154580,601210",
+        "r0 *1 2154580,612320",
+        "r0 *1 2160330,2985990",
+        "r0 *1 2160330,3020990",
+        "r0 *1 2160330,3055990",
+        "r0 *1 2166080,1020240",
+        "r0 *1 2166080,1031350",
+        "r0 *1 2166080,1055240",
+        "r0 *1 2166080,1066350",
+        "r0 *1 2166080,1440240",
+        "r0 *1 2166080,1451350",
+        "r0 *1 2166080,531210",
+        "r0 *1 2166080,542320",
+        "r0 *1 2166080,566210",
+        "r0 *1 2166080,577320",
+        "r0 *1 2189000,1440240",
+        "r0 *1 2189000,1451350",
+        "r0 *1 2189160,1020240",
+        "r0 *1 2189160,1031350",
+        "r0 *1 2189160,1055240",
+        "r0 *1 2189160,1066350",
+        "r0 *1 2194750,3020990",
+        "r0 *1 2195330,2985990",
+        "r0 *1 2195330,3055990",
+        "r0 *1 2196580,507320",
+        "r0 *1 2196580,531210",
+        "r0 *1 2196580,542320",
+        "r0 *1 2196580,566210",
+        "r0 *1 2196580,577320",
+        "r0 *1 2201080,1020240",
+        "r0 *1 2201080,1031350",
+        "r0 *1 2201080,1055240",
+        "r0 *1 2201080,1066350",
+        "r0 *1 2201080,1090240",
+        "r0 *1 2201080,1440240",
+        "r0 *1 2201080,1451350",
+        "r0 *1 2224000,1020240",
+        "r0 *1 2224000,1031350",
+        "r0 *1 2224000,1066350",
+        "r0 *1 2224000,1440240",
+        "r0 *1 2224000,1451350",
+        "r0 *1 2224160,1055240",
+        "r0 *1 2229750,1971570",
+        "r0 *1 2229750,2076570",
+        "r0 *1 2229750,2111570",
+        "r0 *1 2229750,2146570",
+        "r0 *1 2229750,3055990",
+        "r0 *1 2230330,2006570",
+        "r0 *1 2230330,2041570",
+        "r0 *1 2230330,3020990",
+        "r0 *1 2235920,1031350",
+        "r0 *1 2235920,1440240",
+        "r0 *1 2236080,1020240",
+        "r0 *1 2236080,1055240",
+        "r0 *1 2236080,1066350",
+        "r0 *1 2236080,1090240",
+        "r0 *1 2236080,1101350",
+        "r0 *1 2259000,1020240",
+        "r0 *1 2259000,1031350",
+        "r0 *1 2259000,1055240",
+        "r0 *1 2259000,1066350",
+        "r0 *1 2259000,1090240",
+        "r0 *1 2259160,1101350",
+        "r0 *1 2264750,2111570",
+        "r0 *1 2264750,2146570",
+        "r0 *1 2264750,2181570",
+        "r0 *1 2264750,2985990",
+        "r0 *1 2264750,3020990",
+        "r0 *1 2264750,3055990",
+        "r0 *1 2265330,1936570",
+        "r0 *1 2265330,1971570",
+        "r0 *1 2265330,2006570",
+        "r0 *1 2265330,2041570",
+        "r0 *1 2265330,2076570",
+        "r0 *1 2270920,1031350",
+        "r0 *1 2270920,1055240",
+        "r0 *1 2270920,1066350",
+        "r0 *1 2271080,1020240",
+        "r0 *1 2271080,1090240",
+        "r0 *1 2271080,1101350",
+        "r0 *1 2271080,1125240",
+        "r0 *1 2294000,1020240",
+        "r0 *1 2294000,1031350",
+        "r0 *1 2294000,1055240",
+        "r0 *1 2294000,1066350",
+        "r0 *1 2294160,1090240",
+        "r0 *1 2294160,1101350",
+        "r0 *1 2294160,1125240",
+        "r0 *1 2299750,2985990",
+        "r0 *1 2299750,3020990",
+        "r0 *1 2299750,3055990",
+        "r0 *1 2300330,2180990",
+        "r0 *1 2305920,1020240",
+        "r0 *1 2305920,1031350",
+        "r0 *1 2305920,1055240",
+        "r0 *1 2306080,1066350",
+        "r0 *1 2306080,1090240",
+        "r0 *1 2306080,1101350",
+        "r0 *1 2306080,1125240",
+        "r0 *1 2329000,1031350",
+        "r0 *1 2329000,1055240",
+        "r0 *1 2329000,1066350",
+        "r0 *1 2329000,1090240",
+        "r0 *1 2329000,1101350",
+        "r0 *1 2329000,1125240",
+        "r0 *1 2329160,1020240",
+        "r0 *1 2334750,2180990",
+        "r0 *1 2334750,2985990",
+        "r0 *1 2334750,3055990",
+        "r0 *1 2335330,3020990",
+        "r0 *1 2340920,1066350",
+        "r0 *1 2340920,1101350",
+        "r0 *1 2340920,1125240",
+        "r0 *1 2341080,1020240",
+        "r0 *1 2341080,1031350",
+        "r0 *1 2341080,1055240",
+        "r0 *1 2341080,1090240",
+        "r0 *1 2364000,1020240",
+        "r0 *1 2364000,1031350",
+        "r0 *1 2364000,1055240",
+        "r0 *1 2364000,1066350",
+        "r0 *1 2364000,1090240",
+        "r0 *1 2364000,1101350",
+        "r0 *1 2364000,1125240",
+        "r0 *1 2364000,601210",
+        "r0 *1 2364000,612320",
+        "r0 *1 2369750,1866570",
+        "r0 *1 2369750,2180990",
+        "r0 *1 2369750,2985990",
+        "r0 *1 2369750,3055990",
+        "r0 *1 2370330,3020990",
+        "r0 *1 2375920,1031350",
+        "r0 *1 2375920,1055240",
+        "r0 *1 2375920,1090240",
+        "r0 *1 2375920,1101350",
+        "r0 *1 2375920,601210",
+        "r0 *1 2375920,612320",
+        "r0 *1 2376080,1020240",
+        "r0 *1 2376080,1066350",
+        "r0 *1 2376080,507320",
+        "r0 *1 2399000,1020240",
+        "r0 *1 2399000,1031350",
+        "r0 *1 2399000,1055240",
+        "r0 *1 2399000,1066350",
+        "r0 *1 2399000,1090240",
+        "r0 *1 2399160,473990",
+        "r0 *1 2399160,485100",
+        "r0 *1 2399160,496210",
+        "r0 *1 2399160,507320",
+        "r0 *1 2399160,530240",
+        "r0 *1 2399160,541350",
+        "r0 *1 2404750,2180990",
+        "r0 *1 2405330,1866570",
+        "r0 *1 2405330,2985990",
+        "r0 *1 2405330,3020990",
+        "r0 *1 2410920,1020240",
+        "r0 *1 2410920,1031350",
+        "r0 *1 2410920,1055240",
+        "r0 *1 2410920,1066350",
+        "r0 *1 2411080,1090240",
+        "r0 *1 2411080,462880",
+        "r0 *1 2411080,473990",
+        "r0 *1 2411080,485100",
+        "r0 *1 2411080,496210",
+        "r0 *1 2411080,507320",
+        "r0 *1 2411080,530240",
+        "r0 *1 2411080,541350",
+        "r0 *1 2433800,985690",
+        "r0 *1 2434000,1031350",
+        "r0 *1 2434000,1055240",
+        "r0 *1 2434000,1066350",
+        "r0 *1 2434160,717320",
+        "r0 *1 2439580,1020240",
+        "r0 *1 2439580,950240",
+        "r0 *1 2439580,961350",
+        "r0 *1 2439580,996800",
+        "r0 *1 2439750,2985990",
+        "r0 *1 2440330,3020990",
+        "r0 *1 2446080,717320",
+        "r0 *1 2474750,2705990",
+        "r0 *1 2474750,711570",
+        "r0 *1 2475330,2985990",
+        "r0 *1 2475330,3020990",
+        "r0 *1 2509750,2985990",
+        "r0 *1 2509750,711570",
+        "r0 *1 2510330,3020990",
+        "r0 *1 2544750,3020990",
+        "r0 *1 2544750,711570",
+        "r0 *1 2545330,2985990",
+        "r0 *1 2579750,2985990",
+        "r0 *1 2579750,711570",
+        "r0 *1 2580330,3020990",
+        "r0 *1 2614750,2950990",
+        "r0 *1 2614750,2985990",
+        "r0 *1 2614750,3020990",
+        "r0 *1 2649750,2950990",
+        "r0 *1 2649750,2985990",
+        "r0 *1 2649750,3020990",
+        "r0 *1 2684750,2670990",
+        "r0 *1 2684750,2705990",
+        "r0 *1 2684750,2740990",
+        "r0 *1 2684750,2776570",
+        "r0 *1 2684750,2810990",
+        "r0 *1 2684750,2845990",
+        "r0 *1 2684750,2915990",
+        "r0 *1 2684750,2950990",
+        "r0 *1 2684750,2985990",
+        "r0 *1 2684750,3020990",
+        "r0 *1 2719750,2915990",
+        "r0 *1 2719750,2950990",
+        "r0 *1 2719750,2985990",
+        "r0 *1 2719750,3020990",
+        "r0 *1 2754750,2915990",
+        "r0 *1 2754750,2950990",
+        "r0 *1 2754750,2985990",
+        "r0 *1 2754750,3020990",
+        "r0 *1 2789750,2254890",
+        "r0 *1 2789750,2915990",
+        "r0 *1 2789750,2950990",
+        "r0 *1 2789750,3020990",
+        "r0 *1 2789750,3055990",
+        "r0 *1 2790330,1411570",
+        "r0 *1 2790330,2880990",
+        "r0 *1 2790330,2985990",
+        "r0 *1 2824750,2254890",
+        "r0 *1 2824750,2915990",
+        "r0 *1 2824750,3020990",
+        "r0 *1 2825330,2880990",
+        "r0 *1 2825330,2950990",
+        "r0 *1 2825330,2985990",
+        "r0 *1 2825330,3055990",
+        "r0 *1 2859750,2254890",
+        "r0 *1 2859750,3020990",
+        "r0 *1 2859750,3055990",
+        "r0 *1 2894750,1411570",
+        "r0 *1 2894750,3055990",
+        "r0 *1 2895330,2250990",
+        "r0 *1 2959160,4031210",
+        "r0 *1 2959160,4042320",
+        "r0 *1 2959160,4065240",
+        "r0 *1 2959160,4076350",
+        "r0 *1 2959160,4100240",
+        "r0 *1 2959160,4170240",
+        "r0 *1 2965330,3126570",
+        "r0 *1 2965330,3196570",
+        "r0 *1 2971080,4007320",
+        "r0 *1 2971080,4031210",
+        "r0 *1 2971080,4042320",
+        "r0 *1 2971080,4065240",
+        "r0 *1 2971080,4076350",
+        "r0 *1 2971080,4100240",
+        "r0 *1 2971080,4112320",
+        "r0 *1 2971080,4135240",
+        "r0 *1 2971080,4147320",
+        "r0 *1 2971080,4170240",
+        "r0 *1 2971080,4181350",
+        "r0 *1 2971080,4205240",
+        "r0 *1 2971080,4216350",
+        "r0 *1 2971080,4240240",
+        "r0 *1 2994160,4249690",
+        "r0 *1 3006080,4249690",
+        "r0 *1 3035330,745990",
+        "r0 *1 3070330,711570",
+        "r0 *1 3070330,745990",
+        "r0 *1 3070330,780990",
+        "r0 *1 3076080,4170240",
+        "r0 *1 3076080,4181350",
+        "r0 *1 3099000,4170240",
+        "r0 *1 3099160,4181350",
+        "r0 *1 3105330,711570",
+        "r0 *1 3105330,745990",
+        "r0 *1 3105330,780990",
+        "r0 *1 3110920,4170240",
+        "r0 *1 3111080,4181350",
+        "r0 *1 3140330,606570",
+        "r0 *1 3140330,641570",
+        "r0 *1 3140330,676570",
+        "r0 *1 3174750,641570",
+        "r0 *1 3174750,676570",
+        "r0 *1 3175330,606570",
+        "r0 *1 3204420,4100240",
+        "r0 *1 3204420,4111350",
+        "r0 *1 3204420,4135240",
+        "r0 *1 3239000,4100240",
+        "r0 *1 3239000,4111350",
+        "r0 *1 3239000,4135240",
+        "r0 *1 3250920,4100240",
+        "r0 *1 3250920,4111350",
+        "r0 *1 3344000,3611210",
+        "r0 *1 3344000,3622320",
+        "r0 *1 3379000,3960240",
+        "r0 *1 3379000,3971350",
+        "r0 *1 3389680,3657320",
+        "r0 *1 3389680,3685390",
+        "r0 *1 3414000,3685390",
+        "r0 *1 3419750,2461570",
+        "r0 *1 3425130,3750240",
+        "r0 *1 3425130,3786210",
+        "r0 *1 3425130,3797320",
+        "r0 *1 3449000,3797320",
+        "r0 *1 3454750,2460990",
+        "r0 *1 3454750,710990",
+        "r0 *1 3466670,2460990",
+        "r0 *1 3467860,3860610",
+        "r0 *1 474000,2537320",
+        "r0 *1 544000,3374310",
+        "r0 *1 555920,3374310",
+        "r0 *1 556080,4182320",
+        "r0 *1 579000,2537320",
+        "r0 *1 580580,4212670",
+        "r0 *1 580580,4240240",
+        "r0 *1 591080,4102280",
+        "r0 *1 591080,4113390",
+        "r0 *1 649000,2677320",
+        "r0 *1 649160,2701210",
+        "r0 *1 649160,2712320",
+        "r0 *1 649860,4100280",
+        "r0 *1 649860,4111390",
+        "r0 *1 660000,4077320",
+        "r0 *1 661080,2701210",
+        "r0 *1 661080,2712320",
+        "r0 *1 661080,4141390",
+        "r0 *1 661080,4286670",
+        "r0 *1 684000,2910240",
+        "r0 *1 684000,2921350",
+        "r0 *1 684000,2945240",
+        "r0 *1 684000,4141390",
+        "r0 *1 685580,4240240",
+        "r0 *1 686580,2701210",
+        "r0 *1 686580,2712320",
+        "r0 *1 686580,2957320",
+        "r0 *1 696080,2666210",
+        "r0 *1 696080,2677320",
+        "r0 *1 696080,4141390",
+        "r0 *1 696080,4252320",
+        "r0 *1 719160,775240",
+        "r0 *1 731080,2677320",
+        "r0 *1 731080,775240",
+        "r0 *1 731080,786350",
+        "r0 *1 731080,810240",
+        "r0 *1 754160,2666210",
+        "r0 *1 754160,2677320",
+        "r0 *1 754160,707390",
+        "r0 *1 766080,2666210",
+        "r0 *1 766080,2677320",
+        "r0 *1 766080,4007320",
+        "r0 *1 766080,4137390",
+        "r0 *1 766080,707390",
+        "r0 *1 766080,845240",
+        "r0 *1 766080,892320",
+        "r0 *1 766080,915240",
+        "r0 *1 789160,924570",
+        "r0 *1 794000,3925240",
+        "r0 *1 794000,3936350",
+        "r0 *1 796580,2665240",
+        "r0 *1 796580,2677320",
+        "r0 *1 801080,3796310",
+        "r0 *1 801080,3898930",
+        "r0 *1 801080,924570",
+        "r0 *1 801080,950240",
+        "r0 *1 824000,3898930",
+        "r0 *1 824160,3412320",
+        "r0 *1 824160,961350",
+        "r0 *1 824660,924570",
+        "r0 *1 824660,950240",
+        "r0 *1 835920,3898930",
+        "r0 *1 836080,3400240",
+        "r0 *1 836080,3412320",
+        "r0 *1 836080,3972320",
+        "r0 *1 836080,4384390",
+        "r0 *1 836080,961350",
+        "r0 *1 836080,985240",
+        "r0 *1 836580,924570",
+        "r0 *1 836580,950240",
+        "r0 *1 859000,2666210",
+        "r0 *1 859000,2677320",
+        "r0 *1 859000,3820240",
+        "r0 *1 859000,3867320",
+        "r0 *1 859000,4384390",
+        "r0 *1 859000,985240",
+        "r0 *1 859160,3374310",
+        "r0 *1 859160,3400240",
+        "r0 *1 859160,3412320",
+        "r0 *1 862880,3796310",
+        "r0 *1 870000,2642320",
+        "r0 *1 870920,2666210",
+        "r0 *1 870920,985240",
+        "r0 *1 871080,2677320",
+        "r0 *1 871080,3377320",
+        "r0 *1 871080,3400240",
+        "r0 *1 871080,3412320",
+        "r0 *1 894000,924570",
+        "r0 *1 894000,950240",
+        "r0 *1 894000,961350",
+        "r0 *1 898580,2642320",
+        "r0 *1 898580,2666210",
+        "r0 *1 898580,2677320",
+        "r0 *1 900880,4101390",
+        "r0 *1 905920,924570",
+        "r0 *1 905920,950240",
+        "r0 *1 929000,4100240",
+        "r0 *1 929000,4316890",
+        "r0 *1 929000,924570",
+        "r0 *1 940920,4100240",
+        "r0 *1 964000,2980240",
+        "r0 *1 964000,2991350",
+        "r0 *1 964000,3412320",
+        "r0 *1 964000,4240240",
+        "r0 *1 964000,4275240",
+        "r0 *1 975920,2980240",
+        "r0 *1 975920,2992320",
+        "r0 *1 976080,1557320",
+        "r0 *1 999000,2070240",
+        "r0 *1 999000,2980240",
+        "r0 *1 999000,2991350",
+        "r0 *1 999000,3015240",
+        "r0 *1 999000,3026350",
+        "r0 *1 999160,1580240"
+      ],
+      "transforms_v14": [
+        "r0 *1 1000880,1755240",
+        "r0 *1 1000880,1767320",
+        "r0 *1 1011080,1580240",
+        "r0 *1 1011080,2980240",
+        "r0 *1 1034000,1756210",
+        "r0 *1 1034000,1767320",
+        "r0 *1 1034000,2280240",
+        "r0 *1 1034000,2561210",
+        "r0 *1 1034000,2572320",
+        "r0 *1 1034000,2980240",
+        "r0 *1 1034160,2291350",
+        "r0 *1 1034160,924570",
+        "r0 *1 1045920,2572320",
+        "r0 *1 1045920,2980240",
+        "r0 *1 1046080,2280240",
+        "r0 *1 1046080,2291350",
+        "r0 *1 1046080,2315240",
+        "r0 *1 1046080,2537320",
+        "r0 *1 1046080,2561210",
+        "r0 *1 1046080,924570",
+        "r0 *1 1046080,950240",
+        "r0 *1 1069000,2537320",
+        "r0 *1 1069000,2980240",
+        "r0 *1 1069000,921020",
+        "r0 *1 1069000,950240",
+        "r0 *1 1069000,961350",
+        "r0 *1 1069160,1580240",
+        "r0 *1 1069160,2526210",
+        "r0 *1 1069160,2561210",
+        "r0 *1 1069160,2572320",
+        "r0 *1 1069160,2596210",
+        "r0 *1 1069160,2607320",
+        "r0 *1 1080920,2537320",
+        "r0 *1 1080920,950240",
+        "r0 *1 1081080,1580240",
+        "r0 *1 1081080,2526210",
+        "r0 *1 1081080,2561210",
+        "r0 *1 1081080,2572320",
+        "r0 *1 1081080,2596210",
+        "r0 *1 1081080,2607320",
+        "r0 *1 1081080,2980240",
+        "r0 *1 1104000,2493390",
+        "r0 *1 1104000,2980240",
+        "r0 *1 1104000,950240",
+        "r0 *1 1116080,2493390",
+        "r0 *1 1116080,2980240",
+        "r0 *1 1139000,2467320",
+        "r0 *1 1139000,2493390",
+        "r0 *1 1139000,2980240",
+        "r0 *1 1139000,915240",
+        "r0 *1 1147280,880240",
+        "r0 *1 1147280,891350",
+        "r0 *1 1150920,2467320",
+        "r0 *1 1151080,2456210",
+        "r0 *1 1151080,2493390",
+        "r0 *1 1151080,2980240",
+        "r0 *1 1174000,2467320",
+        "r0 *1 1174000,2980240",
+        "r0 *1 1174000,845240",
+        "r0 *1 1174000,856350",
+        "r0 *1 1174000,880240",
+        "r0 *1 1174160,2493390",
+        "r0 *1 1185920,845240",
+        "r0 *1 1185920,856350",
+        "r0 *1 1186080,2493390",
+        "r0 *1 1186080,2980240",
+        "r0 *1 1209000,2980240",
+        "r0 *1 1209160,2493390",
+        "r0 *1 1221080,2456210",
+        "r0 *1 1221080,2467320",
+        "r0 *1 1221080,2493390",
+        "r0 *1 1221080,2980240",
+        "r0 *1 1244000,2980240",
+        "r0 *1 1315300,2253390",
+        "r0 *1 1315300,2280240",
+        "r0 *1 1357860,2210240",
+        "r0 *1 1396080,2980240",
+        "r0 *1 1396080,2991350",
+        "r0 *1 1529750,2846570",
+        "r0 *1 1635330,3056570",
+        "r0 *1 1664160,1440240",
+        "r0 *1 1670330,2951570",
+        "r0 *1 1670330,2986570",
+        "r0 *1 1670330,3021570",
+        "r0 *1 1670330,3056570",
+        "r0 *1 1676080,1440240",
+        "r0 *1 1676080,1451350",
+        "r0 *1 1699000,1440240",
+        "r0 *1 1705330,2951570",
+        "r0 *1 1705330,2986570",
+        "r0 *1 1705330,3021570",
+        "r0 *1 1705330,3056570",
+        "r0 *1 1740330,2951570",
+        "r0 *1 1740330,2986570",
+        "r0 *1 1740330,3021570",
+        "r0 *1 1740330,3056570",
+        "r0 *1 1775330,2635990",
+        "r0 *1 1775330,2916570",
+        "r0 *1 1775330,2951570",
+        "r0 *1 1775330,2986570",
+        "r0 *1 1775330,3021570",
+        "r0 *1 1775330,3056570",
+        "r0 *1 1781080,1440240",
+        "r0 *1 1781080,1451350",
+        "r0 *1 1804000,1440240",
+        "r0 *1 1804000,1451350",
+        "r0 *1 1809750,2916570",
+        "r0 *1 1810330,2566570",
+        "r0 *1 1810330,2601570",
+        "r0 *1 1810330,2635990",
+        "r0 *1 1810330,2670990",
+        "r0 *1 1810330,2951570",
+        "r0 *1 1810330,2986570",
+        "r0 *1 1810330,3021570",
+        "r0 *1 1810330,3056570",
+        "r0 *1 1815920,1440240",
+        "r0 *1 1816080,1451350",
+        "r0 *1 1816080,577320",
+        "r0 *1 1839000,1440240",
+        "r0 *1 1839000,1451350",
+        "r0 *1 1839000,1475240",
+        "r0 *1 1839000,566210",
+        "r0 *1 1839000,577320",
+        "r0 *1 1844750,2916570",
+        "r0 *1 1844750,3056570",
+        "r0 *1 1845330,2496570",
+        "r0 *1 1845330,2531570",
+        "r0 *1 1845330,2566570",
+        "r0 *1 1845330,2601570",
+        "r0 *1 1845330,2635990",
+        "r0 *1 1845330,2670990",
+        "r0 *1 1845330,2705990",
+        "r0 *1 1845330,2740990",
+        "r0 *1 1845330,2951570",
+        "r0 *1 1845330,2986570",
+        "r0 *1 1845330,3021570",
+        "r0 *1 1850920,1451350",
+        "r0 *1 1850920,577320",
+        "r0 *1 1851080,1440240",
+        "r0 *1 1874000,1440240",
+        "r0 *1 1874000,1451350",
+        "r0 *1 1874000,601210",
+        "r0 *1 1874000,612320",
+        "r0 *1 1874000,881010",
+        "r0 *1 1874000,892120",
+        "r0 *1 1879750,2951570",
+        "r0 *1 1879750,2986570",
+        "r0 *1 1879750,3021570",
+        "r0 *1 1879750,3056570",
+        "r0 *1 1880330,2496570",
+        "r0 *1 1880330,2531570",
+        "r0 *1 1880330,2566570",
+        "r0 *1 1880330,2601570",
+        "r0 *1 1880330,2635990",
+        "r0 *1 1880330,2670990",
+        "r0 *1 1880330,2705990",
+        "r0 *1 1880330,2740990",
+        "r0 *1 1880330,2881570",
+        "r0 *1 1880330,2916570",
+        "r0 *1 1885920,1440240",
+        "r0 *1 1885920,612320",
+        "r0 *1 1885920,880510",
+        "r0 *1 1885920,891620",
+        "r0 *1 1914750,2881570",
+        "r0 *1 1914750,2916570",
+        "r0 *1 1914750,2951570",
+        "r0 *1 1914750,2986570",
+        "r0 *1 1914750,3021570",
+        "r0 *1 1914750,3056570",
+        "r0 *1 1915330,2111570",
+        "r0 *1 1915330,2146570",
+        "r0 *1 1915330,2670990",
+        "r0 *1 1915330,2705990",
+        "r0 *1 1915330,2740990",
+        "r0 *1 1915330,2775990",
+        "r0 *1 1944000,1440240",
+        "r0 *1 1949750,2881570",
+        "r0 *1 1949750,2916570",
+        "r0 *1 1949750,2951570",
+        "r0 *1 1949750,2986570",
+        "r0 *1 1949750,3021570",
+        "r0 *1 1949750,3056570",
+        "r0 *1 1950330,2670990",
+        "r0 *1 1950330,2705990",
+        "r0 *1 1950330,2740990",
+        "r0 *1 1950330,2775990",
+        "r0 *1 1950330,2810990",
+        "r0 *1 1979160,601210",
+        "r0 *1 1979160,612320",
+        "r0 *1 1984750,2775990",
+        "r0 *1 1984750,2810990",
+        "r0 *1 1984750,2916570",
+        "r0 *1 1984750,2951570",
+        "r0 *1 1984750,2986570",
+        "r0 *1 1984750,3021570",
+        "r0 *1 1984750,3056570",
+        "r0 *1 1985330,2670990",
+        "r0 *1 1985330,2705990",
+        "r0 *1 1985330,2740990",
+        "r0 *1 1985330,2845990",
+        "r0 *1 1991080,601210",
+        "r0 *1 1991080,612320",
+        "r0 *1 1991080,880510",
+        "r0 *1 2014160,880510",
+        "r0 *1 2014160,891620",
+        "r0 *1 2019750,2740990",
+        "r0 *1 2019750,2810990",
+        "r0 *1 2019750,2951570",
+        "r0 *1 2019750,2986570",
+        "r0 *1 2019750,3021570",
+        "r0 *1 2019750,3056570",
+        "r0 *1 2020330,2670990",
+        "r0 *1 2020330,2705990",
+        "r0 *1 2020330,2775990",
+        "r0 *1 2026080,880510",
+        "r0 *1 2026080,891620",
+        "r0 *1 2026080,915240",
+        "r0 *1 2026080,926350",
+        "r0 *1 2053580,880510",
+        "r0 *1 2053580,891620",
+        "r0 *1 2053580,915240",
+        "r0 *1 2053580,926350",
+        "r0 *1 2054750,2670990",
+        "r0 *1 2054750,2705990",
+        "r0 *1 2054750,2740990",
+        "r0 *1 2054750,2775990",
+        "r0 *1 2054750,2986570",
+        "r0 *1 2054750,3021570",
+        "r0 *1 2054750,3056570",
+        "r0 *1 2055330,2950990",
+        "r0 *1 2084000,635240",
+        "r0 *1 2084000,670240",
+        "r0 *1 2084000,681350",
+        "r0 *1 2084000,705240",
+        "r0 *1 2084000,716350",
+        "r0 *1 2084000,740240",
+        "r0 *1 2084000,751350",
+        "r0 *1 2084000,775240",
+        "r0 *1 2084000,786350",
+        "r0 *1 2084000,810240",
+        "r0 *1 2084000,821350",
+        "r0 *1 2084000,845240",
+        "r0 *1 2084000,856350",
+        "r0 *1 2084000,880240",
+        "r0 *1 2084000,891350",
+        "r0 *1 2084000,915240",
+        "r0 *1 2084000,926350",
+        "r0 *1 2089750,2670990",
+        "r0 *1 2089750,2740990",
+        "r0 *1 2089750,3021570",
+        "r0 *1 2089750,3056570",
+        "r0 *1 2090330,2706570",
+        "r0 *1 2090330,2811570",
+        "r0 *1 2090330,2846570",
+        "r0 *1 2090330,2880990",
+        "r0 *1 2090330,2916570",
+        "r0 *1 2090330,2950990",
+        "r0 *1 2090330,2985990",
+        "r0 *1 2090880,646350",
+        "r0 *1 2095920,635240",
+        "r0 *1 2095920,670240",
+        "r0 *1 2095920,681350",
+        "r0 *1 2095920,705240",
+        "r0 *1 2095920,716350",
+        "r0 *1 2095920,740240",
+        "r0 *1 2095920,751350",
+        "r0 *1 2095920,775240",
+        "r0 *1 2095920,786350",
+        "r0 *1 2095920,810240",
+        "r0 *1 2095920,821350",
+        "r0 *1 2095920,845240",
+        "r0 *1 2095920,856350",
+        "r0 *1 2095920,880240",
+        "r0 *1 2095920,891350",
+        "r0 *1 2096080,985240",
+        "r0 *1 2096080,996350",
+        "r0 *1 2119160,1020240",
+        "r0 *1 2124750,3056570",
+        "r0 *1 2125330,2985990",
+        "r0 *1 2125330,3020990",
+        "r0 *1 2131080,1020240",
+        "r0 *1 2131080,1031350",
+        "r0 *1 2154000,1440240",
+        "r0 *1 2154160,1020240",
+        "r0 *1 2154160,1031350",
+        "r0 *1 2154160,1055240",
+        "r0 *1 2154160,542320",
+        "r0 *1 2154160,566210",
+        "r0 *1 2154160,577320",
+        "r0 *1 2154580,601210",
+        "r0 *1 2154580,612320",
+        "r0 *1 2160330,2985990",
+        "r0 *1 2160330,3020990",
+        "r0 *1 2160330,3055990",
+        "r0 *1 2166080,1020240",
+        "r0 *1 2166080,1031350",
+        "r0 *1 2166080,1055240",
+        "r0 *1 2166080,1066350",
+        "r0 *1 2166080,1440240",
+        "r0 *1 2166080,1451350",
+        "r0 *1 2166080,531210",
+        "r0 *1 2166080,542320",
+        "r0 *1 2166080,566210",
+        "r0 *1 2166080,577320",
+        "r0 *1 2189000,1440240",
+        "r0 *1 2189000,1451350",
+        "r0 *1 2189160,1020240",
+        "r0 *1 2189160,1031350",
+        "r0 *1 2189160,1055240",
+        "r0 *1 2189160,1066350",
+        "r0 *1 2194750,3020990",
+        "r0 *1 2195330,2985990",
+        "r0 *1 2195330,3055990",
+        "r0 *1 2196580,507320",
+        "r0 *1 2196580,531210",
+        "r0 *1 2196580,542320",
+        "r0 *1 2196580,566210",
+        "r0 *1 2196580,577320",
+        "r0 *1 2201080,1020240",
+        "r0 *1 2201080,1031350",
+        "r0 *1 2201080,1055240",
+        "r0 *1 2201080,1066350",
+        "r0 *1 2201080,1090240",
+        "r0 *1 2201080,1440240",
+        "r0 *1 2201080,1451350",
+        "r0 *1 2224000,1020240",
+        "r0 *1 2224000,1031350",
+        "r0 *1 2224000,1066350",
+        "r0 *1 2224000,1440240",
+        "r0 *1 2224000,1451350",
+        "r0 *1 2224160,1055240",
+        "r0 *1 2229750,1971570",
+        "r0 *1 2229750,2076570",
+        "r0 *1 2229750,2111570",
+        "r0 *1 2229750,2146570",
+        "r0 *1 2229750,3055990",
+        "r0 *1 2230330,2006570",
+        "r0 *1 2230330,2041570",
+        "r0 *1 2230330,3020990",
+        "r0 *1 2235920,1031350",
+        "r0 *1 2235920,1440240",
+        "r0 *1 2236080,1020240",
+        "r0 *1 2236080,1055240",
+        "r0 *1 2236080,1066350",
+        "r0 *1 2236080,1090240",
+        "r0 *1 2236080,1101350",
+        "r0 *1 2259000,1020240",
+        "r0 *1 2259000,1031350",
+        "r0 *1 2259000,1055240",
+        "r0 *1 2259000,1066350",
+        "r0 *1 2259000,1090240",
+        "r0 *1 2259160,1101350",
+        "r0 *1 2264750,2111570",
+        "r0 *1 2264750,2146570",
+        "r0 *1 2264750,2181570",
+        "r0 *1 2264750,2985990",
+        "r0 *1 2264750,3020990",
+        "r0 *1 2264750,3055990",
+        "r0 *1 2265330,1936570",
+        "r0 *1 2265330,1971570",
+        "r0 *1 2265330,2006570",
+        "r0 *1 2265330,2041570",
+        "r0 *1 2265330,2076570",
+        "r0 *1 2270920,1031350",
+        "r0 *1 2270920,1055240",
+        "r0 *1 2270920,1066350",
+        "r0 *1 2271080,1020240",
+        "r0 *1 2271080,1090240",
+        "r0 *1 2271080,1101350",
+        "r0 *1 2271080,1125240",
+        "r0 *1 2294000,1020240",
+        "r0 *1 2294000,1031350",
+        "r0 *1 2294000,1055240",
+        "r0 *1 2294000,1066350",
+        "r0 *1 2294160,1090240",
+        "r0 *1 2294160,1101350",
+        "r0 *1 2294160,1125240",
+        "r0 *1 2299750,2985990",
+        "r0 *1 2299750,3020990",
+        "r0 *1 2299750,3055990",
+        "r0 *1 2300330,2180990",
+        "r0 *1 2305920,1020240",
+        "r0 *1 2305920,1031350",
+        "r0 *1 2305920,1055240",
+        "r0 *1 2306080,1066350",
+        "r0 *1 2306080,1090240",
+        "r0 *1 2306080,1101350",
+        "r0 *1 2306080,1125240",
+        "r0 *1 2329000,1031350",
+        "r0 *1 2329000,1055240",
+        "r0 *1 2329000,1066350",
+        "r0 *1 2329000,1090240",
+        "r0 *1 2329000,1101350",
+        "r0 *1 2329000,1125240",
+        "r0 *1 2329160,1020240",
+        "r0 *1 2334750,2180990",
+        "r0 *1 2334750,2985990",
+        "r0 *1 2334750,3055990",
+        "r0 *1 2335330,3020990",
+        "r0 *1 2340920,1066350",
+        "r0 *1 2340920,1101350",
+        "r0 *1 2340920,1125240",
+        "r0 *1 2341080,1020240",
+        "r0 *1 2341080,1031350",
+        "r0 *1 2341080,1055240",
+        "r0 *1 2341080,1090240",
+        "r0 *1 2364000,1020240",
+        "r0 *1 2364000,1031350",
+        "r0 *1 2364000,1055240",
+        "r0 *1 2364000,1066350",
+        "r0 *1 2364000,1090240",
+        "r0 *1 2364000,1101350",
+        "r0 *1 2364000,1125240",
+        "r0 *1 2364000,601210",
+        "r0 *1 2364000,612320",
+        "r0 *1 2369750,1866570",
+        "r0 *1 2369750,2180990",
+        "r0 *1 2369750,2985990",
+        "r0 *1 2369750,3055990",
+        "r0 *1 2370330,3020990",
+        "r0 *1 2375920,1031350",
+        "r0 *1 2375920,1055240",
+        "r0 *1 2375920,1090240",
+        "r0 *1 2375920,1101350",
+        "r0 *1 2375920,601210",
+        "r0 *1 2375920,612320",
+        "r0 *1 2376080,1020240",
+        "r0 *1 2376080,1066350",
+        "r0 *1 2376080,507320",
+        "r0 *1 2399000,1020240",
+        "r0 *1 2399000,1031350",
+        "r0 *1 2399000,1055240",
+        "r0 *1 2399000,1066350",
+        "r0 *1 2399000,1090240",
+        "r0 *1 2399160,473990",
+        "r0 *1 2399160,485100",
+        "r0 *1 2399160,496210",
+        "r0 *1 2399160,507320",
+        "r0 *1 2399160,530240",
+        "r0 *1 2399160,541350",
+        "r0 *1 2404750,2180990",
+        "r0 *1 2405330,1866570",
+        "r0 *1 2405330,2985990",
+        "r0 *1 2405330,3020990",
+        "r0 *1 2410920,1020240",
+        "r0 *1 2410920,1031350",
+        "r0 *1 2410920,1055240",
+        "r0 *1 2410920,1066350",
+        "r0 *1 2411080,1090240",
+        "r0 *1 2411080,462880",
+        "r0 *1 2411080,473990",
+        "r0 *1 2411080,485100",
+        "r0 *1 2411080,496210",
+        "r0 *1 2411080,507320",
+        "r0 *1 2411080,530240",
+        "r0 *1 2411080,541350",
+        "r0 *1 2433800,985690",
+        "r0 *1 2434000,1031350",
+        "r0 *1 2434000,1055240",
+        "r0 *1 2434000,1066350",
+        "r0 *1 2434160,717320",
+        "r0 *1 2439580,1020240",
+        "r0 *1 2439580,950240",
+        "r0 *1 2439580,961350",
+        "r0 *1 2439580,996800",
+        "r0 *1 2439750,2985990",
+        "r0 *1 2440330,3020990",
+        "r0 *1 2446080,717320",
+        "r0 *1 2474750,2705990",
+        "r0 *1 2474750,711570",
+        "r0 *1 2475330,2985990",
+        "r0 *1 2475330,3020990",
+        "r0 *1 2509750,2985990",
+        "r0 *1 2509750,711570",
+        "r0 *1 2510330,3020990",
+        "r0 *1 2544750,3020990",
+        "r0 *1 2544750,711570",
+        "r0 *1 2545330,2985990",
+        "r0 *1 2579750,2985990",
+        "r0 *1 2579750,711570",
+        "r0 *1 2580330,3020990",
+        "r0 *1 2614750,2950990",
+        "r0 *1 2614750,2985990",
+        "r0 *1 2614750,3020990",
+        "r0 *1 2649750,2950990",
+        "r0 *1 2649750,2985990",
+        "r0 *1 2649750,3020990",
+        "r0 *1 2684750,2670990",
+        "r0 *1 2684750,2705990",
+        "r0 *1 2684750,2740990",
+        "r0 *1 2684750,2776570",
+        "r0 *1 2684750,2810990",
+        "r0 *1 2684750,2845990",
+        "r0 *1 2684750,2915990",
+        "r0 *1 2684750,2950990",
+        "r0 *1 2684750,2985990",
+        "r0 *1 2684750,3020990",
+        "r0 *1 2719750,2915990",
+        "r0 *1 2719750,2950990",
+        "r0 *1 2719750,2985990",
+        "r0 *1 2719750,3020990",
+        "r0 *1 2754750,2915990",
+        "r0 *1 2754750,2950990",
+        "r0 *1 2754750,2985990",
+        "r0 *1 2754750,3020990",
+        "r0 *1 2789750,2254890",
+        "r0 *1 2789750,2915990",
+        "r0 *1 2789750,2950990",
+        "r0 *1 2789750,3020990",
+        "r0 *1 2789750,3055990",
+        "r0 *1 2790330,1411570",
+        "r0 *1 2790330,2880990",
+        "r0 *1 2790330,2985990",
+        "r0 *1 2824750,2254890",
+        "r0 *1 2824750,2915990",
+        "r0 *1 2824750,3020990",
+        "r0 *1 2825330,2880990",
+        "r0 *1 2825330,2950990",
+        "r0 *1 2825330,2985990",
+        "r0 *1 2825330,3055990",
+        "r0 *1 2859750,2254890",
+        "r0 *1 2859750,3020990",
+        "r0 *1 2859750,3055990",
+        "r0 *1 2894750,1411570",
+        "r0 *1 2894750,3055990",
+        "r0 *1 2895330,2250990",
+        "r0 *1 2959160,4031210",
+        "r0 *1 2959160,4042320",
+        "r0 *1 2959160,4065240",
+        "r0 *1 2959160,4076350",
+        "r0 *1 2959160,4100240",
+        "r0 *1 2959160,4170240",
+        "r0 *1 2965330,3126570",
+        "r0 *1 2965330,3196570",
+        "r0 *1 2971080,4007320",
+        "r0 *1 2971080,4031210",
+        "r0 *1 2971080,4042320",
+        "r0 *1 2971080,4065240",
+        "r0 *1 2971080,4076350",
+        "r0 *1 2971080,4100240",
+        "r0 *1 2971080,4112320",
+        "r0 *1 2971080,4135240",
+        "r0 *1 2971080,4147320",
+        "r0 *1 2971080,4170240",
+        "r0 *1 2971080,4181350",
+        "r0 *1 2971080,4205240",
+        "r0 *1 2971080,4216350",
+        "r0 *1 2971080,4240240",
+        "r0 *1 2994160,4249690",
+        "r0 *1 3006080,4249690",
+        "r0 *1 3035330,745990",
+        "r0 *1 3070330,711570",
+        "r0 *1 3070330,745990",
+        "r0 *1 3070330,780990",
+        "r0 *1 3076080,4170240",
+        "r0 *1 3076080,4181350",
+        "r0 *1 3099000,4170240",
+        "r0 *1 3099160,4181350",
+        "r0 *1 3105330,711570",
+        "r0 *1 3105330,745990",
+        "r0 *1 3105330,780990",
+        "r0 *1 3110920,4170240",
+        "r0 *1 3111080,4181350",
+        "r0 *1 3140330,606570",
+        "r0 *1 3140330,641570",
+        "r0 *1 3140330,676570",
+        "r0 *1 3174750,641570",
+        "r0 *1 3174750,676570",
+        "r0 *1 3175330,606570",
+        "r0 *1 3204420,4100240",
+        "r0 *1 3204420,4111350",
+        "r0 *1 3204420,4135240",
+        "r0 *1 3239000,4100240",
+        "r0 *1 3239000,4111350",
+        "r0 *1 3239000,4135240",
+        "r0 *1 3250920,4100240",
+        "r0 *1 3250920,4111350",
+        "r0 *1 3344000,3611210",
+        "r0 *1 3344000,3622320",
+        "r0 *1 3379000,3960240",
+        "r0 *1 3379000,3971350",
+        "r0 *1 3389680,3657320",
+        "r0 *1 3389680,3685390",
+        "r0 *1 3414000,3685390",
+        "r0 *1 3419750,2461570",
+        "r0 *1 3425130,3750240",
+        "r0 *1 3425130,3786210",
+        "r0 *1 3425130,3797320",
+        "r0 *1 3449000,3797320",
+        "r0 *1 3454750,2460990",
+        "r0 *1 3454750,710990",
+        "r0 *1 3466670,2460990",
+        "r0 *1 3467860,3860610",
+        "r0 *1 474000,2537320",
+        "r0 *1 544000,3374310",
+        "r0 *1 555920,3374310",
+        "r0 *1 556080,4182320",
+        "r0 *1 579000,2537320",
+        "r0 *1 580580,4212670",
+        "r0 *1 580580,4240240",
+        "r0 *1 591080,4102280",
+        "r0 *1 591080,4113390",
+        "r0 *1 649000,2677320",
+        "r0 *1 649160,2701210",
+        "r0 *1 649160,2712320",
+        "r0 *1 649860,4100280",
+        "r0 *1 649860,4111390",
+        "r0 *1 660000,4077320",
+        "r0 *1 661080,2701210",
+        "r0 *1 661080,2712320",
+        "r0 *1 661080,4141390",
+        "r0 *1 661080,4286670",
+        "r0 *1 684000,2910240",
+        "r0 *1 684000,2921350",
+        "r0 *1 684000,2945240",
+        "r0 *1 684000,4141390",
+        "r0 *1 685580,4240240",
+        "r0 *1 686580,2701210",
+        "r0 *1 686580,2712320",
+        "r0 *1 686580,2957320",
+        "r0 *1 696080,2666210",
+        "r0 *1 696080,2677320",
+        "r0 *1 696080,4141390",
+        "r0 *1 696080,4252320",
+        "r0 *1 719160,775240",
+        "r0 *1 731080,2677320",
+        "r0 *1 731080,775240",
+        "r0 *1 731080,786350",
+        "r0 *1 731080,810240",
+        "r0 *1 754160,2666210",
+        "r0 *1 754160,2677320",
+        "r0 *1 754160,707390",
+        "r0 *1 766080,2666210",
+        "r0 *1 766080,2677320",
+        "r0 *1 766080,4007320",
+        "r0 *1 766080,4137390",
+        "r0 *1 766080,707390",
+        "r0 *1 766080,845240",
+        "r0 *1 766080,892320",
+        "r0 *1 766080,915240",
+        "r0 *1 789160,924570",
+        "r0 *1 794000,3925240",
+        "r0 *1 794000,3936350",
+        "r0 *1 796580,2665240",
+        "r0 *1 796580,2677320",
+        "r0 *1 801080,3796310",
+        "r0 *1 801080,3898930",
+        "r0 *1 801080,924570",
+        "r0 *1 801080,950240",
+        "r0 *1 824000,3898930",
+        "r0 *1 824160,3412320",
+        "r0 *1 824160,961350",
+        "r0 *1 824660,924570",
+        "r0 *1 824660,950240",
+        "r0 *1 835920,3898930",
+        "r0 *1 836080,3400240",
+        "r0 *1 836080,3412320",
+        "r0 *1 836080,3972320",
+        "r0 *1 836080,4384390",
+        "r0 *1 836080,961350",
+        "r0 *1 836080,985240",
+        "r0 *1 836580,924570",
+        "r0 *1 836580,950240",
+        "r0 *1 859000,2666210",
+        "r0 *1 859000,2677320",
+        "r0 *1 859000,3820240",
+        "r0 *1 859000,3867320",
+        "r0 *1 859000,4384390",
+        "r0 *1 859000,985240",
+        "r0 *1 859160,3374310",
+        "r0 *1 859160,3400240",
+        "r0 *1 859160,3412320",
+        "r0 *1 862880,3796310",
+        "r0 *1 870000,2642320",
+        "r0 *1 870920,2666210",
+        "r0 *1 870920,985240",
+        "r0 *1 871080,2677320",
+        "r0 *1 871080,3377320",
+        "r0 *1 871080,3400240",
+        "r0 *1 871080,3412320",
+        "r0 *1 894000,924570",
+        "r0 *1 894000,950240",
+        "r0 *1 894000,961350",
+        "r0 *1 898580,2642320",
+        "r0 *1 898580,2666210",
+        "r0 *1 898580,2677320",
+        "r0 *1 900880,4101390",
+        "r0 *1 905920,924570",
+        "r0 *1 905920,950240",
+        "r0 *1 929000,4100240",
+        "r0 *1 929000,4316890",
+        "r0 *1 929000,924570",
+        "r0 *1 940920,4100240",
+        "r0 *1 964000,2980240",
+        "r0 *1 964000,2991350",
+        "r0 *1 964000,3412320",
+        "r0 *1 964000,4240240",
+        "r0 *1 964000,4275240",
+        "r0 *1 975920,2980240",
+        "r0 *1 975920,2992320",
+        "r0 *1 976080,1557320",
+        "r0 *1 999000,2070240",
+        "r0 *1 999000,2980240",
+        "r0 *1 999000,2991350",
+        "r0 *1 999000,3015240",
+        "r0 *1 999000,3026350",
+        "r0 *1 999160,1580240"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_antdiode_s": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        4380,
+        2660
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        4380,
+        2660
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2084000,652410",
+        "r0 *1 2127620,2851660",
+        "r0 *1 2235370,2986040",
+        "r0 *1 3305620,3731550",
+        "r0 *1 894000,4106480"
+      ],
+      "transforms_v14": [
+        "r0 *1 2084000,652410",
+        "r0 *1 2127620,2851660",
+        "r0 *1 2235370,2986040",
+        "r0 *1 3305620,3731550",
+        "r0 *1 894000,4106480"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_aosc": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        201060,
+        64460
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        201060,
+        64460
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2324500,2894000"
+      ],
+      "transforms_v14": [
+        "r0 *1 2324500,2894000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 8,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_bb_tap": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        -19340,
+        100580,
+        196720
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        -19340,
+        100580,
+        196720
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 952500,1809340"
+      ],
+      "transforms_v14": [
+        "r0 *1 952500,1809340"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 3,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_char_atb": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -16500,
+        800,
+        175600,
+        147800
+      ],
+      "v14_bbox_dbu": [
+        -16500,
+        800,
+        175600,
+        147800
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2150500,2651200"
+      ],
+      "transforms_v14": [
+        "r0 *1 2150500,2651200"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 11,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_char_cmldiv": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -10500,
+        800,
+        94260,
+        266560
+      ],
+      "v14_bbox_dbu": [
+        -10500,
+        800,
+        94260,
+        266560
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 3206500,3701200"
+      ],
+      "transforms_v14": [
+        "r0 *1 3206500,3701200"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 13,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_char_ro33": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -9500,
+        800,
+        60140,
+        140060
+      ],
+      "v14_bbox_dbu": [
+        -9500,
+        800,
+        60140,
+        140060
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3340060,3981500"
+      ],
+      "transforms_v14": [
+        "r90 *1 3340060,3981500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 8,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_char_ro50": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -9500,
+        800,
+        60960,
+        133220
+      ],
+      "v14_bbox_dbu": [
+        -9500,
+        800,
+        60960,
+        133220
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3201220,4085500"
+      ],
+      "transforms_v14": [
+        "r90 *1 3201220,4085500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 10,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_clk_obs16": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        197180,
+        470340
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        197180,
+        470340
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2988500,3600000"
+      ],
+      "transforms_v14": [
+        "r0 *1 2988500,3600000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 10,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_clockmux": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        185090,
+        85680
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        185090,
+        85680
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2134500,2882000"
+      ],
+      "transforms_v14": [
+        "r0 *1 2134500,2882000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 2,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_core_bias_wired": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        3000,
+        4010,
+        694870,
+        262000
+      ],
+      "v14_bbox_dbu": [
+        3000,
+        4010,
+        694870,
+        262000
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 697000,2695990"
+      ],
+      "transforms_v14": [
+        "r0 *1 697000,2695990"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 102,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_decap_120x125": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        120000,
+        125000
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        120000,
+        125000
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1110000,2506000",
+        "r0 *1 1112000,1572000",
+        "r0 *1 1222000,1440000",
+        "r0 *1 1240000,2570000",
+        "r0 *1 1244000,1570000",
+        "r0 *1 1260000,832000",
+        "r0 *1 1380000,832000",
+        "r0 *1 1394000,1570000",
+        "r0 *1 1398000,2314000",
+        "r0 *1 1400000,2694000",
+        "r0 *1 1500000,832000",
+        "r0 *1 1922000,1538000",
+        "r0 *1 1922000,1678000",
+        "r0 *1 2046000,1528000",
+        "r0 *1 2046000,1670000",
+        "r0 *1 2442000,1654000",
+        "r0 *1 2564000,1642000",
+        "r0 *1 2586000,1510000",
+        "r0 *1 2662000,2236000",
+        "r0 *1 2662000,2420000",
+        "r0 *1 2786000,2312000",
+        "r0 *1 2786000,2498000",
+        "r0 *1 2840000,1654000",
+        "r0 *1 2926000,2498000",
+        "r0 *1 2972000,1654000",
+        "r0 *1 2986000,4470000",
+        "r0 *1 2988000,4342000",
+        "r0 *1 3020000,4212000",
+        "r0 *1 3122000,3106000",
+        "r0 *1 3128000,4418000",
+        "r0 *1 3142000,4288000",
+        "r0 *1 3144000,4152000",
+        "r0 *1 3206000,2498000",
+        "r0 *1 3246000,3046000",
+        "r0 *1 3262000,4464000",
+        "r0 *1 3274000,4334000",
+        "r0 *1 536000,3952000",
+        "r0 *1 548000,3810000",
+        "r0 *1 560000,4464000",
+        "r0 *1 562000,4318000",
+        "r0 *1 620000,2310000",
+        "r0 *1 628000,2172000",
+        "r0 *1 670000,3858000",
+        "r0 *1 686000,4402000",
+        "r0 *1 688000,4530000",
+        "r0 *1 746000,2530000",
+        "r0 *1 764000,452000",
+        "r0 *1 810000,4536000",
+        "r0 *1 820000,4398000",
+        "r0 *1 892000,2388000",
+        "r0 *1 896000,2114000",
+        "r0 *1 918000,1622000"
+      ],
+      "transforms_v14": [
+        "r0 *1 1110000,2506000",
+        "r0 *1 1112000,1572000",
+        "r0 *1 1222000,1440000",
+        "r0 *1 1240000,2570000",
+        "r0 *1 1244000,1570000",
+        "r0 *1 1260000,832000",
+        "r0 *1 1380000,832000",
+        "r0 *1 1394000,1570000",
+        "r0 *1 1398000,2314000",
+        "r0 *1 1400000,2694000",
+        "r0 *1 1500000,832000",
+        "r0 *1 1922000,1538000",
+        "r0 *1 1922000,1678000",
+        "r0 *1 2046000,1528000",
+        "r0 *1 2046000,1670000",
+        "r0 *1 2442000,1654000",
+        "r0 *1 2564000,1642000",
+        "r0 *1 2586000,1510000",
+        "r0 *1 2662000,2236000",
+        "r0 *1 2662000,2420000",
+        "r0 *1 2786000,2312000",
+        "r0 *1 2786000,2498000",
+        "r0 *1 2840000,1654000",
+        "r0 *1 2926000,2498000",
+        "r0 *1 2972000,1654000",
+        "r0 *1 2986000,4470000",
+        "r0 *1 2988000,4342000",
+        "r0 *1 3020000,4212000",
+        "r0 *1 3122000,3106000",
+        "r0 *1 3128000,4418000",
+        "r0 *1 3142000,4288000",
+        "r0 *1 3144000,4152000",
+        "r0 *1 3206000,2498000",
+        "r0 *1 3246000,3046000",
+        "r0 *1 3262000,4464000",
+        "r0 *1 3274000,4334000",
+        "r0 *1 536000,3952000",
+        "r0 *1 548000,3810000",
+        "r0 *1 560000,4464000",
+        "r0 *1 562000,4318000",
+        "r0 *1 620000,2310000",
+        "r0 *1 628000,2172000",
+        "r0 *1 670000,3858000",
+        "r0 *1 686000,4402000",
+        "r0 *1 688000,4530000",
+        "r0 *1 746000,2530000",
+        "r0 *1 764000,452000",
+        "r0 *1 810000,4536000",
+        "r0 *1 820000,4398000",
+        "r0 *1 892000,2388000",
+        "r0 *1 896000,2114000",
+        "r0 *1 918000,1622000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 2,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_decap_125x120": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        125000,
+        120000
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        125000,
+        120000
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "m0 *1 2453000,1200000",
+        "m0 *1 2453000,1440000",
+        "m0 *1 2578000,1200000",
+        "m0 *1 2578000,1440000",
+        "m0 *1 2703000,1200000",
+        "m0 *1 2828000,1200000",
+        "r0 *1 1260000,460000",
+        "r0 *1 1364000,2450000",
+        "r0 *1 1374000,1446000",
+        "r0 *1 1380000,2572000",
+        "r0 *1 2446000,1520000",
+        "r0 *1 2453000,1200000",
+        "r0 *1 2453000,960000",
+        "r0 *1 2578000,1200000",
+        "r0 *1 2578000,960000",
+        "r0 *1 2702000,1658000",
+        "r0 *1 2703000,1200000",
+        "r0 *1 2703000,960000",
+        "r0 *1 2828000,1200000",
+        "r0 *1 2828000,960000",
+        "r0 *1 3126000,4548000",
+        "r0 *1 3274000,4202000",
+        "r0 *1 3282000,4078000",
+        "r0 *1 452000,1240000",
+        "r0 *1 606000,2438000",
+        "r0 *1 748000,2406000",
+        "r0 *1 752000,2160000",
+        "r0 *1 764000,2282000",
+        "r0 *1 884000,2516000",
+        "r0 *1 894000,2252000"
+      ],
+      "transforms_v14": [
+        "m0 *1 2453000,1200000",
+        "m0 *1 2453000,1440000",
+        "m0 *1 2578000,1200000",
+        "m0 *1 2578000,1440000",
+        "m0 *1 2703000,1200000",
+        "m0 *1 2828000,1200000",
+        "r0 *1 1260000,460000",
+        "r0 *1 1364000,2450000",
+        "r0 *1 1374000,1446000",
+        "r0 *1 1380000,2572000",
+        "r0 *1 2446000,1520000",
+        "r0 *1 2453000,1200000",
+        "r0 *1 2453000,960000",
+        "r0 *1 2578000,1200000",
+        "r0 *1 2578000,960000",
+        "r0 *1 2702000,1658000",
+        "r0 *1 2703000,1200000",
+        "r0 *1 2703000,960000",
+        "r0 *1 2828000,1200000",
+        "r0 *1 2828000,960000",
+        "r0 *1 3126000,4548000",
+        "r0 *1 3274000,4202000",
+        "r0 *1 3282000,4078000",
+        "r0 *1 452000,1240000",
+        "r0 *1 606000,2438000",
+        "r0 *1 748000,2406000",
+        "r0 *1 752000,2160000",
+        "r0 *1 764000,2282000",
+        "r0 *1 884000,2516000",
+        "r0 *1 894000,2252000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 2,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_detect": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        780,
+        2400,
+        252040,
+        692840
+      ],
+      "v14_bbox_dbu": [
+        780,
+        2400,
+        252040,
+        692840
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3132840,451220"
+      ],
+      "transforms_v14": [
+        "r90 *1 3132840,451220"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_diff_clk_rx": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        199490,
+        112840
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        199490,
+        112840
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 460500,2780000",
+        "r0 *1 460500,2900000",
+        "r90 *1 3112840,3054500"
+      ],
+      "transforms_v14": [
+        "r0 *1 460500,2780000",
+        "r0 *1 460500,2900000",
+        "r90 *1 3112840,3054500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 19,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_digital_macro": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        1676000,
+        1592960
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        1676000,
+        1592960
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 1111000,3077000"
+      ],
+      "transforms_v14": [
+        "r0 *1 1111000,3077000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 114,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_direct_land": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        462470,
+        452600,
+        3557500,
+        4667480
+      ],
+      "v14_bbox_dbu": [
+        462470,
+        452600,
+        3557500,
+        4667480
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 0,0"
+      ],
+      "transforms_v14": [
+        "r0 *1 0,0"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 4,
+      "subhierarchy_differing_cells_0dbu": [
+        "pt_direct_land"
+      ],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 7881,
+        "total_xor_area_dbu2": 25213179350,
+        "layers": [
+          {
+            "layer": "36/0",
+            "canonical_name": "METAL2",
+            "xor_polygons": 3,
+            "xor_area_dbu2": 289516775,
+            "xor_area_um2": 289.516775,
+            "xor_bbox_dbu": [
+              2644640,
+              2634200,
+              2714800,
+              2659360
+            ]
+          },
+          {
+            "layer": "38/0",
+            "canonical_name": "VIA2",
+            "xor_polygons": 243,
+            "xor_area_dbu2": 16426800,
+            "xor_area_um2": 16.4268,
+            "xor_bbox_dbu": [
+              2644790,
+              2615030,
+              2714490,
+              2658690
+            ]
+          },
+          {
+            "layer": "40/0",
+            "canonical_name": "VIA3",
+            "xor_polygons": 622,
+            "xor_area_dbu2": 42047200,
+            "xor_area_um2": 42.0472,
+            "xor_bbox_dbu": [
+              2296645,
+              2598290,
+              3215450,
+              2831670
+            ]
+          },
+          {
+            "layer": "41/0",
+            "canonical_name": "VIA4",
+            "xor_polygons": 3577,
+            "xor_area_dbu2": 241805200,
+            "xor_area_um2": 241.8052,
+            "xor_bbox_dbu": [
+              1081150,
+              2153750,
+              3175150,
+              2849030
+            ]
+          },
+          {
+            "layer": "42/0",
+            "canonical_name": "METAL3",
+            "xor_polygons": 16,
+            "xor_area_dbu2": 2491580350,
+            "xor_area_um2": 2491.58035,
+            "xor_bbox_dbu": [
+              2475640,
+              2597640,
+              3215900,
+              2832360
+            ]
+          },
+          {
+            "layer": "46/0",
+            "canonical_name": "METAL4",
+            "xor_polygons": 29,
+            "xor_area_dbu2": 8775256050,
+            "xor_area_um2": 8775.25605,
+            "xor_bbox_dbu": [
+              1080500,
+              2153000,
+              3215900,
+              2850360
+            ]
+          },
+          {
+            "layer": "81/0",
+            "canonical_name": "METAL5",
+            "xor_polygons": 3391,
+            "xor_area_dbu2": 13356546975,
+            "xor_area_um2": 13356.546975,
+            "xor_bbox_dbu": [
+              1080500,
+              2153000,
+              3175900,
+              2851360
+            ]
+          }
+        ]
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_island_bar": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        456000,
+        429000,
+        3502000,
+        3021000
+      ],
+      "v14_bbox_dbu": [
+        456000,
+        429000,
+        3555000,
+        3021000
+      ],
+      "bbox_0dbu_identical": false,
+      "transforms_v13": [
+        "r0 *1 0,0"
+      ],
+      "transforms_v14": [
+        "r0 *1 0,0"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 2,
+      "subhierarchy_differing_cells_0dbu": [
+        "pt_island_bar"
+      ],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 556308,
+        "total_xor_area_dbu2": 1029970019525,
+        "layers": [
+          {
+            "layer": "36/0",
+            "canonical_name": "METAL2",
+            "xor_polygons": 628,
+            "xor_area_dbu2": 20859767750,
+            "xor_area_um2": 20859.76775,
+            "xor_bbox_dbu": [
+              2888000,
+              2208500,
+              3197500,
+              2538000
+            ]
+          },
+          {
+            "layer": "38/0",
+            "canonical_name": "VIA2",
+            "xor_polygons": 20319,
+            "xor_area_dbu2": 1373564400,
+            "xor_area_um2": 1373.5644,
+            "xor_bbox_dbu": [
+              2189520,
+              2062610,
+              3328910,
+              2635130
+            ]
+          },
+          {
+            "layer": "40/0",
+            "canonical_name": "VIA3",
+            "xor_polygons": 275680,
+            "xor_area_dbu2": 18635968000,
+            "xor_area_um2": 18635.968,
+            "xor_bbox_dbu": [
+              2185370,
+              2029750,
+              3553970,
+              2651870
+            ]
+          },
+          {
+            "layer": "41/0",
+            "canonical_name": "VIA4",
+            "xor_polygons": 235344,
+            "xor_area_dbu2": 15909254400,
+            "xor_area_um2": 15909.2544,
+            "xor_bbox_dbu": [
+              938550,
+              1906370,
+              3553970,
+              2710770
+            ]
+          },
+          {
+            "layer": "42/0",
+            "canonical_name": "METAL3",
+            "xor_polygons": 23853,
+            "xor_area_dbu2": 467929809350,
+            "xor_area_um2": 467929.80935,
+            "xor_bbox_dbu": [
+              2185000,
+              2029000,
+              3555000,
+              2652500
+            ]
+          },
+          {
+            "layer": "46/0",
+            "canonical_name": "METAL4",
+            "xor_polygons": 179,
+            "xor_area_dbu2": 297878669375,
+            "xor_area_um2": 297878.669375,
+            "xor_bbox_dbu": [
+              937950,
+              1906225,
+              3555000,
+              2711000
+            ]
+          },
+          {
+            "layer": "81/0",
+            "canonical_name": "METAL5",
+            "xor_polygons": 305,
+            "xor_area_dbu2": 207382986250,
+            "xor_area_um2": 207382.98625,
+            "xor_bbox_dbu": [
+              938000,
+              1906220,
+              3555000,
+              2711000
+            ]
+          }
+        ]
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_obs_pre4": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        129300,
+        28690
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        129300,
+        28690
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 3190500,3610000",
+        "r0 *1 3204500,4046000",
+        "r0 *1 3306500,3698000",
+        "r90 *1 1428690,2834500",
+        "r90 *1 3372690,3940500",
+        "r90 *1 694690,2770500"
+      ],
+      "transforms_v14": [
+        "r0 *1 3190500,3610000",
+        "r0 *1 3204500,4046000",
+        "r0 *1 3306500,3698000",
+        "r90 *1 1428690,2834500",
+        "r90 *1 3372690,3940500",
+        "r90 *1 694690,2770500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 9,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_pdn": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        366000,
+        366000,
+        3566000,
+        4756000
+      ],
+      "v14_bbox_dbu": [
+        366000,
+        366000,
+        3566000,
+        4756000
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 0,0"
+      ],
+      "transforms_v14": [
+        "r0 *1 0,0"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 4,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_prescale": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        199580,
+        63610
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        199580,
+        63610
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2134500,2810000",
+        "r90 *1 945610,4112500"
+      ],
+      "transforms_v14": [
+        "r0 *1 2134500,2810000",
+        "r90 *1 945610,4112500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 8,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_refvcm": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        300,
+        -52080,
+        135230,
+        1220
+      ],
+      "v14_bbox_dbu": [
+        300,
+        -52080,
+        135230,
+        1220
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 1259220,2214700"
+      ],
+      "transforms_v14": [
+        "r90 *1 1259220,2214700"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_ring_osc": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        197180,
+        48660
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        197180,
+        48660
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 3188500,3644000"
+      ],
+      "transforms_v14": [
+        "r0 *1 3188500,3644000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 5,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_rxlevel": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        780,
+        2380,
+        78540,
+        171880
+      ],
+      "v14_bbox_dbu": [
+        780,
+        2380,
+        78540,
+        171880
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 867220,3919620"
+      ],
+      "transforms_v14": [
+        "r0 *1 867220,3919620"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_termination": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        780,
+        2380,
+        120700,
+        285420
+      ],
+      "v14_bbox_dbu": [
+        780,
+        2380,
+        120700,
+        285420
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3423420,704220"
+      ],
+      "transforms_v14": [
+        "r90 *1 3423420,704220"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_top_wiring": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        3932000,
+        5122000
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        3932000,
+        5122000
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 0,0"
+      ],
+      "transforms_v14": [
+        "r0 *1 0,0"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 11,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_txpad_bias": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        300,
+        -59240,
+        164640,
+        1220
+      ],
+      "v14_bbox_dbu": [
+        300,
+        -59240,
+        164640,
+        1220
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2993700,3054240"
+      ],
+      "transforms_v14": [
+        "r0 *1 2993700,3054240"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_usb_gndsw": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        800,
+        0,
+        53200,
+        32800
+      ],
+      "v14_bbox_dbu": [
+        800,
+        0,
+        53200,
+        32800
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r270 *1 2431500,1941200"
+      ],
+      "transforms_v14": [
+        "r270 *1 2431500,1941200"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_usb_txdrv": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        1460,
+        114980,
+        270060
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        1460,
+        114980,
+        270060
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2300500,1898540"
+      ],
+      "transforms_v14": [
+        "r0 *1 2300500,1898540"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 13,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_vco_replica": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        196970,
+        107130
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        196970,
+        107130
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3421130,3736500"
+      ],
+      "transforms_v14": [
+        "r90 *1 3421130,3736500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 15,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_vthdac": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        780,
+        2380,
+        141240,
+        172470
+      ],
+      "v14_bbox_dbu": [
+        780,
+        2380,
+        141240,
+        172470
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2209220,457620"
+      ],
+      "transforms_v14": [
+        "r0 *1 2209220,457620"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_wmon_sel": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        780,
+        2380,
+        73200,
+        138180
+      ],
+      "v14_bbox_dbu": [
+        780,
+        2380,
+        73200,
+        138180
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 2059220,487620"
+      ],
+      "transforms_v14": [
+        "r0 *1 2059220,487620"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_wordclk": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        201680,
+        124000
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        201680,
+        124000
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 998500,1445000"
+      ],
+      "transforms_v14": [
+        "r0 *1 998500,1445000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 13,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_wrx_cap": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        1240730,
+        261010
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        1240730,
+        261010
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 998500,1170000"
+      ],
+      "transforms_v14": [
+        "r0 *1 998500,1170000"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 11,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_wtx_fallback_control": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        0,
+        99450,
+        59840
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        0,
+        99450,
+        59840
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 945840,3364500"
+      ],
+      "transforms_v14": [
+        "r90 *1 945840,3364500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 3,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "pt_wtx_hsbias": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        1500,
+        1460,
+        124150,
+        75960
+      ],
+      "v14_bbox_dbu": [
+        1500,
+        1460,
+        124150,
+        75960
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3063960,4082500"
+      ],
+      "transforms_v14": [
+        "r90 *1 3063960,4082500"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 15,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "retained_provider_ring": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        26000,
+        26000,
+        3906000,
+        5096000
+      ],
+      "v14_bbox_dbu": [
+        26000,
+        26000,
+        3906000,
+        5096000
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 0,0"
+      ],
+      "transforms_v14": [
+        "r0 *1 0,0"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1481,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "verified_by": "hierarchical_LayoutDiff_0dbu"
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "sealring": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        0,
+        0,
+        3932000,
+        5122000
+      ],
+      "v14_bbox_dbu": [
+        0,
+        0,
+        3932000,
+        5122000
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r0 *1 0,0"
+      ],
+      "transforms_v14": [
+        "r0 *1 0,0"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 2,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "term_buffer": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        2780,
+        3500,
+        210020,
+        483065
+      ],
+      "v14_bbox_dbu": [
+        2780,
+        3500,
+        210020,
+        483065
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3183065,2641220"
+      ],
+      "transforms_v14": [
+        "r90 *1 3183065,2641220"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "tx_interlock": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        2780,
+        3500,
+        142200,
+        348500
+      ],
+      "v14_bbox_dbu": [
+        2780,
+        3500,
+        142200,
+        348500
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3198500,2852220"
+      ],
+      "transforms_v14": [
+        "r90 *1 3198500,2852220"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "tx_steer": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        2780,
+        3500,
+        57360,
+        162480
+      ],
+      "v14_bbox_dbu": [
+        2780,
+        3500,
+        57360,
+        162480
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 1074480,2637220",
+        "r90 *1 1240480,2633220"
+      ],
+      "transforms_v14": [
+        "r90 *1 1074480,2637220",
+        "r90 *1 1240480,2633220"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 1,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    },
+    "wtx8_casbias": {
+      "v13_cell_gds_sha256": null,
+      "v14_cell_gds_sha256": null,
+      "v13_bbox_dbu": [
+        -10100,
+        900,
+        66840,
+        140520
+      ],
+      "v14_bbox_dbu": [
+        -10100,
+        900,
+        66840,
+        140520
+      ],
+      "bbox_0dbu_identical": true,
+      "transforms_v13": [
+        "r90 *1 3470520,2512100"
+      ],
+      "transforms_v14": [
+        "r90 *1 3470520,2512100"
+      ],
+      "transform_0dbu_identical": true,
+      "subhierarchy_cell_count": 14,
+      "subhierarchy_differing_cells_0dbu": [],
+      "all_layers_xor_v13_vs_v14": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_pin_dt10_xor": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "top_nonrecursive_texts_identical": true
+    }
+  }
+}

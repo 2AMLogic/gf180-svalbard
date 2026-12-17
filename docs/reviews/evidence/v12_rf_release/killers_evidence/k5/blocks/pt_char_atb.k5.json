@@ -1,0 +1,8 @@
+{
+ "cell": "pt_char_atb",
+ "mos": 11,
+ "float": [],
+ "ports": 11,
+ "gate_only_ports": [],
+ "diode_protected_gate_ports": []
+}

@@ -1,0 +1,25 @@
+{
+ "cell": "pt_termination",
+ "mos": 84,
+ "float": [],
+ "ports": 22,
+ "gate_only_ports": [
+  "hs_en",
+  "hs_term_en",
+  "hs_trim0",
+  "hs_trim1",
+  "hs_trim2",
+  "hs_trim3",
+  "term_en",
+  "term_mode0",
+  "term_mode1"
+ ],
+ "diode_protected_gate_ports": [
+  "hs_term_en",
+  "hs_trim0",
+  "hs_trim1",
+  "hs_trim2",
+  "hs_trim3",
+  "term_mode1"
+ ]
+}

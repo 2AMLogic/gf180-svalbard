@@ -1,0 +1,1 @@
+K1-EXTRACT rf (seed=none): PASS | bound=263/263 (prov=62) | nets=676 multi + 31 port + 0 non-port | pins=2467 | c_*=279/279 s_*=35/35 | P0=0 errata=0 | 88.2s

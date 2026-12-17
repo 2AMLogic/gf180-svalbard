@@ -787,19 +787,46 @@ class TestClkObs(unittest.TestCase):
         self.assertEqual(field_in(spi.writes(A_DBGOBS)[0], 'debug.dbg_obs.sel0'), 48)
         self.assertEqual(field_in(spi.active[A_DBGOBS], 'debug.dbg_obs.sel0'), 0)
 
-    def test_observe_cdr_v12_gates_on_dbg_obs_48(self):
+    def test_observe_cdr_v12_reports_dbg_obs_48_as_telemetry(self):
         r, board, spi = make()
-        board.obs_hz, board.dbg0 = 156.25e6, 1
-        out = b.observe_cdr_lock(r, board, 'v12', expect_hz=625e6)
-        self.assertEqual((out['lock_level'], out['ok']), (1, True))
-        board.dbg0 = 0
-        self.assertFalse(b.observe_cdr_lock(r, board, 'v12', expect_hz=625e6)['ok'])
+        board.obs_hz = 156.25e6
+        for level in (0, 1):
+            with self.subTest(level=level):
+                board.dbg0 = level
+                out = b.observe_cdr_lock(r, board, 'v12', expect_hz=625e6)
+                self.assertEqual((out['hz'], out['lock_level'], out['ok']), (625e6, level, True))
+
+    def test_observe_cdr_without_target_accepts_running_clock_with_low_dbg_obs(self):
+        r, board, _ = make()
+        board.obs_hz, board.dbg0 = 156.25e6, 0
+        messages = []
+        out = b.observe_cdr_lock(r, board, 'v12', log=messages.append)
+        self.assertEqual((out['hz'], out['lock_level'], out['ok']), (625e6, 0, True))
+        self.assertIn('-> ok', messages[-1])
+
+    def test_observe_cdr_without_target_requires_a_valid_clock_reading(self):
+        for pad_hz, reason in (
+            (0.0, 'clock stopped'),
+            (None, 'measurement unavailable'),
+            (-1.0, 'invalid frequency'),
+            (math.nan, 'invalid frequency'),
+            (math.inf, 'invalid frequency'),
+        ):
+            with self.subTest(pad_hz=pad_hz):
+                r, board, _ = make()
+                board.obs_hz = pad_hz
+                messages = []
+                out = b.observe_cdr_lock(r, board, 'v12', log=messages.append)
+                self.assertIs(out['ok'], False)
+                self.assertIn('DBG_OBS 48 = 1', messages[-1])
+                self.assertIn(f'-> FAIL ({reason})', messages[-1])
 
     def test_observe_cdr_wrong_frequency_raises(self):
         r, board, spi = make()
-        board.obs_hz = 150e6
-        with self.assertRaises(b.CdrLockError):
-            b.observe_cdr_lock(r, board, 'v11', expect_hz=625e6)
+        board.obs_hz, board.dbg0 = 150e6, 1
+        for rev in ('v11', 'v12'):
+            with self.subTest(rev=rev), self.assertRaises(b.CdrLockError):
+                b.observe_cdr_lock(r, board, rev, expect_hz=625e6)
         with self.assertRaises(ValueError):
             b.observe_cdr_lock(r, board, 'v10')
         with self.assertRaises(ValueError):
@@ -814,19 +841,27 @@ class TestCdrLockSource(unittest.TestCase):
         self.assertEqual((out['freq_source'], out['freq_source_name']), (2, 'counter_lock'))
         self.assertEqual(b.lock_source_code('v12'), 2)
 
-    def test_v11_ring_lock_refused_before_any_write(self):
-        r, board, spi = make()
-        with self.assertRaises(b.LockSourceRefused) as cm:
-            b.cdr_lock_source(r, 'v11', 'ring_lock')
-        self.assertIn('v11-status', str(cm.exception))
-        self.assertEqual(spi.log, [])
-        with self.assertRaises(b.LockSourceRefused):
-            b.lock_source_code('v11', 1)
+    def test_ring_lock_refused_before_stopping_cdr(self):
+        for rev in ('v11', 'v12'):
+            for source in ('ring_lock', 1):
+                with self.subTest(rev=rev, source=source):
+                    r, board, spi = make()
+                    r.set(**{'cdr.state.state': 2})
+                    r.commit()
+                    spi.log.clear()
+                    with self.assertRaises(b.LockSourceRefused):
+                        b.cdr_lock_source(r, rev, source)
+                    self.assertEqual(spi.log, [])
 
-    def test_v12_ring_lock_and_forced_supported(self):
+    def test_guarded_set_refuses_ring_lock_before_writing_companion_field(self):
         r, board, spi = make()
-        out = b.cdr_lock_source(r, 'v12', 'ring_lock')
-        self.assertEqual((field_in(spi.active[A_WRXLOOP], 'wrx.loop.freq_source'), out['freq_source_name']), (1, 'ring_lock'))
+        with self.assertRaises(b.LockSourceRefused):
+            r.set(**{'cdr.state.state': 2, 'wrx.loop.freq_source': 1})
+        self.assertEqual(r.get('cdr.state.state'), 0)
+        self.assertEqual(spi.log, [])
+
+    def test_v12_forced_and_counter_lock_supported(self):
+        r, board, spi = make()
         b.cdr_lock_source(r, 'v12', 'forced')
         self.assertEqual(field_in(spi.active[A_WRXLOOP], 'wrx.loop.freq_source'), 3)
         b.cdr_lock_source(r, 'v12')

@@ -1,0 +1,13 @@
+{
+ "cell": "pt_lo_vtdet",
+ "mos": 21,
+ "float": [],
+ "ports": 5,
+ "gate_only_ports": [
+  "EN",
+  "VTUNE"
+ ],
+ "diode_protected_gate_ports": [
+  "EN"
+ ]
+}

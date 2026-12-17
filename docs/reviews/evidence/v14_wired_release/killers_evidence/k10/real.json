@@ -1,0 +1,35 @@
+{
+ "gds": "/var/tmp/v12-work-wired-IsuOzg/run_wired/fill/analog_filled.gds",
+ "seeded": {},
+ "touch": {
+  "COMP": 0,
+  "Poly2": 0,
+  "Metal1": 0,
+  "Metal2": 0,
+  "Metal3": 0,
+  "Metal4": 0,
+  "Metal5": 0
+ },
+ "dummies": {
+  "COMP": 84723,
+  "Poly2": 44996,
+  "Metal1": 397416,
+  "Metal2": 336378,
+  "Metal3": 189211,
+  "Metal4": 140655,
+  "Metal5": 110751
+ },
+ "in_pad": 0,
+ "in_pad_per_layer": {
+  "COMP": 0,
+  "Poly2": 0,
+  "Metal1": 0,
+  "Metal2": 0,
+  "Metal3": 0,
+  "Metal4": 0,
+  "Metal5": 0
+ },
+ "in_boxes": 0,
+ "in_boxes_block": 1326,
+ "fail": 0
+}

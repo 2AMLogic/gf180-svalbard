@@ -7,7 +7,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-16T01:20:12Z (snapshot; compare against live labels)_
+_Generated: 2026-12-17T04:27:47Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -24,7 +24,7 @@ _None._
 
 `loom:important`; taken before unlabelled work.
 
-- **#9**: pt_lock2: hold LK statically through HOLD (or prove hot-corner retention) before publishing the V12 pll_ring ECO *(held)*
+_None._
 
 ## Ready
 
@@ -61,7 +61,6 @@ _None._
 Issues carrying `loom:curated`.
 
 - **#3**: feat(fpga): add synthesizable FPGA host-link partner gateware (DDR +90 deg capture, 64-word Hamming SECDED framing, SDR fallback) verified against pt_host_link.sv *(curated)*
-- **#9**: pt_lock2: hold LK statically through HOLD (or prove hot-corner retention) before publishing the V12 pll_ring ECO *(curated)* *(held)*
 
 ## Proposed (Architect / Hermit)
 
@@ -77,13 +76,13 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 0 |
 | Very important | 1 |
-| Important | 1 |
+| Important | 0 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 1 |
 | In Progress (`loom:building`) | 0 |
-| Held, no other bucket | 1 |
+| Held, no other bucket | 0 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 2 |
+| Curated | 1 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->

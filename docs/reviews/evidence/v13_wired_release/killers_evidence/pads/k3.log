@@ -1,0 +1,12 @@
+NOTE B supply / ground bonds on COB signal fingers: the TEST BOARD must tie these connector contacts: inputs[11].pad:VSS->contact [12]; inputs[10].pad:VSS->contact [13]; inputs[8].pad:VSS->contact [15]; inputs[6].pad:VSS->contact [17]; inputs[1].pad:VSS->contact [26]; inputs[0].pad:VDD->contact [27]; bidir[17].pad:VSS->contact [57]; bidir[22].pad:VDD->contact [50]; bidir[25].pad:VDD->contact [47]
+NOTE B no FPGA firmware pin file (xdc/lpf/pcf/qsf) in the repo: the host pin table is spec/package-channel-*.json only
+NOTE C custom pad pad_refpad: no local DVDD-VSS nfet clamp (W 0 um), 26 diodes to the rails (clamped by the ring supply pads)
+NOTE C custom pad pad_tlp: no local DVDD-VSS nfet clamp (W 0 um), 8 diodes to the rails (clamped by the ring supply pads)
+NOTE C custom pad pad_txpad: no local DVDD-VSS nfet clamp (W 0 um), 26 diodes to the rails (clamped by the ring supply pads)
+NOTE C custom pad pad_wirepad: no local DVDD-VSS nfet clamp (W 0 um), 33 diodes to the rails (clamped by the ring supply pads)
+NEG label_swap: DETECTED
+NEG bond_map_swap: DETECTED
+NEG opening_shape: DETECTED
+NEG oxide_03v3_on_pad: DETECTED
+{"openings": 74, "probe_pad_openings_unbonded": 0, "sites_bond_map": 74, "sites_type_checked": 74, "pad_legs_checked": 12, "package_channel_pins": 47, "package_channel_supplies": 18, "kicad_die_fingers": 81, "kicad_connector_nets": 65, "pad_masters_extracted": 16, "neg_oxide_findings": ["M$1 nfet_03v3 terminal on pad node ['PAD']"], "wedge_openings_unfilled": 74, "wedge_openings_filled": 74, "pad_instances_bound": 70, "pad_pins_checked": 607, "negative_controls": {"label_swap": true, "bond_map_swap": true, "opening_shape": true, "oxide_03v3_on_pad": true}, "markers_over_openings": {"152/5": 15, "111/5": 20}}
+K3 PASS

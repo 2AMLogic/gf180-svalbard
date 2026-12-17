@@ -1,0 +1,525 @@
+{
+  "tool": "verify_v14_xor_and_isolation.py",
+  "chip": "pt_rf-v14",
+  "baseline_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_rf_v12_cnv09_unfilled/chip/pt_chip_top.gds",
+  "baseline_sha256": "841d0635dd8799a1898252620b9751a77b76e8351de4723143d44a43d9f2bab8",
+  "v14_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v14-trunks-UkpTGB/run_rf_v14_applied/chip/pt_chip_top.gds",
+  "v14_sha256": "edec091910f2d916766bf14a926667b7c5caf59129fb06c5d03253e8005d9b1d",
+  "geometry_json": "scratch/v14/trunks/rf_v14_trunks_geometry.json",
+  "geometry_sha256": "9efe1e430ddb08b07ffb95f43ba6fa7da30b0b48ea50788096aeb78edc56cb3d",
+  "result": "PASS",
+  "verification": {
+    "pass": true,
+    "fails": [],
+    "non_trunk_layers_checked": 44,
+    "trunk_layers_checked": 7,
+    "total_xor_outside_drawn_trunks_dbu2": 0,
+    "layers": [
+      {
+        "gds_layer": [
+          0,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          5,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          12,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          21,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          21,
+          10
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          22,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          23,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          24,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          30,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          30,
+          10
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          31,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          32,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          33,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          34,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          34,
+          10
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          35,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          36,
+          0
+        ],
+        "layer_name": "M2",
+        "role": "trunk",
+        "removed_baseline_dbu2": 0,
+        "added_net_dbu2": 148394373075,
+        "added_net_um2": 148394.373,
+        "spec_total_um2": 148401.479,
+        "xor_outside_drawn_trunks_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          36,
+          10
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          37,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          38,
+          0
+        ],
+        "layer_name": "V2",
+        "role": "trunk",
+        "removed_baseline_dbu2": 0,
+        "added_net_dbu2": 5735454400,
+        "added_net_um2": 5735.454,
+        "spec_total_um2": 5735.454,
+        "xor_outside_drawn_trunks_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          40,
+          0
+        ],
+        "layer_name": "V3",
+        "role": "trunk",
+        "removed_baseline_dbu2": 0,
+        "added_net_dbu2": 17758384800,
+        "added_net_um2": 17758.385,
+        "spec_total_um2": 17758.385,
+        "xor_outside_drawn_trunks_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          41,
+          0
+        ],
+        "layer_name": "V4",
+        "role": "trunk",
+        "removed_baseline_dbu2": 0,
+        "added_net_dbu2": 21080248800,
+        "added_net_um2": 21080.249,
+        "spec_total_um2": 21080.249,
+        "xor_outside_drawn_trunks_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          42,
+          0
+        ],
+        "layer_name": "M3",
+        "role": "trunk",
+        "removed_baseline_dbu2": 0,
+        "added_net_dbu2": 437091589900,
+        "added_net_um2": 437091.59,
+        "spec_total_um2": 440187.689,
+        "xor_outside_drawn_trunks_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          42,
+          10
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          46,
+          0
+        ],
+        "layer_name": "M4",
+        "role": "trunk",
+        "removed_baseline_dbu2": 0,
+        "added_net_dbu2": 373138335075,
+        "added_net_um2": 373138.335,
+        "spec_total_um2": 397417.388,
+        "xor_outside_drawn_trunks_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          46,
+          10
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          49,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          55,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          58,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          62,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          63,
+          63
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          75,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          81,
+          0
+        ],
+        "layer_name": "M5",
+        "role": "trunk",
+        "removed_baseline_dbu2": 0,
+        "added_net_dbu2": 305036107825,
+        "added_net_um2": 305036.108,
+        "spec_total_um2": 337989.17,
+        "xor_outside_drawn_trunks_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          81,
+          3
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          81,
+          10
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          100,
+          8
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          110,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          111,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          112,
+          1
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          115,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          117,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          118,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          119,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          127,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          137,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          151,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          152,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          166,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          167,
+          5
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          204,
+          0
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      },
+      {
+        "gds_layer": [
+          204,
+          10
+        ],
+        "role": "non_trunk",
+        "xor_area_dbu2": 0,
+        "texts_equal": true
+      }
+    ]
+  },
+  "negative_control": {
+    "seeded_perturbation": "10x10 DBU Metal1 (34/0) box at (1.000, 1.000) um",
+    "expected": "FAIL",
+    "observed_pass": false,
+    "observed_xor_dbu2": 100,
+    "observed_fails": [
+      "Non-trunk layer L34/0 has non-zero XOR area: 100 DBU^2"
+    ],
+    "negctl_caught": true
+  },
+  "elapsed_s": 845.17
+}

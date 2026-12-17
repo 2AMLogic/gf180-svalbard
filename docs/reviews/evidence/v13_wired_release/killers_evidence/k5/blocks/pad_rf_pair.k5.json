@@ -1,0 +1,8 @@
+{
+ "cell": "pad_rf_pair",
+ "mos": 348,
+ "float": [],
+ "ports": 7,
+ "gate_only_ports": [],
+ "diode_protected_gate_ports": []
+}

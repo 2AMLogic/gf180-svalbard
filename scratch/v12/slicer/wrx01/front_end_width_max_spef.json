@@ -1,0 +1,32 @@
+{
+  "runtime_s": 251.4,
+  "steady_maxdiff_mV": 5.558348961369308,
+  "pad_diff_pp_mV": 842.6631728231713,
+  "rx_diff_pp_mV": 713.4074736517539,
+  "sl_diff_pp_mV": 863.9923749932375,
+  "sl_cm_V": 0.4571331585167419,
+  "sl_offset_mV": 9.547916707716654,
+  "sl_ideal_errors_best": 0,
+  "sl_eye_h_mVppd_best": 241.14739973915522,
+  "sl_best_phase_ui": 0.015625,
+  "sl_open_phases_ui": 0.65625,
+  "open_phases_count": 42,
+  "prep": {
+    "tx_source": "scratch/v9/cross-verification/wired-tx/width/traces.npz",
+    "tx_ui_ps": 417.84519065478605,
+    "seg_prbs_errors": 0,
+    "seam_mV": 4.23948455068468,
+    "far_pp_mV": 797.0249471176794,
+    "rx_in_pp_mV_after_10cm": 778.7748284203795
+  },
+  "hsrx_spef": {
+    "P": {
+      "resistance_sum_ohm": 679.215202,
+      "capacitance_pF": 0.14730899889000001
+    },
+    "N": {
+      "resistance_sum_ohm": 630.3955200000001,
+      "capacitance_pF": 0.11927664900000003
+    }
+  }
+}

@@ -31,10 +31,10 @@ Guardrails, each a software refusal raised before the first SPI write, on top of
 - CLK_OBS (risk-register INT-04, "v11 RF"): with divider_log2 = 0 the 10 pF pad lost edges on sources 8 and 14; "use
   code 2 initially (5/5 on both) and commit off between sources". Enforced: divider_log2 >= 2 and `source` = 0 committed
   between two sources (spec/bring-up.md section 7, CDR restart diagnostic).
-- CDR lock source (spec/v11-status.md, open items): "LOCK output: not sustained at any corner. Firmware must not gate on
-  it; measure frequency on CLK_OBS instead." v11 hands over on `wrx.loop.freq_source` = counter_lock (2: the pt_freq_count
-  lock level on PLL_CDR_FBCK, rtl/pt_wrx_ctl.sv `fc_locked`) or measures the recovered clock on CLK_OBS source 14;
-  ring_lock (1, `s_pll_cdr_lock`) is refused on v11 and supported on v12 together with DBG_OBS 48 (pll_cdr_lock).
+- CDR lock source (spec/v11-status.md, docs/reviews/evidence/v12_rf_release/xor_audit_rf_v12_cnv09.json):
+  v11 and v12 use the V11 pt_pll_ring. Its analog LOCK can chatter during acquisition and assert during HOLD.
+  Use `wrx.loop.freq_source` = counter_lock (2, the pt_freq_count lock on PLL_CDR_FBCK) for hand-over and
+  CLK_OBS 14 for recovered frequency. DBG_OBS 48 reports the raw analog LOCK level for diagnostics.
   pt_rf has no `wrx.*` field: the register part is pt_wired only, CLK_OBS 14 is on both chips.
 - WRX-01 calibration at the operating common mode (spec/risk-register.md WRX-01, WRX-02, WRX-03): the eight samplers of
   `pt_slicer` r7 (`ws_sa` D0..3, `ws_sae` E0..3) are trimmed one register each (`slicer.offset.trim_d0..d3` / `trim_e0..e3`,
@@ -223,10 +223,18 @@ def check_atb1_islands(r, updates):
                                   f'deselect it with deselect_atb1() before powering an island down', updates=updates)
 
 
+def check_ring_lock(code):
+    if code == FREQ_SOURCE_VALUES.index('ring_lock'):
+        raise LockSourceRefused(f'{FREQ_SOURCE_FIELD} = ring_lock: v11 and v12 use the V11 analog lock indicator '
+                                f'(spec/v11-status.md). Use counter_lock for hand-over or measure CLK_OBS {CLK_OBS_CDR}')
+
+
 class GuardedRegs(Regs):
     """regs.Regs whose set() refuses the unwired / unsafe codes before the first SPI write, whatever the caller is."""
 
     def set(self, **fields):
+        if self.chip == 'wired' and FREQ_SOURCE_FIELD in fields:
+            check_ring_lock(fields[FREQ_SOURCE_FIELD])
         host = fields.get(HOST_CLK_FIELD)
         if host in HOST_CLK_UNWIRED:
             raise HostClkUnwired(f'{HOST_CLK_FIELD} = {host} ({HOST_CLK_VALUES[host]}) is a CM-1 PLL-free bypass that reaches '
@@ -351,8 +359,7 @@ def select_clk_obs(r, source, divider_log2=CLK_OBS_MIN_DIV):
 
 
 def lock_source_code(rev, source=None):
-    """`wrx.loop.freq_source` code for a silicon revision: counter_lock (2) unless asked otherwise; ring_lock (1) is
-    refused on v11, where the LOCK output is not sustained (spec/v11-status.md open items)."""
+    """Return the requested v11/v12 hand-over source. Both revisions default to counter_lock (2)."""
     if rev not in REVISIONS:
         raise ValueError(f'revision {rev!r}: expected one of {REVISIONS}')
     name = FREQ_SOURCE_DEFAULT if source is None else source
@@ -360,11 +367,9 @@ def lock_source_code(rev, source=None):
         name = FREQ_SOURCE_VALUES[name]
     if name not in FREQ_SOURCE_VALUES:
         raise ValueError(f'{FREQ_SOURCE_FIELD} {source!r}: expected one of {FREQ_SOURCE_VALUES}')
-    if rev == V11 and name == 'ring_lock':
-        raise LockSourceRefused(f'{FREQ_SOURCE_FIELD} = ring_lock on {rev}: the ring LOCK output is not sustained at any '
-                                f'corner (spec/v11-status.md); firmware must not gate on it. Use counter_lock (the '
-                                f'pt_freq_count lock on PLL_CDR_FBCK) or measure CLK_OBS source {CLK_OBS_CDR}')
-    return FREQ_SOURCE_VALUES.index(name)
+    code = FREQ_SOURCE_VALUES.index(name)
+    check_ring_lock(code)
+    return code
 
 
 def cdr_lock_source(r, rev, source=None, log=print):
@@ -385,9 +390,9 @@ def cdr_lock_source(r, rev, source=None, log=print):
 
 
 def observe_cdr_lock(r, board, rev, expect_hz=None, tol=0.01, log=print):
-    """Proof that the CDR ring runs at the line rate: CLK_OBS source 14 (cdr_recovered) at divider >= 2, counted by the
-    board (`clk_obs_hz()` at the pad, x 2^divider_log2). This is the v11 verdict. DBG_OBS 48 (pll_cdr_lock) is read when
-    the board has `dbg_obs0()`: on v12 it gates `ok`, on v11 it is recorded and never gates (LOCK is not sustained)."""
+    """Check the recovered clock on CLK_OBS 14. Without a target, ok indicates a positive, finite frequency reading.
+    With expect_hz, raise CdrLockError if the reading is invalid or outside tolerance. Report the raw analog LOCK
+    on DBG_OBS 48 as telemetry when the board provides dbg_obs0()."""
     if rev not in REVISIONS:
         raise ValueError(f'revision {rev!r}: expected one of {REVISIONS}')
     select_clk_obs(r, CLK_OBS_CDR, CLK_OBS_MIN_DIV)
@@ -400,12 +405,22 @@ def observe_cdr_lock(r, board, rev, expect_hz=None, tol=0.01, log=print):
         r.set(**{DBG_OBS_FIELD: DBG_OBS_PLL_CDR_LOCK}); r.commit()
         out['lock_level'] = board.dbg_obs0()
         r.set(**{DBG_OBS_FIELD: sel}); r.commit()
-    freq_ok = expect_hz is None or (out['hz'] is not None and abs(out['hz'] / expect_hz - 1) <= tol)
-    out['ok'] = bool(freq_ok and (rev == V11 or out['lock_level'] in (None, 1)))
-    log(f'CDR on CLK_OBS {CLK_OBS_CDR}: {out["hz"]} Hz, DBG_OBS {DBG_OBS_PLL_CDR_LOCK} = {out["lock_level"]}'
-        f' -> {"ok" if out["ok"] else "FAIL"}')
-    if not freq_ok:
-        raise CdrLockError(f'CLK_OBS {CLK_OBS_CDR}: {out["hz"]} Hz, expected {expect_hz} within {tol:.0%}')
+    hz = out['hz']
+    failure = None
+    if hz is None:
+        failure = 'measurement unavailable'
+    elif hz == 0:
+        failure = 'clock stopped'
+    elif hz < 0 or not math.isfinite(hz):
+        failure = 'invalid frequency'
+    elif expect_hz is not None and not (abs(hz / expect_hz - 1) <= tol):
+        failure = 'frequency outside tolerance'
+    out['ok'] = failure is None
+    reading = 'no reading' if hz is None else f'{hz} Hz'
+    verdict = 'ok' if out['ok'] else f'FAIL ({failure})'
+    log(f'CDR on CLK_OBS {CLK_OBS_CDR}: {reading}, DBG_OBS {DBG_OBS_PLL_CDR_LOCK} = {out["lock_level"]} -> {verdict}')
+    if expect_hz is not None and failure is not None:
+        raise CdrLockError(f'CLK_OBS {CLK_OBS_CDR}: {hz} Hz, expected {expect_hz} within {tol:.0%}')
     return out
 
 

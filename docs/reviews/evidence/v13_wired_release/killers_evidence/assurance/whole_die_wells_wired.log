@@ -1,0 +1,2 @@
+WELL TAP AUDIT top=pt_chip_top PASS: NWELL+DNWELL tubs 4267 (untapped 0), iso-LVPWELL pockets 3 (untapped 0), Ntap 3026578, Ptap 4311087
+layers: COMP 22/0, NWELL 21/0, DNWELL 12/0, LVPWELL 204/0, NPLUS 32/0, PPLUS 31/0, CONTACT 33/0 (from integration/signoff/precheck/cup_audit.py:LAYERS)

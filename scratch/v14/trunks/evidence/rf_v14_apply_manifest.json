@@ -1,0 +1,123 @@
+{
+  "tool": "apply_rf_v14_trunks.py",
+  "chip": "pt_rf-v14",
+  "router_retries": 0,
+  "input_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_rf_v12_cnv09_unfilled/chip/pt_chip_top.gds",
+  "input_sha256": "841d0635dd8799a1898252620b9751a77b76e8351de4723143d44a43d9f2bab8",
+  "geometry_json": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v14-predrawn-trunks/scratch/v14/trunks/rf_v14_trunks_geometry.json",
+  "geometry_sha256": "9efe1e430ddb08b07ffb95f43ba6fa7da30b0b48ea50788096aeb78edc56cb3d",
+  "output_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v14-trunks-UkpTGB/run_rf_v14_applied/chip/pt_chip_top.gds",
+  "output_sha256": "edec091910f2d916766bf14a926667b7c5caf59129fb06c5d03253e8005d9b1d",
+  "target_nets": [
+    "RAIL_rf_rx",
+    "RAIL_rf_tx",
+    "VSS (rxmix_i.VSS / VSS__HK235, rxmix_q.VSS / VSS__HK236, bbfilter_i.VSS / VSS__HK237, bbfilter_q.VSS / VSS__HK238)"
+  ],
+  "total_inserted_boxes": 749968,
+  "total_inserted_via_cuts": 659380,
+  "per_cell_layer_stats": {
+    "pt_direct_land": {
+      "M3": {
+        "gds_layer": [
+          42,
+          0
+        ],
+        "box_count": 474,
+        "merged_area_um2": 1566.96
+      },
+      "M4": {
+        "gds_layer": [
+          46,
+          0
+        ],
+        "box_count": 767,
+        "merged_area_um2": 3531.038
+      },
+      "M5": {
+        "gds_layer": [
+          81,
+          0
+        ],
+        "box_count": 753,
+        "merged_area_um2": 3612.925
+      },
+      "V3": {
+        "gds_layer": [
+          40,
+          0
+        ],
+        "box_count": 2276,
+        "merged_area_um2": 153.858
+      },
+      "V4": {
+        "gds_layer": [
+          41,
+          0
+        ],
+        "box_count": 3589,
+        "merged_area_um2": 242.616
+      }
+    },
+    "pt_island_bar": {
+      "M2": {
+        "gds_layer": [
+          36,
+          0
+        ],
+        "box_count": 9083,
+        "merged_area_um2": 148401.479
+      },
+      "M3": {
+        "gds_layer": [
+          42,
+          0
+        ],
+        "box_count": 31694,
+        "merged_area_um2": 438620.729
+      },
+      "M4": {
+        "gds_layer": [
+          46,
+          0
+        ],
+        "box_count": 26900,
+        "merged_area_um2": 393886.35
+      },
+      "M5": {
+        "gds_layer": [
+          81,
+          0
+        ],
+        "box_count": 20917,
+        "merged_area_um2": 334376.245
+      },
+      "V2": {
+        "gds_layer": [
+          38,
+          0
+        ],
+        "box_count": 84844,
+        "merged_area_um2": 5735.454
+      },
+      "V3": {
+        "gds_layer": [
+          40,
+          0
+        ],
+        "box_count": 260422,
+        "merged_area_um2": 17604.527
+      },
+      "V4": {
+        "gds_layer": [
+          41,
+          0
+        ],
+        "box_count": 308249,
+        "merged_area_um2": 20837.632
+      }
+    }
+  },
+  "elapsed_s": 8.39,
+  "determinism_second_run_sha256": "edec091910f2d916766bf14a926667b7c5caf59129fb06c5d03253e8005d9b1d",
+  "determinism_bit_identical": true
+}

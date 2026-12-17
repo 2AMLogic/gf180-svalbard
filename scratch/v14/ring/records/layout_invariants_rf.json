@@ -1,0 +1,92 @@
+{
+  "pass_gate": true,
+  "base_gds": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v14-pll-ring/scratch/v11/ring/eco/pll_ring_kx2_vf.gds",
+  "base_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+  "new_gds": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v14-pll-ring/scratch/v14/ring/eco/pll_ring_v14_rf.gds",
+  "new_sha256": "f244bb8373b59b2b9e02eacbd7049af010237c6cd5b9679aeb1da0b84e0f67e0",
+  "top_cell": "pt_pll_ring",
+  "cells_count": 75,
+  "bbox_um": [
+    -11.92,
+    -128.98,
+    208.85,
+    664.55
+  ],
+  "bbox_delta_um": 0.0,
+  "ct_ring9_kx2_xor_dbu2": 0,
+  "ct_ring9_kx2_transform": "r0 5350,496420",
+  "pin_labels_count": 34,
+  "boundary_pin_frame_xor_dbu2": 0,
+  "pin_pad_xor_dbu2": 0,
+  "kl_abstract_lef_pins_exact_match": true,
+  "kl_abstract_lef_obs_xor_dbu2": {
+    "Metal1": 0,
+    "Metal2": 0,
+    "Metal3": 0,
+    "Metal4": 0,
+    "Metal5": 0
+  },
+  "m5_power_straps_xor_dbu2": 0,
+  "atb_vctrl_m5_xor_dbu2": 0,
+  "subcell_bboxes_um": {
+    "pt_pll_ring__pt_vfloor": [
+      41.5,
+      382.2,
+      112.93,
+      415.64
+    ],
+    "pt_pll_ring__pt_lock2w": [
+      1.5,
+      438.0,
+      33.9,
+      468.66
+    ],
+    "pt_pll_ring__pt_lock2ld": [
+      81.5,
+      486.4,
+      107.62,
+      501.48
+    ],
+    "pt_pll_ring__pt_lock2c": [
+      121.5,
+      396.6,
+      186.78,
+      418.96
+    ],
+    "pt_pll_ring__pt_lock2la": [
+      121.5,
+      436.0,
+      172.74,
+      456.68
+    ],
+    "pt_pll_ring__pt_lock2lb": [
+      121.5,
+      311.0,
+      185.3,
+      331.68
+    ],
+    "pt_pll_ring__pt_lock2s": [
+      121.5,
+      284.1,
+      185.3,
+      302.78
+    ]
+  },
+  "tim39_lock2w_max_x_um": 33.9,
+  "tim39_east_min_x_um": 81.5,
+  "m4_crossings_added_at_x60_y_um": [
+    393.1,
+    394.54,
+    409.78,
+    411.1,
+    412.9,
+    461.6
+  ],
+  "m4_crossings_removed_at_x60_y_um": [
+    408.98,
+    410.5,
+    654.83,
+    655.55,
+    656.99
+  ]
+}

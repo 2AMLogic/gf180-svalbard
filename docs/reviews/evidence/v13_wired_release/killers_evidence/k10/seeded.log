@@ -1,0 +1,1 @@
+NEGATIVE CONTROL FAIL K10 /var/tmp/v12-work-wired-TtABRO/run_wired/fill/analog_filled.gds: touch {'COMP': 0, 'Poly2': 0, 'Metal1': 1, 'Metal2': 0, 'Metal3': 0, 'Metal4': 0, 'Metal5': 0} in_pad 1 in_boxes 1 (block-drawn dummies in boxes, not gated: 1326) (dummies 1322037) seeded {'Metal1': 1, 'pad': 1, 'boxes': 1}

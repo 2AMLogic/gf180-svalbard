@@ -1,0 +1,1 @@
+PASS K10 /var/tmp/v12-work-wired-IsuOzg/run_wired/fill/analog_filled.gds: touch {'COMP': 0, 'Poly2': 0, 'Metal1': 0, 'Metal2': 0, 'Metal3': 0, 'Metal4': 0, 'Metal5': 0} in_pad 0 in_boxes 0 (block-drawn dummies in boxes, not gated: 1326) (dummies 1304130) seeded {}

@@ -1,0 +1,28 @@
+{
+  "available": 2088,
+  "prevote_ppm": 19.259,
+  "end_ppm": -91.124,
+  "phase_span_ui": 0.38207,
+  "hold_min_V": 3.2491,
+  "direct": {
+    "checked": 2088,
+    "recurrence": 2088,
+    "mismatches": 1029,
+    "ber": 0.492816,
+    "rotation": 33,
+    "passes_numeric_limits": false
+  },
+  "linear": {
+    "checked": 2088,
+    "recurrence": 2088,
+    "mismatches": 1029,
+    "ber": 0.492816,
+    "rotation": 33,
+    "passes_numeric_limits": false
+  },
+  "case": "v12_v9max_fe_swap_2k",
+  "expected_pass": false,
+  "trace_sha256": "d3173b3114ef323c67a83e12c365185ccadb25cfc2f5946501260962b3a04da9",
+  "events_sha256": "59b3bc0483fadb6a10ac3849298e6504f97e89b5667cf766c72f828405d32a1e",
+  "tb_cir_gz_sha256": "cdb4ce06ab2d53f4fe47299e7b6353933030f520518f19c1f093bd28b039863f"
+}

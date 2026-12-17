@@ -1,0 +1,4 @@
+{"gds_block_instances_matched": 235, "gds_instances_unmatched": 712, "supply_pads": 27, "hook_pins": {"label": 299, "NOINST": 166}, "supply_net_pins": 63, "supply_nets": 5, "custom_pad_supply_pins": 20, "island_switches": 6, "extracted_supply_nets": 9}
+
+warn 173
+K2 wired real PASS 0

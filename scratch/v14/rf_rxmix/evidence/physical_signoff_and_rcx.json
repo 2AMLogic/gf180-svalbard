@@ -1,0 +1,158 @@
+{
+  "design": "pt_rxmix_v14",
+  "magic_image": "hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3",
+  "klayout_lvs_image": "klayout-drc:0.30.12",
+  "v11_baseline": {
+    "pt_rxmix_i": {
+      "sha256": "98476703f7dd56e9330b1aa373080576199c6dbad97c8e8efb73df7c351b542c",
+      "bytes": 3754472
+    },
+    "pt_rxmix_q": {
+      "sha256": "ef37c5d46d3583dd3ba9a5391185ace50c9b7732f8502ea2f0cb8528e404e821",
+      "bytes": 3754472
+    }
+  },
+  "parity_and_obs": {
+    "pt_rxmix_i": {
+      "bbox_um": [
+        1.1,
+        -17.16,
+        201.48,
+        394.81
+      ],
+      "bbox_diff_um": 0.0,
+      "pin_dt10_xor_um2": 0.0,
+      "new_metal_outside_v11_lef_obs_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0,
+        "Metal3": 0.0,
+        "Metal4": 0.0,
+        "Metal5": 0.0
+      }
+    },
+    "pt_rxmix_q": {
+      "bbox_um": [
+        1.1,
+        -17.16,
+        201.48,
+        394.81
+      ],
+      "bbox_diff_um": 0.0,
+      "pin_dt10_xor_um2": 0.0,
+      "new_metal_outside_v11_lef_obs_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0,
+        "Metal3": 0.0,
+        "Metal4": 0.0,
+        "Metal5": 0.0
+      }
+    }
+  },
+  "drc": {
+    "pt_rxmix_lorst_v14": {
+      "magic_8_3_678_count": 0,
+      "klayout_main": 0,
+      "klayout_antenna": 0
+    },
+    "pt_rxmix_i_v14": {
+      "magic_8_3_678_count": 0,
+      "klayout_main": 0,
+      "klayout_antenna": 0
+    },
+    "pt_rxmix_q_v14": {
+      "magic_8_3_678_count": 0,
+      "klayout_main": 0,
+      "klayout_antenna": 0
+    },
+    "seeded_negative_control": {
+      "klayout_main_count": 1,
+      "magic_8_3_678_count": 1,
+      "pass": true
+    },
+    "chip_in_context": {
+      "halo_um": 14.0,
+      "window_interior_main": 0,
+      "window_antenna": 0,
+      "full_chip_density": 0
+    }
+  },
+  "lvs": {
+    "pt_rxmix_i_v14": {
+      "netgen_result": "Final result: Circuits match uniquely.",
+      "klayout_lvs_matched": true,
+      "klayout_lvs_pins": 20
+    },
+    "pt_rxmix_q_v14": {
+      "netgen_result": "Final result: Circuits match uniquely.",
+      "klayout_lvs_matched": true,
+      "klayout_lvs_pins": 20
+    },
+    "seeded_negative_control": {
+      "netgen_result": "Final result: Top level cell failed pin matching.",
+      "klayout_lvs_matched": false,
+      "pass": true
+    }
+  },
+  "rcx": {
+    "pt_rxmix_i_v14": {
+      "top": "pt_rxmix_i",
+      "gds_sha256": "9d607c54968b91d24dc19f8e9c9258012fba22cf054aba1ed7242e793498a868",
+      "rc_spice_gz_sha256": "8e4a9e43518fd5fba4a0f502234dbdcb2227a5e2b16b111267075f35ccb598b0",
+      "device_counts": {
+        "pfet_03v3": 913,
+        "nfet_03v3": 175,
+        "ppolyf_u_1k": 96,
+        "cap_mim_2f0_m4m5_noshield": 13,
+        "diode": 9
+      },
+      "stats": {
+        "signal_nets": 174,
+        "nets_with_r": 89,
+        "resistors": 5966,
+        "r_total_ohm": 95578.4,
+        "coupling_pf": 3.62
+      },
+      "fixcap": {
+        "ground_c_before_pf": 9.223,
+        "ground_c_after_pf": 3.973,
+        "ground_c_ref_pf": 3.973,
+        "coupling_pairs_added": 1250,
+        "coupling_added_pf": 0.446,
+        "coupling_pairs_without_node": 0,
+        "nets_given_ground_cap": 0
+      },
+      "ground_c_max_rel_err": 2e-06,
+      "ports_match_ref": true
+    },
+    "pt_rxmix_q_v14": {
+      "top": "pt_rxmix_q",
+      "gds_sha256": "3ac82d3088d20bcbec2e1933a8df01189cf5579960dbc8ba693ed03b325edafe",
+      "rc_spice_gz_sha256": "be035d47d5cdfff58dd59341a77c4b02ca294e763619253dda0247a82854fefe",
+      "device_counts": {
+        "pfet_03v3": 913,
+        "nfet_03v3": 175,
+        "ppolyf_u_1k": 96,
+        "cap_mim_2f0_m4m5_noshield": 13,
+        "diode": 9
+      },
+      "stats": {
+        "signal_nets": 174,
+        "nets_with_r": 89,
+        "resistors": 5966,
+        "r_total_ohm": 95578.4,
+        "coupling_pf": 3.62
+      },
+      "fixcap": {
+        "ground_c_before_pf": 9.223,
+        "ground_c_after_pf": 3.973,
+        "ground_c_ref_pf": 3.973,
+        "coupling_pairs_added": 1250,
+        "coupling_added_pf": 0.446,
+        "coupling_pairs_without_node": 0,
+        "nets_given_ground_cap": 0
+      },
+      "ground_c_max_rel_err": 2e-06,
+      "ports_match_ref": true
+    }
+  }
+}

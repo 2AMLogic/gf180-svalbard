@@ -1,0 +1,24 @@
+{
+ "cell": "pt_ctle",
+ "mos": 312,
+ "float": [],
+ "ports": 17,
+ "gate_only_ports": [
+  "ctle_en",
+  "ctle_peak0",
+  "ctle_peak1",
+  "ctle_peak2",
+  "lf_zero0",
+  "lf_zero1",
+  "lf_zero2",
+  "wire_ctle_bypass"
+ ],
+ "diode_protected_gate_ports": [
+  "ctle_en",
+  "ctle_peak0",
+  "lf_zero0",
+  "lf_zero1",
+  "lf_zero2",
+  "wire_ctle_bypass"
+ ]
+}
