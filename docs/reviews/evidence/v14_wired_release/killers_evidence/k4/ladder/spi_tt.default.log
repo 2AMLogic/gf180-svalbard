@@ -1,0 +1,931 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Warning: diode_nd2ps_06v0: IKR too small - model effect disabled!
+Warning: diode_pd2nw_06v0: IKR too small - model effect disabled!
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * wired boot path, spi pads, tt (typical, 27 c, vdd 3.3 v untrimmed), route rc max, aggressors off
+
+Option cshunt: 887 capacitors added with 1e-17 F each
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+cs_src                                     3.3
+sck_src                                      0
+mo_src                                       0
+rs_src                                     3.3
+d_spi_miso                                   0
+d_spi_miso_oe                                0
+digital_spi_sclk                   1.82022e-08
+io_bidir_11_y                      3.71257e-09
+n1136_123                          1.81865e-08
+n1136_121                          1.77847e-08
+n1136_119                          1.77819e-08
+n1136_117                           1.2765e-08
+n1136_113                          1.25779e-08
+n1136_103                          1.23227e-08
+n1136_93                           1.20028e-08
+n1136_91                            1.1395e-08
+n1136_75                           1.10738e-08
+n1136_65                           1.07541e-08
+n1136_63                           9.40184e-09
+n1136_61                           9.37213e-09
+n1136_59                           7.55798e-09
+n1136_57                           7.52827e-09
+n1136_55                           6.73715e-09
+n1136_41                           6.60793e-09
+n1136_31                           6.28607e-09
+n1136_29                           5.76787e-09
+n1136_27                           5.73816e-09
+n1136_25                           5.25623e-09
+n1136_15                           5.10909e-09
+n1136_13                           4.04694e-09
+n1136_11                           4.01723e-09
+n1132_15                                   3.3
+n1133_41                           1.65141e-08
+n1133_45                           1.69244e-08
+n1133_55                           1.69864e-08
+n1133_57                           1.73675e-08
+n1134_13                            1.0467e-08
+n1134_27                            1.0467e-08
+n1135_25                           3.52814e-09
+n1135_43                            6.4128e-09
+n1135_57                           6.52996e-09
+n1135_59                           6.90453e-09
+n1135_63                           7.06486e-09
+n1135_77                           7.16648e-09
+n1135_103                          9.90399e-09
+digital_spi_cs_n                           3.3
+io_bidir_10_y                              3.3
+n1132_87                                   3.3
+n1132_85                                   3.3
+n1132_79                                   3.3
+n1132_77                                   3.3
+n1132_71                                   3.3
+n1132_69                                   3.3
+n1132_55                                   3.3
+n1132_43                                   3.3
+n1132_41                                   3.3
+n1132_39                                   3.3
+n1132_37                                   3.3
+n1132_35                                   3.3
+n1132_33                                   3.3
+n1132_25                                   3.3
+n1132_21                                   3.3
+n1132_13                                   3.3
+n1132_11                                   3.3
+n1132_9                                    3.3
+n1133_13                           1.11242e-08
+n1133_15                           1.38653e-08
+antd_711_a                         9.90399e-09
+antd_711_a_d                       9.90399e-09
+digital_spi_mosi                   9.94199e-09
+io_bidir_12_y                      2.65307e-09
+n1135_105                          9.90399e-09
+n1135_83                           9.90399e-09
+n1135_79                           9.86193e-09
+n1135_41                           5.58112e-09
+n1135_39                           5.56626e-09
+n1135_37                           4.67541e-09
+n1135_35                           4.66055e-09
+n1135_33                           4.22873e-09
+n1135_31                           4.21387e-09
+n1135_29                             3.804e-09
+n1135_27                           3.78914e-09
+n1135_21                           3.48894e-09
+n1135_15                           3.33565e-09
+n1135_13                           2.80839e-09
+n1133_61                           1.76146e-08
+n1133_71                           1.78127e-08
+n1133_73                           1.83436e-08
+n1134_7                             1.0467e-08
+n1134_9                             1.0467e-08
+n1134_29                            1.0467e-08
+n1134_33                            1.0467e-08
+n1134_37                            1.0467e-08
+n1134_55                            1.0467e-08
+io_bidir_13_a                      1.88255e-08
+digital_spi_miso                   1.10847e-08
+n1133_77                           1.87519e-08
+n1133_75                           1.83584e-08
+n1133_67                           1.76705e-08
+n1133_59                           1.73823e-08
+n1133_43                            1.6529e-08
+n1133_39                           1.56284e-08
+n1133_37                           1.56136e-08
+n1133_35                           1.47079e-08
+n1133_29                            1.4672e-08
+n1133_27                           1.45112e-08
+n1133_19                           1.44739e-08
+n1133_17                           1.38801e-08
+io_bidir_13_oe                      1.0467e-08
+n1134_59                            1.0467e-08
+n1134_65                            1.0467e-08
+digital_spi_miso_oe                 1.0467e-08
+n1134_63                            1.0467e-08
+n1134_61                            1.0467e-08
+n1134_45                            1.0467e-08
+n1134_43                            1.0467e-08
+n1134_41                            1.0467e-08
+n1134_39                            1.0467e-08
+n1134_35                            1.0467e-08
+n1134_31                            1.0467e-08
+n1134_11                            1.0467e-08
+digital_reset_n_pad                        3.3
+io_rst_n_pad_y                             3.3
+n1122_39                                   3.3
+n1122_27                                   3.3
+n1122_25                                   3.3
+n1122_23                                   3.3
+n1122_21                                   3.3
+n1122_19                                   3.3
+n1122_17                                   3.3
+n1122_15                                   3.3
+n1122_13                                   3.3
+n1122_7                                    3.3
+n1122_5                                    3.3
+bw_spi_cs_n                                3.3
+spi_cs_n                                   3.3
+bw_spi_sclk                        4.13334e-09
+spi_sclk                           4.13334e-09
+bw_spi_mosi                        4.13334e-09
+spi_mosi                           4.13334e-09
+bw_reset_n                             3.29937
+reset_n                                3.29937
+xio_cs.n9                                  3.3
+xio_cs.x0.11                               3.3
+xio_cs.x0.21                               3.3
+xio_cs.n11                                 3.3
+xio_cs.x1.11                               3.3
+xio_cs.x1.21                               3.3
+xio_cs.x2.c_moscap_int1                   13.2
+xio_cs.x2.c_moscap_int2                      0
+xio_cs.x3.c_moscap_int1                   26.4
+xio_cs.x3.c_moscap_int2                      0
+xio_cs.n43                         6.93968e-09
+xio_cs.n32                                 3.3
+xio_cs.n56                         6.93968e-09
+xio_cs.n49                         6.93968e-09
+xio_cs.n33                                 3.3
+xio_cs.n64                         6.93968e-09
+xio_cs.n47                                 3.3
+xio_cs.n35                         6.93968e-09
+xio_cs.n72                                 3.3
+xio_cs.n36                         1.38645e-08
+xio_cs.n51                         6.93968e-09
+xio_cs.n38                                 3.3
+xio_cs.n80                         6.93968e-09
+xio_cs.n34                                 3.3
+xio_cs.n88                         2.87348e-09
+xio_cs.n89                         3.01841e-08
+xio_cs.n90                             1.15355
+xio_cs.n21                                 3.3
+xio_cs.n50                         1.68753e-08
+xio_cs.n85                         2.32444e-08
+xio_cs.n95                         4.39254e-09
+xio_cs.n87                         1.10243e-08
+xio_cs.n103                                3.3
+xio_cs.n100                          4.777e-09
+xio_cs.n110                                3.3
+xio_cs.n111                        6.93225e-09
+xio_cs.n117                        5.11508e-11
+xio_cs.n123                        1.39377e-08
+xio_cs.n129                                3.3
+xio_cs.x70.11                              3.3
+xio_cs.x70.21                              3.3
+xio_cs.n132                                3.3
+xio_cs.x71.11                              3.3
+xio_cs.x71.21                              3.3
+xio_cs.n131                                3.3
+xio_cs.x72.11                              3.3
+xio_cs.x72.21                              3.3
+xio_cs.n130                                3.3
+xio_cs.x73.11                              3.3
+xio_cs.x73.21                              3.3
+xio_cs.n133                                3.3
+xio_cs.x74.11                              3.3
+xio_cs.x74.21                              3.3
+xio_cs.n138                                3.3
+xio_cs.x75.11                              3.3
+xio_cs.x75.21                              3.3
+xio_cs.n137                                3.3
+xio_cs.x76.11                              3.3
+xio_cs.x76.21                              3.3
+xio_cs.n134                                3.3
+xio_cs.x77.11                              3.3
+xio_cs.x77.21                              3.3
+xio_cs.n135                                3.3
+xio_cs.x82.11                              3.3
+xio_cs.x82.21                              3.3
+xio_cs.x83.11                              3.3
+xio_cs.x83.21                              3.3
+xio_cs.x84.11                              3.3
+xio_cs.x84.21                              3.3
+xio_cs.x85.11                              3.3
+xio_cs.x85.21                              3.3
+xio_cs.n183                        3.68619e-09
+xio_cs.n191                                3.3
+xio_cs.n153                                3.3
+xio_cs.n188                         0.00904874
+xio_cs.x94.d1                              3.3
+xio_cs.x94.s1                              3.3
+xio_cs.n157                                3.3
+xio_cs.x95.d1                              3.3
+xio_cs.x95.s1                              3.3
+xio_cs.n165                                3.3
+xio_cs.x96.d1                              3.3
+xio_cs.x96.s1                      1.30922e-13
+xio_cs.n172                        2.83816e-09
+xio_cs.x97.d1                              3.3
+xio_cs.x97.s1                      1.30922e-13
+xio_cs.n169                        1.58826e-09
+xio_cs.x98.d1                              3.3
+xio_cs.x98.s1                              3.3
+xio_cs.n158                                3.3
+xio_cs.x99.d1                              3.3
+xio_cs.x99.s1                              3.3
+xio_cs.n164                                3.3
+xio_cs.x100.d1                             3.3
+xio_cs.x100.s1                     1.30922e-13
+xio_cs.n173                        2.83816e-09
+xio_cs.x101.d1                             3.3
+xio_cs.x101.s1                     1.30922e-13
+xio_cs.n168                        1.58826e-09
+xio_cs.x102.d1                             3.3
+xio_cs.x102.s1                             3.3
+xio_cs.n161                                3.3
+xio_cs.x103.d1                             3.3
+xio_cs.x103.s1                             3.3
+xio_cs.n166                                3.3
+xio_cs.x104.d1                             3.3
+xio_cs.x104.s1                     1.30922e-13
+xio_cs.n171                        2.83816e-09
+xio_cs.x105.d1                             3.3
+xio_cs.x105.s1                     1.30922e-13
+xio_cs.n170                        1.58826e-09
+xio_cs.x106.d1                             3.3
+xio_cs.x106.s1                             3.3
+xio_cs.n162                                3.3
+xio_cs.x107.d1                             3.3
+xio_cs.x107.s1                             3.3
+xio_cs.n163                                3.3
+xio_cs.x108.d1                             3.3
+xio_cs.x108.s1                     1.30922e-13
+xio_cs.n174                        2.83816e-09
+xio_cs.x109.d1                             3.3
+xio_cs.x109.s1                     1.30922e-13
+xio_cs.n167                        1.58826e-09
+xio_cs.n159                                3.3
+xio_cs.n160                        6.93968e-09
+xio_cs.n291                                3.3
+xio_cs.n304                        5.11508e-11
+xio_cs.n295                                3.3
+xio_cs.n156                                3.3
+xio_cs.n152                        3.68619e-09
+xio_cs.n314                        5.11508e-11
+xio_cs.n305                                3.3
+xio_cs.n151                                3.3
+xio_cs.n150                        3.68619e-09
+xio_cs.n324                        5.11505e-11
+xio_cs.n315                                3.3
+xio_cs.n148                                3.3
+xio_cs.n147                        3.68619e-09
+xio_cs.n325                                3.3
+xio_cs.n330                        1.05468e-09
+xio_cs.n338                                3.3
+xio_cs.n343                        1.05468e-09
+xio_cs.n351                                3.3
+xio_cs.n356                        1.05468e-09
+xio_cs.n364                                3.3
+xio_cs.n369                        1.05468e-09
+xio_sck.n9                                 3.3
+xio_sck.x0.11                              3.3
+xio_sck.x0.21                              3.3
+xio_sck.n11                                3.3
+xio_sck.x1.11                              3.3
+xio_sck.x1.21                              3.3
+xio_sck.x2.c_moscap_int1                  13.2
+xio_sck.x2.c_moscap_int2                     0
+xio_sck.x3.c_moscap_int1                  26.4
+xio_sck.x3.c_moscap_int2                     0
+xio_sck.n43                        6.93968e-09
+xio_sck.n32                                3.3
+xio_sck.n56                        6.93968e-09
+xio_sck.n49                        6.93968e-09
+xio_sck.n33                                3.3
+xio_sck.n64                        6.93968e-09
+xio_sck.n47                        6.93968e-09
+xio_sck.n35                                3.3
+xio_sck.n72                        6.93968e-09
+xio_sck.n36                                3.3
+xio_sck.n51                                3.3
+xio_sck.n38                        6.93968e-09
+xio_sck.n80                                3.3
+xio_sck.n34                        1.38645e-08
+xio_sck.n88                        2.87348e-09
+xio_sck.n89                                3.3
+xio_sck.n90                                3.3
+xio_sck.n21                        4.50581e-09
+xio_sck.n50                                3.3
+xio_sck.n85                                3.3
+xio_sck.n95                        2.40651e-11
+xio_sck.n87                            2.35724
+xio_sck.n103                       1.27081e-09
+xio_sck.n100                               3.3
+xio_sck.n110                               3.3
+xio_sck.n111                           2.37412
+xio_sck.n117                       6.93225e-09
+xio_sck.n123                               3.3
+xio_sck.n129                       6.93968e-09
+xio_sck.x70.11                      4.5073e-09
+xio_sck.x70.21                     4.70739e-09
+xio_sck.n132                       4.70888e-09
+xio_sck.x71.11                     4.71036e-09
+xio_sck.x71.21                     5.02094e-09
+xio_sck.n131                       5.02243e-09
+xio_sck.x72.11                     5.02391e-09
+xio_sck.x72.21                     5.33449e-09
+xio_sck.n130                       5.33598e-09
+xio_sck.x73.11                     5.33747e-09
+xio_sck.x73.21                     5.64805e-09
+xio_sck.n133                       5.64953e-09
+xio_sck.x74.11                     5.65102e-09
+xio_sck.x74.21                      5.9616e-09
+xio_sck.n138                       5.96309e-09
+xio_sck.x75.11                     5.96457e-09
+xio_sck.x75.21                     6.27515e-09
+xio_sck.n137                       6.27664e-09
+xio_sck.x76.11                     6.27813e-09
+xio_sck.x76.21                     6.58871e-09
+xio_sck.n134                       6.59019e-09
+xio_sck.x77.11                     6.59168e-09
+xio_sck.x77.21                     6.90226e-09
+xio_sck.n135                       6.90375e-09
+xio_sck.x82.11                     4.15361e-09
+xio_sck.x82.21                     4.48554e-09
+xio_sck.x83.11                     4.15361e-09
+xio_sck.x83.21                     4.48554e-09
+xio_sck.x84.11                     4.15361e-09
+xio_sck.x84.21                     4.48554e-09
+xio_sck.x85.11                     4.15361e-09
+xio_sck.x85.21                     4.48554e-09
+xio_sck.n183                       3.68619e-09
+xio_sck.n191                               3.3
+xio_sck.n153                               3.3
+xio_sck.n188                        0.00904874
+xio_sck.x94.d1                      4.5226e-09
+xio_sck.x94.s1                             3.3
+xio_sck.n157                               3.3
+xio_sck.x95.d1                     4.32797e-09
+xio_sck.x95.s1                             3.3
+xio_sck.n165                               3.3
+xio_sck.x96.d1                     4.13334e-09
+xio_sck.x96.s1                     8.22064e-21
+xio_sck.n172                       2.83816e-09
+xio_sck.x97.d1                     4.13334e-09
+xio_sck.x97.s1                     8.22064e-21
+xio_sck.n169                       1.58826e-09
+xio_sck.x98.d1                      4.5226e-09
+xio_sck.x98.s1                             3.3
+xio_sck.n158                               3.3
+xio_sck.x99.d1                     4.32797e-09
+xio_sck.x99.s1                             3.3
+xio_sck.n164                               3.3
+xio_sck.x100.d1                    4.13334e-09
+xio_sck.x100.s1                    8.22064e-21
+xio_sck.n173                       2.83816e-09
+xio_sck.x101.d1                    4.13334e-09
+xio_sck.x101.s1                    8.22064e-21
+xio_sck.n168                       1.58826e-09
+xio_sck.x102.d1                     4.5226e-09
+xio_sck.x102.s1                            3.3
+xio_sck.n161                               3.3
+xio_sck.x103.d1                    4.32797e-09
+xio_sck.x103.s1                            3.3
+xio_sck.n166                               3.3
+xio_sck.x104.d1                    4.13334e-09
+xio_sck.x104.s1                    8.22064e-21
+xio_sck.n171                       2.83816e-09
+xio_sck.x105.d1                    4.13334e-09
+xio_sck.x105.s1                    8.22064e-21
+xio_sck.n170                       1.58826e-09
+xio_sck.x106.d1                     4.5226e-09
+xio_sck.x106.s1                            3.3
+xio_sck.n162                               3.3
+xio_sck.x107.d1                    4.32797e-09
+xio_sck.x107.s1                            3.3
+xio_sck.n163                               3.3
+xio_sck.x108.d1                    4.13334e-09
+xio_sck.x108.s1                    8.22064e-21
+xio_sck.n174                       2.83816e-09
+xio_sck.x109.d1                    4.13334e-09
+xio_sck.x109.s1                    8.22064e-21
+xio_sck.n167                       1.58826e-09
+xio_sck.n159                               3.3
+xio_sck.n160                       6.93968e-09
+xio_sck.n291                               3.3
+xio_sck.n304                       5.11508e-11
+xio_sck.n295                               3.3
+xio_sck.n156                               3.3
+xio_sck.n152                       3.68619e-09
+xio_sck.n314                       5.11508e-11
+xio_sck.n305                               3.3
+xio_sck.n151                               3.3
+xio_sck.n150                       3.68619e-09
+xio_sck.n324                       5.11505e-11
+xio_sck.n315                               3.3
+xio_sck.n148                               3.3
+xio_sck.n147                       3.68619e-09
+xio_sck.n325                               3.3
+xio_sck.n330                       1.05468e-09
+xio_sck.n338                               3.3
+xio_sck.n343                       1.05468e-09
+xio_sck.n351                               3.3
+xio_sck.n356                       1.05468e-09
+xio_sck.n364                               3.3
+xio_sck.n369                       1.05468e-09
+xio_mo.n9                                  3.3
+xio_mo.x0.11                               3.3
+xio_mo.x0.21                               3.3
+xio_mo.n11                                 3.3
+xio_mo.x1.11                               3.3
+xio_mo.x1.21                               3.3
+xio_mo.x2.c_moscap_int1                   13.2
+xio_mo.x2.c_moscap_int2                      0
+xio_mo.x3.c_moscap_int1                   26.4
+xio_mo.x3.c_moscap_int2                      0
+xio_mo.n43                         6.93968e-09
+xio_mo.n32                                 3.3
+xio_mo.n56                         6.93968e-09
+xio_mo.n49                         6.93968e-09
+xio_mo.n33                                 3.3
+xio_mo.n64                         6.93968e-09
+xio_mo.n47                         6.93968e-09
+xio_mo.n35                                 3.3
+xio_mo.n72                         6.93968e-09
+xio_mo.n36                                 3.3
+xio_mo.n51                                 3.3
+xio_mo.n38                         6.93968e-09
+xio_mo.n80                                 3.3
+xio_mo.n34                         1.38645e-08
+xio_mo.n88                         2.87348e-09
+xio_mo.n89                                 3.3
+xio_mo.n90                                 3.3
+xio_mo.n21                         4.50581e-09
+xio_mo.n50                                 3.3
+xio_mo.n85                                 3.3
+xio_mo.n95                         2.40651e-11
+xio_mo.n87                             2.35724
+xio_mo.n103                        1.27081e-09
+xio_mo.n100                                3.3
+xio_mo.n110                                3.3
+xio_mo.n111                            2.37412
+xio_mo.n117                        6.93225e-09
+xio_mo.n123                                3.3
+xio_mo.n129                        6.93968e-09
+xio_mo.x70.11                       4.5073e-09
+xio_mo.x70.21                      4.70739e-09
+xio_mo.n132                        4.70888e-09
+xio_mo.x71.11                      4.71036e-09
+xio_mo.x71.21                      5.02094e-09
+xio_mo.n131                        5.02243e-09
+xio_mo.x72.11                      5.02391e-09
+xio_mo.x72.21                      5.33449e-09
+xio_mo.n130                        5.33598e-09
+xio_mo.x73.11                      5.33747e-09
+xio_mo.x73.21                      5.64805e-09
+xio_mo.n133                        5.64953e-09
+xio_mo.x74.11                      5.65102e-09
+xio_mo.x74.21                       5.9616e-09
+xio_mo.n138                        5.96309e-09
+xio_mo.x75.11                      5.96457e-09
+xio_mo.x75.21                      6.27515e-09
+xio_mo.n137                        6.27664e-09
+xio_mo.x76.11                      6.27813e-09
+xio_mo.x76.21                      6.58871e-09
+xio_mo.n134                        6.59019e-09
+xio_mo.x77.11                      6.59168e-09
+xio_mo.x77.21                      6.90226e-09
+xio_mo.n135                        6.90375e-09
+xio_mo.x82.11                      4.15361e-09
+xio_mo.x82.21                      4.48554e-09
+xio_mo.x83.11                      4.15361e-09
+xio_mo.x83.21                      4.48554e-09
+xio_mo.x84.11                      4.15361e-09
+xio_mo.x84.21                      4.48554e-09
+xio_mo.x85.11                      4.15361e-09
+xio_mo.x85.21                      4.48554e-09
+xio_mo.n183                        3.68619e-09
+xio_mo.n191                                3.3
+xio_mo.n153                                3.3
+xio_mo.n188                         0.00904874
+xio_mo.x94.d1                       4.5226e-09
+xio_mo.x94.s1                              3.3
+xio_mo.n157                                3.3
+xio_mo.x95.d1                      4.32797e-09
+xio_mo.x95.s1                              3.3
+xio_mo.n165                                3.3
+xio_mo.x96.d1                      4.13334e-09
+xio_mo.x96.s1                      8.22064e-21
+xio_mo.n172                        2.83816e-09
+xio_mo.x97.d1                      4.13334e-09
+xio_mo.x97.s1                      8.22064e-21
+xio_mo.n169                        1.58826e-09
+xio_mo.x98.d1                       4.5226e-09
+xio_mo.x98.s1                              3.3
+xio_mo.n158                                3.3
+xio_mo.x99.d1                      4.32797e-09
+xio_mo.x99.s1                              3.3
+xio_mo.n164                                3.3
+xio_mo.x100.d1                     4.13334e-09
+xio_mo.x100.s1                     8.22064e-21
+xio_mo.n173                        2.83816e-09
+xio_mo.x101.d1                     4.13334e-09
+xio_mo.x101.s1                     8.22064e-21
+xio_mo.n168                        1.58826e-09
+xio_mo.x102.d1                      4.5226e-09
+xio_mo.x102.s1                             3.3
+xio_mo.n161                                3.3
+xio_mo.x103.d1                     4.32797e-09
+xio_mo.x103.s1                             3.3
+xio_mo.n166                                3.3
+xio_mo.x104.d1                     4.13334e-09
+xio_mo.x104.s1                     8.22064e-21
+xio_mo.n171                        2.83816e-09
+xio_mo.x105.d1                     4.13334e-09
+xio_mo.x105.s1                     8.22064e-21
+xio_mo.n170                        1.58826e-09
+xio_mo.x106.d1                      4.5226e-09
+xio_mo.x106.s1                             3.3
+xio_mo.n162                                3.3
+xio_mo.x107.d1                     4.32797e-09
+xio_mo.x107.s1                             3.3
+xio_mo.n163                                3.3
+xio_mo.x108.d1                     4.13334e-09
+xio_mo.x108.s1                     8.22064e-21
+xio_mo.n174                        2.83816e-09
+xio_mo.x109.d1                     4.13334e-09
+xio_mo.x109.s1                     8.22064e-21
+xio_mo.n167                        1.58826e-09
+xio_mo.n159                                3.3
+xio_mo.n160                        6.93968e-09
+xio_mo.n291                                3.3
+xio_mo.n304                        5.11508e-11
+xio_mo.n295                                3.3
+xio_mo.n156                                3.3
+xio_mo.n152                        3.68619e-09
+xio_mo.n314                        5.11508e-11
+xio_mo.n305                                3.3
+xio_mo.n151                                3.3
+xio_mo.n150                        3.68619e-09
+xio_mo.n324                        5.11505e-11
+xio_mo.n315                                3.3
+xio_mo.n148                                3.3
+xio_mo.n147                        3.68619e-09
+xio_mo.n325                                3.3
+xio_mo.n330                        1.05468e-09
+xio_mo.n338                                3.3
+xio_mo.n343                        1.05468e-09
+xio_mo.n351                                3.3
+xio_mo.n356                        1.05468e-09
+xio_mo.n364                                3.3
+xio_mo.n369                        1.05468e-09
+xio_rst.x0.c_moscap_int1                  26.4
+xio_rst.x0.c_moscap_int2                     0
+xio_rst.x1.c_moscap_int1                  13.2
+xio_rst.x1.c_moscap_int2                     0
+xio_rst.n6                         1.30801e-08
+xio_rst.x2.11                      1.25529e-08
+xio_rst.x2.21                      5.27152e-10
+xio_rst.x3.11                              3.3
+xio_rst.x3.21                              3.3
+xio_rst.n1                                 3.3
+xio_rst.n62                        3.68619e-09
+xio_rst.n70                                3.3
+xio_rst.n32                                3.3
+xio_rst.n67                         0.00904874
+xio_rst.x12.d1                         3.29937
+xio_rst.x12.s1                             3.3
+xio_rst.n38                                3.3
+xio_rst.x13.d1                         3.29937
+xio_rst.x13.s1                     5.40356e-14
+xio_rst.n50                        2.83816e-09
+xio_rst.x14.d1                         3.29937
+xio_rst.x14.s1                     5.40356e-14
+xio_rst.n47                        1.58826e-09
+xio_rst.x15.d1                         3.29937
+xio_rst.x15.s1                             3.3
+xio_rst.n43                                3.3
+xio_rst.x16.d1                         3.29937
+xio_rst.x16.s1                             3.3
+xio_rst.n37                                3.3
+xio_rst.x17.d1                         3.29937
+xio_rst.x17.s1                     5.40356e-14
+xio_rst.n51                        2.83816e-09
+xio_rst.x18.d1                         3.29937
+xio_rst.x18.s1                     5.40356e-14
+xio_rst.n46                        1.58826e-09
+xio_rst.x19.d1                         3.29937
+xio_rst.x19.s1                             3.3
+xio_rst.n42                                3.3
+xio_rst.x20.d1                         3.29937
+xio_rst.x20.s1                             3.3
+xio_rst.n39                                3.3
+xio_rst.x21.d1                         3.29937
+xio_rst.x21.s1                     5.40356e-14
+xio_rst.n49                        2.83816e-09
+xio_rst.x22.d1                         3.29937
+xio_rst.x22.s1                     5.40356e-14
+xio_rst.n48                        1.58826e-09
+xio_rst.x23.d1                         3.29937
+xio_rst.x23.s1                             3.3
+xio_rst.n44                                3.3
+xio_rst.x24.d1                         3.29937
+xio_rst.x24.s1                             3.3
+xio_rst.n40                                3.3
+xio_rst.x25.d1                         3.29937
+xio_rst.x25.s1                     5.40356e-14
+xio_rst.n52                        2.83816e-09
+xio_rst.x26.d1                         3.29937
+xio_rst.x26.s1                     5.40356e-14
+xio_rst.n45                        1.58826e-09
+xio_rst.x27.d1                         3.29937
+xio_rst.x27.s1                             3.3
+xio_rst.n41                                3.3
+xio_rst.n53                                3.3
+xio_rst.n36                        6.93968e-09
+xio_rst.n170                               3.3
+xio_rst.n183                        0.00904874
+xio_rst.n174                               3.3
+xio_rst.n34                                3.3
+xio_rst.n31                        3.68619e-09
+xio_rst.n193                        0.00904874
+xio_rst.n184                               3.3
+xio_rst.n30                                3.3
+xio_rst.n28                        3.68619e-09
+xio_rst.n203                       5.11506e-11
+xio_rst.n194                               3.3
+xio_rst.n27                                3.3
+xio_rst.n26                        3.68619e-09
+xio_rst.n204                               3.3
+xio_rst.n209                       1.05468e-09
+xio_rst.n217                               3.3
+xio_rst.n222                       1.05468e-09
+xio_rst.n230                               3.3
+xio_rst.n235                       1.05468e-09
+xio_rst.n243                               3.3
+xio_rst.n248                       1.05468e-09
+xio_rst.n268                       6.93968e-09
+xio_rst.n257                               3.3
+xio_rst.n281                       6.93968e-09
+xio_rst.n274                       6.93968e-09
+xio_rst.n258                               3.3
+xio_rst.n289                       6.93968e-09
+xio_rst.n272                       6.93968e-09
+xio_rst.n260                               3.3
+xio_rst.n297                       6.93968e-09
+xio_rst.n261                               3.3
+xio_rst.n276                               3.3
+xio_rst.n263                       6.93968e-09
+xio_rst.n305                               3.3
+xio_rst.n259                       1.38645e-08
+xio_rst.n313                       2.87348e-09
+xio_rst.n314                        3.0195e-08
+xio_rst.n315                           1.15355
+xio_rst.n15                            3.29654
+xio_rst.n275                       1.68862e-08
+xio_rst.n310                       2.32553e-08
+xio_rst.n320                       4.39247e-09
+xio_rst.n312                         1.103e-08
+xio_rst.n328                               3.3
+xio_rst.n325                         4.777e-09
+xio_rst.n335                               3.3
+xio_rst.n336                           2.37412
+xio_rst.n342                       6.93225e-09
+xio_rst.n348                               3.3
+xio_rst.n354                       6.93968e-09
+xio_rst.x196.11                        3.29453
+xio_rst.x196.21                        3.02362
+xio_rst.n357                           3.02161
+xio_rst.x197.11                        3.01959
+xio_rst.x197.21                         2.5991
+xio_rst.n356                           2.59708
+xio_rst.x198.11                        2.59507
+xio_rst.x198.21                        2.17457
+xio_rst.n355                           2.17256
+xio_rst.x199.11                        2.17055
+xio_rst.x199.21                        1.75005
+xio_rst.n358                           1.74804
+xio_rst.x200.11                        1.74602
+xio_rst.x200.21                        1.32553
+xio_rst.n363                           1.32351
+xio_rst.x201.11                         1.3215
+xio_rst.x201.21                       0.901003
+xio_rst.n362                           0.89899
+xio_rst.x202.11                       0.896976
+xio_rst.x202.21                        0.47648
+xio_rst.n359                          0.474467
+xio_rst.x203.11                       0.472453
+xio_rst.x203.21                      0.0519577
+xio_rst.n360                          0.049944
+xio_rst.x208.11                        3.29922
+xio_rst.x208.21                        3.29669
+xio_rst.x209.11                        3.29922
+xio_rst.x209.21                        3.29669
+xio_rst.x210.11                        3.29922
+xio_rst.x210.21                        3.29669
+xio_rst.x211.11                        3.29922
+xio_rst.x211.21                        3.29669
+xio_miso.x0.c_moscap_int1                 13.2
+xio_miso.x0.c_moscap_int2                    0
+xio_miso.x1.c_moscap_int1                   33
+xio_miso.x1.c_moscap_int2                    0
+xio_miso.n67                       3.68619e-09
+xio_miso.n75                               3.3
+xio_miso.n37                               3.3
+xio_miso.n72                        0.00904875
+spi_miso                               1.04996
+xio_miso.x10.d1                        1.04996
+xio_miso.x10.s1                            3.3
+xio_miso.n43                               3.3
+xio_miso.x11.d1                        1.04996
+xio_miso.x11.s1                    4.20626e-14
+xio_miso.n55                       2.83816e-09
+xio_miso.x12.d1                        1.04996
+xio_miso.x12.s1                    4.20626e-14
+xio_miso.n52                       1.58826e-09
+xio_miso.x13.d1                        1.04996
+xio_miso.x13.s1                            3.3
+xio_miso.n48                               3.3
+xio_miso.x14.d1                        1.04996
+xio_miso.x14.s1                            3.3
+xio_miso.n42                               3.3
+xio_miso.x15.d1                        1.04996
+xio_miso.x15.s1                    4.20626e-14
+xio_miso.n56                       2.83816e-09
+xio_miso.x16.d1                        1.04996
+xio_miso.x16.s1                    4.20626e-14
+xio_miso.n51                       1.58826e-09
+xio_miso.x17.d1                        1.04996
+xio_miso.x17.s1                            3.3
+xio_miso.n47                               3.3
+xio_miso.x18.d1                        1.04996
+xio_miso.x18.s1                            3.3
+xio_miso.n44                               3.3
+xio_miso.x19.d1                        1.04996
+xio_miso.x19.s1                    4.20626e-14
+xio_miso.n54                       2.83816e-09
+xio_miso.x20.d1                        1.04996
+xio_miso.x20.s1                    4.20626e-14
+xio_miso.n53                       1.58826e-09
+xio_miso.x21.d1                        1.04996
+xio_miso.x21.s1                            3.3
+xio_miso.n49                               3.3
+xio_miso.x22.d1                        1.04996
+xio_miso.x22.s1                            3.3
+xio_miso.n45                               3.3
+xio_miso.x23.d1                        1.04996
+xio_miso.x23.s1                    4.20626e-14
+xio_miso.n57                       2.83816e-09
+xio_miso.x24.d1                        1.04996
+xio_miso.x24.s1                    4.20626e-14
+xio_miso.n50                       1.58826e-09
+xio_miso.x25.d1                        1.04996
+xio_miso.x25.s1                            3.3
+xio_miso.n46                               3.3
+xio_miso.n58                               3.3
+xio_miso.n41                       6.93968e-09
+xio_miso.n175                              3.3
+xio_miso.n188                       0.00904874
+xio_miso.n179                              3.3
+xio_miso.n39                               3.3
+xio_miso.n36                       3.68619e-09
+xio_miso.n198                      5.11506e-11
+xio_miso.n189                              3.3
+xio_miso.n35                               3.3
+xio_miso.n33                       3.68619e-09
+xio_miso.n208                      5.11506e-11
+xio_miso.n199                              3.3
+xio_miso.n32                               3.3
+xio_miso.n31                       3.68619e-09
+xio_miso.n209                              3.3
+xio_miso.n214                      1.05468e-09
+xio_miso.n222                              3.3
+xio_miso.n227                      1.05468e-09
+xio_miso.n235                              3.3
+xio_miso.n240                      1.05468e-09
+xio_miso.n248                              3.3
+xio_miso.n253                      1.05468e-09
+xio_miso.n273                              3.3
+xio_miso.n262                      6.93968e-09
+xio_miso.n286                              3.3
+xio_miso.n279                              3.3
+xio_miso.n263                      6.93968e-09
+xio_miso.n294                              3.3
+xio_miso.n277                      6.93968e-09
+xio_miso.n265                              3.3
+xio_miso.n302                      6.93968e-09
+xio_miso.n266                              3.3
+xio_miso.n281                      6.93968e-09
+xio_miso.n268                              3.3
+xio_miso.n310                      6.93968e-09
+xio_miso.n264                              3.3
+xio_miso.n318                              3.3
+xio_miso.n319                              3.3
+xio_miso.n320                              3.3
+xio_miso.n20                           1.04996
+xio_miso.n280                              3.3
+xio_miso.n315                      6.85117e-09
+xio_miso.n325                         0.617608
+xio_miso.n317                         0.646119
+xio_miso.n333                      1.27081e-09
+xio_miso.n330                              3.3
+miso_y                             1.59357e-09
+xio_miso.n340                      1.33671e-08
+xio_miso.n341                       0.00904874
+xio_miso.n347                       0.00904874
+xio_miso.n353                              3.3
+xio_miso.n359                              3.3
+xio_miso.x194.11                       1.04996
+xio_miso.x194.21                       1.04996
+xio_miso.n362                          1.04996
+xio_miso.x195.11                       1.04996
+xio_miso.x195.21                       1.04996
+xio_miso.n361                          1.04996
+xio_miso.x196.11                       1.04996
+xio_miso.x196.21                       1.04996
+xio_miso.n360                          1.04996
+xio_miso.x197.11                       1.04996
+xio_miso.x197.21                       1.04996
+xio_miso.n363                          1.04996
+xio_miso.x198.11                       1.04996
+xio_miso.x198.21                       1.04996
+xio_miso.n368                          1.04996
+xio_miso.x199.11                       1.04996
+xio_miso.x199.21                       1.04996
+xio_miso.n367                          1.04996
+xio_miso.x200.11                       1.04996
+xio_miso.x200.21                       1.04996
+xio_miso.n364                          1.04996
+xio_miso.x201.11                       1.04996
+xio_miso.x201.21                       1.04996
+xio_miso.n365                          1.04996
+xio_miso.x206.11                       1.04996
+xio_miso.x206.21                       1.04996
+xio_miso.x207.11                       1.04996
+xio_miso.x207.21                       1.04996
+xio_miso.x208.11                       1.04996
+xio_miso.x208.21                       1.04996
+xio_miso.x209.11                       1.04996
+xio_miso.x209.21                       1.04996
+miso_b                                 1.04996
+xr_spi_cs_n_0.z_neg                 1.0467e-08
+i_spi_cs_n_0                               3.3
+digital_spi_cs_n_ant0                      3.3
+xr_spi_sclk_0.z_neg                        3.3
+i_spi_sclk_0                       1.74322e-08
+digital_spi_sclk_ant0              1.82848e-08
+xr_spi_sclk_1.z_neg                        3.3
+i_spi_sclk_1                       1.74322e-08
+digital_spi_sclk_ant1              1.82848e-08
+xr_spi_mosi_0.z_neg                        3.3
+i_spi_mosi_0                        1.0467e-08
+digital_spi_mosi_ant0              1.00245e-08
+xr_reset_n_pad_0.z_neg              1.0467e-08
+i_reset_n_pad_0                            3.3
+digital_reset_n_pad_ant0                   3.3
+xd_spi_miso.z_neg                          3.3
+xd_spi_miso_oe.z_neg                       3.3
+v.xio_miso.x1.vcurrmeasc_moscap#branch               0
+v.xio_miso.x0.vcurrmeasc_moscap#branch               0
+v.xio_rst.x1.vcurrmeasc_moscap#branch               0
+v.xio_rst.x0.vcurrmeasc_moscap#branch               0
+v.xio_mo.x3.vcurrmeasc_moscap#branch               0
+v.xio_mo.x2.vcurrmeasc_moscap#branch               0
+v.xio_sck.x3.vcurrmeasc_moscap#branch               0
+v.xio_sck.x2.vcurrmeasc_moscap#branch               0
+v.xio_cs.x3.vcurrmeasc_moscap#branch               0
+v.xio_cs.x2.vcurrmeasc_moscap#branch               0
+lb_miso#branch                     1.04996e-12
+lb_reset_n#branch                  2.52109e-05
+lb_spi_mosi#branch                -1.65334e-10
+lb_spi_sclk#branch                -1.65334e-10
+lb_spi_cs_n#branch                 1.88439e-10
+voe#branch                                   0
+vmd#branch                                   0
+vrs#branch                        -2.52109e-05
+vmo#branch                         1.65334e-10
+vsck#branch                        1.65334e-10
+vcs#branch                        -1.95039e-10
+vdd#branch                        -3.81329e-09
+
+ Reference value :  0.00000e+00 Reference value :  6.05600e-09 Reference value :  1.36560e-08 Reference value :  2.14560e-08 Reference value :  2.92560e-08 Reference value :  3.70560e-08 Reference value :  4.48560e-08 Reference value :  5.26560e-08 Reference value :  6.06560e-08 Reference value :  6.86560e-08 Reference value :  7.66560e-08 Reference value :  8.46560e-08 Reference value :  9.24560e-08 Reference value :  1.00008e-07 Reference value :  1.02371e-07 Reference value :  1.03851e-07 Reference value :  1.07361e-07 Reference value :  1.15361e-07 Reference value :  1.20471e-07 Reference value :  1.22685e-07 Reference value :  1.26372e-07 Reference value :  1.34172e-07 Reference value :  1.41772e-07 Reference value :  1.49372e-07 Reference value :  1.56972e-07 Reference value :  1.64772e-07 Reference value :  1.72172e-07 Reference value :  1.79772e-07 Reference value :  1.87372e-07 Reference value :  1.95172e-07 Reference value :  2.02772e-07 Reference value :  2.10372e-07 Reference value :  2.17972e-07 Reference value :  2.25572e-07 Reference value :  2.33172e-07 Reference value :  2.40972e-07 Reference value :  2.48572e-07 Reference value :  2.56572e-07 Reference value :  2.64172e-07 Reference value :  2.71772e-07 Reference value :  2.79372e-07 Reference value :  2.87172e-07 Reference value :  2.94772e-07 Reference value :  2.99783e-07 Reference value :  3.01768e-07 Reference value :  3.03536e-07 Reference value :  3.05436e-07 Reference value :  3.07506e-07 Reference value :  3.14106e-07 Reference value :  3.21706e-07 Reference value :  3.29306e-07 Reference value :  3.36706e-07 Reference value :  3.44306e-07 Reference value :  3.51906e-07 Reference value :  3.59306e-07 Reference value :  3.66706e-07 Reference value :  3.73906e-07 Reference value :  3.81506e-07 Reference value :  3.88906e-07 Reference value :  3.96306e-07 Reference value :  4.01000e-07 Reference value :  4.02568e-07 Reference value :  4.06860e-07 Reference value :  4.14460e-07 Reference value :  4.21860e-07 Reference value :  4.29060e-07 Reference value :  4.36460e-07 Reference value :  4.44060e-07 Reference value :  4.51660e-07 Reference value :  4.59060e-07 Reference value :  4.66460e-07 Reference value :  4.73860e-07 Reference value :  4.81260e-07 Reference value :  4.88660e-07 Reference value :  4.96260e-07 Reference value :  5.00622e-07 Reference value :  5.01968e-07 Reference value :  5.03562e-07 Reference value :  5.05572e-07 Reference value :  5.08520e-07 Reference value :  5.12149e-07 Reference value :  5.19549e-07 Reference value :  5.26949e-07 Reference value :  5.33949e-07 Reference value :  5.41749e-07 Reference value :  5.49349e-07 Reference value :  5.57149e-07 Reference value :  5.64949e-07 Reference value :  5.72549e-07 Reference value :  5.80149e-07 Reference value :  5.87949e-07 Reference value :  5.95949e-07 Reference value :  6.01020e-07 Reference value :  6.02895e-07 Reference value :  6.08261e-07 Reference value :  6.16061e-07 Reference value :  6.23861e-07 Reference value :  6.31461e-07 Reference value :  6.39261e-07 Reference value :  6.47261e-07 Reference value :  6.55261e-07 Reference value :  6.63061e-07 Reference value :  6.70861e-07 Reference value :  6.78661e-07 Reference value :  6.86461e-07 Reference value :  6.94261e-07 Reference value :  6.99863e-07 Reference value :  7.02108e-07 Reference value :  7.04738e-07 Reference value :  7.06215e-07 Reference value :  7.12024e-07 Reference value :  7.19824e-07 Reference value :  7.27624e-07 Reference value :  7.35424e-07 Reference value :  7.43024e-07 Reference value :  7.50624e-07 Reference value :  7.58424e-07 Reference value :  7.66024e-07 Reference value :  7.73824e-07 Reference value :  7.81824e-07 Reference value :  7.89824e-07 Reference value :  7.97624e-07 Reference value :  8.01300e-07 Reference value :  8.03360e-07 Reference value :  8.09281e-07 Reference value :  8.17081e-07 Reference value :  8.24881e-07 Reference value :  8.33081e-07 Reference value :  8.41281e-07 Reference value :  8.49081e-07 Reference value :  8.56681e-07 Reference value :  8.64481e-07 Reference value :  8.72081e-07 Reference value :  8.79681e-07 Reference value :  8.87681e-07 Reference value :  8.95681e-07 Reference value :  9.00455e-07 Reference value :  9.02013e-07 Reference value :  9.03025e-07 Reference value :  9.03037e-07 Reference value :  9.03044e-07 Reference value :  9.03051e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03052e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03053e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03054e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03055e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03056e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07 Reference value :  9.03057e-07ngspice-exit 124

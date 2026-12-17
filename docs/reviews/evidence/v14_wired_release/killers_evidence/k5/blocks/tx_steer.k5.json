@@ -1,0 +1,10 @@
+{
+ "cell": "tx_steer",
+ "mos": 128,
+ "float": [],
+ "ports": 4,
+ "gate_only_ports": [
+  "IN"
+ ],
+ "diode_protected_gate_ports": []
+}

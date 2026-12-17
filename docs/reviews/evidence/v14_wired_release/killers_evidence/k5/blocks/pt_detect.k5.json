@@ -1,0 +1,23 @@
+{
+ "cell": "pt_detect",
+ "mos": 340,
+ "float": [],
+ "ports": 20,
+ "gate_only_ports": [
+  "det_clk",
+  "det_en",
+  "det_inject",
+  "det_se0",
+  "det_se1",
+  "det_src_tx",
+  "det_thr0",
+  "det_thr1"
+ ],
+ "diode_protected_gate_ports": [
+  "det_se0",
+  "det_se1",
+  "det_src_tx",
+  "det_thr0",
+  "det_thr1"
+ ]
+}

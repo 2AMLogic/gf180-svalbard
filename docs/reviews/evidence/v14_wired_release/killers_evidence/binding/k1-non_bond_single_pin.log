@@ -1,0 +1,8 @@
+K1-EXTRACT wired (seed=non_bond_single_pin): FAIL | bound=295/295 (prov=60) | nets=836 multi + 36 port + 2 non-port | pins=2824 | c_*=409/409 s_*=35/35 | P0=3 errata=4 | 118.3s
+  P0: {"kind": "short", "nets": ["SEED_SINGLE_PIN_NET", "c_aosc_en"], "pins": {"c_aosc_en": [1, ["aosc.EN"]], "SEED_SINGLE_PIN_NET": [1, ["digital.c_aosc_en"]]}, "bbox_um": [1084.53, 2957.18, 2417.5, 3924.11]}
+  P0: {"kind": "non_bond_single_pin_net", "net": "SEED_SINGLE_PIN_NET", "pin": "digital.c_aosc_en"}
+  P0: {"kind": "non_bond_single_pin_net", "net": "c_aosc_en", "pin": "aosc.EN"}
+  ERRATUM: {"kind": "internal_accepted", "erratum": "PAD-15", "reason": "pad_txpad p+ substrate tap on VSS missing VSS label", "net": ["VSS"], "pin": "pad_wire_tx.DNV0.SUB|DNV1.SUB", "contact_um": []}
+  ERRATUM: {"kind": "internal_accepted", "erratum": "PAD-15", "reason": "pad_txpad p+ substrate tap on VSS missing VSS label", "net": ["VSS"], "pin": "pad_wire_tx.DPV0.SUB|DPV1.SUB", "contact_um": []}
+  ERRATUM: {"kind": "intentional_float_pin", "erratum": "PAD-19", "net": "VDD", "pin": "pad_tlp.VDD", "isolated": true, "reason": "pad_tlp VDD/VSS floating test structure (isolated from rails and grid)"}
+  ERRATUM: {"kind": "intentional_float_pin", "erratum": "PAD-19", "net": "VSS", "pin": "pad_tlp.VSS", "isolated": true, "reason": "pad_tlp VDD/VSS floating test structure (isolated from rails and grid)"}
