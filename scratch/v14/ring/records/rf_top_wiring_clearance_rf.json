@@ -1,0 +1,58 @@
+{
+  "macro_gds": "scratch/v14/ring/eco/pll_ring_v14_rf.gds",
+  "macro_sha256": "f244bb8373b59b2b9e02eacbd7049af010237c6cd5b9679aeb1da0b84e0f67e0",
+  "wired_macro_gds_preserved": "scratch/v14/ring/eco/pll_ring_v14.gds",
+  "wired_macro_sha256_preserved": "a9692f18117bc1f3fbb4a80e6ea493bef9ea57a33582df758271b4a583bc2ca2",
+  "rf_chip_reference_sha256": "841d0635dd8799a1898252620b9751a77b76e8351de4723143d44a43d9f2bab8",
+  "pll_cdr_transform_dbu": "r0 3270920,3984980",
+  "eco_summary": "Shifted pt_pll_ring__pt_lock2w vertical M5 UP jumper + 2 V4 cuts from x_lw=[2.780, 3.220] to x_lw=[9.500, 9.940] (y_lw=[11.400, 24.540]), extending M4 bars to x_right=10.010 (>6.55 um clear of pt_rf over-macro VSS M5 strap x_local=[1.750, 2.950]).",
+  "total_added_merged_polygons_m1_m5": 818,
+  "layers": {
+    "Metal1": {
+      "layer": "34/0",
+      "min_spacing_um": 0.23,
+      "added_merged_polygons": 253,
+      "added_area_um2": 308.376125,
+      "overlap_polygons": 0,
+      "overlap_area_dbu2": 0,
+      "min_spacing_violations": 0
+    },
+    "Metal2": {
+      "layer": "36/0",
+      "min_spacing_um": 0.28,
+      "added_merged_polygons": 235,
+      "added_area_um2": 246.382,
+      "overlap_polygons": 0,
+      "overlap_area_dbu2": 0,
+      "min_spacing_violations": 0
+    },
+    "Metal3": {
+      "layer": "42/0",
+      "min_spacing_um": 0.28,
+      "added_merged_polygons": 237,
+      "added_area_um2": 790.6642,
+      "overlap_polygons": 0,
+      "overlap_area_dbu2": 0,
+      "min_spacing_violations": 0
+    },
+    "Metal4": {
+      "layer": "46/0",
+      "min_spacing_um": 0.28,
+      "added_merged_polygons": 75,
+      "added_area_um2": 1372.5344,
+      "overlap_polygons": 0,
+      "overlap_area_dbu2": 0,
+      "min_spacing_violations": 0
+    },
+    "Metal5": {
+      "layer": "81/0",
+      "min_spacing_um": 0.44,
+      "added_merged_polygons": 18,
+      "added_area_um2": 1096.0972,
+      "overlap_polygons": 0,
+      "overlap_area_dbu2": 0,
+      "min_spacing_violations": 0
+    }
+  },
+  "pass": true
+}

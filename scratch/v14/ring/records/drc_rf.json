@@ -1,0 +1,76 @@
+{
+  "block": "pt_pll_ring",
+  "gds": "scratch/v14/ring/eco/pll_ring_v14_rf.gds",
+  "gds_sha256": "f244bb8373b59b2b9e02eacbd7049af010237c6cd5b9679aeb1da0b84e0f67e0",
+  "pdk": "/Users/rwalters/pdks/pdk-root/gf180mcuD",
+  "klayout_main": {
+    "tool": "KLayout 0.30.12",
+    "decks": "all,-antenna,-density,-cup",
+    "exit": 0,
+    "seconds": 5.22,
+    "total": 0,
+    "rules": {}
+  },
+  "klayout_antenna": {
+    "tool": "KLayout 0.30.12",
+    "decks": "antenna",
+    "exit": 0,
+    "seconds": 0.88,
+    "total": 0,
+    "rules": {}
+  },
+  "klayout_density": {
+    "tool": "KLayout 0.30.12",
+    "decks": "density",
+    "exit": 0,
+    "seconds": 0.61,
+    "total": 8,
+    "rules": {
+      "DCF.1b": 1,
+      "M1.4": 1,
+      "M2.4": 1,
+      "M3.4": 1,
+      "M4.4": 1,
+      "M5.4": 1,
+      "MT.3": 1,
+      "PL.8": 1
+    }
+  },
+  "magic_full": {
+    "tool": "Magic 8.3.678",
+    "deck": "projects/programmable_transceiver_platform/integration/signoff/precheck/magic_drc.tcl",
+    "exit": 0,
+    "seconds": 0.5,
+    "info_count": 0,
+    "total": 0,
+    "rules": {}
+  },
+  "container_precheck_magic_full": {
+    "image": "ghcr.io/wafer-space/gf180mcu-precheck (c1ad92b9d73d)",
+    "tool": "Magic 8.3.706",
+    "exit": 0,
+    "seconds": 23.85,
+    "info_count": 0,
+    "total": 0,
+    "rules": {}
+  },
+  "baseline_v11_klayout_density": {
+    "tool": "KLayout 0.30.12",
+    "decks": "density",
+    "exit": 0,
+    "seconds": 0.58,
+    "total": 8,
+    "rules": {
+      "DCF.1b": 1,
+      "M1.4": 1,
+      "M2.4": 1,
+      "M3.4": 1,
+      "M4.4": 1,
+      "M5.4": 1,
+      "MT.3": 1,
+      "PL.8": 1
+    }
+  },
+  "chip_context_density_note": "Unfilled block-level whole-macro density matches V11 baseline categories identically; chip-top KSET=analog dummy fill closes whole-die density to 0 violations (Precheck 1.8.3 Stage 08).",
+  "pass": true
+}
