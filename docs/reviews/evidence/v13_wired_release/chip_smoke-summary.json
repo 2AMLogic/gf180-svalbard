@@ -1,0 +1,324 @@
+{
+ "mode": "layout",
+ "chip": "wired",
+ "netlist": "/var/tmp/v12-work-wired-ibTUaF/run_wired/signoff/chip_smoke/extract/layout.spice",
+ "netlist_sha256": "3aad4460cd4ac0a9ac8206a00f2ec5db9de0c2d34e80e1c6cad727fca445f8bd",
+ "macro_sha": "7ea9b75cbe5d33eb",
+ "selftest": true,
+ "faults_by_check": {},
+ "test": {
+  "chip": "wired",
+  "float_exceptions": [
+   "pad_tlp.VSS",
+   "pad_tlp.VDD"
+  ],
+  "tree": "/var/tmp/eda-job-rs-20261216T192025Z-v13wired_gateb2_od-s00/src",
+  "netlist": "/var/tmp/v12-work-wired-ibTUaF/run_wired/signoff/chip_smoke/extract/layout.spice",
+  "netlist_sha": "3aad4460cd4ac0a9",
+  "macro": "/var/tmp/eda-job-rs-20261216T192025Z-v13wired_gateb2_od-s00/src/projects/programmable_transceiver_platform/integration/macro/wired/pt_digital_macro.pnl.v",
+  "macro_sha": "7ea9b75cbe5d33eb",
+  "mutation": null,
+  "result": "PASS",
+  "faults": [],
+  "warnings": [
+   {
+    "check": "side_effect",
+    "detail": "ctle.state.state: also changed ['c_rxselect_en'] (not documented for this field in ctl_ports.txt)"
+   },
+   {
+    "check": "side_effect",
+    "detail": "usbhs.config.tx_enable: also changed ['c_wiredtx_bias_en'] (not documented for this field in ctl_ports.txt)"
+   }
+  ],
+  "coverage": {
+   "ctl_ports_on_chip": 145,
+   "ctl_bits_on_chip": 409,
+   "consumer_pins": 418,
+   "ports_toggled_0_1": 128,
+   "untoggled": {
+    "c_cdr_fup": [
+     "0@cdr.FUP:0"
+    ],
+    "c_cdr_fdn": [
+     "0@cdr.FDN:0"
+    ],
+    "c_wrx_cap_psel": [
+     "0@wrx_cap.PSEL0:0",
+     "1@wrx_cap.PSEL1:0",
+     "2@wrx_cap.PSEL2:0"
+    ],
+    "c_wrx_cap_slipp": [
+     "0@wrx_cap.SLIPP:0"
+    ],
+    "c_wrx_cap_slipm": [
+     "0@wrx_cap.SLIPM:0"
+    ],
+    "c_wiredtx_ser_en": [
+     "0@wiredtx.SER_EN:0"
+    ],
+    "c_wiredtx_post_pol": [
+     "0@wiredtx.POST_POL:0"
+    ],
+    "c_txpad_req_main": [
+     "0@attached_tx_interlock.REQ_MAIN:0"
+    ],
+    "c_txpad_req_post": [
+     "0@attached_tx_interlock.REQ_POST:0"
+    ],
+    "c_txpad_req_detect": [
+     "0@core_bias.EN_txpad_det:0",
+     "0@attached_tx_interlock.REQ_DETECT:0"
+    ],
+    "c_txpad_req_term": [
+     "0@attached_tx_interlock.REQ_TERM:0"
+    ],
+    "c_txpad_term_trim": [
+     "1@pad_wire_tx.TERM_TRIM1:0",
+     "3@pad_wire_tx.TERM_TRIM3:0"
+    ],
+    "c_usb_hs_drv": [
+     "0@usb_txdrv.HS_DRV:0"
+    ],
+    "c_usb_tx_dp": [
+     "0@usb_txdrv.TX_DP:0"
+    ],
+    "c_usb_tx_dn": [
+     "0@usb_txdrv.TX_DN:0"
+    ],
+    "c_usb_tx_oe": [
+     "0@usb_txdrv.TX_OE:0"
+    ],
+    "c_usb_term_trim": [
+     "0@pad_usb.TERM_TRIM0:0",
+     "1@pad_usb.TERM_TRIM1:0"
+    ]
+   },
+   "fields_walked": 206,
+   "commits": 662,
+   "rejected": [
+    "wiredtx.config.postcursor_code=255: ERROR_INFO=0x2C CONFIG_ERROR=0x08",
+    "wiredtx.config.postcursor_code=255: ERROR_INFO=0x2C CONFIG_ERROR=0x08"
+   ],
+   "documented_indirect": {
+    "debug.clk_select.wire_line": [
+     "c_refvcm_en"
+    ],
+    "debug.clk_select.wire_sample": [
+     "c_refvcm_en"
+    ],
+    "clockmux.config.ring_ref": [
+     "c_refvcm_en"
+    ],
+    "cdr.ac3.fll_ref_wck": [
+     "c_refvcm_en"
+    ],
+    "debug.clk_obs.source": [
+     "c_refvcm_en"
+    ]
+   }
+  },
+  "pads": {
+   "input_pads_checked": 16,
+   "undriven_levels": {
+    "SPI_CS_N": "1",
+    "SPI_SCLK": "0",
+    "SPI_MOSI": "0",
+    "RESET_N": "1",
+    "POR_BYPASS": "0"
+   }
+  },
+  "host_link": {
+   "samples": 400,
+   "sample_ns": 2,
+   "mismatches": 0,
+   "toggles": {
+    "D2H_CLK": 62,
+    "D2H[9]": 10,
+    "D2H[8]": 6,
+    "D2H[7]": 10,
+    "D2H[5]": 6,
+    "D2H[2]": 6,
+    "D2H[0]": 10,
+    "D2H[6]": 8,
+    "D2H[4]": 6,
+    "D2H[3]": 6,
+    "D2H[1]": 6
+   }
+  },
+  "aborted": null,
+  "sim_commands": 6117,
+  "seconds": 258
+ },
+ "pass": true,
+ "gds_sha256": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331",
+ "extract": {
+  "extract": {
+   "gds": "../src/pt_chip_top.gds",
+   "ref": "ref.spice",
+   "cut": [],
+   "findings": [],
+   "extract_s": 420.8,
+   "dangling_single_pin_nets": 8,
+   "instances_ref": 295,
+   "instances_not_in_layout": [
+    "pad_tlp"
+   ],
+   "layout_subcircuits_not_in_manifest": {
+    "via_8": 45363,
+    "via_26": 2479166,
+    "via_20": 65773,
+    "gf180mcu_fd_io__fillnc": 20,
+    "gf180mcu_fd_io__fill1$1": 58,
+    "gf180mcu_fd_io__fill5$1": 78,
+    "gf180mcu_fd_io__fill10$1": 906,
+    "gf180mcu_fd_io__cor$1": 4,
+    "5LM_METAL_RAIL$2": 14,
+    "pt_antdiode_s": 5
+   },
+   "floating_pins": 304,
+   "pins_on_several_layout_nets": [],
+   "ports": {
+    "REF_IN": [
+     "L1989"
+    ],
+    "REF_IN_N": [
+     "L1990"
+    ],
+    "AUX_CLK_P": [
+     "L1797"
+    ],
+    "AUX_CLK_N": [
+     "L1798"
+    ],
+    "WTX_EXT_N": [
+     "L2152"
+    ],
+    "WTX_EXT_P": [
+     "L2160"
+    ],
+    "WMON": [
+     "L1030"
+    ],
+    "WIRE_TX_P": [
+     "L101"
+    ],
+    "WIRE_TX_N": [
+     "L100"
+    ],
+    "VDD": [
+     "L7"
+    ],
+    "VSS": [
+     "L1"
+    ],
+    "ATB1": [
+     "L2368"
+    ],
+    "ATB0": [
+     "L1776"
+    ]
+   },
+   "total_s": 429.9
+  },
+  "extract-cut": {
+   "gds": "../src/pt_chip_top.gds",
+   "ref": "ref.spice",
+   "cut": [
+    {
+     "pin": "io_bidir_16.PD",
+     "cell": "gf180mcu_fd_io__in_c$1",
+     "metals": [
+      1,
+      2
+     ],
+     "terminal_area_um2": 9.8,
+     "shapes_erased": 1,
+     "via_instances_erased": 0
+    },
+    {
+     "pin": "ctle.ctle_peak2",
+     "cell": "pt_ctle",
+     "metals": [
+      5
+     ],
+     "terminal_area_um2": 217.94,
+     "shapes_erased": 1,
+     "via_instances_erased": 0
+    },
+    {
+     "pin": "aosc.VSS",
+     "cell": "pt_aosc",
+     "metals": [
+      5
+     ],
+     "terminal_area_um2": 128.92,
+     "shapes_erased": 1,
+     "via_instances_erased": 0
+    }
+   ],
+   "findings": [],
+   "extract_s": 421.7,
+   "dangling_single_pin_nets": 9,
+   "instances_ref": 295,
+   "instances_not_in_layout": [
+    "pad_tlp"
+   ],
+   "layout_subcircuits_not_in_manifest": {
+    "via_8": 45363,
+    "via_26": 2479166,
+    "via_20": 65773,
+    "gf180mcu_fd_io__fillnc": 20,
+    "gf180mcu_fd_io__fill1$1": 58,
+    "gf180mcu_fd_io__fill5$1": 78,
+    "gf180mcu_fd_io__fill10$1": 906,
+    "gf180mcu_fd_io__cor$1": 4,
+    "5LM_METAL_RAIL$2": 14,
+    "pt_antdiode_s": 5
+   },
+   "floating_pins": 307,
+   "pins_on_several_layout_nets": [],
+   "ports": {
+    "REF_IN": [
+     "L1989"
+    ],
+    "REF_IN_N": [
+     "L1990"
+    ],
+    "AUX_CLK_P": [
+     "L1797"
+    ],
+    "AUX_CLK_N": [
+     "L1798"
+    ],
+    "WTX_EXT_N": [
+     "L2153"
+    ],
+    "WTX_EXT_P": [
+     "L2161"
+    ],
+    "WMON": [
+     "L1030"
+    ],
+    "WIRE_TX_P": [
+     "L101"
+    ],
+    "WIRE_TX_N": [
+     "L100"
+    ],
+    "VDD": [
+     "L7"
+    ],
+    "VSS": [
+     "L1"
+    ],
+    "ATB1": [
+     "L2368"
+    ],
+    "ATB0": [
+     "L1776"
+    ]
+   },
+   "total_s": 430.9
+  }
+ }
+}

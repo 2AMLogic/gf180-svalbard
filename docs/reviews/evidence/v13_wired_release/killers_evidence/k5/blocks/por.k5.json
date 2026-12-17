@@ -1,0 +1,25 @@
+{
+ "cell": "por",
+ "mos": 253,
+ "float": [
+  {
+   "net": "\\$163",
+   "gates": 12,
+   "models": [
+    "nfet_03v3"
+   ]
+  }
+ ],
+ "ports": 4,
+ "gate_only_ports": [
+  "ena"
+ ],
+ "diode_protected_gate_ports": [
+  "ena"
+ ],
+ "physical_check": {
+  "float": [],
+  "note": "FuseTop-free physical Poly+M1..M5 continuity (DIODE_MK excluded from drivers)"
+ },
+ "confirmed": false
+}

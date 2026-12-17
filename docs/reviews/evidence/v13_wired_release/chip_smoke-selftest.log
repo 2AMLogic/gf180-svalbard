@@ -1,0 +1,5 @@
+  erased metal at io_bidir_16.PD: CAUGHT [{'check': 'pad_tie', 'detail': 'pad io_bidir_16 (gf180mcu_fd_io__in_c).PD = z after power-up (net NC_io_bidir_16_PD)'}]
+  erased metal at ctle.ctle_peak2: CAUGHT [{'check': 'ctl_wire', 'detail': 'after reset: c_ctle_peak[2] macro=0 at ctle.ctle_peak2=z'}]
+  erased metal at aosc.VSS: CAUGHT [{'check': 'rail', 'detail': 'after reset: aosc.VSS=z, conn says VSS'}]
+  all faults by check: {'pad_tie': 1, 'ctl_wire': 1, 'pad_wire': 1, 'rail': 1, 'por_bypass': 1, 'pad_pull': 1, 'spi_miso': 1, 'reset_value': 1}
+SELFTEST-LAYOUT PASS wired

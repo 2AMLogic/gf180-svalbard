@@ -1,0 +1,338 @@
+{
+  "chip": "pt_wired",
+  "target_release": "pt_wired-v13",
+  "version": "v13",
+  "pass": true,
+  "v11_unfilled_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired_v11_unfilled/chip/pt_chip_top.gds",
+  "v11_unfilled_sha256": "92e3b8742ae8bde3b82ae6401e4f1d3f7891355a0d5b9ecbf9ac995e149e619d",
+  "target_unfilled_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired_v13_unfilled/chip/pt_chip_top.gds",
+  "target_unfilled_sha256": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331",
+  "target_total_cells": 2173,
+  "pt_pll_ring_v11_0dbu_untouched": true,
+  "pt_pll_ring_v11_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+  "swapped_macro_count": 1,
+  "swapped_macros": {
+    "pt_slicer": {
+      "source_gds": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v12-wired-ledger/projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer_v12.gds",
+      "source_sha256": "accaa4173fda6b9b671a2c1ff39538ecd70b9d0bd73a0d9513874ec5c5a3f10e",
+      "renamed_subcells": [],
+      "local_bbox_dbu": [
+        1500,
+        0,
+        300300,
+        367800
+      ],
+      "local_bbox_um": [
+        1.5,
+        0.0,
+        300.3,
+        367.8
+      ],
+      "bbox_delta_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "instance_trans": "r0 2129500,640000",
+      "die_bbox_dbu": [
+        2131000,
+        640000,
+        2429800,
+        1007800
+      ],
+      "die_bbox_um": [
+        2131.0,
+        640.0,
+        2429.8,
+        1007.8
+      ],
+      "v11_child_cells": 5,
+      "new_child_cells": 5,
+      "top_pin_labels_verified": 114,
+      "port_pin_pts_0dbu_match": true,
+      "port_pin_25um_window_exact_match": true
+    }
+  },
+  "disjoint_subcell_namespaces_verified": true,
+  "pt_top_wiring_0dbu_identical": true,
+  "non_target_layout_diff_0dbu_identical": true,
+  "layers_checked": 51,
+  "layers_with_internal_macro_xor": 14,
+  "total_internal_xor_polygons": 23429,
+  "xor_polygons_outside_swapped_macros": 0,
+  "xor_area_dbu2_outside_swapped_macros": 0,
+  "per_macro_xor_summary": {
+    "pt_slicer": {
+      "21/0": {
+        "polygons": 8,
+        "area_um2": 343.908
+      },
+      "22/0": {
+        "polygons": 850,
+        "area_um2": 1735.0251
+      },
+      "30/0": {
+        "polygons": 652,
+        "area_um2": 3349.9424
+      },
+      "31/0": {
+        "polygons": 2989,
+        "area_um2": 1872.383
+      },
+      "32/0": {
+        "polygons": 260,
+        "area_um2": 604.6576
+      },
+      "33/0": {
+        "polygons": 15002,
+        "area_um2": 564.4708
+      },
+      "34/0": {
+        "polygons": 1138,
+        "area_um2": 2603.4766
+      },
+      "34/10": {
+        "polygons": 26,
+        "area_um2": 1.04
+      },
+      "35/0": {
+        "polygons": 1448,
+        "area_um2": 96.5328
+      },
+      "36/0": {
+        "polygons": 496,
+        "area_um2": 416.156
+      },
+      "36/10": {
+        "polygons": 164,
+        "area_um2": 6.56
+      },
+      "38/0": {
+        "polygons": 132,
+        "area_um2": 8.9232
+      },
+      "40/0": {
+        "polygons": 132,
+        "area_um2": 8.9232
+      },
+      "42/0": {
+        "polygons": 132,
+        "area_um2": 1171.268
+      }
+    }
+  },
+  "per_layer_xor": [
+    {
+      "layer": 21,
+      "datatype": 0,
+      "lp": "21/0",
+      "xor_polygons_total": 8,
+      "xor_area_um2_total": 343.908,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 8,
+          "area_um2": 343.908
+        }
+      }
+    },
+    {
+      "layer": 22,
+      "datatype": 0,
+      "lp": "22/0",
+      "xor_polygons_total": 850,
+      "xor_area_um2_total": 1735.0251,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 850,
+          "area_um2": 1735.0251
+        }
+      }
+    },
+    {
+      "layer": 30,
+      "datatype": 0,
+      "lp": "30/0",
+      "xor_polygons_total": 652,
+      "xor_area_um2_total": 3349.9424,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 652,
+          "area_um2": 3349.9424
+        }
+      }
+    },
+    {
+      "layer": 31,
+      "datatype": 0,
+      "lp": "31/0",
+      "xor_polygons_total": 2989,
+      "xor_area_um2_total": 1872.383,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 2989,
+          "area_um2": 1872.383
+        }
+      }
+    },
+    {
+      "layer": 32,
+      "datatype": 0,
+      "lp": "32/0",
+      "xor_polygons_total": 260,
+      "xor_area_um2_total": 604.6576,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 260,
+          "area_um2": 604.6576
+        }
+      }
+    },
+    {
+      "layer": 33,
+      "datatype": 0,
+      "lp": "33/0",
+      "xor_polygons_total": 15002,
+      "xor_area_um2_total": 564.4708,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 15002,
+          "area_um2": 564.4708
+        }
+      }
+    },
+    {
+      "layer": 34,
+      "datatype": 0,
+      "lp": "34/0",
+      "xor_polygons_total": 1138,
+      "xor_area_um2_total": 2603.4766,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 1138,
+          "area_um2": 2603.4766
+        }
+      }
+    },
+    {
+      "layer": 34,
+      "datatype": 10,
+      "lp": "34/10",
+      "xor_polygons_total": 26,
+      "xor_area_um2_total": 1.04,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 26,
+          "area_um2": 1.04
+        }
+      }
+    },
+    {
+      "layer": 35,
+      "datatype": 0,
+      "lp": "35/0",
+      "xor_polygons_total": 1448,
+      "xor_area_um2_total": 96.5328,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 1448,
+          "area_um2": 96.5328
+        }
+      }
+    },
+    {
+      "layer": 36,
+      "datatype": 0,
+      "lp": "36/0",
+      "xor_polygons_total": 496,
+      "xor_area_um2_total": 416.156,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 496,
+          "area_um2": 416.156
+        }
+      }
+    },
+    {
+      "layer": 36,
+      "datatype": 10,
+      "lp": "36/10",
+      "xor_polygons_total": 164,
+      "xor_area_um2_total": 6.56,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 164,
+          "area_um2": 6.56
+        }
+      }
+    },
+    {
+      "layer": 38,
+      "datatype": 0,
+      "lp": "38/0",
+      "xor_polygons_total": 132,
+      "xor_area_um2_total": 8.9232,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 132,
+          "area_um2": 8.9232
+        }
+      }
+    },
+    {
+      "layer": 40,
+      "datatype": 0,
+      "lp": "40/0",
+      "xor_polygons_total": 132,
+      "xor_area_um2_total": 8.9232,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 132,
+          "area_um2": 8.9232
+        }
+      }
+    },
+    {
+      "layer": 42,
+      "datatype": 0,
+      "lp": "42/0",
+      "xor_polygons_total": 132,
+      "xor_area_um2_total": 1171.268,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_slicer": {
+          "polygons": 132,
+          "area_um2": 1171.268
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 136.34
+}

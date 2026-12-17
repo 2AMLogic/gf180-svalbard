@@ -1,0 +1,9 @@
+K5 /var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/local_gated2_finish_wired13/run
+top: GDS subckts 2090, ref instances 295, bound 294, UNBOUND 1 (unwaived 0), UNKNOWN 0, PIN_OPEN 0, SPLIT 0, SINGLE 0 (NC_ 308), antenna diodes 712, UNDRIVEN 0, FLOAT_INPUT 0
+  UNBOUND "pad_tlp"
+blocks: 71 cells, 900946 MOS, FLOAT in 0 cells, errors [], skipped []
+  KLAYOUT_ONLY (Magic on the same bytes: driven; not a finding) por [{"net": "\\$163", "gates": 12, "models": ["nfet_03v3"]}]
+neg top (cut c_aosc_en aosc.EN): DETECTED
+neg block (seeded floating gate): DETECTED
+neg diode input (seeded undriven atb0_leaf1.SEL on atb_leaf_f): DETECTED
+verdict: PASS (unwaived findings 0)
