@@ -1,0 +1,2568 @@
+{
+  "audit": "Independent Clean-Room Second-Person 3D Sheet+Via Trunk Extraction: RAIL_wired_tx IR/EM & WTX-08 HSTX_P/N Differential Skew (pt_wired-v14 vs pt_wired-v13)",
+  "wall_seconds": 639.285,
+  "input_chip_gds": {
+    "pt_wired_v13_unfilled": {
+      "path": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired_v13_unfilled/chip/pt_chip_top.gds",
+      "sha256": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331"
+    },
+    "pt_wired_v13_filled_post_art": {
+      "path": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired-v13/pt_chip_top.gds",
+      "sha256": "083f6b1d5750c6a8b2ad59e4600f0d8f61e472e03ac793fd3faba081225db2a9"
+    },
+    "pt_wired_v14_unfilled": {
+      "path": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired_v14_unfilled/chip/pt_chip_top.gds",
+      "sha256": "5fc682a983236cefbd20947f1054949b8d00be5d15facd9d5763a108322946d1"
+    },
+    "pt_wired_v14_filled_post_art": {
+      "path": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired-v14/pt_chip_top.gds",
+      "sha256": "07da02e8caf6af659fde47a079064b4eda20b87c267c14b4368d01dbd1ca049d",
+      "zero_dbu_xor_verified_on_all_trunks_and_macros": true
+    }
+  },
+  "technology_constants": {
+    "cr_nom_tlef": {
+      "M1": 0.09,
+      "M2": 0.09,
+      "M3": 0.09,
+      "M4": 0.09,
+      "M5": 0.06,
+      "via_cut": 4.5
+    },
+    "cr_max_tlef": {
+      "M1": 0.104,
+      "M2": 0.104,
+      "M3": 0.104,
+      "M4": 0.104,
+      "M5": 0.07,
+      "via_cut": 15.0
+    },
+    "drm_14_2_110C_unidirectional_mA_per_um": {
+      "M1": 1.0,
+      "M2": 1.0,
+      "M3": 1.0,
+      "M4": 1.0,
+      "M5": 2.2
+    },
+    "drm_14_2_110C_unidirectional_mA_per_cut": 0.28,
+    "isw_wired_single_ron_ohm": 0.248
+  },
+  "verdict": {
+    "v14_rail_wired_tx_visl_to_wiredtx_ohm_nom_max": [
+      0.07642,
+      0.09396
+    ],
+    "v14_rail_wired_tx_pad_to_wiredtx_ohm_nom_max": [
+      0.80363,
+      0.93238
+    ],
+    "v14_rail_wired_tx_pad_to_wiredtx_ir_drop_at_131p2mA_mV_nom_max": [
+      104.581,
+      121.27
+    ],
+    "v14_rail_wired_tx_visl_trunk_only_ir_drop_at_131p2mA_mV_nom_max": [
+      9.119,
+      11.203
+    ],
+    "v13_rail_wired_tx_pad_to_wiredtx_ir_drop_at_131p2mA_mV_max": 159.872,
+    "v13_rail_wired_tx_pad_to_pad_wire_tx_ir_drop_at_131p2mA_mV_max": 4008.338,
+    "v14_rail_wired_tx_pad_to_pad_wire_tx_ir_drop_at_131p2mA_mV_max": 123.812,
+    "v14_rail_wired_tx_110C_worst_trunk_cutline_em_ratio": 0.1053,
+    "v14_rail_wired_tx_110C_worst_via_cut_em_ratio": 0.6156,
+    "v14_rail_wired_tx_110C_em_le_1p0x_pass": true,
+    "v14_wtx08_tx_main_pn_R_P_R_N_nom_ohm": [
+      29.29056,
+      22.70967
+    ],
+    "v14_wtx08_tx_main_pn_R_P_R_N_max_ohm": [
+      42.83459,
+      36.86967
+    ],
+    "v14_wtx08_tx_main_pn_skew_nom_max_ohm": [
+      6.58089,
+      5.96492
+    ],
+    "v13_wtx08_tx_main_pn_R_P_R_N_nom_ohm": [
+      146.33603,
+      143.22664
+    ],
+    "v13_wtx08_tx_main_pn_R_P_R_N_max_ohm": [
+      247.58385,
+      214.52653
+    ],
+    "v13_wtx08_tx_main_pn_skew_nom_max_ohm": [
+      3.10939,
+      33.05732
+    ],
+    "v14_wtx08_tx_post_pn_R_P_R_N_nom_ohm": [
+      24.28607,
+      27.20884
+    ],
+    "v14_wtx08_tx_post_pn_R_P_R_N_max_ohm": [
+      36.86076,
+      46.25089
+    ],
+    "v14_wtx08_tx_post_pn_skew_nom_max_ohm": [
+      2.92277,
+      9.39013
+    ],
+    "v13_wtx08_tx_post_pn_R_P_R_N_nom_ohm": [
+      105.77116,
+      111.24247
+    ],
+    "v13_wtx08_tx_post_pn_R_P_R_N_max_ohm": [
+      166.49834,
+      172.77349
+    ],
+    "v13_wtx08_tx_post_pn_skew_nom_max_ohm": [
+      5.47131,
+      6.27515
+    ],
+    "v14_wtx08_skew_lt_0p05_ohm_pass": false,
+    "v14_vreg_tx_ohm_nom_max": [
+      7.28351,
+      8.54133
+    ],
+    "v13_vreg_tx_ohm_nom_max": [
+      7.72134,
+      9.74438
+    ]
+  },
+  "wtx08_differential_trunks": {
+    "v13": {
+      "HSTX_MAIN_TX_MAIN_PN": {
+        "P_geometry": {
+          "metal_area_um2": {
+            "M1": 0.0,
+            "M2": 317.562,
+            "M3": 827.616,
+            "M4": 86.109,
+            "M5": 215.077
+          },
+          "via_cuts": {
+            "V1": 0,
+            "V2": 89,
+            "V3": 20,
+            "V4": 20
+          },
+          "endpoint_joints": {
+            "wiredtx.MAIN_P": {
+              "joint_cuts_total": 0,
+              "joint_cuts_by_via": {},
+              "direct_overlap_um2_total": 0.044,
+              "direct_overlap_um2_by_layer": {
+                "M5": 0.044
+              },
+              "physical_terminal_rect_count": 1
+            },
+            "pad_wire_tx.MAIN_P": {
+              "joint_cuts_total": 1,
+              "joint_cuts_by_via": {
+                "V2": 1
+              },
+              "direct_overlap_um2_total": 0.079,
+              "direct_overlap_um2_by_layer": {
+                "M3": 0.079
+              },
+              "physical_terminal_rect_count": 3
+            }
+          }
+        },
+        "N_geometry": {
+          "metal_area_um2": {
+            "M1": 0.0,
+            "M2": 436.705,
+            "M3": 849.578,
+            "M4": 62.81,
+            "M5": 42.834
+          },
+          "via_cuts": {
+            "V1": 0,
+            "V2": 57,
+            "V3": 12,
+            "V4": 12
+          },
+          "endpoint_joints": {
+            "wiredtx.MAIN_N": {
+              "joint_cuts_total": 0,
+              "joint_cuts_by_via": {},
+              "direct_overlap_um2_total": 0.044,
+              "direct_overlap_um2_by_layer": {
+                "M5": 0.044
+              },
+              "physical_terminal_rect_count": 1
+            },
+            "pad_wire_tx.MAIN_N": {
+              "joint_cuts_total": 1,
+              "joint_cuts_by_via": {
+                "V2": 1
+              },
+              "direct_overlap_um2_total": 0.056,
+              "direct_overlap_um2_by_layer": {
+                "M3": 0.056
+              },
+              "physical_terminal_rect_count": 3
+            }
+          }
+        },
+        "resistance_and_skew": {
+          "nom_tlef": {
+            "R_P_ohm": 146.33603,
+            "R_N_ohm": 143.22664,
+            "abs_diff_R_P_minus_R_N_ohm": 3.10939,
+            "signed_R_P_minus_R_N_ohm": 3.10939,
+            "rel_skew_pct": 2.1476,
+            "meets_0p05_ohm_balance_gate": false,
+            "meets_25_ohm_route_rc_limit": false,
+            "P_solver_detail": {
+              "r_ohm": 146.33603,
+              "mesh_nodes": 6055,
+              "src_terminal_nodes": 6,
+              "dst_terminal_nodes": 34,
+              "kcl_rel_err": 0.0,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.25625
+            },
+            "N_solver_detail": {
+              "r_ohm": 143.22664,
+              "mesh_nodes": 5467,
+              "src_terminal_nodes": 5,
+              "dst_terminal_nodes": 33,
+              "kcl_rel_err": 0.0,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.25662
+            }
+          },
+          "max_tlef": {
+            "R_P_ohm": 247.58385,
+            "R_N_ohm": 214.52653,
+            "abs_diff_R_P_minus_R_N_ohm": 33.05732,
+            "signed_R_P_minus_R_N_ohm": 33.05732,
+            "rel_skew_pct": 14.3071,
+            "meets_0p05_ohm_balance_gate": false,
+            "meets_25_ohm_route_rc_limit": false,
+            "P_solver_detail": {
+              "r_ohm": 247.58385,
+              "mesh_nodes": 6055,
+              "src_terminal_nodes": 6,
+              "dst_terminal_nodes": 34,
+              "kcl_rel_err": 0.0,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.25219
+            },
+            "N_solver_detail": {
+              "r_ohm": 214.52653,
+              "mesh_nodes": 5467,
+              "src_terminal_nodes": 5,
+              "dst_terminal_nodes": 33,
+              "kcl_rel_err": 0.0,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.25233
+            }
+          }
+        },
+        "dt10_pin_halo_resistance_and_skew": {
+          "nom_tlef": {
+            "R_P_ohm": 145.44362,
+            "R_N_ohm": 141.93629,
+            "abs_diff_R_P_minus_R_N_ohm": 3.50733,
+            "signed_R_P_minus_R_N_ohm": 3.50733
+          },
+          "max_tlef": {
+            "R_P_ohm": 246.54856,
+            "R_N_ohm": 213.0311,
+            "abs_diff_R_P_minus_R_N_ohm": 33.51746,
+            "signed_R_P_minus_R_N_ohm": 33.51746
+          }
+        }
+      },
+      "HSTX_POST_TX_POST_PN": {
+        "P_geometry": {
+          "metal_area_um2": {
+            "M1": 0.0,
+            "M2": 168.709,
+            "M3": 608.594,
+            "M4": 89.533,
+            "M5": 392.876
+          },
+          "via_cuts": {
+            "V1": 0,
+            "V2": 41,
+            "V3": 12,
+            "V4": 20
+          },
+          "endpoint_joints": {
+            "wiredtx.POST_P": {
+              "joint_cuts_total": 0,
+              "joint_cuts_by_via": {},
+              "direct_overlap_um2_total": 0.044,
+              "direct_overlap_um2_by_layer": {
+                "M5": 0.044
+              },
+              "physical_terminal_rect_count": 1
+            },
+            "pad_wire_tx.POST_P": {
+              "joint_cuts_total": 1,
+              "joint_cuts_by_via": {
+                "V2": 1
+              },
+              "direct_overlap_um2_total": 0.069,
+              "direct_overlap_um2_by_layer": {
+                "M3": 0.069
+              },
+              "physical_terminal_rect_count": 3
+            }
+          }
+        },
+        "N_geometry": {
+          "metal_area_um2": {
+            "M1": 0.0,
+            "M2": 253.793,
+            "M3": 648.91,
+            "M4": 31.248,
+            "M5": 334.513
+          },
+          "via_cuts": {
+            "V1": 0,
+            "V2": 49,
+            "V3": 12,
+            "V4": 12
+          },
+          "endpoint_joints": {
+            "wiredtx.POST_N": {
+              "joint_cuts_total": 0,
+              "joint_cuts_by_via": {},
+              "direct_overlap_um2_total": 0.147,
+              "direct_overlap_um2_by_layer": {
+                "M5": 0.147
+              },
+              "physical_terminal_rect_count": 1
+            },
+            "pad_wire_tx.POST_N": {
+              "joint_cuts_total": 1,
+              "joint_cuts_by_via": {
+                "V2": 1
+              },
+              "direct_overlap_um2_total": 0.056,
+              "direct_overlap_um2_by_layer": {
+                "M3": 0.056
+              },
+              "physical_terminal_rect_count": 3
+            }
+          }
+        },
+        "resistance_and_skew": {
+          "nom_tlef": {
+            "R_P_ohm": 105.77116,
+            "R_N_ohm": 111.24247,
+            "abs_diff_R_P_minus_R_N_ohm": 5.47131,
+            "signed_R_P_minus_R_N_ohm": -5.47131,
+            "rel_skew_pct": 5.0424,
+            "meets_0p05_ohm_balance_gate": false,
+            "meets_25_ohm_route_rc_limit": false,
+            "P_solver_detail": {
+              "r_ohm": 105.77116,
+              "mesh_nodes": 5706,
+              "src_terminal_nodes": 15,
+              "dst_terminal_nodes": 52,
+              "kcl_rel_err": 0.0,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.25811
+            },
+            "N_solver_detail": {
+              "r_ohm": 111.24247,
+              "mesh_nodes": 5852,
+              "src_terminal_nodes": 18,
+              "dst_terminal_nodes": 30,
+              "kcl_rel_err": 0.0,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.25602
+            }
+          },
+          "max_tlef": {
+            "R_P_ohm": 166.49834,
+            "R_N_ohm": 172.77349,
+            "abs_diff_R_P_minus_R_N_ohm": 6.27515,
+            "signed_R_P_minus_R_N_ohm": -6.27515,
+            "rel_skew_pct": 3.6992,
+            "meets_0p05_ohm_balance_gate": false,
+            "meets_25_ohm_route_rc_limit": false,
+            "P_solver_detail": {
+              "r_ohm": 166.49834,
+              "mesh_nodes": 5706,
+              "src_terminal_nodes": 15,
+              "dst_terminal_nodes": 52,
+              "kcl_rel_err": 0.0,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.25286
+            },
+            "N_solver_detail": {
+              "r_ohm": 172.77349,
+              "mesh_nodes": 5852,
+              "src_terminal_nodes": 18,
+              "dst_terminal_nodes": 30,
+              "kcl_rel_err": 1e-09,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.25212
+            }
+          }
+        },
+        "dt10_pin_halo_resistance_and_skew": {
+          "nom_tlef": {
+            "R_P_ohm": 104.84034,
+            "R_N_ohm": 110.36945,
+            "abs_diff_R_P_minus_R_N_ohm": 5.52911,
+            "signed_R_P_minus_R_N_ohm": -5.52911
+          },
+          "max_tlef": {
+            "R_P_ohm": 165.41822,
+            "R_N_ohm": 171.7636,
+            "abs_diff_R_P_minus_R_N_ohm": 6.34538,
+            "signed_R_P_minus_R_N_ohm": -6.34538
+          }
+        }
+      }
+    },
+    "v14": {
+      "HSTX_MAIN_TX_MAIN_PN": {
+        "P_geometry": {
+          "metal_area_um2": {
+            "M1": 0.0,
+            "M2": 317.6,
+            "M3": 880.749,
+            "M4": 555.259,
+            "M5": 3159.247
+          },
+          "via_cuts": {
+            "V1": 0,
+            "V2": 89,
+            "V3": 26,
+            "V4": 127
+          },
+          "endpoint_joints": {
+            "wiredtx.MAIN_P": {
+              "joint_cuts_total": 0,
+              "joint_cuts_by_via": {},
+              "direct_overlap_um2_total": 0.772,
+              "direct_overlap_um2_by_layer": {
+                "M5": 0.772
+              },
+              "physical_terminal_rect_count": 28
+            },
+            "pad_wire_tx.MAIN_P": {
+              "joint_cuts_total": 1,
+              "joint_cuts_by_via": {
+                "V2": 1
+              },
+              "direct_overlap_um2_total": 0.264,
+              "direct_overlap_um2_by_layer": {
+                "M3": 0.264
+              },
+              "physical_terminal_rect_count": 3
+            }
+          }
+        },
+        "N_geometry": {
+          "metal_area_um2": {
+            "M1": 26.559,
+            "M2": 603.655,
+            "M3": 1450.329,
+            "M4": 2203.473,
+            "M5": 4019.03
+          },
+          "via_cuts": {
+            "V1": 52,
+            "V2": 216,
+            "V3": 168,
+            "V4": 343
+          },
+          "endpoint_joints": {
+            "wiredtx.MAIN_N": {
+              "joint_cuts_total": 10,
+              "joint_cuts_by_via": {
+                "V3": 8,
+                "V4": 2
+              },
+              "direct_overlap_um2_total": 8.026,
+              "direct_overlap_um2_by_layer": {
+                "M4": 7.982,
+                "M5": 0.044
+              },
+              "physical_terminal_rect_count": 94
+            },
+            "pad_wire_tx.MAIN_N": {
+              "joint_cuts_total": 1,
+              "joint_cuts_by_via": {
+                "V2": 1
+              },
+              "direct_overlap_um2_total": 0.301,
+              "direct_overlap_um2_by_layer": {
+                "M3": 0.301
+              },
+              "physical_terminal_rect_count": 3
+            }
+          }
+        },
+        "resistance_and_skew": {
+          "nom_tlef": {
+            "R_P_ohm": 29.29056,
+            "R_N_ohm": 22.70967,
+            "abs_diff_R_P_minus_R_N_ohm": 6.58089,
+            "signed_R_P_minus_R_N_ohm": 6.58089,
+            "rel_skew_pct": 25.311,
+            "meets_0p05_ohm_balance_gate": false,
+            "meets_25_ohm_route_rc_limit": false,
+            "P_solver_detail": {
+              "r_ohm": 29.29056,
+              "mesh_nodes": 403848,
+              "src_terminal_nodes": 1748,
+              "dst_terminal_nodes": 253,
+              "kcl_rel_err": 3.4e-08,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.20882
+            },
+            "N_solver_detail": {
+              "r_ohm": 22.70967,
+              "mesh_nodes": 1222075,
+              "src_terminal_nodes": 14536,
+              "dst_terminal_nodes": 2064,
+              "kcl_rel_err": 1.6e-08,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.21653
+            }
+          },
+          "max_tlef": {
+            "R_P_ohm": 42.83459,
+            "R_N_ohm": 36.86967,
+            "abs_diff_R_P_minus_R_N_ohm": 5.96492,
+            "signed_R_P_minus_R_N_ohm": 5.96492,
+            "rel_skew_pct": 14.9676,
+            "meets_0p05_ohm_balance_gate": false,
+            "meets_25_ohm_route_rc_limit": false,
+            "P_solver_detail": {
+              "r_ohm": 42.83459,
+              "mesh_nodes": 403848,
+              "src_terminal_nodes": 1748,
+              "dst_terminal_nodes": 253,
+              "kcl_rel_err": 5.2e-08,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.21381
+            },
+            "N_solver_detail": {
+              "r_ohm": 36.86967,
+              "mesh_nodes": 1222075,
+              "src_terminal_nodes": 14536,
+              "dst_terminal_nodes": 2064,
+              "kcl_rel_err": 2.3e-08,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.22048
+            }
+          }
+        },
+        "dt10_pin_halo_resistance_and_skew": {
+          "nom_tlef": {
+            "R_P_ohm": 29.08637,
+            "R_N_ohm": 76.93676,
+            "abs_diff_R_P_minus_R_N_ohm": 47.85039,
+            "signed_R_P_minus_R_N_ohm": -47.85039
+          },
+          "max_tlef": {
+            "R_P_ohm": 42.59226,
+            "R_N_ohm": 133.44625,
+            "abs_diff_R_P_minus_R_N_ohm": 90.85399,
+            "signed_R_P_minus_R_N_ohm": -90.85399
+          }
+        }
+      },
+      "HSTX_POST_TX_POST_PN": {
+        "P_geometry": {
+          "metal_area_um2": {
+            "M1": 24.524,
+            "M2": 253.461,
+            "M3": 1743.705,
+            "M4": 2215.698,
+            "M5": 2331.944
+          },
+          "via_cuts": {
+            "V1": 48,
+            "V2": 133,
+            "V3": 323,
+            "V4": 179
+          },
+          "endpoint_joints": {
+            "wiredtx.POST_P": {
+              "joint_cuts_total": 8,
+              "joint_cuts_by_via": {
+                "V3": 7,
+                "V4": 1
+              },
+              "direct_overlap_um2_total": 6.765,
+              "direct_overlap_um2_by_layer": {
+                "M4": 6.721,
+                "M5": 0.044
+              },
+              "physical_terminal_rect_count": 166
+            },
+            "pad_wire_tx.POST_P": {
+              "joint_cuts_total": 1,
+              "joint_cuts_by_via": {
+                "V2": 1
+              },
+              "direct_overlap_um2_total": 0.199,
+              "direct_overlap_um2_by_layer": {
+                "M3": 0.199
+              },
+              "physical_terminal_rect_count": 3
+            }
+          }
+        },
+        "N_geometry": {
+          "metal_area_um2": {
+            "M1": 25.398,
+            "M2": 346.326,
+            "M3": 1467.862,
+            "M4": 2456.236,
+            "M5": 2758.542
+          },
+          "via_cuts": {
+            "V1": 48,
+            "V2": 173,
+            "V3": 293,
+            "V4": 353
+          },
+          "endpoint_joints": {
+            "wiredtx.POST_N": {
+              "joint_cuts_total": 9,
+              "joint_cuts_by_via": {
+                "V3": 8,
+                "V4": 1
+              },
+              "direct_overlap_um2_total": 7.409,
+              "direct_overlap_um2_by_layer": {
+                "M4": 7.262,
+                "M5": 0.147
+              },
+              "physical_terminal_rect_count": 111
+            },
+            "pad_wire_tx.POST_N": {
+              "joint_cuts_total": 1,
+              "joint_cuts_by_via": {
+                "V2": 1
+              },
+              "direct_overlap_um2_total": 0.235,
+              "direct_overlap_um2_by_layer": {
+                "M3": 0.235
+              },
+              "physical_terminal_rect_count": 3
+            }
+          }
+        },
+        "resistance_and_skew": {
+          "nom_tlef": {
+            "R_P_ohm": 24.28607,
+            "R_N_ohm": 27.20884,
+            "abs_diff_R_P_minus_R_N_ohm": 2.92277,
+            "signed_R_P_minus_R_N_ohm": -2.92277,
+            "rel_skew_pct": 11.3517,
+            "meets_0p05_ohm_balance_gate": false,
+            "meets_25_ohm_route_rc_limit": false,
+            "P_solver_detail": {
+              "r_ohm": 24.28607,
+              "mesh_nodes": 602909,
+              "src_terminal_nodes": 45196,
+              "dst_terminal_nodes": 1104,
+              "kcl_rel_err": 4.8e-08,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.19386
+            },
+            "N_solver_detail": {
+              "r_ohm": 27.20884,
+              "mesh_nodes": 1147941,
+              "src_terminal_nodes": 30730,
+              "dst_terminal_nodes": 642,
+              "kcl_rel_err": 1.7e-08,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.6991
+            }
+          },
+          "max_tlef": {
+            "R_P_ohm": 36.86076,
+            "R_N_ohm": 46.25089,
+            "abs_diff_R_P_minus_R_N_ohm": 9.39013,
+            "signed_R_P_minus_R_N_ohm": -9.39013,
+            "rel_skew_pct": 22.5964,
+            "meets_0p05_ohm_balance_gate": false,
+            "meets_25_ohm_route_rc_limit": false,
+            "P_solver_detail": {
+              "r_ohm": 36.86076,
+              "mesh_nodes": 602909,
+              "src_terminal_nodes": 45196,
+              "dst_terminal_nodes": 1104,
+              "kcl_rel_err": 3.4e-08,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.19727
+            },
+            "N_solver_detail": {
+              "r_ohm": 46.25089,
+              "mesh_nodes": 1147941,
+              "src_terminal_nodes": 30730,
+              "dst_terminal_nodes": 642,
+              "kcl_rel_err": 1.4e-08,
+              "peak_via_mA_per_cut_per_1mA_drive": 0.67058
+            }
+          }
+        },
+        "dt10_pin_halo_resistance_and_skew": {
+          "nom_tlef": {
+            "R_P_ohm": 54.46258,
+            "R_N_ohm": 50.19158,
+            "abs_diff_R_P_minus_R_N_ohm": 4.271,
+            "signed_R_P_minus_R_N_ohm": 4.271
+          },
+          "max_tlef": {
+            "R_P_ohm": 93.19836,
+            "R_N_ohm": 84.9207,
+            "abs_diff_R_P_minus_R_N_ohm": 8.27766,
+            "signed_R_P_minus_R_N_ohm": 8.27766
+          }
+        }
+      }
+    }
+  },
+  "rail_wired_tx_3d_audit": {
+    "v13": {
+      "geometry_summary": {
+        "metal_area_um2": {
+          "M1": 14617.006,
+          "M2": 24223.165,
+          "M3": 23147.161,
+          "M4": 37152.436,
+          "M5": 249327.037
+        },
+        "via_cuts": {
+          "V1": 26162,
+          "V2": 18880,
+          "V3": 21142,
+          "V4": 43014
+        }
+      },
+      "nom_tlef_2um": {
+        "mesh_cell_um": 2.0,
+        "mesh_nodes": 122071,
+        "pad_ring_to_switch_vdd_resistance_ohm": {
+          "isw_wired_tx_a": 1.26925,
+          "isw_wired_tx_b": 1.14858
+        },
+        "single_isw_wired_ron_ohm": 0.248,
+        "parallel_pad_plus_dual_switch_resistance_ohm": 0.72721,
+        "visl_to_load_trunk_effective_resistance_ohm": {
+          "wiredtx.VDD": 0.33149,
+          "pad_wire_tx.VDD": 77.01632,
+          "cascode_pump.VDD": 117.68654,
+          "usb_txdrv.VDD": 165.60392,
+          "pad_usb.VDD": 184.49624
+        },
+        "pad_to_load_total_effective_resistance_ohm": {
+          "wiredtx.VDD": 1.0587,
+          "pad_wire_tx.VDD": 77.74353,
+          "cascode_pump.VDD": 118.41375,
+          "usb_txdrv.VDD": 166.33113,
+          "pad_usb.VDD": 185.22345
+        },
+        "pin_joint_em_110C": {
+          "isw_wired_tx_a.VISL": {
+            "rated_avg_mA": 65.625,
+            "joint_cuts_total": 16539,
+            "joint_cuts_by_via": {
+              "V4": 16539
+            },
+            "direct_overlap_um2_total": 18468.0,
+            "direct_overlap_um2_by_layer": {
+              "M5": 18468.0
+            },
+            "physical_terminal_rect_count": 2388,
+            "cap_110C_cuts_only_mA": 4630.92,
+            "cap_110C_audit_dc_em_conservative_mA": 4766.817,
+            "cap_110C_layer_resolved_mA": 4929.893,
+            "em_ratio_110C_conservative": 0.0138,
+            "em_ratio_110C_layer_resolved": 0.0133,
+            "pass_110C": true
+          },
+          "isw_wired_tx_b.VISL": {
+            "rated_avg_mA": 65.625,
+            "joint_cuts_total": 15669,
+            "joint_cuts_by_via": {
+              "V4": 15669
+            },
+            "direct_overlap_um2_total": 17538.24,
+            "direct_overlap_um2_by_layer": {
+              "M5": 17538.24
+            },
+            "physical_terminal_rect_count": 2298,
+            "cap_110C_cuts_only_mA": 4387.32,
+            "cap_110C_audit_dc_em_conservative_mA": 4519.752,
+            "cap_110C_layer_resolved_mA": 4678.67,
+            "em_ratio_110C_conservative": 0.0145,
+            "em_ratio_110C_layer_resolved": 0.014,
+            "pass_110C": true
+          },
+          "wiredtx.VDD": {
+            "rated_avg_mA": 100.8,
+            "joint_cuts_total": 8360,
+            "joint_cuts_by_via": {
+              "V3": 4930,
+              "V4": 3430
+            },
+            "direct_overlap_um2_total": 2347.39,
+            "direct_overlap_um2_by_layer": {
+              "M4": 2347.39
+            },
+            "physical_terminal_rect_count": 186,
+            "cap_110C_cuts_only_mA": 2340.8,
+            "cap_110C_audit_dc_em_conservative_mA": 2389.25,
+            "cap_110C_layer_resolved_mA": 2389.25,
+            "em_ratio_110C_conservative": 0.0422,
+            "em_ratio_110C_layer_resolved": 0.0422,
+            "pass_110C": true
+          },
+          "pad_wire_tx.VDD": {
+            "rated_avg_mA": 25.2,
+            "joint_cuts_total": 0,
+            "joint_cuts_by_via": {},
+            "direct_overlap_um2_total": 0.09,
+            "direct_overlap_um2_by_layer": {
+              "M4": 0.09
+            },
+            "physical_terminal_rect_count": 1,
+            "cap_110C_cuts_only_mA": 0.0,
+            "cap_110C_audit_dc_em_conservative_mA": 0.3,
+            "cap_110C_layer_resolved_mA": 0.3,
+            "em_ratio_110C_conservative": 84.0,
+            "em_ratio_110C_layer_resolved": 84.0,
+            "pass_110C": false
+          },
+          "usb_txdrv.VDD": {
+            "rated_avg_mA": 24.0,
+            "joint_cuts_total": 0,
+            "joint_cuts_by_via": {},
+            "direct_overlap_um2_total": 0.123,
+            "direct_overlap_um2_by_layer": {
+              "M5": 0.123
+            },
+            "physical_terminal_rect_count": 1,
+            "cap_110C_cuts_only_mA": 0.0,
+            "cap_110C_audit_dc_em_conservative_mA": 0.351,
+            "cap_110C_layer_resolved_mA": 0.772,
+            "em_ratio_110C_conservative": 68.4319,
+            "em_ratio_110C_layer_resolved": 31.1054,
+            "pass_110C": false
+          },
+          "pad_usb.VDD": {
+            "rated_avg_mA": 9.6,
+            "joint_cuts_total": 0,
+            "joint_cuts_by_via": {},
+            "direct_overlap_um2_total": 0,
+            "direct_overlap_um2_by_layer": {},
+            "physical_terminal_rect_count": 2,
+            "cap_110C_cuts_only_mA": 0.0,
+            "cap_110C_audit_dc_em_conservative_mA": 0.0,
+            "cap_110C_layer_resolved_mA": 0.0,
+            "em_ratio_110C_conservative": null,
+            "em_ratio_110C_layer_resolved": null,
+            "pass_110C": false
+          },
+          "cascode_pump.VDD": {
+            "rated_avg_mA": 2.4,
+            "joint_cuts_total": 0,
+            "joint_cuts_by_via": {},
+            "direct_overlap_um2_total": 0.09,
+            "direct_overlap_um2_by_layer": {
+              "M4": 0.09
+            },
+            "physical_terminal_rect_count": 1,
+            "cap_110C_cuts_only_mA": 0.0,
+            "cap_110C_audit_dc_em_conservative_mA": 0.3,
+            "cap_110C_layer_resolved_mA": 0.3,
+            "em_ratio_110C_conservative": 8.0,
+            "em_ratio_110C_layer_resolved": 8.0,
+            "pass_110C": false
+          }
+        },
+        "load_scenarios": {
+          "wired_tx_hs_active_131p2mA": {
+            "total_load_mA": 131.234,
+            "isw_wired_tx_a_mA": 64.923,
+            "isw_wired_tx_b_mA": 66.311,
+            "switch_current_balance_ratio_a_over_b": 0.9791,
+            "visl_a_V": 3.2015,
+            "visl_b_V": 3.20739,
+            "pad_to_visl_mean_drop_mV": 95.557,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 103.154,
+                "voltage_V": 3.16276,
+                "pad_to_pin_ir_drop_mV": 137.244,
+                "visl_trunk_only_ir_drop_mV": 41.687
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 25.68,
+                "voltage_V": 1.02218,
+                "pad_to_pin_ir_drop_mV": 2277.821,
+                "visl_trunk_only_ir_drop_mV": 2182.265
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.4,
+                "voltage_V": 0.93296,
+                "pad_to_pin_ir_drop_mV": 2367.04,
+                "visl_trunk_only_ir_drop_mV": 2271.483
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 2.41666,
+                "pad_to_pin_ir_drop_mV": 883.34,
+                "visl_trunk_only_ir_drop_mV": 787.784
+              },
+              "pad_usb.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 2.41666,
+                "pad_to_pin_ir_drop_mV": 883.34,
+                "visl_trunk_only_ir_drop_mV": 787.784
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.00444,
+                "V2": 2.4,
+                "V3": 28.08,
+                "V4": 28.08
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 100.2857,
+              "worst_x_cutline_em_ratio_110C": 5.0075,
+              "worst_x_cutline_at_um": 2514.0,
+              "worst_x_cutline_current_mA": 103.15,
+              "worst_x_cutline_110C_cap_mA": 20.6,
+              "worst_y_cutline_em_ratio_110C": 0.2054,
+              "worst_y_cutline_at_um": 2450.0,
+              "worst_y_cutline_current_mA": 131.23,
+              "worst_y_cutline_110C_cap_mA": 639.02,
+              "worst_trunk_cutline_em_ratio_110C": 5.0075,
+              "trunk_em_110C_pass": false
+            }
+          },
+          "wired_tx_unscaled_nominal_109p4mA": {
+            "total_load_mA": 109.36,
+            "isw_wired_tx_a_mA": 54.102,
+            "isw_wired_tx_b_mA": 55.258,
+            "switch_current_balance_ratio_a_over_b": 0.9791,
+            "visl_a_V": 3.21791,
+            "visl_b_V": 3.22283,
+            "pad_to_visl_mean_drop_mV": 79.629,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 85.96,
+                "voltage_V": 3.18563,
+                "pad_to_pin_ir_drop_mV": 114.368,
+                "visl_trunk_only_ir_drop_mV": 34.739
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 21.4,
+                "voltage_V": 1.40182,
+                "pad_to_pin_ir_drop_mV": 1898.183,
+                "visl_trunk_only_ir_drop_mV": 1818.554
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.0,
+                "voltage_V": 1.32747,
+                "pad_to_pin_ir_drop_mV": 1972.532,
+                "visl_trunk_only_ir_drop_mV": 1892.902
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 2.56388,
+                "pad_to_pin_ir_drop_mV": 736.115,
+                "visl_trunk_only_ir_drop_mV": 656.486
+              },
+              "pad_usb.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 2.56388,
+                "pad_to_pin_ir_drop_mV": 736.115,
+                "visl_trunk_only_ir_drop_mV": 656.486
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.0037,
+                "V2": 2.0,
+                "V3": 23.4,
+                "V4": 23.4
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 83.5714,
+              "worst_x_cutline_em_ratio_110C": 4.1728,
+              "worst_x_cutline_at_um": 2514.0,
+              "worst_x_cutline_current_mA": 85.96,
+              "worst_x_cutline_110C_cap_mA": 20.6,
+              "worst_y_cutline_em_ratio_110C": 0.1711,
+              "worst_y_cutline_at_um": 2450.0,
+              "worst_y_cutline_current_mA": 109.36,
+              "worst_y_cutline_110C_cap_mA": 639.02,
+              "worst_trunk_cutline_em_ratio_110C": 4.1728,
+              "trunk_em_110C_pass": false
+            }
+          },
+          "usb_hs_active_38p8mA": {
+            "total_load_mA": 38.83,
+            "isw_wired_tx_a_mA": 19.209,
+            "isw_wired_tx_b_mA": 19.621,
+            "switch_current_balance_ratio_a_over_b": 0.979,
+            "visl_a_V": 3.27085,
+            "visl_b_V": 3.2726,
+            "pad_to_visl_mean_drop_mV": 28.274,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 2.8,
+                "voltage_V": 3.26377,
+                "pad_to_pin_ir_drop_mV": 36.226,
+                "visl_trunk_only_ir_drop_mV": 7.953
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 2.28596,
+                "pad_to_pin_ir_drop_mV": 1014.036,
+                "visl_trunk_only_ir_drop_mV": 985.762
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 2.28596,
+                "pad_to_pin_ir_drop_mV": 1014.036,
+                "visl_trunk_only_ir_drop_mV": 985.762
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 26.43,
+                "voltage_V": -2.40857,
+                "pad_to_pin_ir_drop_mV": 5708.568,
+                "visl_trunk_only_ir_drop_mV": 5680.295
+              },
+              "pad_usb.VDD": {
+                "load_mA": 9.6,
+                "voltage_V": -2.0856,
+                "pad_to_pin_ir_drop_mV": 5385.605,
+                "visl_trunk_only_ir_drop_mV": 5357.331
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 36.03,
+                "V2": 36.03,
+                "V3": 36.03,
+                "V4": 36.03
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 128.6786,
+              "worst_x_cutline_em_ratio_110C": 1.885,
+              "worst_x_cutline_at_um": 2514.0,
+              "worst_x_cutline_current_mA": 38.83,
+              "worst_x_cutline_110C_cap_mA": 20.6,
+              "worst_y_cutline_em_ratio_110C": 5.6549,
+              "worst_y_cutline_at_um": 2204.0,
+              "worst_y_cutline_current_mA": 36.03,
+              "worst_y_cutline_110C_cap_mA": 6.37,
+              "worst_trunk_cutline_em_ratio_110C": 5.6549,
+              "trunk_em_110C_pass": false
+            }
+          },
+          "all_pins_simultaneous_upper_bound_164p8mA": {
+            "total_load_mA": 164.834,
+            "isw_wired_tx_a_mA": 81.545,
+            "isw_wired_tx_b_mA": 83.289,
+            "switch_current_balance_ratio_a_over_b": 0.9791,
+            "visl_a_V": 3.17628,
+            "visl_b_V": 3.18368,
+            "pad_to_visl_mean_drop_mV": 120.022,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 103.154,
+                "voltage_V": 3.13179,
+                "pad_to_pin_ir_drop_mV": 168.208,
+                "visl_trunk_only_ir_drop_mV": 48.186
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 25.68,
+                "voltage_V": 0.07894,
+                "pad_to_pin_ir_drop_mV": 3221.061,
+                "visl_trunk_only_ir_drop_mV": 3101.039
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.4,
+                "voltage_V": -0.01028,
+                "pad_to_pin_ir_drop_mV": 3310.279,
+                "visl_trunk_only_ir_drop_mV": 3190.257
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 24.0,
+                "voltage_V": -2.88509,
+                "pad_to_pin_ir_drop_mV": 6185.093,
+                "visl_trunk_only_ir_drop_mV": 6065.071
+              },
+              "pad_usb.VDD": {
+                "load_mA": 9.6,
+                "voltage_V": -2.63495,
+                "pad_to_pin_ir_drop_mV": 5934.947,
+                "visl_trunk_only_ir_drop_mV": 5814.925
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 33.6,
+                "V2": 33.6,
+                "V3": 61.68,
+                "V4": 61.68
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 220.2857,
+              "worst_x_cutline_em_ratio_110C": 6.6385,
+              "worst_x_cutline_at_um": 2514.0,
+              "worst_x_cutline_current_mA": 136.75,
+              "worst_x_cutline_110C_cap_mA": 20.6,
+              "worst_y_cutline_em_ratio_110C": 5.2736,
+              "worst_y_cutline_at_um": 2204.0,
+              "worst_y_cutline_current_mA": 33.6,
+              "worst_y_cutline_110C_cap_mA": 6.37,
+              "worst_trunk_cutline_em_ratio_110C": 6.6385,
+              "trunk_em_110C_pass": false
+            }
+          }
+        }
+      },
+      "max_tlef_2um": {
+        "mesh_cell_um": 2.0,
+        "mesh_nodes": 122071,
+        "pad_ring_to_switch_vdd_resistance_ohm": {
+          "isw_wired_tx_a": 1.51174,
+          "isw_wired_tx_b": 1.3534
+        },
+        "single_isw_wired_ron_ohm": 0.248,
+        "parallel_pad_plus_dual_switch_resistance_ohm": 0.83842,
+        "visl_to_load_trunk_effective_resistance_ohm": {
+          "wiredtx.VDD": 0.39669,
+          "pad_wire_tx.VDD": 138.00554,
+          "cascode_pump.VDD": 224.2022,
+          "usb_txdrv.VDD": 308.96687,
+          "pad_usb.VDD": 340.59789
+        },
+        "pad_to_load_total_effective_resistance_ohm": {
+          "wiredtx.VDD": 1.23511,
+          "pad_wire_tx.VDD": 138.84396,
+          "cascode_pump.VDD": 225.04062,
+          "usb_txdrv.VDD": 309.80529,
+          "pad_usb.VDD": 341.43631
+        },
+        "pin_joint_em_110C": {
+          "isw_wired_tx_a.VISL": {
+            "rated_avg_mA": 65.625,
+            "joint_cuts_total": 16539,
+            "joint_cuts_by_via": {
+              "V4": 16539
+            },
+            "direct_overlap_um2_total": 18468.0,
+            "direct_overlap_um2_by_layer": {
+              "M5": 18468.0
+            },
+            "physical_terminal_rect_count": 2388,
+            "cap_110C_cuts_only_mA": 4630.92,
+            "cap_110C_audit_dc_em_conservative_mA": 4766.817,
+            "cap_110C_layer_resolved_mA": 4929.893,
+            "em_ratio_110C_conservative": 0.0138,
+            "em_ratio_110C_layer_resolved": 0.0133,
+            "pass_110C": true
+          },
+          "isw_wired_tx_b.VISL": {
+            "rated_avg_mA": 65.625,
+            "joint_cuts_total": 15669,
+            "joint_cuts_by_via": {
+              "V4": 15669
+            },
+            "direct_overlap_um2_total": 17538.24,
+            "direct_overlap_um2_by_layer": {
+              "M5": 17538.24
+            },
+            "physical_terminal_rect_count": 2298,
+            "cap_110C_cuts_only_mA": 4387.32,
+            "cap_110C_audit_dc_em_conservative_mA": 4519.752,
+            "cap_110C_layer_resolved_mA": 4678.67,
+            "em_ratio_110C_conservative": 0.0145,
+            "em_ratio_110C_layer_resolved": 0.014,
+            "pass_110C": true
+          },
+          "wiredtx.VDD": {
+            "rated_avg_mA": 100.8,
+            "joint_cuts_total": 8360,
+            "joint_cuts_by_via": {
+              "V3": 4930,
+              "V4": 3430
+            },
+            "direct_overlap_um2_total": 2347.39,
+            "direct_overlap_um2_by_layer": {
+              "M4": 2347.39
+            },
+            "physical_terminal_rect_count": 186,
+            "cap_110C_cuts_only_mA": 2340.8,
+            "cap_110C_audit_dc_em_conservative_mA": 2389.25,
+            "cap_110C_layer_resolved_mA": 2389.25,
+            "em_ratio_110C_conservative": 0.0422,
+            "em_ratio_110C_layer_resolved": 0.0422,
+            "pass_110C": true
+          },
+          "pad_wire_tx.VDD": {
+            "rated_avg_mA": 25.2,
+            "joint_cuts_total": 0,
+            "joint_cuts_by_via": {},
+            "direct_overlap_um2_total": 0.09,
+            "direct_overlap_um2_by_layer": {
+              "M4": 0.09
+            },
+            "physical_terminal_rect_count": 1,
+            "cap_110C_cuts_only_mA": 0.0,
+            "cap_110C_audit_dc_em_conservative_mA": 0.3,
+            "cap_110C_layer_resolved_mA": 0.3,
+            "em_ratio_110C_conservative": 84.0,
+            "em_ratio_110C_layer_resolved": 84.0,
+            "pass_110C": false
+          },
+          "usb_txdrv.VDD": {
+            "rated_avg_mA": 24.0,
+            "joint_cuts_total": 0,
+            "joint_cuts_by_via": {},
+            "direct_overlap_um2_total": 0.123,
+            "direct_overlap_um2_by_layer": {
+              "M5": 0.123
+            },
+            "physical_terminal_rect_count": 1,
+            "cap_110C_cuts_only_mA": 0.0,
+            "cap_110C_audit_dc_em_conservative_mA": 0.351,
+            "cap_110C_layer_resolved_mA": 0.772,
+            "em_ratio_110C_conservative": 68.4319,
+            "em_ratio_110C_layer_resolved": 31.1054,
+            "pass_110C": false
+          },
+          "pad_usb.VDD": {
+            "rated_avg_mA": 9.6,
+            "joint_cuts_total": 0,
+            "joint_cuts_by_via": {},
+            "direct_overlap_um2_total": 0,
+            "direct_overlap_um2_by_layer": {},
+            "physical_terminal_rect_count": 2,
+            "cap_110C_cuts_only_mA": 0.0,
+            "cap_110C_audit_dc_em_conservative_mA": 0.0,
+            "cap_110C_layer_resolved_mA": 0.0,
+            "em_ratio_110C_conservative": null,
+            "em_ratio_110C_layer_resolved": null,
+            "pass_110C": false
+          },
+          "cascode_pump.VDD": {
+            "rated_avg_mA": 2.4,
+            "joint_cuts_total": 0,
+            "joint_cuts_by_via": {},
+            "direct_overlap_um2_total": 0.09,
+            "direct_overlap_um2_by_layer": {
+              "M4": 0.09
+            },
+            "physical_terminal_rect_count": 1,
+            "cap_110C_cuts_only_mA": 0.0,
+            "cap_110C_audit_dc_em_conservative_mA": 0.3,
+            "cap_110C_layer_resolved_mA": 0.3,
+            "em_ratio_110C_conservative": 8.0,
+            "em_ratio_110C_layer_resolved": 8.0,
+            "pass_110C": false
+          }
+        },
+        "load_scenarios": {
+          "wired_tx_hs_active_131p2mA": {
+            "total_load_mA": 131.234,
+            "isw_wired_tx_a_mA": 64.585,
+            "isw_wired_tx_b_mA": 66.649,
+            "switch_current_balance_ratio_a_over_b": 0.969,
+            "visl_a_V": 3.18635,
+            "visl_b_V": 3.19327,
+            "pad_to_visl_mean_drop_mV": 110.192,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 103.154,
+                "voltage_V": 3.14013,
+                "pad_to_pin_ir_drop_mV": 159.872,
+                "visl_trunk_only_ir_drop_mV": 49.68
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 25.68,
+                "voltage_V": -0.70834,
+                "pad_to_pin_ir_drop_mV": 4008.338,
+                "visl_trunk_only_ir_drop_mV": 3898.146
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.4,
+                "voltage_V": -0.90552,
+                "pad_to_pin_ir_drop_mV": 4205.516,
+                "visl_trunk_only_ir_drop_mV": 4095.324
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 1.7288,
+                "pad_to_pin_ir_drop_mV": 1571.204,
+                "visl_trunk_only_ir_drop_mV": 1461.012
+              },
+              "pad_usb.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 1.7288,
+                "pad_to_pin_ir_drop_mV": 1571.204,
+                "visl_trunk_only_ir_drop_mV": 1461.012
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.00044,
+                "V2": 2.4,
+                "V3": 28.08,
+                "V4": 28.08
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 100.2857,
+              "worst_x_cutline_em_ratio_110C": 5.0075,
+              "worst_x_cutline_at_um": 2514.0,
+              "worst_x_cutline_current_mA": 103.15,
+              "worst_x_cutline_110C_cap_mA": 20.6,
+              "worst_y_cutline_em_ratio_110C": 0.2054,
+              "worst_y_cutline_at_um": 2450.0,
+              "worst_y_cutline_current_mA": 131.23,
+              "worst_y_cutline_110C_cap_mA": 639.02,
+              "worst_trunk_cutline_em_ratio_110C": 5.0075,
+              "trunk_em_110C_pass": false
+            }
+          },
+          "wired_tx_unscaled_nominal_109p4mA": {
+            "total_load_mA": 109.36,
+            "isw_wired_tx_a_mA": 53.82,
+            "isw_wired_tx_b_mA": 55.54,
+            "switch_current_balance_ratio_a_over_b": 0.969,
+            "visl_a_V": 3.20529,
+            "visl_b_V": 3.21106,
+            "pad_to_visl_mean_drop_mV": 91.825,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 85.96,
+                "voltage_V": 3.16678,
+                "pad_to_pin_ir_drop_mV": 133.225,
+                "visl_trunk_only_ir_drop_mV": 41.399
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 21.4,
+                "voltage_V": -0.04028,
+                "pad_to_pin_ir_drop_mV": 3340.28,
+                "visl_trunk_only_ir_drop_mV": 3248.454
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.0,
+                "voltage_V": -0.2046,
+                "pad_to_pin_ir_drop_mV": 3504.595,
+                "visl_trunk_only_ir_drop_mV": 3412.77
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 1.99067,
+                "pad_to_pin_ir_drop_mV": 1309.335,
+                "visl_trunk_only_ir_drop_mV": 1217.509
+              },
+              "pad_usb.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 1.99067,
+                "pad_to_pin_ir_drop_mV": 1309.335,
+                "visl_trunk_only_ir_drop_mV": 1217.509
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.00037,
+                "V2": 2.0,
+                "V3": 23.4,
+                "V4": 23.4
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 83.5714,
+              "worst_x_cutline_em_ratio_110C": 4.1728,
+              "worst_x_cutline_at_um": 2514.0,
+              "worst_x_cutline_current_mA": 85.96,
+              "worst_x_cutline_110C_cap_mA": 20.6,
+              "worst_y_cutline_em_ratio_110C": 0.1711,
+              "worst_y_cutline_at_um": 2450.0,
+              "worst_y_cutline_current_mA": 109.36,
+              "worst_y_cutline_110C_cap_mA": 639.02,
+              "worst_trunk_cutline_em_ratio_110C": 4.1728,
+              "trunk_em_110C_pass": false
+            }
+          },
+          "usb_hs_active_38p8mA": {
+            "total_load_mA": 38.83,
+            "isw_wired_tx_a_mA": 19.109,
+            "isw_wired_tx_b_mA": 19.721,
+            "switch_current_balance_ratio_a_over_b": 0.969,
+            "visl_a_V": 3.26637,
+            "visl_b_V": 3.26842,
+            "pad_to_visl_mean_drop_mV": 32.604,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 2.8,
+                "voltage_V": 3.25808,
+                "pad_to_pin_ir_drop_mV": 41.916,
+                "visl_trunk_only_ir_drop_mV": 9.312
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 1.422,
+                "pad_to_pin_ir_drop_mV": 1878.002,
+                "visl_trunk_only_ir_drop_mV": 1845.398
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 1.422,
+                "pad_to_pin_ir_drop_mV": 1878.002,
+                "visl_trunk_only_ir_drop_mV": 1845.398
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 26.43,
+                "voltage_V": -7.15741,
+                "pad_to_pin_ir_drop_mV": 10457.413,
+                "visl_trunk_only_ir_drop_mV": 10424.808
+              },
+              "pad_usb.VDD": {
+                "load_mA": 9.6,
+                "voltage_V": -6.21855,
+                "pad_to_pin_ir_drop_mV": 9518.555,
+                "visl_trunk_only_ir_drop_mV": 9485.951
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 36.03,
+                "V2": 36.03,
+                "V3": 36.03,
+                "V4": 36.03
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 128.6786,
+              "worst_x_cutline_em_ratio_110C": 1.885,
+              "worst_x_cutline_at_um": 2514.0,
+              "worst_x_cutline_current_mA": 38.83,
+              "worst_x_cutline_110C_cap_mA": 20.6,
+              "worst_y_cutline_em_ratio_110C": 5.6549,
+              "worst_y_cutline_at_um": 2204.0,
+              "worst_y_cutline_current_mA": 36.03,
+              "worst_y_cutline_110C_cap_mA": 6.37,
+              "worst_trunk_cutline_em_ratio_110C": 5.6549,
+              "trunk_em_110C_pass": false
+            }
+          },
+          "all_pins_simultaneous_upper_bound_164p8mA": {
+            "total_load_mA": 164.834,
+            "isw_wired_tx_a_mA": 81.12,
+            "isw_wired_tx_b_mA": 83.714,
+            "switch_current_balance_ratio_a_over_b": 0.969,
+            "visl_a_V": 3.15725,
+            "visl_b_V": 3.16594,
+            "pad_to_visl_mean_drop_mV": 138.405,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 103.154,
+                "voltage_V": 3.10433,
+                "pad_to_pin_ir_drop_mV": 195.672,
+                "visl_trunk_only_ir_drop_mV": 57.267
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 25.68,
+                "voltage_V": -2.4569,
+                "pad_to_pin_ir_drop_mV": 5756.898,
+                "visl_trunk_only_ir_drop_mV": 5618.494
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.4,
+                "voltage_V": -2.65408,
+                "pad_to_pin_ir_drop_mV": 5954.077,
+                "visl_trunk_only_ir_drop_mV": 5815.672
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 24.0,
+                "voltage_V": -7.97275,
+                "pad_to_pin_ir_drop_mV": 11272.746,
+                "visl_trunk_only_ir_drop_mV": 11134.341
+              },
+              "pad_usb.VDD": {
+                "load_mA": 9.6,
+                "voltage_V": -7.21329,
+                "pad_to_pin_ir_drop_mV": 10513.289,
+                "visl_trunk_only_ir_drop_mV": 10374.884
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 33.6,
+                "V2": 33.6,
+                "V3": 61.68,
+                "V4": 61.68
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 220.2857,
+              "worst_x_cutline_em_ratio_110C": 6.6385,
+              "worst_x_cutline_at_um": 2514.0,
+              "worst_x_cutline_current_mA": 136.75,
+              "worst_x_cutline_110C_cap_mA": 20.6,
+              "worst_y_cutline_em_ratio_110C": 5.2736,
+              "worst_y_cutline_at_um": 2204.0,
+              "worst_y_cutline_current_mA": 33.6,
+              "worst_y_cutline_110C_cap_mA": 6.37,
+              "worst_trunk_cutline_em_ratio_110C": 6.6385,
+              "trunk_em_110C_pass": false
+            }
+          }
+        }
+      }
+    },
+    "v14": {
+      "geometry_summary": {
+        "metal_area_um2": {
+          "M1": 15644.914,
+          "M2": 47746.512,
+          "M3": 474454.521,
+          "M4": 323323.351,
+          "M5": 455782.744
+        },
+        "via_cuts": {
+          "V1": 27927,
+          "V2": 40188,
+          "V3": 298060,
+          "V4": 280074
+        }
+      },
+      "nom_tlef_2um": {
+        "mesh_cell_um": 2.0,
+        "mesh_nodes": 397129,
+        "pad_ring_to_switch_vdd_resistance_ohm": {
+          "isw_wired_tx_a": 1.26925,
+          "isw_wired_tx_b": 1.14858
+        },
+        "single_isw_wired_ron_ohm": 0.248,
+        "parallel_pad_plus_dual_switch_resistance_ohm": 0.72721,
+        "visl_to_load_trunk_effective_resistance_ohm": {
+          "wiredtx.VDD": 0.07642,
+          "pad_wire_tx.VDD": 0.29999,
+          "cascode_pump.VDD": 0.10238,
+          "usb_txdrv.VDD": 0.18397,
+          "pad_usb.VDD": 0.33372
+        },
+        "pad_to_load_total_effective_resistance_ohm": {
+          "wiredtx.VDD": 0.80363,
+          "pad_wire_tx.VDD": 1.0272,
+          "cascode_pump.VDD": 0.82959,
+          "usb_txdrv.VDD": 0.91118,
+          "pad_usb.VDD": 1.06093
+        },
+        "pin_joint_em_110C": {
+          "isw_wired_tx_a.VISL": {
+            "rated_avg_mA": 65.625,
+            "joint_cuts_total": 21710,
+            "joint_cuts_by_via": {
+              "V3": 3141,
+              "V4": 18569
+            },
+            "direct_overlap_um2_total": 23542.56,
+            "direct_overlap_um2_by_layer": {
+              "M4": 5074.56,
+              "M5": 18468.0
+            },
+            "physical_terminal_rect_count": 2720,
+            "cap_110C_cuts_only_mA": 6078.8,
+            "cap_110C_audit_dc_em_conservative_mA": 6232.236,
+            "cap_110C_layer_resolved_mA": 6449.009,
+            "em_ratio_110C_conservative": 0.0105,
+            "em_ratio_110C_layer_resolved": 0.0102,
+            "pass_110C": true
+          },
+          "isw_wired_tx_b.VISL": {
+            "rated_avg_mA": 65.625,
+            "joint_cuts_total": 21503,
+            "joint_cuts_by_via": {
+              "V3": 3320,
+              "V4": 18183
+            },
+            "direct_overlap_um2_total": 22944.401,
+            "direct_overlap_um2_by_layer": {
+              "M4": 5072.8,
+              "M5": 17871.601
+            },
+            "physical_terminal_rect_count": 2668,
+            "cap_110C_cuts_only_mA": 6020.84,
+            "cap_110C_audit_dc_em_conservative_mA": 6172.314,
+            "cap_110C_layer_resolved_mA": 6386.17,
+            "em_ratio_110C_conservative": 0.0106,
+            "em_ratio_110C_layer_resolved": 0.0103,
+            "pass_110C": true
+          },
+          "wiredtx.VDD": {
+            "rated_avg_mA": 100.8,
+            "joint_cuts_total": 26433,
+            "joint_cuts_by_via": {
+              "V2": 4116,
+              "V3": 9738,
+              "V4": 12579
+            },
+            "direct_overlap_um2_total": 16526.921,
+            "direct_overlap_um2_by_layer": {
+              "M3": 2770.173,
+              "M4": 4430.059,
+              "M5": 9326.689
+            },
+            "physical_terminal_rect_count": 797,
+            "cap_110C_cuts_only_mA": 7401.24,
+            "cap_110C_audit_dc_em_conservative_mA": 7529.797,
+            "cap_110C_layer_resolved_mA": 7732.896,
+            "em_ratio_110C_conservative": 0.0134,
+            "em_ratio_110C_layer_resolved": 0.013,
+            "pass_110C": true
+          },
+          "pad_wire_tx.VDD": {
+            "rated_avg_mA": 25.2,
+            "joint_cuts_total": 270,
+            "joint_cuts_by_via": {
+              "V2": 1,
+              "V3": 120,
+              "V4": 149
+            },
+            "direct_overlap_um2_total": 58.46,
+            "direct_overlap_um2_by_layer": {
+              "M3": 8.5,
+              "M4": 49.96
+            },
+            "physical_terminal_rect_count": 4,
+            "cap_110C_cuts_only_mA": 75.6,
+            "cap_110C_audit_dc_em_conservative_mA": 83.246,
+            "cap_110C_layer_resolved_mA": 85.584,
+            "em_ratio_110C_conservative": 0.3027,
+            "em_ratio_110C_layer_resolved": 0.2944,
+            "pass_110C": true
+          },
+          "usb_txdrv.VDD": {
+            "rated_avg_mA": 24.0,
+            "joint_cuts_total": 442,
+            "joint_cuts_by_via": {
+              "V2": 11,
+              "V3": 176,
+              "V4": 255
+            },
+            "direct_overlap_um2_total": 239.673,
+            "direct_overlap_um2_by_layer": {
+              "M3": 68.44,
+              "M4": 72.913,
+              "M5": 98.32
+            },
+            "physical_terminal_rect_count": 66,
+            "cap_110C_cuts_only_mA": 123.76,
+            "cap_110C_audit_dc_em_conservative_mA": 139.241,
+            "cap_110C_layer_resolved_mA": 162.386,
+            "em_ratio_110C_conservative": 0.1724,
+            "em_ratio_110C_layer_resolved": 0.1478,
+            "pass_110C": true
+          },
+          "pad_usb.VDD": {
+            "rated_avg_mA": 9.6,
+            "joint_cuts_total": 1116,
+            "joint_cuts_by_via": {
+              "V4": 1116
+            },
+            "direct_overlap_um2_total": 1187.883,
+            "direct_overlap_um2_by_layer": {
+              "M5": 1187.883
+            },
+            "physical_terminal_rect_count": 10,
+            "cap_110C_cuts_only_mA": 312.48,
+            "cap_110C_audit_dc_em_conservative_mA": 346.946,
+            "cap_110C_layer_resolved_mA": 388.304,
+            "em_ratio_110C_conservative": 0.0277,
+            "em_ratio_110C_layer_resolved": 0.0247,
+            "pass_110C": true
+          },
+          "cascode_pump.VDD": {
+            "rated_avg_mA": 2.4,
+            "joint_cuts_total": 819,
+            "joint_cuts_by_via": {
+              "V2": 16,
+              "V3": 620,
+              "V4": 183
+            },
+            "direct_overlap_um2_total": 258.736,
+            "direct_overlap_um2_by_layer": {
+              "M3": 185.805,
+              "M4": 72.931
+            },
+            "physical_terminal_rect_count": 50,
+            "cap_110C_cuts_only_mA": 229.32,
+            "cap_110C_audit_dc_em_conservative_mA": 245.405,
+            "cap_110C_layer_resolved_mA": 251.491,
+            "em_ratio_110C_conservative": 0.0098,
+            "em_ratio_110C_layer_resolved": 0.0095,
+            "pass_110C": true
+          }
+        },
+        "load_scenarios": {
+          "wired_tx_hs_active_131p2mA": {
+            "total_load_mA": 131.234,
+            "isw_wired_tx_a_mA": 63.344,
+            "isw_wired_tx_b_mA": 67.89,
+            "switch_current_balance_ratio_a_over_b": 0.933,
+            "visl_a_V": 3.20389,
+            "visl_b_V": 3.20519,
+            "pad_to_visl_mean_drop_mV": 95.461,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 103.154,
+                "voltage_V": 3.19542,
+                "pad_to_pin_ir_drop_mV": 104.581,
+                "visl_trunk_only_ir_drop_mV": 9.119
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 25.68,
+                "voltage_V": 3.19332,
+                "pad_to_pin_ir_drop_mV": 106.685,
+                "visl_trunk_only_ir_drop_mV": 11.224
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.4,
+                "voltage_V": 3.19867,
+                "pad_to_pin_ir_drop_mV": 101.327,
+                "visl_trunk_only_ir_drop_mV": 5.866
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.19967,
+                "pad_to_pin_ir_drop_mV": 100.329,
+                "visl_trunk_only_ir_drop_mV": 4.868
+              },
+              "pad_usb.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.20122,
+                "pad_to_pin_ir_drop_mV": 98.781,
+                "visl_trunk_only_ir_drop_mV": 3.32
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.06959,
+                "V2": 0.30221,
+                "V3": 0.22546,
+                "V4": 0.22973
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 1.0793,
+              "worst_x_cutline_em_ratio_110C": 0.1051,
+              "worst_x_cutline_at_um": 2656.0,
+              "worst_x_cutline_current_mA": 102.28,
+              "worst_x_cutline_110C_cap_mA": 973.44,
+              "worst_y_cutline_em_ratio_110C": 0.063,
+              "worst_y_cutline_at_um": 2450.0,
+              "worst_y_cutline_current_mA": 86.0,
+              "worst_y_cutline_110C_cap_mA": 1366.09,
+              "worst_trunk_cutline_em_ratio_110C": 0.1051,
+              "trunk_em_110C_pass": false
+            }
+          },
+          "wired_tx_unscaled_nominal_109p4mA": {
+            "total_load_mA": 109.36,
+            "isw_wired_tx_a_mA": 52.786,
+            "isw_wired_tx_b_mA": 56.574,
+            "switch_current_balance_ratio_a_over_b": 0.933,
+            "visl_a_V": 3.21991,
+            "visl_b_V": 3.22099,
+            "pad_to_visl_mean_drop_mV": 79.55,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 85.96,
+                "voltage_V": 3.21285,
+                "pad_to_pin_ir_drop_mV": 87.149,
+                "visl_trunk_only_ir_drop_mV": 7.599
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 21.4,
+                "voltage_V": 3.2111,
+                "pad_to_pin_ir_drop_mV": 88.903,
+                "visl_trunk_only_ir_drop_mV": 9.353
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.0,
+                "voltage_V": 3.21556,
+                "pad_to_pin_ir_drop_mV": 84.438,
+                "visl_trunk_only_ir_drop_mV": 4.888
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.21639,
+                "pad_to_pin_ir_drop_mV": 83.606,
+                "visl_trunk_only_ir_drop_mV": 4.056
+              },
+              "pad_usb.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.21768,
+                "pad_to_pin_ir_drop_mV": 82.317,
+                "visl_trunk_only_ir_drop_mV": 2.767
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.05799,
+                "V2": 0.25183,
+                "V3": 0.18788,
+                "V4": 0.19144
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 0.8994,
+              "worst_x_cutline_em_ratio_110C": 0.0876,
+              "worst_x_cutline_at_um": 2656.0,
+              "worst_x_cutline_current_mA": 85.23,
+              "worst_x_cutline_110C_cap_mA": 973.44,
+              "worst_y_cutline_em_ratio_110C": 0.0525,
+              "worst_y_cutline_at_um": 2450.0,
+              "worst_y_cutline_current_mA": 71.67,
+              "worst_y_cutline_110C_cap_mA": 1366.09,
+              "worst_trunk_cutline_em_ratio_110C": 0.0876,
+              "trunk_em_110C_pass": true
+            }
+          },
+          "usb_hs_active_38p8mA": {
+            "total_load_mA": 38.83,
+            "isw_wired_tx_a_mA": 18.688,
+            "isw_wired_tx_b_mA": 20.142,
+            "switch_current_balance_ratio_a_over_b": 0.9278,
+            "visl_a_V": 3.27165,
+            "visl_b_V": 3.27187,
+            "pad_to_visl_mean_drop_mV": 28.242,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 2.8,
+                "voltage_V": 3.27014,
+                "pad_to_pin_ir_drop_mV": 29.858,
+                "visl_trunk_only_ir_drop_mV": 1.616
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.27105,
+                "pad_to_pin_ir_drop_mV": 28.948,
+                "visl_trunk_only_ir_drop_mV": 0.706
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.27107,
+                "pad_to_pin_ir_drop_mV": 28.93,
+                "visl_trunk_only_ir_drop_mV": 0.688
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 26.43,
+                "voltage_V": 3.26565,
+                "pad_to_pin_ir_drop_mV": 34.347,
+                "visl_trunk_only_ir_drop_mV": 6.105
+              },
+              "pad_usb.VDD": {
+                "load_mA": 9.6,
+                "voltage_V": 3.26543,
+                "pad_to_pin_ir_drop_mV": 34.57,
+                "visl_trunk_only_ir_drop_mV": 6.328
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.06613,
+                "V2": 0.20369,
+                "V3": 0.17612,
+                "V4": 0.07302
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 0.7275,
+              "worst_x_cutline_em_ratio_110C": 0.045,
+              "worst_x_cutline_at_um": 2432.0,
+              "worst_x_cutline_current_mA": 25.31,
+              "worst_x_cutline_110C_cap_mA": 562.58,
+              "worst_y_cutline_em_ratio_110C": 0.1499,
+              "worst_y_cutline_at_um": 1918.0,
+              "worst_y_cutline_current_mA": 9.6,
+              "worst_y_cutline_110C_cap_mA": 64.04,
+              "worst_trunk_cutline_em_ratio_110C": 0.1499,
+              "trunk_em_110C_pass": true
+            }
+          },
+          "all_pins_simultaneous_upper_bound_164p8mA": {
+            "total_load_mA": 164.834,
+            "isw_wired_tx_a_mA": 79.509,
+            "isw_wired_tx_b_mA": 85.325,
+            "switch_current_balance_ratio_a_over_b": 0.9318,
+            "visl_a_V": 3.17937,
+            "visl_b_V": 3.18084,
+            "pad_to_visl_mean_drop_mV": 119.899,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 103.154,
+                "voltage_V": 3.16969,
+                "pad_to_pin_ir_drop_mV": 130.309,
+                "visl_trunk_only_ir_drop_mV": 10.41
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 25.68,
+                "voltage_V": 3.16831,
+                "pad_to_pin_ir_drop_mV": 131.695,
+                "visl_trunk_only_ir_drop_mV": 11.796
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.4,
+                "voltage_V": 3.17368,
+                "pad_to_pin_ir_drop_mV": 126.323,
+                "visl_trunk_only_ir_drop_mV": 6.424
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 24.0,
+                "voltage_V": 3.1697,
+                "pad_to_pin_ir_drop_mV": 130.305,
+                "visl_trunk_only_ir_drop_mV": 10.406
+              },
+              "pad_usb.VDD": {
+                "load_mA": 9.6,
+                "voltage_V": 3.17081,
+                "pad_to_pin_ir_drop_mV": 129.188,
+                "visl_trunk_only_ir_drop_mV": 9.289
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.0308,
+                "V2": 0.15159,
+                "V3": 0.18182,
+                "V4": 0.26114
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 0.9326,
+              "worst_x_cutline_em_ratio_110C": 0.1395,
+              "worst_x_cutline_at_um": 2656.0,
+              "worst_x_cutline_current_mA": 135.75,
+              "worst_x_cutline_110C_cap_mA": 973.44,
+              "worst_y_cutline_em_ratio_110C": 0.1499,
+              "worst_y_cutline_at_um": 1918.0,
+              "worst_y_cutline_current_mA": 9.6,
+              "worst_y_cutline_110C_cap_mA": 64.04,
+              "worst_trunk_cutline_em_ratio_110C": 0.1499,
+              "trunk_em_110C_pass": true
+            }
+          }
+        }
+      },
+      "max_tlef_2um": {
+        "mesh_cell_um": 2.0,
+        "mesh_nodes": 397129,
+        "pad_ring_to_switch_vdd_resistance_ohm": {
+          "isw_wired_tx_a": 1.51174,
+          "isw_wired_tx_b": 1.3534
+        },
+        "single_isw_wired_ron_ohm": 0.248,
+        "parallel_pad_plus_dual_switch_resistance_ohm": 0.83842,
+        "visl_to_load_trunk_effective_resistance_ohm": {
+          "wiredtx.VDD": 0.09396,
+          "pad_wire_tx.VDD": 0.3685,
+          "cascode_pump.VDD": 0.12474,
+          "usb_txdrv.VDD": 0.24111,
+          "pad_usb.VDD": 0.44355
+        },
+        "pad_to_load_total_effective_resistance_ohm": {
+          "wiredtx.VDD": 0.93238,
+          "pad_wire_tx.VDD": 1.20692,
+          "cascode_pump.VDD": 0.96316,
+          "usb_txdrv.VDD": 1.07953,
+          "pad_usb.VDD": 1.28197
+        },
+        "pin_joint_em_110C": {
+          "isw_wired_tx_a.VISL": {
+            "rated_avg_mA": 65.625,
+            "joint_cuts_total": 21710,
+            "joint_cuts_by_via": {
+              "V3": 3141,
+              "V4": 18569
+            },
+            "direct_overlap_um2_total": 23542.56,
+            "direct_overlap_um2_by_layer": {
+              "M4": 5074.56,
+              "M5": 18468.0
+            },
+            "physical_terminal_rect_count": 2720,
+            "cap_110C_cuts_only_mA": 6078.8,
+            "cap_110C_audit_dc_em_conservative_mA": 6232.236,
+            "cap_110C_layer_resolved_mA": 6449.009,
+            "em_ratio_110C_conservative": 0.0105,
+            "em_ratio_110C_layer_resolved": 0.0102,
+            "pass_110C": true
+          },
+          "isw_wired_tx_b.VISL": {
+            "rated_avg_mA": 65.625,
+            "joint_cuts_total": 21503,
+            "joint_cuts_by_via": {
+              "V3": 3320,
+              "V4": 18183
+            },
+            "direct_overlap_um2_total": 22944.401,
+            "direct_overlap_um2_by_layer": {
+              "M4": 5072.8,
+              "M5": 17871.601
+            },
+            "physical_terminal_rect_count": 2668,
+            "cap_110C_cuts_only_mA": 6020.84,
+            "cap_110C_audit_dc_em_conservative_mA": 6172.314,
+            "cap_110C_layer_resolved_mA": 6386.17,
+            "em_ratio_110C_conservative": 0.0106,
+            "em_ratio_110C_layer_resolved": 0.0103,
+            "pass_110C": true
+          },
+          "wiredtx.VDD": {
+            "rated_avg_mA": 100.8,
+            "joint_cuts_total": 26433,
+            "joint_cuts_by_via": {
+              "V2": 4116,
+              "V3": 9738,
+              "V4": 12579
+            },
+            "direct_overlap_um2_total": 16526.921,
+            "direct_overlap_um2_by_layer": {
+              "M3": 2770.173,
+              "M4": 4430.059,
+              "M5": 9326.689
+            },
+            "physical_terminal_rect_count": 797,
+            "cap_110C_cuts_only_mA": 7401.24,
+            "cap_110C_audit_dc_em_conservative_mA": 7529.797,
+            "cap_110C_layer_resolved_mA": 7732.896,
+            "em_ratio_110C_conservative": 0.0134,
+            "em_ratio_110C_layer_resolved": 0.013,
+            "pass_110C": true
+          },
+          "pad_wire_tx.VDD": {
+            "rated_avg_mA": 25.2,
+            "joint_cuts_total": 270,
+            "joint_cuts_by_via": {
+              "V2": 1,
+              "V3": 120,
+              "V4": 149
+            },
+            "direct_overlap_um2_total": 58.46,
+            "direct_overlap_um2_by_layer": {
+              "M3": 8.5,
+              "M4": 49.96
+            },
+            "physical_terminal_rect_count": 4,
+            "cap_110C_cuts_only_mA": 75.6,
+            "cap_110C_audit_dc_em_conservative_mA": 83.246,
+            "cap_110C_layer_resolved_mA": 85.584,
+            "em_ratio_110C_conservative": 0.3027,
+            "em_ratio_110C_layer_resolved": 0.2944,
+            "pass_110C": true
+          },
+          "usb_txdrv.VDD": {
+            "rated_avg_mA": 24.0,
+            "joint_cuts_total": 442,
+            "joint_cuts_by_via": {
+              "V2": 11,
+              "V3": 176,
+              "V4": 255
+            },
+            "direct_overlap_um2_total": 239.673,
+            "direct_overlap_um2_by_layer": {
+              "M3": 68.44,
+              "M4": 72.913,
+              "M5": 98.32
+            },
+            "physical_terminal_rect_count": 66,
+            "cap_110C_cuts_only_mA": 123.76,
+            "cap_110C_audit_dc_em_conservative_mA": 139.241,
+            "cap_110C_layer_resolved_mA": 162.386,
+            "em_ratio_110C_conservative": 0.1724,
+            "em_ratio_110C_layer_resolved": 0.1478,
+            "pass_110C": true
+          },
+          "pad_usb.VDD": {
+            "rated_avg_mA": 9.6,
+            "joint_cuts_total": 1116,
+            "joint_cuts_by_via": {
+              "V4": 1116
+            },
+            "direct_overlap_um2_total": 1187.883,
+            "direct_overlap_um2_by_layer": {
+              "M5": 1187.883
+            },
+            "physical_terminal_rect_count": 10,
+            "cap_110C_cuts_only_mA": 312.48,
+            "cap_110C_audit_dc_em_conservative_mA": 346.946,
+            "cap_110C_layer_resolved_mA": 388.304,
+            "em_ratio_110C_conservative": 0.0277,
+            "em_ratio_110C_layer_resolved": 0.0247,
+            "pass_110C": true
+          },
+          "cascode_pump.VDD": {
+            "rated_avg_mA": 2.4,
+            "joint_cuts_total": 819,
+            "joint_cuts_by_via": {
+              "V2": 16,
+              "V3": 620,
+              "V4": 183
+            },
+            "direct_overlap_um2_total": 258.736,
+            "direct_overlap_um2_by_layer": {
+              "M3": 185.805,
+              "M4": 72.931
+            },
+            "physical_terminal_rect_count": 50,
+            "cap_110C_cuts_only_mA": 229.32,
+            "cap_110C_audit_dc_em_conservative_mA": 245.405,
+            "cap_110C_layer_resolved_mA": 251.491,
+            "em_ratio_110C_conservative": 0.0098,
+            "em_ratio_110C_layer_resolved": 0.0095,
+            "pass_110C": true
+          }
+        },
+        "load_scenarios": {
+          "wired_tx_hs_active_131p2mA": {
+            "total_load_mA": 131.234,
+            "isw_wired_tx_a_mA": 63.001,
+            "isw_wired_tx_b_mA": 68.233,
+            "switch_current_balance_ratio_a_over_b": 0.9233,
+            "visl_a_V": 3.18913,
+            "visl_b_V": 3.19073,
+            "pad_to_visl_mean_drop_mV": 110.067,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 103.154,
+                "voltage_V": 3.17873,
+                "pad_to_pin_ir_drop_mV": 121.27,
+                "visl_trunk_only_ir_drop_mV": 11.203
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 25.68,
+                "voltage_V": 3.17619,
+                "pad_to_pin_ir_drop_mV": 123.812,
+                "visl_trunk_only_ir_drop_mV": 13.745
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.4,
+                "voltage_V": 3.18286,
+                "pad_to_pin_ir_drop_mV": 117.138,
+                "visl_trunk_only_ir_drop_mV": 7.071
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.18439,
+                "pad_to_pin_ir_drop_mV": 115.606,
+                "visl_trunk_only_ir_drop_mV": 5.539
+              },
+              "pad_usb.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.18618,
+                "pad_to_pin_ir_drop_mV": 113.818,
+                "visl_trunk_only_ir_drop_mV": 3.752
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.04442,
+                "V2": 0.13316,
+                "V3": 0.17236,
+                "V4": 0.126
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 0.6156,
+              "worst_x_cutline_em_ratio_110C": 0.1053,
+              "worst_x_cutline_at_um": 2656.0,
+              "worst_x_cutline_current_mA": 102.5,
+              "worst_x_cutline_110C_cap_mA": 973.44,
+              "worst_y_cutline_em_ratio_110C": 0.0657,
+              "worst_y_cutline_at_um": 2450.0,
+              "worst_y_cutline_current_mA": 89.78,
+              "worst_y_cutline_110C_cap_mA": 1366.09,
+              "worst_trunk_cutline_em_ratio_110C": 0.1053,
+              "trunk_em_110C_pass": true
+            }
+          },
+          "wired_tx_unscaled_nominal_109p4mA": {
+            "total_load_mA": 109.36,
+            "isw_wired_tx_a_mA": 52.5,
+            "isw_wired_tx_b_mA": 56.86,
+            "switch_current_balance_ratio_a_over_b": 0.9233,
+            "visl_a_V": 3.20761,
+            "visl_b_V": 3.20894,
+            "pad_to_visl_mean_drop_mV": 91.721,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 85.96,
+                "voltage_V": 3.19894,
+                "pad_to_pin_ir_drop_mV": 101.057,
+                "visl_trunk_only_ir_drop_mV": 9.336
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 21.4,
+                "voltage_V": 3.19682,
+                "pad_to_pin_ir_drop_mV": 103.175,
+                "visl_trunk_only_ir_drop_mV": 11.454
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.0,
+                "voltage_V": 3.20239,
+                "pad_to_pin_ir_drop_mV": 97.614,
+                "visl_trunk_only_ir_drop_mV": 5.893
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.20366,
+                "pad_to_pin_ir_drop_mV": 96.337,
+                "visl_trunk_only_ir_drop_mV": 4.616
+              },
+              "pad_usb.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.20515,
+                "pad_to_pin_ir_drop_mV": 94.847,
+                "visl_trunk_only_ir_drop_mV": 3.126
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.03702,
+                "V2": 0.11097,
+                "V3": 0.14363,
+                "V4": 0.105
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 0.513,
+              "worst_x_cutline_em_ratio_110C": 0.0877,
+              "worst_x_cutline_at_um": 2656.0,
+              "worst_x_cutline_current_mA": 85.42,
+              "worst_x_cutline_110C_cap_mA": 973.44,
+              "worst_y_cutline_em_ratio_110C": 0.0548,
+              "worst_y_cutline_at_um": 2450.0,
+              "worst_y_cutline_current_mA": 74.82,
+              "worst_y_cutline_110C_cap_mA": 1366.09,
+              "worst_trunk_cutline_em_ratio_110C": 0.0877,
+              "trunk_em_110C_pass": true
+            }
+          },
+          "usb_hs_active_38p8mA": {
+            "total_load_mA": 38.83,
+            "isw_wired_tx_a_mA": 18.563,
+            "isw_wired_tx_b_mA": 20.267,
+            "switch_current_balance_ratio_a_over_b": 0.9159,
+            "visl_a_V": 3.26733,
+            "visl_b_V": 3.26754,
+            "pad_to_visl_mean_drop_mV": 32.561,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 2.8,
+                "voltage_V": 3.26558,
+                "pad_to_pin_ir_drop_mV": 34.417,
+                "visl_trunk_only_ir_drop_mV": 1.856
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.26662,
+                "pad_to_pin_ir_drop_mV": 33.385,
+                "visl_trunk_only_ir_drop_mV": 0.824
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 0.0,
+                "voltage_V": 3.26664,
+                "pad_to_pin_ir_drop_mV": 33.363,
+                "visl_trunk_only_ir_drop_mV": 0.802
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 26.43,
+                "voltage_V": 3.25947,
+                "pad_to_pin_ir_drop_mV": 40.529,
+                "visl_trunk_only_ir_drop_mV": 7.968
+              },
+              "pad_usb.VDD": {
+                "load_mA": 9.6,
+                "voltage_V": 3.2591,
+                "pad_to_pin_ir_drop_mV": 40.897,
+                "visl_trunk_only_ir_drop_mV": 8.336
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.0416,
+                "V2": 0.11844,
+                "V3": 0.12666,
+                "V4": 0.02806
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 0.4524,
+              "worst_x_cutline_em_ratio_110C": 0.0449,
+              "worst_x_cutline_at_um": 2432.0,
+              "worst_x_cutline_current_mA": 25.28,
+              "worst_x_cutline_110C_cap_mA": 562.58,
+              "worst_y_cutline_em_ratio_110C": 0.1499,
+              "worst_y_cutline_at_um": 1918.0,
+              "worst_y_cutline_current_mA": 9.6,
+              "worst_y_cutline_110C_cap_mA": 64.04,
+              "worst_trunk_cutline_em_ratio_110C": 0.1499,
+              "trunk_em_110C_pass": true
+            }
+          },
+          "all_pins_simultaneous_upper_bound_164p8mA": {
+            "total_load_mA": 164.834,
+            "isw_wired_tx_a_mA": 79.056,
+            "isw_wired_tx_b_mA": 85.778,
+            "switch_current_balance_ratio_a_over_b": 0.9216,
+            "visl_a_V": 3.16088,
+            "visl_b_V": 3.16263,
+            "pad_to_visl_mean_drop_mV": 138.241,
+            "endpoints": {
+              "wiredtx.VDD": {
+                "load_mA": 103.154,
+                "voltage_V": 3.14909,
+                "pad_to_pin_ir_drop_mV": 150.91,
+                "visl_trunk_only_ir_drop_mV": 12.668
+              },
+              "pad_wire_tx.VDD": {
+                "load_mA": 25.68,
+                "voltage_V": 3.14735,
+                "pad_to_pin_ir_drop_mV": 152.65,
+                "visl_trunk_only_ir_drop_mV": 14.408
+              },
+              "cascode_pump.VDD": {
+                "load_mA": 2.4,
+                "voltage_V": 3.15404,
+                "pad_to_pin_ir_drop_mV": 145.959,
+                "visl_trunk_only_ir_drop_mV": 7.718
+              },
+              "usb_txdrv.VDD": {
+                "load_mA": 24.0,
+                "voltage_V": 3.14897,
+                "pad_to_pin_ir_drop_mV": 151.027,
+                "visl_trunk_only_ir_drop_mV": 12.786
+              },
+              "pad_usb.VDD": {
+                "load_mA": 9.6,
+                "voltage_V": 3.15013,
+                "pad_to_pin_ir_drop_mV": 149.872,
+                "visl_trunk_only_ir_drop_mV": 11.631
+              }
+            },
+            "em_110C_3d_mesh": {
+              "peak_via_mA_per_cut_by_layer": {
+                "V1": 0.0185,
+                "V2": 0.07935,
+                "V3": 0.12958,
+                "V4": 0.14213
+              },
+              "via_limit_110C_mA_per_cut": 0.28,
+              "worst_via_cut_em_ratio_110C": 0.5076,
+              "worst_x_cutline_em_ratio_110C": 0.1397,
+              "worst_x_cutline_at_um": 2656.0,
+              "worst_x_cutline_current_mA": 136.01,
+              "worst_x_cutline_110C_cap_mA": 973.44,
+              "worst_y_cutline_em_ratio_110C": 0.1499,
+              "worst_y_cutline_at_um": 1918.0,
+              "worst_y_cutline_current_mA": 9.6,
+              "worst_y_cutline_110C_cap_mA": 64.04,
+              "worst_trunk_cutline_em_ratio_110C": 0.1499,
+              "trunk_em_110C_pass": true
+            }
+          }
+        }
+      },
+      "max_tlef_1um_convergence_check": {
+        "mesh_nodes": 1465443,
+        "visl_to_load_trunk_effective_resistance_ohm": {
+          "wiredtx.VDD": 0.09751,
+          "pad_wire_tx.VDD": 0.41197
+        },
+        "pad_to_load_total_effective_resistance_ohm": {
+          "wiredtx.VDD": 0.93593,
+          "pad_wire_tx.VDD": 1.25039
+        },
+        "wired_tx_hs_active_131p2mA_summary": {
+          "total_load_mA": 131.234,
+          "isw_wired_tx_a_mA": 63.018,
+          "isw_wired_tx_b_mA": 68.216,
+          "switch_current_balance_ratio_a_over_b": 0.9238,
+          "visl_a_V": 3.1891,
+          "visl_b_V": 3.19076,
+          "pad_to_visl_mean_drop_mV": 110.068,
+          "endpoints": {
+            "wiredtx.VDD": {
+              "load_mA": 103.154,
+              "voltage_V": 3.17827,
+              "pad_to_pin_ir_drop_mV": 121.728,
+              "visl_trunk_only_ir_drop_mV": 11.66
+            },
+            "pad_wire_tx.VDD": {
+              "load_mA": 25.68,
+              "voltage_V": 3.17474,
+              "pad_to_pin_ir_drop_mV": 125.255,
+              "visl_trunk_only_ir_drop_mV": 15.187
+            },
+            "cascode_pump.VDD": {
+              "load_mA": 2.4,
+              "voltage_V": 3.18235,
+              "pad_to_pin_ir_drop_mV": 117.65,
+              "visl_trunk_only_ir_drop_mV": 7.582
+            },
+            "usb_txdrv.VDD": {
+              "load_mA": 0.0,
+              "voltage_V": 3.18429,
+              "pad_to_pin_ir_drop_mV": 115.711,
+              "visl_trunk_only_ir_drop_mV": 5.643
+            },
+            "pad_usb.VDD": {
+              "load_mA": 0.0,
+              "voltage_V": 3.18613,
+              "pad_to_pin_ir_drop_mV": 113.874,
+              "visl_trunk_only_ir_drop_mV": 3.806
+            }
+          },
+          "em_110C_3d_mesh": {
+            "peak_via_mA_per_cut_by_layer": {
+              "V1": 0.04656,
+              "V2": 0.1544,
+              "V3": 0.20446,
+              "V4": 0.13119
+            },
+            "via_limit_110C_mA_per_cut": 0.28,
+            "worst_via_cut_em_ratio_110C": 0.7302,
+            "worst_x_cutline_em_ratio_110C": 0.1023,
+            "worst_x_cutline_at_um": 2657.0,
+            "worst_x_cutline_current_mA": 102.49,
+            "worst_x_cutline_110C_cap_mA": 1001.74,
+            "worst_y_cutline_em_ratio_110C": 0.0694,
+            "worst_y_cutline_at_um": 2452.0,
+            "worst_y_cutline_current_mA": 90.26,
+            "worst_y_cutline_110C_cap_mA": 1300.73,
+            "worst_trunk_cutline_em_ratio_110C": 0.1023,
+            "trunk_em_110C_pass": true
+          }
+        }
+      }
+    }
+  },
+  "vreg_tx_trunk_audit": {
+    "v13": {
+      "metal_area_um2": {
+        "M1": 0.0,
+        "M2": 2.1,
+        "M3": 34.82,
+        "M4": 4414.12,
+        "M5": 9382.96
+      },
+      "via_cuts": {
+        "V1": 0,
+        "V2": 7,
+        "V3": 7,
+        "V4": 871
+      },
+      "endpoint_joints": {
+        "pll_vreg2.VOUT_TX": {
+          "joint_cuts_total": 416,
+          "joint_cuts_by_via": {
+            "V4": 416
+          },
+          "direct_overlap_um2_total": 0,
+          "direct_overlap_um2_by_layer": {},
+          "physical_terminal_rect_count": 1
+        },
+        "pll_tx.VDD": {
+          "joint_cuts_total": 14,
+          "joint_cuts_by_via": {
+            "V4": 14
+          },
+          "direct_overlap_um2_total": 0,
+          "direct_overlap_um2_by_layer": {},
+          "physical_terminal_rect_count": 1
+        }
+      },
+      "resistance": {
+        "nom_tlef": {
+          "r_ohm": 7.72134,
+          "ir_drop_at_10mA_mV": 77.213,
+          "meets_6_ohm_route_rc_limit": false,
+          "solver_detail": {
+            "r_ohm": 7.72134,
+            "mesh_nodes": 8594,
+            "src_terminal_nodes": 144,
+            "dst_terminal_nodes": 14,
+            "kcl_rel_err": 0.0,
+            "peak_via_mA_per_cut_per_1mA_drive": 0.07378
+          }
+        },
+        "max_tlef": {
+          "r_ohm": 9.74438,
+          "ir_drop_at_10mA_mV": 97.444,
+          "meets_6_ohm_route_rc_limit": false,
+          "solver_detail": {
+            "r_ohm": 9.74438,
+            "mesh_nodes": 8594,
+            "src_terminal_nodes": 144,
+            "dst_terminal_nodes": 14,
+            "kcl_rel_err": 0.0,
+            "peak_via_mA_per_cut_per_1mA_drive": 0.07225
+          }
+        }
+      }
+    },
+    "v14": {
+      "metal_area_um2": {
+        "M1": 0.0,
+        "M2": 2.1,
+        "M3": 37.403,
+        "M4": 5227.62,
+        "M5": 10900.546
+      },
+      "via_cuts": {
+        "V1": 0,
+        "V2": 7,
+        "V3": 9,
+        "V4": 3531
+      },
+      "endpoint_joints": {
+        "pll_vreg2.VOUT_TX": {
+          "joint_cuts_total": 550,
+          "joint_cuts_by_via": {
+            "V4": 550
+          },
+          "direct_overlap_um2_total": 476.387,
+          "direct_overlap_um2_by_layer": {
+            "M4": 476.387
+          },
+          "physical_terminal_rect_count": 1
+        },
+        "pll_tx.VDD": {
+          "joint_cuts_total": 157,
+          "joint_cuts_by_via": {
+            "V4": 157
+          },
+          "direct_overlap_um2_total": 106.909,
+          "direct_overlap_um2_by_layer": {
+            "M4": 26.153,
+            "M5": 80.756
+          },
+          "physical_terminal_rect_count": 10
+        }
+      },
+      "resistance": {
+        "nom_tlef": {
+          "r_ohm": 7.28351,
+          "ir_drop_at_10mA_mV": 72.835,
+          "meets_6_ohm_route_rc_limit": false,
+          "solver_detail": {
+            "r_ohm": 7.28351,
+            "mesh_nodes": 260898,
+            "src_terminal_nodes": 21834,
+            "dst_terminal_nodes": 8871,
+            "kcl_rel_err": 6e-09,
+            "peak_via_mA_per_cut_per_1mA_drive": 0.00724
+          }
+        },
+        "max_tlef": {
+          "r_ohm": 8.54133,
+          "ir_drop_at_10mA_mV": 85.413,
+          "meets_6_ohm_route_rc_limit": false,
+          "solver_detail": {
+            "r_ohm": 8.54133,
+            "mesh_nodes": 260898,
+            "src_terminal_nodes": 21834,
+            "dst_terminal_nodes": 8871,
+            "kcl_rel_err": 4e-09,
+            "peak_via_mA_per_cut_per_1mA_drive": 0.0043
+          }
+        }
+      }
+    }
+  }
+}

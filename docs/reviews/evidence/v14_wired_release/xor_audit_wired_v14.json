@@ -1,0 +1,147 @@
+{
+  "chip": "pt_wired",
+  "release": "pt_wired-v14",
+  "v11_unfilled_sha256": "92e3b8742ae8bde3b82ae6401e4f1d3f7891355a0d5b9ecbf9ac995e149e619d",
+  "v13_unfilled_sha256": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331",
+  "v14_trunks_only_sha256": "48d34dc1b13852f5627f9220dd89be21fc91c7e1c99f7d5ee9b48c946ab5d76e",
+  "target_unfilled_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_wired_v14_unfilled/chip/pt_chip_top.gds",
+  "target_unfilled_sha256": "5fc682a983236cefbd20947f1054949b8d00be5d15facd9d5763a108322946d1",
+  "total_cells": 2127,
+  "swapped_macros": {
+    "pt_slicer": "accaa4173fda6b9b671a2c1ff39538ecd70b9d0bd73a0d9513874ec5c5a3f10e",
+    "pt_pll_ring": {
+      "source_gds": "/Users/rwalters/2am/gf180-svalbard/.loom/worktrees/v14-pll-ring/scratch/v14/ring/eco/pll_ring_v14.gds",
+      "source_sha256": "a9692f18117bc1f3fbb4a80e6ea493bef9ea57a33582df758271b4a583bc2ca2",
+      "renamed_subcells": [],
+      "v11_child_cells": 46,
+      "new_child_cells": 74,
+      "top_pin_labels_verified": 34,
+      "instance_transforms": [
+        "r270 1188980,808850"
+      ],
+      "die_bboxes_dbu": [
+        [
+          1060000,
+          600000,
+          1853530,
+          820770
+        ]
+      ]
+    }
+  },
+  "trunks_applied": {
+    "geometry_sha256": "82d8c81145f808a0c4417ae68df3ce33fc07c366f86dba856653f99bcc97daa1",
+    "total_inserted_boxes": 601502,
+    "total_inserted_via_cuts": 535785,
+    "target_nets": [
+      "TX_MAIN_P",
+      "TX_MAIN_N",
+      "TX_POST_P",
+      "TX_POST_N",
+      "RAIL_wired_tx",
+      "VREG_TX"
+    ]
+  },
+  "non_target_layout_diff_0dbu_pass": true,
+  "ring_swap_outside_xor_polygons": 0,
+  "ring_swap_xor_layers": [
+    {
+      "lp": "21/0",
+      "xor_polygons": 27,
+      "xor_area_um2": 460.641,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "22/0",
+      "xor_polygons": 244,
+      "xor_area_um2": 1019.8751,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "30/0",
+      "xor_polygons": 79,
+      "xor_area_um2": 563.0424,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "31/0",
+      "xor_polygons": 183,
+      "xor_area_um2": 580.873,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "32/0",
+      "xor_polygons": 77,
+      "xor_area_um2": 826.1534,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "33/0",
+      "xor_polygons": 2391,
+      "xor_area_um2": 115.26485,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "34/0",
+      "xor_polygons": 317,
+      "xor_area_um2": 417.19285,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "35/0",
+      "xor_polygons": 320,
+      "xor_area_um2": 21.632,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "36/0",
+      "xor_polygons": 318,
+      "xor_area_um2": 332.868,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "38/0",
+      "xor_polygons": 320,
+      "xor_area_um2": 21.632,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "40/0",
+      "xor_polygons": 320,
+      "xor_area_um2": 21.6268,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "41/0",
+      "xor_polygons": 84,
+      "xor_area_um2": 5.6784,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "42/0",
+      "xor_polygons": 315,
+      "xor_area_um2": 1127.8244,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "46/0",
+      "xor_polygons": 89,
+      "xor_area_um2": 1568.8564,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "81/0",
+      "xor_polygons": 21,
+      "xor_area_um2": 1369.5264,
+      "outside_ring_polygons": 0
+    },
+    {
+      "lp": "204/0",
+      "xor_polygons": 50,
+      "xor_area_um2": 1229.7156,
+      "outside_ring_polygons": 0
+    }
+  ],
+  "elapsed_seconds": 146.45,
+  "verdict": "PASS"
+}

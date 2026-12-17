@@ -1,0 +1,14 @@
+{
+ "cell": "pt_pll_vreg2",
+ "mos": 211,
+ "float": [],
+ "ports": 8,
+ "gate_only_ports": [
+  "BYP_CDR",
+  "BYP_TX"
+ ],
+ "diode_protected_gate_ports": [
+  "BYP_CDR",
+  "BYP_TX"
+ ]
+}

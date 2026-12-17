@@ -1,0 +1,10 @@
+{"gds_block_instances_matched": 235, "gds_instances_unmatched": 712, "supply_pads": 27, "hook_pins": {"label": 299, "NOINST": 166}, "supply_net_pins": 63, "supply_nets": 5, "custom_pad_supply_pins": 20, "island_switches": 6, "extracted_supply_nets": 6}
+PAD pad VDD/VSS nets {'VDD': ('pt_chip_top', 18446744073709549425), 'VSS': ('pt_chip_top', 18446744073709549425)}
+ISLAND switch isw_pll VISL is on VDD (switch bypassed)
+ISLAND switch isw_wired_tx_a VISL is on VDD (switch bypassed)
+ISLAND switch isw_wired_tx_b VISL is on VDD (switch bypassed)
+ISLAND RAIL_pll is on pad VDD (not behind its switch)
+ISLAND RAIL_wired_tx is on pad VDD (not behind its switch)
+SHORT one extracted net carries ['RAIL_pll', 'RAIL_wired_tx', 'VDD', 'VSS']: RAIL_pll@atb1_leaf9.NODE,cdr.VDD_PLL_SW,clockmux.VDD; RAIL_wired_tx@atb1_leaf10.NODE,attached_tx_interlock.VDD,cascode_pump.VDD; VDD@dvdd_pads[2].pad,vdd_pads[0].pad,bidir[25].pad; VSS@dvss_pads[0].pad,dvss_pads[4].pad,dvss_pads[3].pad
+warn 173
+K2 wired short FAIL 7

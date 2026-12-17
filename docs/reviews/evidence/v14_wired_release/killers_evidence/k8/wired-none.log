@@ -1,0 +1,24 @@
+{
+  "chip": "wired",
+  "seed": {
+    "mode": "none",
+    "applied": false,
+    "seeded_cell": null
+  },
+  "pass_": true,
+  "counts": {
+    "spice_blocks_scanned": 53,
+    "spice_mos_scanned": 21153,
+    "gds_cells_scanned": 66,
+    "gds_nwell_total": 3920,
+    "gds_nwell_active_total": 3286,
+    "gds_dnwell_total": 3,
+    "gds_lvpwell_total": 5,
+    "gds_pad_cells_checked": 7,
+    "wellmerge_findings": 0,
+    "p0_findings": 0,
+    "errata_findings": 0
+  },
+  "p0_findings": [],
+  "errata_findings": []
+}
