@@ -1,8 +1,8 @@
 # V12 Shared PLL Ring ECO (`pt_pll_ring`): `pt_vfloor` r2 + `pt_lock2`
 
-## Status: STAGED, not published
+## Status: superseded by the V14 static latch
 
-This ECO is **staged** under `scratch/v12/ring/`. It is **not** published into `analog/timing/generated/pll_ring.{gds,ext,lvs,rc}.spice`, `generated/fast/ct_ring9_kx2.spice`, `integration/release/notes-wired.md` or `spec/risk-register.md`, so `integration/signoff/precheck/blocks.json` and `verification/mod05/wired/pt_pll_ring.json` still consume the v11 macro and neither `pt_wired` nor `pt_rf` is upgraded by this PR. Publication (following the `ec733dea` v11 precedent, with full-chip parity evidence) is a separate step and is gated on closing the `pt_lock2` `HOLD` retention risk in §1.2.
+This directory preserves the staged `pt_lock2` design and its original measurements. The released `pt_rf-v12` and `pt_wired-v13` use the V11 ring. The V14 ECO uses a static latch for hand-over. [RF release audit](../../../docs/reviews/evidence/v12_rf_release/xor_audit_rf_v12_cnv09.json) · [Wired release audit](../../../docs/reviews/evidence/v13_wired_release/xor_audit_wired_v13.json) · [V14 macro and signoff](../../v14/ring/README.md)
 
 ## Executive Summary
 
@@ -40,7 +40,7 @@ V12 upgrades the shared 8-phase CDR / line-PLL macro `pt_pll_ring` via an in-pla
   - `XLUI`, `XLDI` (`pt_t_inv1`) buffer `UP -> LUPB` and `DN -> LDNB` locally without loading sensitive CP gates `UPB`/`DNB`.
   - Non-overlap discharge `(UP & ~DN) | (DN & ~UP)` (`XLD1/XLD1B` + `XLD2/XLD2B` `nfet_03v3 w=1.5u l=1u` + `XLDE` `nfet_03v3 w=2u l=0.28u` gated by `PEN`) completely rejects the `3.1–4.3 ns` PFD anti-backlash reset overlap pulse.
   - `XLU` (`pfet_03v3 w=0.75u l=4u` gated by `PENB`), `~1.12 pF` MOS filter cap (`XLC 4u x 10u` + `XLCB 10u x 10u m=2`), `XLK` (`ENB` reset clamp), CMOS Schmitt trigger (`XLSP1/XLSP2/XLSPF` + `XLSN1/XLSN2/XLSNF` `w=2u l=0.28u`, `V_IL / V_IH ~ 0.90 V / 1.83 V` -> `LKB`), and `XLN` (`pt_t_nor2(LKB, ENB) -> LOCK`).
-  - When `HOLD = 1` (`HOLDS = 1`), `PEN = 0` and `PENB = VDD` tri-state `LK`, retaining `0` when unlocked from `t = 0` and retaining `1` across post-lock CDR handover. **Open risk (Judge finding 1, not closed by this PR):** during `HOLD` both `XLU` (`PENB`) and `XLDE` (`PEN`) are off, so `LK` floats on the ~1.12 pF cap with no DC path. Retention is demonstrated only for the `650 ns` `HOLD` at TT 27 C in `records/lock_controls.json` (`c_postlock_hold1_handover_tt`, `lk_integrator 2.4386 -> 2.4202 V`); it is **not** established for a realistic handover duration or at the 85 C hot corner, where extrapolated leakage could cross `V_IL` (`~0.90 V`) within microseconds. A static hold (keeper `LKB -> LK` or latching `LOCK` on the `HOLDS` edge) or a hot-corner long-`HOLD` simulation is required before this row of the risk register is relaxed.
+  - During `HOLD`, `PEN = 0` and `PENB = VDD` turn off both `XLDE` and `XLU`, leaving `LK` floating on the ~1.12 pF cap. In the 650 ns TT 27 °C wired hand-over, `LK` fell from 2.4386 V to 2.4202 V. In the later extracted-detector comparison at FF 85 °C, the staged V12 detector lost `LOCK` at 18.67 ms. The V14 static latch held 2.9947 V through 10 s under the same stimulus. [Wired lock controls](records/lock_controls.json) · [Extracted HOLD comparison](../../v14/ring/records/static_hold_85c_110c_and_controls.json)
 
 ---
 
@@ -113,7 +113,7 @@ Co-simulated with `pt_cdr`, `pt_prescale`, `pt_clockmux`, routed SPEF interconne
 ### 4.5 Three Lock-Detector Controls (`records/lock_controls.json`, TT R+C)
 1. **(a) Cycle-Slipping Unlocked (`VCTRL` forced above lock band vs `37.5 MHz` / `600 MHz` target, TT `1.3 us`)**: `LK` peaks at `0.7775 V` (`> 1.05 V` margin below Schmitt `V_IH ~ 1.83 V`) -> **`0.0%` `LOCK` (`rises = []`)**.
 2. **(b) Cold `HOLD = 1` Unlocked (`t = 0..1.3 us`, TT)**: `HOLDS = 2.938 V`, `LK <= 0.1685 V` -> **`0.0%` `LOCK` (`rises = []`)**.
-3. **(c) Post-Lock `HOLD = 1` CDR Handover (`0..950 ns` PFD lock, `950..1600 ns` `HOLD = 1`, TT)**: `LOCK` rises once at `818.26 ns`; after `HOLD = 1` latches `HOLDS = 2.934 V`, `PEN`/`PENB` freeze `LK` at `2.419–2.420 V` and `VCTRL` holds `PH0 = 596.17 MHz` -> **`100.0%` `LOCK` retained (`falls = []`) over this `650 ns` `HOLD` at TT 27 C only**. Not evidenced for longer `HOLD` or the 85 C corner (see the open risk in §1.2).
+3. **(c) Post-lock CDR hand-over at TT 27 °C**: `LOCK` rose at 818.26 ns, before the 950 ns `HOLD` request, and stayed high to the end of the 1600 ns run. `HOLDS` reached 2.934 V and `PH0` ran at 596.17 MHz. Section 1.2 gives the longer 85 °C retention measurement.
 
 ---
 
