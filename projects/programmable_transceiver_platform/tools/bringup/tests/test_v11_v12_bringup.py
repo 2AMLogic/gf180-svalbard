@@ -796,6 +796,31 @@ class TestClkObs(unittest.TestCase):
                 out = b.observe_cdr_lock(r, board, 'v12', expect_hz=625e6)
                 self.assertEqual((out['hz'], out['lock_level'], out['ok']), (625e6, level, True))
 
+    def test_observe_cdr_without_target_accepts_running_clock_with_low_dbg_obs(self):
+        r, board, _ = make()
+        board.obs_hz, board.dbg0 = 156.25e6, 0
+        messages = []
+        out = b.observe_cdr_lock(r, board, 'v12', log=messages.append)
+        self.assertEqual((out['hz'], out['lock_level'], out['ok']), (625e6, 0, True))
+        self.assertIn('-> ok', messages[-1])
+
+    def test_observe_cdr_without_target_requires_a_valid_clock_reading(self):
+        for pad_hz, reason in (
+            (0.0, 'clock stopped'),
+            (None, 'measurement unavailable'),
+            (-1.0, 'invalid frequency'),
+            (math.nan, 'invalid frequency'),
+            (math.inf, 'invalid frequency'),
+        ):
+            with self.subTest(pad_hz=pad_hz):
+                r, board, _ = make()
+                board.obs_hz = pad_hz
+                messages = []
+                out = b.observe_cdr_lock(r, board, 'v12', log=messages.append)
+                self.assertIs(out['ok'], False)
+                self.assertIn('DBG_OBS 48 = 1', messages[-1])
+                self.assertIn(f'-> FAIL ({reason})', messages[-1])
+
     def test_observe_cdr_wrong_frequency_raises(self):
         r, board, spi = make()
         board.obs_hz, board.dbg0 = 150e6, 1

@@ -390,8 +390,9 @@ def cdr_lock_source(r, rev, source=None, log=print):
 
 
 def observe_cdr_lock(r, board, rev, expect_hz=None, tol=0.01, log=print):
-    """Compare recovered frequency on CLK_OBS 14 against expect_hz when supplied. Record the raw analog LOCK on
-    DBG_OBS 48 as telemetry when the board provides dbg_obs0()."""
+    """Check the recovered clock on CLK_OBS 14. Without a target, ok indicates a positive, finite frequency reading.
+    With expect_hz, raise CdrLockError if the reading is invalid or outside tolerance. Report the raw analog LOCK
+    on DBG_OBS 48 as telemetry when the board provides dbg_obs0()."""
     if rev not in REVISIONS:
         raise ValueError(f'revision {rev!r}: expected one of {REVISIONS}')
     select_clk_obs(r, CLK_OBS_CDR, CLK_OBS_MIN_DIV)
@@ -404,12 +405,22 @@ def observe_cdr_lock(r, board, rev, expect_hz=None, tol=0.01, log=print):
         r.set(**{DBG_OBS_FIELD: DBG_OBS_PLL_CDR_LOCK}); r.commit()
         out['lock_level'] = board.dbg_obs0()
         r.set(**{DBG_OBS_FIELD: sel}); r.commit()
-    freq_ok = expect_hz is None or (out['hz'] is not None and abs(out['hz'] / expect_hz - 1) <= tol)
-    out['ok'] = bool(freq_ok)
-    log(f'CDR on CLK_OBS {CLK_OBS_CDR}: {out["hz"]} Hz, DBG_OBS {DBG_OBS_PLL_CDR_LOCK} = {out["lock_level"]}'
-        f' -> {"ok" if out["ok"] else "FAIL"}')
-    if not freq_ok:
-        raise CdrLockError(f'CLK_OBS {CLK_OBS_CDR}: {out["hz"]} Hz, expected {expect_hz} within {tol:.0%}')
+    hz = out['hz']
+    failure = None
+    if hz is None:
+        failure = 'measurement unavailable'
+    elif hz == 0:
+        failure = 'clock stopped'
+    elif hz < 0 or not math.isfinite(hz):
+        failure = 'invalid frequency'
+    elif expect_hz is not None and not (abs(hz / expect_hz - 1) <= tol):
+        failure = 'frequency outside tolerance'
+    out['ok'] = failure is None
+    reading = 'no reading' if hz is None else f'{hz} Hz'
+    verdict = 'ok' if out['ok'] else f'FAIL ({failure})'
+    log(f'CDR on CLK_OBS {CLK_OBS_CDR}: {reading}, DBG_OBS {DBG_OBS_PLL_CDR_LOCK} = {out["lock_level"]} -> {verdict}')
+    if expect_hz is not None and failure is not None:
+        raise CdrLockError(f'CLK_OBS {CLK_OBS_CDR}: {hz} Hz, expected {expect_hz} within {tol:.0%}')
     return out
 
 
