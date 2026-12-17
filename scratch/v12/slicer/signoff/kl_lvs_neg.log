@@ -1,0 +1,10 @@
+sh: pmap: command not found
+ERROR: In /Users/rwalters/pdks/pdk-root/gf180mcuD/libs.tech/klayout/tech/lvs/gf180mcu.lvs: undefined method 'strip' for nil
+ERROR: NoMethodError: undefined method 'strip' for nil in Executable::execute
+  /Users/rwalters/pdks/pdk-root/gf180mcuD/libs.tech/klayout/tech/lvs/gf180mcu.lvs:74:in 'block in LVS::LVSExecutable#execute'
+  /opt/homebrew/Cellar/ruby@3.4/3.4.13/lib/ruby/3.4.0/logger.rb:759:in 'Logger#format_message'
+  /opt/homebrew/Cellar/ruby@3.4/3.4.13/lib/ruby/3.4.0/logger.rb:673:in 'Logger#add'
+  /opt/homebrew/Cellar/ruby@3.4/3.4.13/lib/ruby/3.4.0/logger.rb:702:in 'Logger#info'
+  /Users/rwalters/pdks/pdk-root/gf180mcuD/libs.tech/klayout/tech/lvs/gf180mcu.lvs:81:in 'LVS::LVSExecutable#execute'
+  :/built-in-macros/lvs_interpreters.lym:31:in 'BasicObject#instance_eval'
+  :/built-in-macros/lvs_interpreters.lym:31:in 'LVS::LVSExecutable#execute'

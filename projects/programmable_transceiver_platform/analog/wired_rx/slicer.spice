@@ -218,6 +218,7 @@ Xtn1_SD0 sd0_t1n trim_d0_n1 sd0_4pb VSS nfet_03v3 w=1.275u l=0.28u
 Xtp2_SD0 sd0_t2p trim_d0_p2 sd0_1pa VSS nfet_03v3 w=2.665u l=0.28u
 Xtn2_SD0 sd0_4pb trim_d0_n2 sd0_t2n VSS nfet_03v3 w=2.55u l=0.28u
 Xcb2oa_SD0 VSS sd0_2oa VSS VSS nfet_03v3 w=0.5u l=0.28u
+Xcb3ob_SD0 VSS sd0_3ob VSS VSS nfet_03v3 w=0.5u l=0.28u
 Xtfa3_SD0 sd0_f3a trim_d0_f3 sd0_1pa VSS nfet_03v3 w=0.6u l=0.28u
 Xtfb3_SD0 sd0_4pb trim_d0_f3 sd0_f3b VSS nfet_03v3 w=0.545u l=0.28u
 Xtfa0_SD0 sd0_f0a trim_d0_f0 sd0_1pa VSS nfet_03v3 w=0.5u l=0.28u
@@ -252,6 +253,8 @@ Xb2n2_SD0 D0 sd0_o2 VSS VSS nfet_03v3 w=4u l=0.28u
 Xb2p0_SD0 D0 sd0_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xb2p1_SD0 D0 sd0_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xb2p2_SD0 D0 sd0_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
+Xpxa_SD0 sd0_1pa VDD_WIRE_SW sd0_x VDD_WIRE_SW pfet_03v3 w=6u l=0.28u
+Xpxb_SD0 sd0_4pb VDD_WIRE_SW sd0_x VDD_WIRE_SW pfet_03v3 w=6u l=0.28u
 Xpl1_SE0 se0_2oa se0_3ob se0_1pa VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xpl2_SE0 se0_2oa se0_3ob se0_1pa VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xpi1_SE0 se0_1pa SL_P se0_x VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
@@ -293,6 +296,7 @@ Xtn1_SE0 se0_t1n trim_e0_n1 se0_4pb VSS nfet_03v3 w=1.275u l=0.28u
 Xtp2_SE0 se0_t2p trim_e0_p2 se0_1pa VSS nfet_03v3 w=2.665u l=0.28u
 Xtn2_SE0 se0_4pb trim_e0_n2 se0_t2n VSS nfet_03v3 w=2.55u l=0.28u
 Xcb2oa_SE0 VSS se0_2oa VSS VSS nfet_03v3 w=0.5u l=0.28u
+Xcb3ob_SE0 VSS se0_3ob VSS VSS nfet_03v3 w=0.5u l=0.28u
 Xtfa3_SE0 se0_f3a trim_e0_f3 se0_1pa VSS nfet_03v3 w=0.6u l=0.28u
 Xtfb3_SE0 se0_4pb trim_e0_f3 se0_f3b VSS nfet_03v3 w=0.525u l=0.28u
 Xtfa0_SE0 se0_f0a trim_e0_f0 se0_1pa VSS nfet_03v3 w=0.5u l=0.28u
@@ -370,6 +374,7 @@ Xtn1_SD1 sd1_t1n trim_d1_n1 sd1_4pb VSS nfet_03v3 w=1.275u l=0.28u
 Xtp2_SD1 sd1_t2p trim_d1_p2 sd1_1pa VSS nfet_03v3 w=2.665u l=0.28u
 Xtn2_SD1 sd1_4pb trim_d1_n2 sd1_t2n VSS nfet_03v3 w=2.55u l=0.28u
 Xcb2oa_SD1 VSS sd1_2oa VSS VSS nfet_03v3 w=0.5u l=0.28u
+Xcb3ob_SD1 VSS sd1_3ob VSS VSS nfet_03v3 w=0.5u l=0.28u
 Xtfa3_SD1 sd1_f3a trim_d1_f3 sd1_1pa VSS nfet_03v3 w=0.6u l=0.28u
 Xtfb3_SD1 sd1_4pb trim_d1_f3 sd1_f3b VSS nfet_03v3 w=0.545u l=0.28u
 Xtfa0_SD1 sd1_f0a trim_d1_f0 sd1_1pa VSS nfet_03v3 w=0.5u l=0.28u
@@ -404,6 +409,8 @@ Xb2n2_SD1 D1 sd1_o2 VSS VSS nfet_03v3 w=4u l=0.28u
 Xb2p0_SD1 D1 sd1_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xb2p1_SD1 D1 sd1_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xb2p2_SD1 D1 sd1_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
+Xpxa_SD1 sd1_1pa VDD_WIRE_SW sd1_x VDD_WIRE_SW pfet_03v3 w=6u l=0.28u
+Xpxb_SD1 sd1_4pb VDD_WIRE_SW sd1_x VDD_WIRE_SW pfet_03v3 w=6u l=0.28u
 Xpl1_SE1 se1_2oa se1_3ob se1_1pa VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xpl2_SE1 se1_2oa se1_3ob se1_1pa VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xpi1_SE1 se1_1pa SL_P se1_x VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
@@ -445,6 +452,7 @@ Xtn1_SE1 se1_t1n trim_e1_n1 se1_4pb VSS nfet_03v3 w=1.275u l=0.28u
 Xtp2_SE1 se1_t2p trim_e1_p2 se1_1pa VSS nfet_03v3 w=2.665u l=0.28u
 Xtn2_SE1 se1_4pb trim_e1_n2 se1_t2n VSS nfet_03v3 w=2.55u l=0.28u
 Xcb2oa_SE1 VSS se1_2oa VSS VSS nfet_03v3 w=0.5u l=0.28u
+Xcb3ob_SE1 VSS se1_3ob VSS VSS nfet_03v3 w=0.5u l=0.28u
 Xtfa3_SE1 se1_f3a trim_e1_f3 se1_1pa VSS nfet_03v3 w=0.6u l=0.28u
 Xtfb3_SE1 se1_4pb trim_e1_f3 se1_f3b VSS nfet_03v3 w=0.525u l=0.28u
 Xtfa0_SE1 se1_f0a trim_e1_f0 se1_1pa VSS nfet_03v3 w=0.5u l=0.28u
@@ -522,6 +530,7 @@ Xtn1_SD2 sd2_t1n trim_d2_n1 sd2_4pb VSS nfet_03v3 w=1.275u l=0.28u
 Xtp2_SD2 sd2_t2p trim_d2_p2 sd2_1pa VSS nfet_03v3 w=2.665u l=0.28u
 Xtn2_SD2 sd2_4pb trim_d2_n2 sd2_t2n VSS nfet_03v3 w=2.55u l=0.28u
 Xcb2oa_SD2 VSS sd2_2oa VSS VSS nfet_03v3 w=0.5u l=0.28u
+Xcb3ob_SD2 VSS sd2_3ob VSS VSS nfet_03v3 w=0.5u l=0.28u
 Xtfa3_SD2 sd2_f3a trim_d2_f3 sd2_1pa VSS nfet_03v3 w=0.6u l=0.28u
 Xtfb3_SD2 sd2_4pb trim_d2_f3 sd2_f3b VSS nfet_03v3 w=0.545u l=0.28u
 Xtfa0_SD2 sd2_f0a trim_d2_f0 sd2_1pa VSS nfet_03v3 w=0.5u l=0.28u
@@ -556,6 +565,8 @@ Xb2n2_SD2 D2 sd2_o2 VSS VSS nfet_03v3 w=4u l=0.28u
 Xb2p0_SD2 D2 sd2_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xb2p1_SD2 D2 sd2_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xb2p2_SD2 D2 sd2_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
+Xpxa_SD2 sd2_1pa VDD_WIRE_SW sd2_x VDD_WIRE_SW pfet_03v3 w=6u l=0.28u
+Xpxb_SD2 sd2_4pb VDD_WIRE_SW sd2_x VDD_WIRE_SW pfet_03v3 w=6u l=0.28u
 Xpl1_SE2 se2_2oa se2_3ob se2_1pa VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xpl2_SE2 se2_2oa se2_3ob se2_1pa VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xpi1_SE2 se2_1pa SL_P se2_x VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
@@ -597,6 +608,7 @@ Xtn1_SE2 se2_t1n trim_e2_n1 se2_4pb VSS nfet_03v3 w=1.275u l=0.28u
 Xtp2_SE2 se2_t2p trim_e2_p2 se2_1pa VSS nfet_03v3 w=2.665u l=0.28u
 Xtn2_SE2 se2_4pb trim_e2_n2 se2_t2n VSS nfet_03v3 w=2.55u l=0.28u
 Xcb2oa_SE2 VSS se2_2oa VSS VSS nfet_03v3 w=0.5u l=0.28u
+Xcb3ob_SE2 VSS se2_3ob VSS VSS nfet_03v3 w=0.5u l=0.28u
 Xtfa3_SE2 se2_f3a trim_e2_f3 se2_1pa VSS nfet_03v3 w=0.6u l=0.28u
 Xtfb3_SE2 se2_4pb trim_e2_f3 se2_f3b VSS nfet_03v3 w=0.525u l=0.28u
 Xtfa0_SE2 se2_f0a trim_e2_f0 se2_1pa VSS nfet_03v3 w=0.5u l=0.28u
@@ -674,6 +686,7 @@ Xtn1_SD3 sd3_t1n trim_d3_n1 sd3_4pb VSS nfet_03v3 w=1.275u l=0.28u
 Xtp2_SD3 sd3_t2p trim_d3_p2 sd3_1pa VSS nfet_03v3 w=2.665u l=0.28u
 Xtn2_SD3 sd3_4pb trim_d3_n2 sd3_t2n VSS nfet_03v3 w=2.55u l=0.28u
 Xcb2oa_SD3 VSS sd3_2oa VSS VSS nfet_03v3 w=0.5u l=0.28u
+Xcb3ob_SD3 VSS sd3_3ob VSS VSS nfet_03v3 w=0.5u l=0.28u
 Xtfa3_SD3 sd3_f3a trim_d3_f3 sd3_1pa VSS nfet_03v3 w=0.6u l=0.28u
 Xtfb3_SD3 sd3_4pb trim_d3_f3 sd3_f3b VSS nfet_03v3 w=0.545u l=0.28u
 Xtfa0_SD3 sd3_f0a trim_d3_f0 sd3_1pa VSS nfet_03v3 w=0.5u l=0.28u
@@ -708,6 +721,8 @@ Xb2n2_SD3 D3 sd3_o2 VSS VSS nfet_03v3 w=4u l=0.28u
 Xb2p0_SD3 D3 sd3_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xb2p1_SD3 D3 sd3_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xb2p2_SD3 D3 sd3_o2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
+Xpxa_SD3 sd3_1pa VDD_WIRE_SW sd3_x VDD_WIRE_SW pfet_03v3 w=6u l=0.28u
+Xpxb_SD3 sd3_4pb VDD_WIRE_SW sd3_x VDD_WIRE_SW pfet_03v3 w=6u l=0.28u
 Xpl1_SE3 se3_2oa se3_3ob se3_1pa VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xpl2_SE3 se3_2oa se3_3ob se3_1pa VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
 Xpi1_SE3 se3_1pa SL_P se3_x VDD_WIRE_SW pfet_03v3 w=8u l=0.28u
@@ -749,6 +764,7 @@ Xtn1_SE3 se3_t1n trim_e3_n1 se3_4pb VSS nfet_03v3 w=1.275u l=0.28u
 Xtp2_SE3 se3_t2p trim_e3_p2 se3_1pa VSS nfet_03v3 w=2.665u l=0.28u
 Xtn2_SE3 se3_4pb trim_e3_n2 se3_t2n VSS nfet_03v3 w=2.55u l=0.28u
 Xcb2oa_SE3 VSS se3_2oa VSS VSS nfet_03v3 w=0.5u l=0.28u
+Xcb3ob_SE3 VSS se3_3ob VSS VSS nfet_03v3 w=0.5u l=0.28u
 Xtfa3_SE3 se3_f3a trim_e3_f3 se3_1pa VSS nfet_03v3 w=0.6u l=0.28u
 Xtfb3_SE3 se3_4pb trim_e3_f3 se3_f3b VSS nfet_03v3 w=0.525u l=0.28u
 Xtfa0_SE3 se3_f0a trim_e3_f0 se3_1pa VSS nfet_03v3 w=0.5u l=0.28u

@@ -1,0 +1,18 @@
+gen_bench wired: 295 instances, 59 stub masters, 2253 monitored bits, 0 structural findings
+island rails: 61 pins on island rails checked against their switch output, 0 off it
+built in 13 s
+== 1 power up
+FLOAT-EXCEPTION pad_tlp.VSS=z (named exception, isolated)
+FLOAT-EXCEPTION pad_tlp.VDD=z (named exception, isolated)
+== 5 pads
+pads: 16 input pads checked (IE = 1, OE = 0), 15 output / analog pads
+== 2 reset values
+== 3 field walk
+WARN side_effect ctle.state.state: also changed ['c_rxselect_en'] (not documented for this field in ctl_ports.txt)
+WARN side_effect usbhs.config.tx_enable: also changed ['c_wiredtx_bias_en'] (not documented for this field in ctl_ports.txt)
+rejected: wiredtx.config.postcursor_code=255: ERROR_INFO=0x2C CONFIG_ERROR=0x08
+rejected: wiredtx.config.postcursor_code=255: ERROR_INFO=0x2C CONFIG_ERROR=0x08
+== 4 host link
+host link: {'samples': 400, 'sample_ns': 2, 'mismatches': 0, 'toggles': {'D2H_CLK': 62, 'D2H[9]': 10, 'D2H[8]': 6, 'D2H[7]': 10, 'D2H[5]': 6, 'D2H[2]': 6, 'D2H[0]': 10, 'D2H[6]': 8, 'D2H[4]': 6, 'D2H[3]': 6, 'D2H[1]': 6}}
+== reset pulse
+CHIP_SMOKE wired PASS: 0 faults, 2 warnings, 128/145 c_* ports toggled at every consumer, 258 s -> /var/tmp/v12-work-wired-ibTUaF/run_wired/signoff/chip_smoke/test/summary.json

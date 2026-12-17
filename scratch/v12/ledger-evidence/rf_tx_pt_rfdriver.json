@@ -1,0 +1,2951 @@
+{
+  "block": "pt_rfdriver",
+  "gds_sha256": "dbdd420522d2e41c9d955b99685f841790de431597bcf3ec928d23cdfa579963",
+  "gds_path": "projects/programmable_transceiver_platform/analog/rf_tx/generated/rfdriver.gds",
+  "unchanged_in_v12_and_v13": true,
+  "requirements_verified": [],
+  "requirements_audited_not_graduated": {
+    "RF-TX-MUTE": "Full transistor-level XPAD + full-R+C chain mute isolation across TT/SS/FF x typ/high pad metal is 9.48..35.26 dB vs >= 40.0 dB limit (pre_on remains 1 during mute=1 so pre-amp/source-follower LO-modulated drive couples across 640 um O_P/O_N C_gd).",
+    "RF-BLE-IBE": "Across 29 corner/sensitivity tables on extracted sel_dac=1 full-R+C chain (pt_lo_txbuf 27049b2e + pt_txmix_i/q + pt_txsum + pt_rfdriver dbdd4205 + pad_rftxpad 12e14aaf), out-of-band IBE is <= -42.87 dBm @2MHz and <= -45.52 dBm @>=3MHz, but at slow corners (ss 3.15-3.50V) extracted pt_lo_txbuf r6 exhibits a ~36%/64% LO duty-cycle split that DC-clips pt_rfdriver so constant-envelope carrier power drops to -17.85 dBm < 0.0 dBm.",
+    "RF-154-PSD": "Relative PSD at |f-fc|>3.5 MHz is <= -35.24 dBr (abs <= -46.92 dBm/100kHz), but fails non-degeneracy gate at slow corners where pt_lo_txbuf r6 LO duty-cycle split DC-clips modulated O-QPSK output to -17.83 dBm (EVM up to 100.2%).",
+    "RF-154-EVM": "Typical/fast corners meet O-QPSK EVM <= 35%, but slow corners suffer pt_lo_txbuf r6 LO duty-cycle DC clipping (worst EVM 100.23% > 35%, min P_out -17.83 dBm < -3.0 dBm)."
+  },
+  "companion_blocks": {
+    "pt_rfdriver": {
+      "gds_path": "projects/programmable_transceiver_platform/analog/rf_tx/generated/rfdriver.gds",
+      "gds_sha256": "dbdd420522d2e41c9d955b99685f841790de431597bcf3ec928d23cdfa579963"
+    },
+    "pt_lo_txbuf": {
+      "gds_path": "projects/programmable_transceiver_platform/analog/timing/generated/lo_txbuf.gds",
+      "gds_sha256": "27049b2e0bb5a7a85ecd8a3ceff877d41b6a1c1ccee249b0fa2c8a9b7ee9f667"
+    },
+    "pt_txmix_i": {
+      "gds_path": "projects/programmable_transceiver_platform/analog/rf_tx/generated/txmix_i.gds",
+      "gds_sha256": "7401b14714ef5b8ae8e37016238838ff582b3765901266c0aa8e0fae069e4c6d"
+    },
+    "pt_txmix_q": {
+      "gds_path": "projects/programmable_transceiver_platform/analog/rf_tx/generated/txmix_q.gds",
+      "gds_sha256": "47a81a7ab18260dc20cc111d78fcbc14df83a06a0aa18d47ae21cd79e2ebc797"
+    },
+    "pt_txsum": {
+      "gds_path": "projects/programmable_transceiver_platform/analog/rf_tx/generated/txsum.gds",
+      "gds_sha256": "7f8747d8a54434627517084289b137c5f362ba2531c9d68333ecfc4c359350e5"
+    },
+    "pad_rftxpad": {
+      "gds_path": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/rf-tx/pad.gds",
+      "gds_sha256": "12e14aafe915c6fd075963f0534c7e76f5ff251334aa9045ff254028807baf65"
+    },
+    "pt_dac_i": {
+      "gds_path": "projects/programmable_transceiver_platform/analog/converters/generated/dac_i.gds",
+      "gds_sha256": "0253061b32444a6a604e2c92708cf1c3b5b92d9fb880a2d3870c1410951ece60"
+    },
+    "pt_dac_q": {
+      "gds_path": "projects/programmable_transceiver_platform/analog/converters/generated/dac_q.gds",
+      "gds_sha256": "dc84eebf89cfe0d2ad0b888fd9cf73d4629cbae01851d689b25058079cc66b71"
+    }
+  },
+  "verification_script": "scratch/v12/ledger-evidence/verify_rf_tx_ledger.py",
+  "verification_script_sha256": "8f2f465039c8eaf3de56906f06018d9228b6a291fa937e6577b32ec9450fb3e8",
+  "netlist_provenance": {
+    "pt_lo_txbuf_rc_sha256": "bbf33ce9a2fcc89666ad8930e307b133bdeda3283e8a530ea470cfdf5cdc43ef",
+    "pt_rfdriver_rc_gf_sha256": "c09aa4152be8a09c56a7491b4b615e1c20a6ca2f86f009d91a40bfd5f148b9e5",
+    "pt_txmix_i_rc_sha256": "a8daecef24f8934f38d02ce29a13d2c603cfca239cacea55e3669e13edb42106",
+    "pt_txmix_q_rc_sha256": "7c08bec3e8641e91c0b31d45fa3d73c5727df00ae84039905ba57a7a29235c21",
+    "pt_txsum_rc_sha256": "a6253d2754329b51e4b723ddd310e415d1cfe16695a1fea680ed0e5209f1f8b1",
+    "pad_rftxpad_typ_sha256": "9e78b991d7e0ed4b521347ccf7e9f1c468270ed72ec399ec7bd3ea69d2c234de",
+    "pad_rftxpad_high_sha256": "82f20da3d027ea92ed4a35dfdacd1fe8b66f43028d8703f46fb8c499fa7e04ca",
+    "tx_route_loads_sha256": "73bce21bd16a39dd9406b928d44721f54fa2d18c629d3e6e80e6c89e4051c753",
+    "top_max_spef_gz_sha256": "e27229c88ee80b5eeedf04ba23dc6f6929b29066a57b224edd9db223efc06688",
+    "released_dac_i_sha256": "25162178037f7f83b09c059e125e53e3ed55759cc994ea67ac6bd2782e13b0e1",
+    "released_dac_q_sha256": "e4651627593d39c42bffe404e9f6db1d2307a2b55ff9d536541413be39ed10e3",
+    "package_channel_rf_sha256": "b7135ee771d50ce08247707bf619f9e75141c71a79b4c03adc64b17737a33cbd"
+  },
+  "headline": {
+    "rf_tx_mute": {
+      "cases_evaluated": 6,
+      "min_mute_isolation_dB": 9.477,
+      "max_mute_isolation_dB": 35.258,
+      "limit_dB": 40.0,
+      "all_pass": false
+    },
+    "rf_ble_ibe": {
+      "corners_evaluated": 29,
+      "min_carrier_pout_dBm": -17.847,
+      "required_carrier_pout_dBm": 0.0,
+      "worst_2MHz_1MHzBW_dBm": -42.871,
+      "limit_2MHz_dBm": -20.0,
+      "worst_ge3MHz_1MHzBW_dBm": -45.518,
+      "worst_40MHz_dac_image_1MHzBW_dBm": -46.61,
+      "limit_ge3MHz_dBm": -30.0,
+      "all_pass": false
+    },
+    "rf_154_psd": {
+      "corners_evaluated": 29,
+      "worst_gt3p5MHz_rel_dBr": -35.236,
+      "limit_rel_dBr": -20.0,
+      "worst_gt3p5MHz_abs_100kRBW_dBm": -46.923,
+      "limit_abs_dBm": -30.0,
+      "all_pass": false
+    },
+    "rf_154_evm": {
+      "corners_evaluated": 29,
+      "worst_evm_rms_pct": 100.232,
+      "limit_evm_pct": 35.0,
+      "min_pout_dBm": -17.833,
+      "max_pout_dBm": -0.408,
+      "limit_min_pout_dBm": -3.0,
+      "all_pass": false
+    },
+    "runtime_s": 797.6
+  },
+  "rf_tx_mute": {
+    "corners": {
+      "typ": {
+        "ff_22C_3.35V": {
+          "pout_unmuted_dBm": -0.908,
+          "pout_muted_dBm": -36.155,
+          "mute_isolation_dB": 35.247,
+          "idd_unmuted_mA": 53.884,
+          "idd_muted_mA": 20.297,
+          "pad_model": "full_transistor_XPAD_physical_r_typ",
+          "passes_40dB": false
+        },
+        "ss_32C_3.15V": {
+          "pout_unmuted_dBm": -67.763,
+          "pout_muted_dBm": -77.425,
+          "mute_isolation_dB": 9.662,
+          "idd_unmuted_mA": 50.841,
+          "idd_muted_mA": 19.544,
+          "pad_model": "full_transistor_XPAD_physical_r_typ",
+          "passes_40dB": false
+        },
+        "typical_27C_3.30V": {
+          "pout_unmuted_dBm": -6.079,
+          "pout_muted_dBm": -37.473,
+          "mute_isolation_dB": 31.394,
+          "idd_unmuted_mA": 52.479,
+          "idd_muted_mA": 19.967,
+          "pad_model": "full_transistor_XPAD_physical_r_typ",
+          "passes_40dB": false
+        }
+      },
+      "high": {
+        "ff_22C_3.35V": {
+          "pout_unmuted_dBm": -0.981,
+          "pout_muted_dBm": -36.239,
+          "mute_isolation_dB": 35.258,
+          "idd_unmuted_mA": 53.882,
+          "idd_muted_mA": 20.297,
+          "pad_model": "full_transistor_XPAD_physical_r_high",
+          "passes_40dB": false
+        },
+        "ss_32C_3.15V": {
+          "pout_unmuted_dBm": -68.01,
+          "pout_muted_dBm": -77.487,
+          "mute_isolation_dB": 9.477,
+          "idd_unmuted_mA": 50.841,
+          "idd_muted_mA": 19.544,
+          "pad_model": "full_transistor_XPAD_physical_r_high",
+          "passes_40dB": false
+        },
+        "typical_27C_3.30V": {
+          "pout_unmuted_dBm": -6.157,
+          "pout_muted_dBm": -37.556,
+          "mute_isolation_dB": 31.399,
+          "idd_unmuted_mA": 52.48,
+          "idd_muted_mA": 19.967,
+          "pad_model": "full_transistor_XPAD_physical_r_high",
+          "passes_40dB": false
+        }
+      }
+    },
+    "sensitivity": {},
+    "negative_controls": {
+      "mute_stuck_0_high_tt": {
+        "pout_unmuted_dBm": -6.157,
+        "pout_muted_stuck0_dBm": -6.157,
+        "mute_isolation_dB": 0.0,
+        "passes_40dB": false
+      }
+    }
+  },
+  "direct_4quad_spice_crosscheck": {
+    "ss_32C_3.15V": {
+      "quad_pouts_dBm": [
+        -22.574,
+        -52.391,
+        -16.733,
+        -16.393
+      ],
+      "quad_phases_deg": [
+        103.64,
+        -147.41,
+        -24.96,
+        -120.59
+      ],
+      "model_vs_direct_spice_nmse_dB": -2.06
+    },
+    "typical_27C_3.30V": {
+      "quad_pouts_dBm": [
+        -11.543,
+        -1.92,
+        -1.119,
+        -0.078
+      ],
+      "quad_phases_deg": [
+        167.9,
+        112.9,
+        51.35,
+        -75.34
+      ],
+      "model_vs_direct_spice_nmse_dB": -7.2
+    }
+  },
+  "modulation_negative_controls": {
+    "rf_ble_ibe_overdev_rect_fsk": {
+      "ibe_2MHz_1MHzBW_dBm": -17.236,
+      "ibe_ge3MHz_1MHzBW_dBm": -32.092,
+      "passes_rf_ble_ibe": false
+    },
+    "rf_154_psd_unshaped_rect_2Msym_qpsk": {
+      "max_psd_gt3p5MHz_rel_dBr": -18.046,
+      "passes_rf_154_psd_rel_20dBr": false
+    },
+    "rf_154_evm_swapped_iq": {
+      "evm_rms_pct": 19.464,
+      "passes_rf_154_evm_35pct": true
+    }
+  },
+  "pad_ac_equivalent_models": {
+    "high_typical_27C_3.30V": {
+      "r_ser_ohm": 2.87952,
+      "c_leg_F": 1.1675557032119416e-12
+    },
+    "high_ss_22C_3.35V": {
+      "r_ser_ohm": 3.18101,
+      "c_leg_F": 1.2109325130642971e-12
+    },
+    "high_ff_32C_3.35V": {
+      "r_ser_ohm": 2.56899,
+      "c_leg_F": 1.122932088540666e-12
+    },
+    "high_fs_22C_3.35V": {
+      "r_ser_ohm": 2.87234,
+      "c_leg_F": 1.1660281128320288e-12
+    },
+    "typ_ss_32C_3.15V": {
+      "r_ser_ohm": 1.46588,
+      "c_leg_F": 1.2291094268942863e-12
+    },
+    "high_typical_22C_3.15V": {
+      "r_ser_ohm": 2.87359,
+      "c_leg_F": 1.1675290582160234e-12
+    },
+    "high_ss_32C_3.15V": {
+      "r_ser_ohm": 3.19709,
+      "c_leg_F": 1.21509943061708e-12
+    },
+    "high_sf_22C_3.15V": {
+      "r_ser_ohm": 2.87359,
+      "c_leg_F": 1.1675293557302567e-12
+    },
+    "high_fs_32C_3.15V": {
+      "r_ser_ohm": 2.88803,
+      "c_leg_F": 1.1698934105202427e-12
+    },
+    "typ_ff_22C_3.35V": {
+      "r_ser_ohm": 1.15398,
+      "c_leg_F": 1.128751768863422e-12
+    },
+    "high_typical_22C_3.35V": {
+      "r_ser_ohm": 2.87204,
+      "c_leg_F": 1.1660050374530207e-12
+    },
+    "high_ss_32C_3.35V": {
+      "r_ser_ohm": 3.19566,
+      "c_leg_F": 1.2134439276955354e-12
+    },
+    "high_sf_22C_3.35V": {
+      "r_ser_ohm": 2.87204,
+      "c_leg_F": 1.166004846763052e-12
+    },
+    "high_fs_32C_3.35V": {
+      "r_ser_ohm": 2.88662,
+      "c_leg_F": 1.1683770098974832e-12
+    },
+    "pess2dB_Q20_37C_typical_37C_3.30V": {
+      "r_ser_ohm": 2.89277,
+      "c_leg_F": 1.1697949237132295e-12
+    },
+    "high_typical_32C_3.15V": {
+      "r_ser_ohm": 2.88738,
+      "c_leg_F": 1.1698412264988705e-12
+    },
+    "high_ff_22C_3.15V": {
+      "r_ser_ohm": 2.55669,
+      "c_leg_F": 1.1221439702780407e-12
+    },
+    "high_sf_32C_3.15V": {
+      "r_ser_ohm": 2.88734,
+      "c_leg_F": 1.1698383015461668e-12
+    },
+    "high_ss_22C_3.50V": {
+      "r_ser_ohm": 3.17993,
+      "c_leg_F": 1.2097523039119709e-12
+    },
+    "pess2dB_Q20_37C_ss_37C_3.15V": {
+      "r_ser_ohm": 3.2038,
+      "c_leg_F": 1.2162839571065574e-12
+    },
+    "high_typical_32C_3.35V": {
+      "r_ser_ohm": 2.88597,
+      "c_leg_F": 1.168325627098502e-12
+    },
+    "high_ff_22C_3.35V": {
+      "r_ser_ohm": 2.55544,
+      "c_leg_F": 1.1207631899283004e-12
+    },
+    "high_sf_32C_3.35V": {
+      "r_ser_ohm": 2.88592,
+      "c_leg_F": 1.168322053142869e-12
+    },
+    "high_ss_32C_3.50V": {
+      "r_ser_ohm": 3.19469,
+      "c_leg_F": 1.212270547581831e-12
+    },
+    "pess2dB_Q20_37C_ff_37C_3.35V": {
+      "r_ser_ohm": 2.5757,
+      "c_leg_F": 1.1239885581453635e-12
+    },
+    "high_ss_22C_3.15V": {
+      "r_ser_ohm": 3.1826,
+      "c_leg_F": 1.2125971490825015e-12
+    },
+    "high_ff_32C_3.15V": {
+      "r_ser_ohm": 2.57034,
+      "c_leg_F": 1.1243203467715524e-12
+    },
+    "high_fs_22C_3.15V": {
+      "r_ser_ohm": 2.87388,
+      "c_leg_F": 1.167551730612512e-12
+    },
+    "typ_typical_27C_3.30V": {
+      "r_ser_ohm": 1.30899,
+      "c_leg_F": 1.1782818596500964e-12
+    }
+  },
+  "modulation_corners": {
+    "high_typical_27C_3.30V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -4.25,
+        "ibe_2MHz_1MHzBW_dBm": -46.734,
+        "ibe_ge3MHz_1MHzBW_dBm": -49.336,
+        "ibe_2MHz_100kRBW_dBm": -55.573,
+        "ibe_ge3MHz_100kRBW_dBm": -57.976,
+        "dac_40MHz_image_1MHzBW_dBm": -50.577,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -4.253,
+        "carrier_ref_100kRBW_dBm": -15.293,
+        "max_psd_gt3p5MHz_rel_dBr": -35.654,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -50.946,
+        "dac_40MHz_image_rel_dBr": -39.26,
+        "evm_rms_pct": 19.563,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_ss_22C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -15.015,
+        "ibe_2MHz_1MHzBW_dBm": -57.503,
+        "ibe_ge3MHz_1MHzBW_dBm": -60.108,
+        "ibe_2MHz_100kRBW_dBm": -66.091,
+        "ibe_ge3MHz_100kRBW_dBm": -68.595,
+        "dac_40MHz_image_1MHzBW_dBm": -64.056,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -15.002,
+        "carrier_ref_100kRBW_dBm": -28.815,
+        "max_psd_gt3p5MHz_rel_dBr": -35.244,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -64.058,
+        "dac_40MHz_image_rel_dBr": -39.197,
+        "evm_rms_pct": 99.171,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": false,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_ff_32C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -1.141,
+        "ibe_2MHz_1MHzBW_dBm": -43.59,
+        "ibe_ge3MHz_1MHzBW_dBm": -46.236,
+        "ibe_2MHz_100kRBW_dBm": -52.494,
+        "ibe_ge3MHz_100kRBW_dBm": -54.836,
+        "dac_40MHz_image_1MHzBW_dBm": -47.329,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -1.127,
+        "carrier_ref_100kRBW_dBm": -12.078,
+        "max_psd_gt3p5MHz_rel_dBr": -35.566,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -47.645,
+        "dac_40MHz_image_rel_dBr": -39.184,
+        "evm_rms_pct": 10.597,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": true,
+        "passes_rf_154_evm_full": true
+      }
+    },
+    "high_fs_22C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -2.215,
+        "ibe_2MHz_1MHzBW_dBm": -44.686,
+        "ibe_ge3MHz_1MHzBW_dBm": -47.301,
+        "ibe_2MHz_100kRBW_dBm": -53.518,
+        "ibe_ge3MHz_100kRBW_dBm": -55.911,
+        "dac_40MHz_image_1MHzBW_dBm": -48.533,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -2.21,
+        "carrier_ref_100kRBW_dBm": -13.242,
+        "max_psd_gt3p5MHz_rel_dBr": -35.628,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -48.87,
+        "dac_40MHz_image_rel_dBr": -39.242,
+        "evm_rms_pct": 18.576,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": true,
+        "passes_rf_154_evm_full": true
+      }
+    },
+    "typ_ss_32C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -14.784,
+        "ibe_2MHz_1MHzBW_dBm": -57.272,
+        "ibe_ge3MHz_1MHzBW_dBm": -59.877,
+        "ibe_2MHz_100kRBW_dBm": -65.857,
+        "ibe_ge3MHz_100kRBW_dBm": -68.362,
+        "dac_40MHz_image_1MHzBW_dBm": -63.866,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -14.77,
+        "carrier_ref_100kRBW_dBm": -28.629,
+        "max_psd_gt3p5MHz_rel_dBr": -35.24,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -63.869,
+        "dac_40MHz_image_rel_dBr": -39.192,
+        "evm_rms_pct": 100.226,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": false,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_typical_22C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -5.496,
+        "ibe_2MHz_1MHzBW_dBm": -47.981,
+        "ibe_ge3MHz_1MHzBW_dBm": -50.582,
+        "ibe_2MHz_100kRBW_dBm": -56.798,
+        "ibe_ge3MHz_100kRBW_dBm": -59.229,
+        "dac_40MHz_image_1MHzBW_dBm": -51.813,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -5.501,
+        "carrier_ref_100kRBW_dBm": -16.557,
+        "max_psd_gt3p5MHz_rel_dBr": -35.703,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -52.26,
+        "dac_40MHz_image_rel_dBr": -39.314,
+        "evm_rms_pct": 20.671,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_ss_32C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -14.894,
+        "ibe_2MHz_1MHzBW_dBm": -57.382,
+        "ibe_ge3MHz_1MHzBW_dBm": -59.987,
+        "ibe_2MHz_100kRBW_dBm": -65.967,
+        "ibe_ge3MHz_100kRBW_dBm": -68.472,
+        "dac_40MHz_image_1MHzBW_dBm": -63.977,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -14.88,
+        "carrier_ref_100kRBW_dBm": -28.739,
+        "max_psd_gt3p5MHz_rel_dBr": -35.24,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -63.979,
+        "dac_40MHz_image_rel_dBr": -39.192,
+        "evm_rms_pct": 100.232,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": false,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_sf_22C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -8.841,
+        "ibe_2MHz_1MHzBW_dBm": -51.338,
+        "ibe_ge3MHz_1MHzBW_dBm": -53.927,
+        "ibe_2MHz_100kRBW_dBm": -60.156,
+        "ibe_ge3MHz_100kRBW_dBm": -62.6,
+        "dac_40MHz_image_1MHzBW_dBm": -55.174,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -8.857,
+        "carrier_ref_100kRBW_dBm": -19.956,
+        "max_psd_gt3p5MHz_rel_dBr": -35.714,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -55.671,
+        "dac_40MHz_image_rel_dBr": -39.347,
+        "evm_rms_pct": 23.572,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_fs_32C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -5.148,
+        "ibe_2MHz_1MHzBW_dBm": -47.624,
+        "ibe_ge3MHz_1MHzBW_dBm": -50.231,
+        "ibe_2MHz_100kRBW_dBm": -56.409,
+        "ibe_ge3MHz_100kRBW_dBm": -58.855,
+        "dac_40MHz_image_1MHzBW_dBm": -51.469,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -5.149,
+        "carrier_ref_100kRBW_dBm": -16.247,
+        "max_psd_gt3p5MHz_rel_dBr": -35.75,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -51.998,
+        "dac_40MHz_image_rel_dBr": -39.363,
+        "evm_rms_pct": 22.904,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "typ_ff_22C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -0.422,
+        "ibe_2MHz_1MHzBW_dBm": -42.871,
+        "ibe_ge3MHz_1MHzBW_dBm": -45.518,
+        "ibe_2MHz_100kRBW_dBm": -51.776,
+        "ibe_ge3MHz_100kRBW_dBm": -54.12,
+        "dac_40MHz_image_1MHzBW_dBm": -46.61,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -0.408,
+        "carrier_ref_100kRBW_dBm": -11.357,
+        "max_psd_gt3p5MHz_rel_dBr": -35.567,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -46.923,
+        "dac_40MHz_image_rel_dBr": -39.187,
+        "evm_rms_pct": 10.265,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": true,
+        "passes_rf_154_evm_full": true
+      }
+    },
+    "high_typical_22C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -3.532,
+        "ibe_2MHz_1MHzBW_dBm": -46.014,
+        "ibe_ge3MHz_1MHzBW_dBm": -48.619,
+        "ibe_2MHz_100kRBW_dBm": -54.857,
+        "ibe_ge3MHz_100kRBW_dBm": -57.254,
+        "dac_40MHz_image_1MHzBW_dBm": -49.852,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -3.534,
+        "carrier_ref_100kRBW_dBm": -14.563,
+        "max_psd_gt3p5MHz_rel_dBr": -35.627,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -50.191,
+        "dac_40MHz_image_rel_dBr": -39.235,
+        "evm_rms_pct": 18.805,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_ss_32C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -15.482,
+        "ibe_2MHz_1MHzBW_dBm": -57.97,
+        "ibe_ge3MHz_1MHzBW_dBm": -60.575,
+        "ibe_2MHz_100kRBW_dBm": -66.557,
+        "ibe_ge3MHz_100kRBW_dBm": -69.062,
+        "dac_40MHz_image_1MHzBW_dBm": -64.524,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -15.468,
+        "carrier_ref_100kRBW_dBm": -29.283,
+        "max_psd_gt3p5MHz_rel_dBr": -35.241,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -64.524,
+        "dac_40MHz_image_rel_dBr": -39.195,
+        "evm_rms_pct": 99.222,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": false,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_sf_22C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -6.08,
+        "ibe_2MHz_1MHzBW_dBm": -48.576,
+        "ibe_ge3MHz_1MHzBW_dBm": -51.167,
+        "ibe_2MHz_100kRBW_dBm": -57.434,
+        "ibe_ge3MHz_100kRBW_dBm": -59.826,
+        "dac_40MHz_image_1MHzBW_dBm": -52.429,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -6.091,
+        "carrier_ref_100kRBW_dBm": -17.143,
+        "max_psd_gt3p5MHz_rel_dBr": -35.658,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -52.8,
+        "dac_40MHz_image_rel_dBr": -39.251,
+        "evm_rms_pct": 20.652,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_fs_32C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -2.946,
+        "ibe_2MHz_1MHzBW_dBm": -45.42,
+        "ibe_ge3MHz_1MHzBW_dBm": -48.032,
+        "ibe_2MHz_100kRBW_dBm": -54.248,
+        "ibe_ge3MHz_100kRBW_dBm": -56.644,
+        "dac_40MHz_image_1MHzBW_dBm": -49.276,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -2.943,
+        "carrier_ref_100kRBW_dBm": -13.984,
+        "max_psd_gt3p5MHz_rel_dBr": -35.642,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -49.626,
+        "dac_40MHz_image_rel_dBr": -39.253,
+        "evm_rms_pct": 19.303,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": true,
+        "passes_rf_154_evm_full": true
+      }
+    },
+    "pess2dB_Q20_37C_typical_37C_3.30V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -8.198,
+        "ibe_2MHz_1MHzBW_dBm": -50.689,
+        "ibe_ge3MHz_1MHzBW_dBm": -53.286,
+        "ibe_2MHz_100kRBW_dBm": -59.553,
+        "ibe_ge3MHz_100kRBW_dBm": -61.944,
+        "dac_40MHz_image_1MHzBW_dBm": -54.478,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -8.207,
+        "carrier_ref_100kRBW_dBm": -19.215,
+        "max_psd_gt3p5MHz_rel_dBr": -35.703,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -54.919,
+        "dac_40MHz_image_rel_dBr": -39.292,
+        "evm_rms_pct": 17.661,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_typical_32C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -6.323,
+        "ibe_2MHz_1MHzBW_dBm": -48.812,
+        "ibe_ge3MHz_1MHzBW_dBm": -51.408,
+        "ibe_2MHz_100kRBW_dBm": -57.624,
+        "ibe_ge3MHz_100kRBW_dBm": -60.06,
+        "dac_40MHz_image_1MHzBW_dBm": -52.654,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -6.331,
+        "carrier_ref_100kRBW_dBm": -17.414,
+        "max_psd_gt3p5MHz_rel_dBr": -35.73,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -53.144,
+        "dac_40MHz_image_rel_dBr": -39.336,
+        "evm_rms_pct": 22.347,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_ff_22C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -0.625,
+        "ibe_2MHz_1MHzBW_dBm": -43.075,
+        "ibe_ge3MHz_1MHzBW_dBm": -45.72,
+        "ibe_2MHz_100kRBW_dBm": -51.978,
+        "ibe_ge3MHz_100kRBW_dBm": -54.32,
+        "dac_40MHz_image_1MHzBW_dBm": -46.803,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -0.612,
+        "carrier_ref_100kRBW_dBm": -11.564,
+        "max_psd_gt3p5MHz_rel_dBr": -35.564,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -47.128,
+        "dac_40MHz_image_rel_dBr": -39.175,
+        "evm_rms_pct": 10.804,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": true,
+        "passes_rf_154_evm_full": true
+      }
+    },
+    "high_sf_32C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -9.513,
+        "ibe_2MHz_1MHzBW_dBm": -52.016,
+        "ibe_ge3MHz_1MHzBW_dBm": -54.599,
+        "ibe_2MHz_100kRBW_dBm": -60.837,
+        "ibe_ge3MHz_100kRBW_dBm": -63.281,
+        "dac_40MHz_image_1MHzBW_dBm": -55.872,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -9.532,
+        "carrier_ref_100kRBW_dBm": -20.666,
+        "max_psd_gt3p5MHz_rel_dBr": -35.733,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -56.399,
+        "dac_40MHz_image_rel_dBr": -39.364,
+        "evm_rms_pct": 25.463,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_ss_22C_3.50V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -16.49,
+        "ibe_2MHz_1MHzBW_dBm": -58.979,
+        "ibe_ge3MHz_1MHzBW_dBm": -61.582,
+        "ibe_2MHz_100kRBW_dBm": -67.567,
+        "ibe_ge3MHz_100kRBW_dBm": -70.069,
+        "dac_40MHz_image_1MHzBW_dBm": -65.534,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -16.476,
+        "carrier_ref_100kRBW_dBm": -30.288,
+        "max_psd_gt3p5MHz_rel_dBr": -35.283,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -65.571,
+        "dac_40MHz_image_rel_dBr": -39.221,
+        "evm_rms_pct": 99.11,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": false,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "pess2dB_Q20_37C_ss_37C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -17.847,
+        "ibe_2MHz_1MHzBW_dBm": -60.335,
+        "ibe_ge3MHz_1MHzBW_dBm": -62.94,
+        "ibe_2MHz_100kRBW_dBm": -68.921,
+        "ibe_ge3MHz_100kRBW_dBm": -71.426,
+        "dac_40MHz_image_1MHzBW_dBm": -66.924,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -17.833,
+        "carrier_ref_100kRBW_dBm": -31.687,
+        "max_psd_gt3p5MHz_rel_dBr": -35.236,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -66.923,
+        "dac_40MHz_image_rel_dBr": -39.191,
+        "evm_rms_pct": 100.11,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": false,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_typical_32C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -4.293,
+        "ibe_2MHz_1MHzBW_dBm": -46.778,
+        "ibe_ge3MHz_1MHzBW_dBm": -49.379,
+        "ibe_2MHz_100kRBW_dBm": -55.618,
+        "ibe_ge3MHz_100kRBW_dBm": -58.019,
+        "dac_40MHz_image_1MHzBW_dBm": -50.624,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -4.297,
+        "carrier_ref_100kRBW_dBm": -15.341,
+        "max_psd_gt3p5MHz_rel_dBr": -35.651,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -50.993,
+        "dac_40MHz_image_rel_dBr": -39.256,
+        "evm_rms_pct": 19.865,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_ff_22C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -0.505,
+        "ibe_2MHz_1MHzBW_dBm": -42.954,
+        "ibe_ge3MHz_1MHzBW_dBm": -45.601,
+        "ibe_2MHz_100kRBW_dBm": -51.859,
+        "ibe_ge3MHz_100kRBW_dBm": -54.203,
+        "dac_40MHz_image_1MHzBW_dBm": -46.693,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -0.491,
+        "carrier_ref_100kRBW_dBm": -11.44,
+        "max_psd_gt3p5MHz_rel_dBr": -35.566,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -47.006,
+        "dac_40MHz_image_rel_dBr": -39.187,
+        "evm_rms_pct": 10.299,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": true,
+        "passes_rf_154_evm_full": true
+      }
+    },
+    "high_sf_32C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -6.852,
+        "ibe_2MHz_1MHzBW_dBm": -49.353,
+        "ibe_ge3MHz_1MHzBW_dBm": -51.938,
+        "ibe_2MHz_100kRBW_dBm": -58.21,
+        "ibe_ge3MHz_100kRBW_dBm": -60.603,
+        "dac_40MHz_image_1MHzBW_dBm": -53.215,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -6.865,
+        "carrier_ref_100kRBW_dBm": -17.941,
+        "max_psd_gt3p5MHz_rel_dBr": -35.681,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -53.622,
+        "dac_40MHz_image_rel_dBr": -39.267,
+        "evm_rms_pct": 22.169,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_ss_32C_3.50V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -16.899,
+        "ibe_2MHz_1MHzBW_dBm": -59.388,
+        "ibe_ge3MHz_1MHzBW_dBm": -61.991,
+        "ibe_2MHz_100kRBW_dBm": -67.975,
+        "ibe_ge3MHz_100kRBW_dBm": -70.479,
+        "dac_40MHz_image_1MHzBW_dBm": -65.945,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -16.885,
+        "carrier_ref_100kRBW_dBm": -30.694,
+        "max_psd_gt3p5MHz_rel_dBr": -35.265,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -65.959,
+        "dac_40MHz_image_rel_dBr": -39.207,
+        "evm_rms_pct": 99.069,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": false,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "pess2dB_Q20_37C_ff_37C_3.35V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -4.049,
+        "ibe_2MHz_1MHzBW_dBm": -46.504,
+        "ibe_ge3MHz_1MHzBW_dBm": -49.143,
+        "ibe_2MHz_100kRBW_dBm": -55.409,
+        "ibe_ge3MHz_100kRBW_dBm": -57.754,
+        "dac_40MHz_image_1MHzBW_dBm": -50.238,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -4.038,
+        "carrier_ref_100kRBW_dBm": -14.978,
+        "max_psd_gt3p5MHz_rel_dBr": -35.585,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -50.562,
+        "dac_40MHz_image_rel_dBr": -39.194,
+        "evm_rms_pct": 9.677,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_ss_22C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -13.937,
+        "ibe_2MHz_1MHzBW_dBm": -56.425,
+        "ibe_ge3MHz_1MHzBW_dBm": -59.029,
+        "ibe_2MHz_100kRBW_dBm": -65.01,
+        "ibe_ge3MHz_100kRBW_dBm": -67.515,
+        "dac_40MHz_image_1MHzBW_dBm": -63.017,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -13.922,
+        "carrier_ref_100kRBW_dBm": -27.779,
+        "max_psd_gt3p5MHz_rel_dBr": -35.241,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -63.02,
+        "dac_40MHz_image_rel_dBr": -39.193,
+        "evm_rms_pct": 100.161,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": false,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "high_ff_32C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -1.251,
+        "ibe_2MHz_1MHzBW_dBm": -43.702,
+        "ibe_ge3MHz_1MHzBW_dBm": -46.345,
+        "ibe_2MHz_100kRBW_dBm": -52.604,
+        "ibe_ge3MHz_100kRBW_dBm": -54.944,
+        "dac_40MHz_image_1MHzBW_dBm": -47.429,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -1.237,
+        "carrier_ref_100kRBW_dBm": -12.191,
+        "max_psd_gt3p5MHz_rel_dBr": -35.566,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -47.757,
+        "dac_40MHz_image_rel_dBr": -39.173,
+        "evm_rms_pct": 11.033,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": true,
+        "passes_rf_154_evm_full": true
+      }
+    },
+    "high_fs_22C_3.15V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -4.202,
+        "ibe_2MHz_1MHzBW_dBm": -46.676,
+        "ibe_ge3MHz_1MHzBW_dBm": -49.286,
+        "ibe_2MHz_100kRBW_dBm": -55.47,
+        "ibe_ge3MHz_100kRBW_dBm": -57.906,
+        "dac_40MHz_image_1MHzBW_dBm": -50.508,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -4.201,
+        "carrier_ref_100kRBW_dBm": -15.271,
+        "max_psd_gt3p5MHz_rel_dBr": -35.733,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -51.004,
+        "dac_40MHz_image_rel_dBr": -39.345,
+        "evm_rms_pct": 21.185,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    },
+    "typ_typical_27C_3.30V": {
+      "ble_1m_gfsk": {
+        "pout_dBm": -4.191,
+        "ibe_2MHz_1MHzBW_dBm": -46.676,
+        "ibe_ge3MHz_1MHzBW_dBm": -49.278,
+        "ibe_2MHz_100kRBW_dBm": -55.517,
+        "ibe_ge3MHz_100kRBW_dBm": -57.919,
+        "dac_40MHz_image_1MHzBW_dBm": -50.517,
+        "passes_rf_ble_ibe": true
+      },
+      "ieee_802154_oqpsk": {
+        "pout_dBm": -4.195,
+        "carrier_ref_100kRBW_dBm": -15.233,
+        "max_psd_gt3p5MHz_rel_dBr": -35.655,
+        "max_psd_gt3p5MHz_abs_100kRBW_dBm": -50.888,
+        "dac_40MHz_image_rel_dBr": -39.26,
+        "evm_rms_pct": 19.475,
+        "passes_rf_154_psd_rel_20dBr": true,
+        "passes_rf_154_psd_abs_30dBm": true,
+        "passes_rf_154_psd": true,
+        "passes_rf_154_evm_35pct": true,
+        "passes_rf_154_pout_m3dBm": false,
+        "passes_rf_154_evm_full": false
+      }
+    }
+  },
+  "amam_tables": {
+    "high_typical_27C_3.30V": [
+      {
+        "vin": 0.0,
+        "out_re": -3.7538190172604496e-05,
+        "out_im": 0.03672708659582267,
+        "out_vpk": 0.036727,
+        "pout_dBm": -18.7,
+        "phase_deg": 90.059,
+        "idd_rfdriver_mA": 51.536
+      },
+      {
+        "vin": 0.06,
+        "out_re": -0.00012320726334529586,
+        "out_im": -0.016936851772648174,
+        "out_vpk": 0.016937,
+        "pout_dBm": -25.423,
+        "phase_deg": -90.417,
+        "idd_rfdriver_mA": 52.143
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.009744440221248808,
+        "out_im": -0.08211157245863995,
+        "out_vpk": 0.082688,
+        "pout_dBm": -11.651,
+        "phase_deg": -96.768,
+        "idd_rfdriver_mA": 52.187
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.021063612121684377,
+        "out_im": -0.14350372948388587,
+        "out_vpk": 0.145041,
+        "pout_dBm": -6.77,
+        "phase_deg": -98.35,
+        "idd_rfdriver_mA": 52.331
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.04915544671559277,
+        "out_im": -0.1598270365802768,
+        "out_vpk": 0.167215,
+        "pout_dBm": -5.534,
+        "phase_deg": -107.095,
+        "idd_rfdriver_mA": 52.432
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.053819760506040926,
+        "out_im": -0.14604330637594348,
+        "out_vpk": 0.155645,
+        "pout_dBm": -6.157,
+        "phase_deg": -110.23,
+        "idd_rfdriver_mA": 52.48
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.056665041177842185,
+        "out_im": -0.13768055302825383,
+        "out_vpk": 0.148885,
+        "pout_dBm": -6.543,
+        "phase_deg": -112.371,
+        "idd_rfdriver_mA": 52.532
+      }
+    ],
+    "high_ss_22C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.025556583082189038,
+        "out_im": -0.030297154381457105,
+        "out_vpk": 0.039637,
+        "pout_dBm": -18.038,
+        "phase_deg": -49.851,
+        "idd_rfdriver_mA": 47.296
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.013460220534377957,
+        "out_im": -0.019775654075035815,
+        "out_vpk": 0.023922,
+        "pout_dBm": -22.424,
+        "phase_deg": -55.759,
+        "idd_rfdriver_mA": 46.881
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.01733608297559144,
+        "out_im": -0.003934393920154112,
+        "out_vpk": 0.017777,
+        "pout_dBm": -25.003,
+        "phase_deg": -167.213,
+        "idd_rfdriver_mA": 48.631
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.0004948472340176132,
+        "out_im": 0.002599812525033047,
+        "out_vpk": 0.002646,
+        "pout_dBm": -41.547,
+        "phase_deg": 100.777,
+        "idd_rfdriver_mA": 52.213
+      },
+      {
+        "vin": 0.68,
+        "out_re": -3.385338130846636e-05,
+        "out_im": 0.0012722238831989019,
+        "out_vpk": 0.001273,
+        "pout_dBm": -47.906,
+        "phase_deg": 91.524,
+        "idd_rfdriver_mA": 53.486
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.00018895284734065455,
+        "out_im": 0.0005438472593921001,
+        "out_vpk": 0.000576,
+        "pout_dBm": -54.796,
+        "phase_deg": 109.159,
+        "idd_rfdriver_mA": 53.953
+      },
+      {
+        "vin": 1.4,
+        "out_re": -8.201515319087438e-05,
+        "out_im": 0.00024782651646220366,
+        "out_vpk": 0.000261,
+        "pout_dBm": -61.666,
+        "phase_deg": 108.311,
+        "idd_rfdriver_mA": 54.169
+      }
+    ],
+    "high_ff_32C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.009952825254174095,
+        "out_im": 0.025101944838870394,
+        "out_vpk": 0.027003,
+        "pout_dBm": -21.372,
+        "phase_deg": 111.628,
+        "idd_rfdriver_mA": 53.431
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.026128124819927614,
+        "out_im": 0.013556947578554662,
+        "out_vpk": 0.029436,
+        "pout_dBm": -20.622,
+        "phase_deg": 27.423,
+        "idd_rfdriver_mA": 53.379
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.10890944513009908,
+        "out_im": 0.00650250648645747,
+        "out_vpk": 0.109103,
+        "pout_dBm": -9.243,
+        "phase_deg": 3.417,
+        "idd_rfdriver_mA": 53.318
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.20883884540924585,
+        "out_im": -0.0044000820919612256,
+        "out_vpk": 0.208885,
+        "pout_dBm": -3.602,
+        "phase_deg": -1.207,
+        "idd_rfdriver_mA": 53.408
+      },
+      {
+        "vin": 0.68,
+        "out_re": 0.2531647680377719,
+        "out_im": -0.03492039775235132,
+        "out_vpk": 0.255562,
+        "pout_dBm": -1.85,
+        "phase_deg": -7.854,
+        "idd_rfdriver_mA": 53.523
+      },
+      {
+        "vin": 1.0,
+        "out_re": 0.256266253583744,
+        "out_im": -0.048917488833503095,
+        "out_vpk": 0.260893,
+        "pout_dBm": -1.671,
+        "phase_deg": -10.807,
+        "idd_rfdriver_mA": 53.573
+      },
+      {
+        "vin": 1.4,
+        "out_re": 0.2567059392823707,
+        "out_im": -0.056725127223053735,
+        "out_vpk": 0.262899,
+        "pout_dBm": -1.604,
+        "phase_deg": -12.461,
+        "idd_rfdriver_mA": 53.578
+      }
+    ],
+    "high_fs_22C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.004743467625252749,
+        "out_im": 0.04378988484720712,
+        "out_vpk": 0.044046,
+        "pout_dBm": -17.122,
+        "phase_deg": 96.182,
+        "idd_rfdriver_mA": 52.695
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.015275885723260696,
+        "out_im": -0.02195022425580654,
+        "out_vpk": 0.026743,
+        "pout_dBm": -21.456,
+        "phase_deg": -55.165,
+        "idd_rfdriver_mA": 53.248
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.0414644537328391,
+        "out_im": -0.1126076440296569,
+        "out_vpk": 0.119999,
+        "pout_dBm": -8.416,
+        "phase_deg": -69.785,
+        "idd_rfdriver_mA": 53.319
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.05677016308553761,
+        "out_im": -0.18369721028206443,
+        "out_vpk": 0.192269,
+        "pout_dBm": -4.322,
+        "phase_deg": -72.827,
+        "idd_rfdriver_mA": 53.448
+      },
+      {
+        "vin": 0.68,
+        "out_re": 0.028831883413951872,
+        "out_im": -0.20806916108886314,
+        "out_vpk": 0.210057,
+        "pout_dBm": -3.553,
+        "phase_deg": -82.111,
+        "idd_rfdriver_mA": 53.493
+      },
+      {
+        "vin": 1.0,
+        "out_re": 0.01645827496610283,
+        "out_im": -0.19666605467479178,
+        "out_vpk": 0.197354,
+        "pout_dBm": -4.095,
+        "phase_deg": -85.216,
+        "idd_rfdriver_mA": 53.562
+      },
+      {
+        "vin": 1.4,
+        "out_re": 0.008983586799694292,
+        "out_im": -0.1870423298102286,
+        "out_vpk": 0.187258,
+        "pout_dBm": -4.551,
+        "phase_deg": -87.25,
+        "idd_rfdriver_mA": 53.615
+      }
+    ],
+    "typ_ss_32C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.027458476178818296,
+        "out_im": -0.03034550396104935,
+        "out_vpk": 0.040925,
+        "pout_dBm": -17.76,
+        "phase_deg": -47.859,
+        "idd_rfdriver_mA": 41.512
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.02476823552124292,
+        "out_im": -0.019164746004308484,
+        "out_vpk": 0.031317,
+        "pout_dBm": -20.084,
+        "phase_deg": -37.731,
+        "idd_rfdriver_mA": 41.357
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.0017318039783651249,
+        "out_im": 0.00037289060387492296,
+        "out_vpk": 0.001771,
+        "pout_dBm": -45.033,
+        "phase_deg": 167.849,
+        "idd_rfdriver_mA": 46.697
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.0006894881361865267,
+        "out_im": 0.0010930724077284767,
+        "out_vpk": 0.001292,
+        "pout_dBm": -47.772,
+        "phase_deg": 57.757,
+        "idd_rfdriver_mA": 49.782
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.00011270570042156908,
+        "out_im": 0.00022033107160189796,
+        "out_vpk": 0.000247,
+        "pout_dBm": -62.129,
+        "phase_deg": 117.091,
+        "idd_rfdriver_mA": 50.475
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.00010741981841562868,
+        "out_im": 7.209540311050328e-05,
+        "out_vpk": 0.000129,
+        "pout_dBm": -67.763,
+        "phase_deg": 146.132,
+        "idd_rfdriver_mA": 50.841
+      },
+      {
+        "vin": 1.4,
+        "out_re": -6.089839601463343e-05,
+        "out_im": 1.8347287750440804e-05,
+        "out_vpk": 6.4e-05,
+        "pout_dBm": -73.931,
+        "phase_deg": 163.234,
+        "idd_rfdriver_mA": 51.038
+      }
+    ],
+    "high_typical_22C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.0019351618759731132,
+        "out_im": 0.03351321460340677,
+        "out_vpk": 0.033569,
+        "pout_dBm": -19.481,
+        "phase_deg": 86.695,
+        "idd_rfdriver_mA": 49.668
+      },
+      {
+        "vin": 0.06,
+        "out_re": -0.0017600488624464514,
+        "out_im": -0.01752260047838071,
+        "out_vpk": 0.017611,
+        "pout_dBm": -25.084,
+        "phase_deg": -95.736,
+        "idd_rfdriver_mA": 50.289
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.0206746499560234,
+        "out_im": -0.07941550040054632,
+        "out_vpk": 0.082063,
+        "pout_dBm": -11.717,
+        "phase_deg": -104.592,
+        "idd_rfdriver_mA": 50.398
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.040465622952184685,
+        "out_im": -0.13491474866066439,
+        "out_vpk": 0.140853,
+        "pout_dBm": -7.025,
+        "phase_deg": -106.696,
+        "idd_rfdriver_mA": 50.61
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.06764749384472256,
+        "out_im": -0.13991488652575343,
+        "out_vpk": 0.15541,
+        "pout_dBm": -6.17,
+        "phase_deg": -115.803,
+        "idd_rfdriver_mA": 50.809
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.06420077173849965,
+        "out_im": -0.11710491986406114,
+        "out_vpk": 0.133549,
+        "pout_dBm": -7.487,
+        "phase_deg": -118.733,
+        "idd_rfdriver_mA": 50.949
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.062457514390807725,
+        "out_im": -0.10298974724564725,
+        "out_vpk": 0.120448,
+        "pout_dBm": -8.384,
+        "phase_deg": -121.234,
+        "idd_rfdriver_mA": 51.058
+      }
+    ],
+    "high_ss_32C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.027518620657000076,
+        "out_im": -0.02959305828407271,
+        "out_vpk": 0.040411,
+        "pout_dBm": -17.87,
+        "phase_deg": -47.08,
+        "idd_rfdriver_mA": 41.517
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.02489192099732118,
+        "out_im": -0.018761181659576413,
+        "out_vpk": 0.03117,
+        "pout_dBm": -20.125,
+        "phase_deg": -37.006,
+        "idd_rfdriver_mA": 41.365
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.001696766882054382,
+        "out_im": 0.00034153866915623564,
+        "out_vpk": 0.001731,
+        "pout_dBm": -45.235,
+        "phase_deg": 168.619,
+        "idd_rfdriver_mA": 46.706
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.0006858647834427124,
+        "out_im": 0.0010859371979198968,
+        "out_vpk": 0.001284,
+        "pout_dBm": -47.826,
+        "phase_deg": 57.724,
+        "idd_rfdriver_mA": 49.79
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.00011363126091403098,
+        "out_im": 0.000215030365298423,
+        "out_vpk": 0.000243,
+        "pout_dBm": -62.28,
+        "phase_deg": 117.854,
+        "idd_rfdriver_mA": 50.479
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.00010691077068671641,
+        "out_im": 6.61896734102119e-05,
+        "out_vpk": 0.000126,
+        "pout_dBm": -68.01,
+        "phase_deg": 148.238,
+        "idd_rfdriver_mA": 50.841
+      },
+      {
+        "vin": 1.4,
+        "out_re": -6.183920060811127e-05,
+        "out_im": 1.5675800814233294e-05,
+        "out_vpk": 6.4e-05,
+        "pout_dBm": -73.904,
+        "phase_deg": 165.776,
+        "idd_rfdriver_mA": 51.037
+      }
+    ],
+    "high_sf_22C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.0032751901441976216,
+        "out_im": 0.02578470045314023,
+        "out_vpk": 0.025992,
+        "pout_dBm": -21.703,
+        "phase_deg": 82.761,
+        "idd_rfdriver_mA": 45.492
+      },
+      {
+        "vin": 0.06,
+        "out_re": -0.008014543959888262,
+        "out_im": -0.008968315313741636,
+        "out_vpk": 0.012028,
+        "pout_dBm": -28.396,
+        "phase_deg": -131.786,
+        "idd_rfdriver_mA": 46.135
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.036819890663349376,
+        "out_im": -0.041721769925780396,
+        "out_vpk": 0.055645,
+        "pout_dBm": -15.091,
+        "phase_deg": -131.429,
+        "idd_rfdriver_mA": 46.319
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.06475638678262126,
+        "out_im": -0.07271156636401226,
+        "out_vpk": 0.097367,
+        "pout_dBm": -10.232,
+        "phase_deg": -131.688,
+        "idd_rfdriver_mA": 46.477
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.08221833147112396,
+        "out_im": -0.06998637230267564,
+        "out_vpk": 0.107972,
+        "pout_dBm": -9.334,
+        "phase_deg": -139.595,
+        "idd_rfdriver_mA": 46.985
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.07109524999532765,
+        "out_im": -0.05673111242438804,
+        "out_vpk": 0.090956,
+        "pout_dBm": -10.823,
+        "phase_deg": -141.412,
+        "idd_rfdriver_mA": 47.256
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.0672046350989351,
+        "out_im": -0.05001205323738426,
+        "out_vpk": 0.083772,
+        "pout_dBm": -11.538,
+        "phase_deg": -143.344,
+        "idd_rfdriver_mA": 47.408
+      }
+    ],
+    "high_fs_32C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.000996073689798841,
+        "out_im": 0.038612107946739846,
+        "out_vpk": 0.038625,
+        "pout_dBm": -18.263,
+        "phase_deg": 91.478,
+        "idd_rfdriver_mA": 51.607
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.00579011111362972,
+        "out_im": -0.019893825129547574,
+        "out_vpk": 0.020719,
+        "pout_dBm": -23.672,
+        "phase_deg": -73.772,
+        "idd_rfdriver_mA": 52.098
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.004995973421868006,
+        "out_im": -0.09653758174870972,
+        "out_vpk": 0.096667,
+        "pout_dBm": -10.294,
+        "phase_deg": -87.037,
+        "idd_rfdriver_mA": 52.18
+      },
+      {
+        "vin": 0.38,
+        "out_re": 5.867685405488537e-05,
+        "out_im": -0.15485266076231594,
+        "out_vpk": 0.154853,
+        "pout_dBm": -6.202,
+        "phase_deg": -89.978,
+        "idd_rfdriver_mA": 52.332
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.028059642874608784,
+        "out_im": -0.1606851095361569,
+        "out_vpk": 0.163117,
+        "pout_dBm": -5.75,
+        "phase_deg": -99.905,
+        "idd_rfdriver_mA": 52.42
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.029582131541976135,
+        "out_im": -0.1292203978725313,
+        "out_vpk": 0.132563,
+        "pout_dBm": -7.552,
+        "phase_deg": -102.894,
+        "idd_rfdriver_mA": 52.523
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.02998682294185414,
+        "out_im": -0.11281843810082277,
+        "out_vpk": 0.116736,
+        "pout_dBm": -8.656,
+        "phase_deg": -104.885,
+        "idd_rfdriver_mA": 52.596
+      }
+    ],
+    "typ_ff_22C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.010973335180662718,
+        "out_im": 0.026037980257580817,
+        "out_vpk": 0.028256,
+        "pout_dBm": -20.978,
+        "phase_deg": 112.852,
+        "idd_rfdriver_mA": 53.71
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.030026449525022706,
+        "out_im": 0.01749707494042915,
+        "out_vpk": 0.034752,
+        "pout_dBm": -19.18,
+        "phase_deg": 30.23,
+        "idd_rfdriver_mA": 53.668
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.12427258590721744,
+        "out_im": 0.01433356739514608,
+        "out_vpk": 0.125096,
+        "pout_dBm": -8.055,
+        "phase_deg": 6.579,
+        "idd_rfdriver_mA": 53.609
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.2332575563675641,
+        "out_im": 0.005928176051303194,
+        "out_vpk": 0.233333,
+        "pout_dBm": -2.64,
+        "phase_deg": 1.456,
+        "idd_rfdriver_mA": 53.707
+      },
+      {
+        "vin": 0.68,
+        "out_re": 0.2786655498501118,
+        "out_im": -0.024709899270398978,
+        "out_vpk": 0.279759,
+        "pout_dBm": -1.064,
+        "phase_deg": -5.067,
+        "idd_rfdriver_mA": 53.833
+      },
+      {
+        "vin": 1.0,
+        "out_re": 0.28219954005857084,
+        "out_im": -0.03869021127087281,
+        "out_vpk": 0.284839,
+        "pout_dBm": -0.908,
+        "phase_deg": -7.807,
+        "idd_rfdriver_mA": 53.884
+      },
+      {
+        "vin": 1.4,
+        "out_re": 0.283016695804651,
+        "out_im": -0.04706014462249135,
+        "out_vpk": 0.286903,
+        "pout_dBm": -0.845,
+        "phase_deg": -9.441,
+        "idd_rfdriver_mA": 53.887
+      }
+    ],
+    "high_typical_22C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.0007958081176489915,
+        "out_im": 0.03834713846773519,
+        "out_vpk": 0.038355,
+        "pout_dBm": -18.323,
+        "phase_deg": 91.189,
+        "idd_rfdriver_mA": 52.003
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.0020821983049158096,
+        "out_im": -0.018748261483964426,
+        "out_vpk": 0.018864,
+        "pout_dBm": -24.488,
+        "phase_deg": -83.663,
+        "idd_rfdriver_mA": 52.59
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.002612932333982244,
+        "out_im": -0.08972929934326666,
+        "out_vpk": 0.089767,
+        "pout_dBm": -10.938,
+        "phase_deg": -91.668,
+        "idd_rfdriver_mA": 52.644
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.009543881709208004,
+        "out_im": -0.15524919809274276,
+        "out_vpk": 0.155542,
+        "pout_dBm": -6.163,
+        "phase_deg": -93.518,
+        "idd_rfdriver_mA": 52.793
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.03724860680131533,
+        "out_im": -0.173903192353207,
+        "out_vpk": 0.177848,
+        "pout_dBm": -4.999,
+        "phase_deg": -102.09,
+        "idd_rfdriver_mA": 52.879
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.04397307541205978,
+        "out_im": -0.164431037705549,
+        "out_vpk": 0.170209,
+        "pout_dBm": -5.38,
+        "phase_deg": -104.972,
+        "idd_rfdriver_mA": 52.911
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.04804556156735612,
+        "out_im": -0.15769125655030952,
+        "out_vpk": 0.164848,
+        "pout_dBm": -5.658,
+        "phase_deg": -106.945,
+        "idd_rfdriver_mA": 52.96
+      }
+    ],
+    "high_ss_32C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.02415950038328287,
+        "out_im": -0.028775679297172244,
+        "out_vpk": 0.037573,
+        "pout_dBm": -18.503,
+        "phase_deg": -49.984,
+        "idd_rfdriver_mA": 47.234
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.013438467621697403,
+        "out_im": -0.018164266414212944,
+        "out_vpk": 0.022595,
+        "pout_dBm": -22.92,
+        "phase_deg": -53.505,
+        "idd_rfdriver_mA": 46.842
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.014836646302718578,
+        "out_im": -0.0027338341132328707,
+        "out_vpk": 0.015086,
+        "pout_dBm": -26.428,
+        "phase_deg": -169.56,
+        "idd_rfdriver_mA": 48.53
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.0005563102930156666,
+        "out_im": 0.0027620237602353635,
+        "out_vpk": 0.002817,
+        "pout_dBm": -41.003,
+        "phase_deg": 78.612,
+        "idd_rfdriver_mA": 51.927
+      },
+      {
+        "vin": 0.68,
+        "out_re": 4.9297945597863146e-05,
+        "out_im": 0.001193172332667375,
+        "out_vpk": 0.001194,
+        "pout_dBm": -48.459,
+        "phase_deg": 87.634,
+        "idd_rfdriver_mA": 53.056
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.00017321482796164744,
+        "out_im": 0.0004964507588064912,
+        "out_vpk": 0.000526,
+        "pout_dBm": -55.584,
+        "phase_deg": 109.234,
+        "idd_rfdriver_mA": 53.494
+      },
+      {
+        "vin": 1.4,
+        "out_re": -7.852182802072585e-05,
+        "out_im": 0.00020564462650895913,
+        "out_vpk": 0.00022,
+        "pout_dBm": -63.147,
+        "phase_deg": 110.898,
+        "idd_rfdriver_mA": 53.698
+      }
+    ],
+    "high_sf_22C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.0015818184030026595,
+        "out_im": 0.03137147549085664,
+        "out_vpk": 0.031411,
+        "pout_dBm": -20.058,
+        "phase_deg": 87.113,
+        "idd_rfdriver_mA": 50.029
+      },
+      {
+        "vin": 0.06,
+        "out_re": -0.006910021789426926,
+        "out_im": -0.011229791150444,
+        "out_vpk": 0.013185,
+        "pout_dBm": -27.598,
+        "phase_deg": -121.605,
+        "idd_rfdriver_mA": 50.636
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.029299646917603027,
+        "out_im": -0.0554791694120377,
+        "out_vpk": 0.062741,
+        "pout_dBm": -14.049,
+        "phase_deg": -117.839,
+        "idd_rfdriver_mA": 50.73
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.05210788225275653,
+        "out_im": -0.09997822482850993,
+        "out_vpk": 0.112743,
+        "pout_dBm": -8.958,
+        "phase_deg": -117.528,
+        "idd_rfdriver_mA": 50.814
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.07778970455427238,
+        "out_im": -0.10903057184897821,
+        "out_vpk": 0.133936,
+        "pout_dBm": -7.462,
+        "phase_deg": -125.507,
+        "idd_rfdriver_mA": 51.009
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.0792675049478906,
+        "out_im": -0.09968855075887122,
+        "out_vpk": 0.127362,
+        "pout_dBm": -7.899,
+        "phase_deg": -128.49,
+        "idd_rfdriver_mA": 51.033
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.07969752658776741,
+        "out_im": -0.09516295340574736,
+        "out_vpk": 0.124128,
+        "pout_dBm": -8.123,
+        "phase_deg": -129.946,
+        "idd_rfdriver_mA": 51.097
+      }
+    ],
+    "high_fs_32C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.003951004342484882,
+        "out_im": 0.04189853611524166,
+        "out_vpk": 0.042084,
+        "pout_dBm": -17.518,
+        "phase_deg": 95.387,
+        "idd_rfdriver_mA": 52.531
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.010986418866052785,
+        "out_im": -0.01961082393874553,
+        "out_vpk": 0.022479,
+        "pout_dBm": -22.965,
+        "phase_deg": -60.741,
+        "idd_rfdriver_mA": 53.014
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.028814810178399413,
+        "out_im": -0.10165834590273204,
+        "out_vpk": 0.105663,
+        "pout_dBm": -9.522,
+        "phase_deg": -74.175,
+        "idd_rfdriver_mA": 53.049
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.040046350996283515,
+        "out_im": -0.1695604623796053,
+        "out_vpk": 0.174225,
+        "pout_dBm": -5.178,
+        "phase_deg": -76.712,
+        "idd_rfdriver_mA": 53.159
+      },
+      {
+        "vin": 0.68,
+        "out_re": 0.012945844035081665,
+        "out_im": -0.19279793012469942,
+        "out_vpk": 0.193232,
+        "pout_dBm": -4.278,
+        "phase_deg": -86.159,
+        "idd_rfdriver_mA": 53.205
+      },
+      {
+        "vin": 1.0,
+        "out_re": 0.002040209773474583,
+        "out_im": -0.17957534867929828,
+        "out_vpk": 0.179587,
+        "pout_dBm": -4.915,
+        "phase_deg": -89.349,
+        "idd_rfdriver_mA": 53.271
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.0040220337236858035,
+        "out_im": -0.17000599617348341,
+        "out_vpk": 0.170054,
+        "pout_dBm": -5.388,
+        "phase_deg": -91.355,
+        "idd_rfdriver_mA": 53.321
+      }
+    ],
+    "pess2dB_Q20_37C_typical_37C_3.30V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.0018066125865977428,
+        "out_im": 0.02093279514261067,
+        "out_vpk": 0.021011,
+        "pout_dBm": -23.551,
+        "phase_deg": 85.067,
+        "idd_rfdriver_mA": 51.458
+      },
+      {
+        "vin": 0.06,
+        "out_re": -0.0020785382223165554,
+        "out_im": -0.013526760582649297,
+        "out_vpk": 0.013686,
+        "pout_dBm": -27.275,
+        "phase_deg": -98.736,
+        "idd_rfdriver_mA": 51.869
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.021683312462064983,
+        "out_im": -0.05082229077406504,
+        "out_vpk": 0.055255,
+        "pout_dBm": -15.153,
+        "phase_deg": -113.106,
+        "idd_rfdriver_mA": 51.922
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.04063292850543859,
+        "out_im": -0.08671436013978358,
+        "out_vpk": 0.095762,
+        "pout_dBm": -10.376,
+        "phase_deg": -115.107,
+        "idd_rfdriver_mA": 52.083
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.06271052267624633,
+        "out_im": -0.09402982084946857,
+        "out_vpk": 0.113023,
+        "pout_dBm": -8.937,
+        "phase_deg": -123.7,
+        "idd_rfdriver_mA": 52.203
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.06280291970051365,
+        "out_im": -0.08160191000714438,
+        "out_vpk": 0.102971,
+        "pout_dBm": -9.746,
+        "phase_deg": -127.583,
+        "idd_rfdriver_mA": 52.254
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.06300046543475209,
+        "out_im": -0.07575934350599987,
+        "out_vpk": 0.098532,
+        "pout_dBm": -10.128,
+        "phase_deg": -129.746,
+        "idd_rfdriver_mA": 52.294
+      }
+    ],
+    "high_typical_32C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.0017566223698476393,
+        "out_im": 0.03289913521334776,
+        "out_vpk": 0.032946,
+        "pout_dBm": -19.644,
+        "phase_deg": 86.944,
+        "idd_rfdriver_mA": 49.665
+      },
+      {
+        "vin": 0.06,
+        "out_re": -0.003383109364313583,
+        "out_im": -0.014173364858972465,
+        "out_vpk": 0.014572,
+        "pout_dBm": -26.73,
+        "phase_deg": -103.425,
+        "idd_rfdriver_mA": 50.23
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.023263554358377368,
+        "out_im": -0.0682050644482174,
+        "out_vpk": 0.072063,
+        "pout_dBm": -12.846,
+        "phase_deg": -108.834,
+        "idd_rfdriver_mA": 50.307
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.04393808603218465,
+        "out_im": -0.1186087711539782,
+        "out_vpk": 0.126486,
+        "pout_dBm": -7.959,
+        "phase_deg": -110.327,
+        "idd_rfdriver_mA": 50.48
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.06958292042607181,
+        "out_im": -0.12331481931739292,
+        "out_vpk": 0.141592,
+        "pout_dBm": -6.979,
+        "phase_deg": -119.435,
+        "idd_rfdriver_mA": 50.684
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.06465724773711584,
+        "out_im": -0.10043465176470877,
+        "out_vpk": 0.119447,
+        "pout_dBm": -8.456,
+        "phase_deg": -122.772,
+        "idd_rfdriver_mA": 50.823
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.06205843699833125,
+        "out_im": -0.08776289690152236,
+        "out_vpk": 0.107488,
+        "pout_dBm": -9.373,
+        "phase_deg": -125.265,
+        "idd_rfdriver_mA": 50.923
+      }
+    ],
+    "high_ff_22C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.010387051836197507,
+        "out_im": 0.02743820349374288,
+        "out_vpk": 0.029338,
+        "pout_dBm": -20.651,
+        "phase_deg": 110.735,
+        "idd_rfdriver_mA": 53.056
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.02862982082644917,
+        "out_im": 0.01094306895564169,
+        "out_vpk": 0.03065,
+        "pout_dBm": -20.271,
+        "phase_deg": 20.918,
+        "idd_rfdriver_mA": 53.047
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.11783884892070387,
+        "out_im": -0.005944904069339085,
+        "out_vpk": 0.117989,
+        "pout_dBm": -8.563,
+        "phase_deg": -2.888,
+        "idd_rfdriver_mA": 52.989
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.22066487416160382,
+        "out_im": -0.028768798866631445,
+        "out_vpk": 0.222532,
+        "pout_dBm": -3.052,
+        "phase_deg": -7.428,
+        "idd_rfdriver_mA": 53.1
+      },
+      {
+        "vin": 0.68,
+        "out_re": 0.2597280545836838,
+        "out_im": -0.06775485615819475,
+        "out_vpk": 0.26842,
+        "pout_dBm": -1.424,
+        "phase_deg": -14.621,
+        "idd_rfdriver_mA": 53.216
+      },
+      {
+        "vin": 1.0,
+        "out_re": 0.2602635524322088,
+        "out_im": -0.0856729512162433,
+        "out_vpk": 0.274002,
+        "pout_dBm": -1.245,
+        "phase_deg": -18.22,
+        "idd_rfdriver_mA": 53.267
+      },
+      {
+        "vin": 1.4,
+        "out_re": 0.25594059326742646,
+        "out_im": -0.09280587147671673,
+        "out_vpk": 0.272247,
+        "pout_dBm": -1.301,
+        "phase_deg": -19.931,
+        "idd_rfdriver_mA": 53.267
+      }
+    ],
+    "high_sf_32C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.0027768658460921337,
+        "out_im": 0.025753841398518766,
+        "out_vpk": 0.025903,
+        "pout_dBm": -21.733,
+        "phase_deg": 83.846,
+        "idd_rfdriver_mA": 45.579
+      },
+      {
+        "vin": 0.06,
+        "out_re": -0.008206767548398677,
+        "out_im": -0.006733673605157982,
+        "out_vpk": 0.010616,
+        "pout_dBm": -29.481,
+        "phase_deg": -140.631,
+        "idd_rfdriver_mA": 46.21
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.03499788695663295,
+        "out_im": -0.03443248127561256,
+        "out_vpk": 0.049096,
+        "pout_dBm": -16.179,
+        "phase_deg": -135.467,
+        "idd_rfdriver_mA": 46.356
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.06160293036202063,
+        "out_im": -0.06073957436794242,
+        "out_vpk": 0.086511,
+        "pout_dBm": -11.259,
+        "phase_deg": -135.404,
+        "idd_rfdriver_mA": 46.466
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.08007800448372471,
+        "out_im": -0.060282939486332655,
+        "out_vpk": 0.100232,
+        "pout_dBm": -9.98,
+        "phase_deg": -143.027,
+        "idd_rfdriver_mA": 46.912
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.06890745859886763,
+        "out_im": -0.04725936230713837,
+        "out_vpk": 0.083556,
+        "pout_dBm": -11.56,
+        "phase_deg": -145.556,
+        "idd_rfdriver_mA": 47.186
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.06495881591851117,
+        "out_im": -0.041449671772770064,
+        "out_vpk": 0.077057,
+        "pout_dBm": -12.264,
+        "phase_deg": -147.458,
+        "idd_rfdriver_mA": 47.329
+      }
+    ],
+    "high_ss_22C_3.50V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.024112905760715505,
+        "out_im": -0.02316461179914791,
+        "out_vpk": 0.033437,
+        "pout_dBm": -19.515,
+        "phase_deg": -43.851,
+        "idd_rfdriver_mA": 50.393
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.007302242662128117,
+        "out_im": -0.016216835036973607,
+        "out_vpk": 0.017785,
+        "pout_dBm": -24.999,
+        "phase_deg": -65.759,
+        "idd_rfdriver_mA": 50.049
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.03764525418092198,
+        "out_im": -0.00653778784800596,
+        "out_vpk": 0.038209,
+        "pout_dBm": -18.357,
+        "phase_deg": -170.148,
+        "idd_rfdriver_mA": 50.766
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.006976527217621065,
+        "out_im": -0.000999994725815515,
+        "out_vpk": 0.007048,
+        "pout_dBm": -33.039,
+        "phase_deg": -171.843,
+        "idd_rfdriver_mA": 53.298
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.0009092691394963898,
+        "out_im": 0.000980900410744121,
+        "out_vpk": 0.001338,
+        "pout_dBm": -47.474,
+        "phase_deg": 132.83,
+        "idd_rfdriver_mA": 54.836
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.00019826115985840126,
+        "out_im": 0.00044720600514227177,
+        "out_vpk": 0.000489,
+        "pout_dBm": -56.211,
+        "phase_deg": 113.909,
+        "idd_rfdriver_mA": 55.383
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.0001759432478108301,
+        "out_im": 0.00021882216081068053,
+        "out_vpk": 0.000281,
+        "pout_dBm": -61.033,
+        "phase_deg": 128.801,
+        "idd_rfdriver_mA": 55.545
+      }
+    ],
+    "pess2dB_Q20_37C_ss_37C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.019772756835174377,
+        "out_im": -0.020863693277158972,
+        "out_vpk": 0.028745,
+        "pout_dBm": -20.829,
+        "phase_deg": -46.538,
+        "idd_rfdriver_mA": 41.1
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.01991433731516458,
+        "out_im": -0.01521890745614774,
+        "out_vpk": 0.025064,
+        "pout_dBm": -22.019,
+        "phase_deg": -37.388,
+        "idd_rfdriver_mA": 41.187
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.001610964704566118,
+        "out_im": 0.0009027028814055444,
+        "out_vpk": 0.001847,
+        "pout_dBm": -44.672,
+        "phase_deg": 29.264,
+        "idd_rfdriver_mA": 46.706
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.0012054761335867621,
+        "out_im": 0.0010780054823174387,
+        "out_vpk": 0.001617,
+        "pout_dBm": -45.825,
+        "phase_deg": 41.805,
+        "idd_rfdriver_mA": 49.647
+      },
+      {
+        "vin": 0.68,
+        "out_re": 3.630269012108673e-05,
+        "out_im": 0.00034282711643382225,
+        "out_vpk": 0.000345,
+        "pout_dBm": -59.25,
+        "phase_deg": 83.955,
+        "idd_rfdriver_mA": 50.264
+      },
+      {
+        "vin": 1.0,
+        "out_re": -7.423718276698208e-05,
+        "out_im": 9.672778738705113e-05,
+        "out_vpk": 0.000122,
+        "pout_dBm": -68.278,
+        "phase_deg": 127.506,
+        "idd_rfdriver_mA": 50.602
+      },
+      {
+        "vin": 1.4,
+        "out_re": -5.124746800813156e-05,
+        "out_im": 2.2170048692552428e-05,
+        "out_vpk": 5.6e-05,
+        "pout_dBm": -75.061,
+        "phase_deg": 156.606,
+        "idd_rfdriver_mA": 50.792
+      }
+    ],
+    "high_typical_32C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.0005969570457645324,
+        "out_im": 0.03710686460851707,
+        "out_vpk": 0.037112,
+        "pout_dBm": -18.61,
+        "phase_deg": 90.922,
+        "idd_rfdriver_mA": 51.872
+      },
+      {
+        "vin": 0.06,
+        "out_re": -0.000267525522228064,
+        "out_im": -0.01566794030207909,
+        "out_vpk": 0.01567,
+        "pout_dBm": -26.098,
+        "phase_deg": -90.978,
+        "idd_rfdriver_mA": 52.399
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.008103142475177042,
+        "out_im": -0.07834550317591653,
+        "out_vpk": 0.078763,
+        "pout_dBm": -12.074,
+        "phase_deg": -95.905,
+        "idd_rfdriver_mA": 52.423
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.017420107750740026,
+        "out_im": -0.13876698100817078,
+        "out_vpk": 0.139856,
+        "pout_dBm": -7.086,
+        "phase_deg": -97.155,
+        "idd_rfdriver_mA": 52.536
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.04474740627009019,
+        "out_im": -0.1576767177279564,
+        "out_vpk": 0.163903,
+        "pout_dBm": -5.708,
+        "phase_deg": -105.844,
+        "idd_rfdriver_mA": 52.616
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.05019838921381607,
+        "out_im": -0.1457455822246273,
+        "out_vpk": 0.154148,
+        "pout_dBm": -6.241,
+        "phase_deg": -109.005,
+        "idd_rfdriver_mA": 52.653
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.05349839684138649,
+        "out_im": -0.13931194360291657,
+        "out_vpk": 0.149231,
+        "pout_dBm": -6.523,
+        "phase_deg": -111.008,
+        "idd_rfdriver_mA": 52.695
+      }
+    ],
+    "high_ff_22C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.010894742144591164,
+        "out_im": 0.025887370197731446,
+        "out_vpk": 0.028086,
+        "pout_dBm": -21.03,
+        "phase_deg": 112.824,
+        "idd_rfdriver_mA": 53.708
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.02959871281542528,
+        "out_im": 0.017994621215253304,
+        "out_vpk": 0.034639,
+        "pout_dBm": -19.209,
+        "phase_deg": 31.298,
+        "idd_rfdriver_mA": 53.663
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.12299357183900692,
+        "out_im": 0.016312210484385237,
+        "out_vpk": 0.124071,
+        "pout_dBm": -8.127,
+        "phase_deg": 7.555,
+        "idd_rfdriver_mA": 53.606
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.23131515339994269,
+        "out_im": 0.009621300848809423,
+        "out_vpk": 0.231515,
+        "pout_dBm": -2.708,
+        "phase_deg": 2.382,
+        "idd_rfdriver_mA": 53.707
+      },
+      {
+        "vin": 0.68,
+        "out_re": 0.2767521626431934,
+        "out_im": -0.01981556228796343,
+        "out_vpk": 0.277461,
+        "pout_dBm": -1.136,
+        "phase_deg": -4.095,
+        "idd_rfdriver_mA": 53.833
+      },
+      {
+        "vin": 1.0,
+        "out_re": 0.2804644663054352,
+        "out_im": -0.03354198394203578,
+        "out_vpk": 0.282463,
+        "pout_dBm": -0.981,
+        "phase_deg": -6.82,
+        "idd_rfdriver_mA": 53.882
+      },
+      {
+        "vin": 1.4,
+        "out_re": 0.28136703560753573,
+        "out_im": -0.041881583732933304,
+        "out_vpk": 0.284467,
+        "pout_dBm": -0.919,
+        "phase_deg": -8.466,
+        "idd_rfdriver_mA": 53.884
+      }
+    ],
+    "high_sf_32C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.0013612979316975637,
+        "out_im": 0.030777618842102828,
+        "out_vpk": 0.030808,
+        "pout_dBm": -20.227,
+        "phase_deg": 87.467,
+        "idd_rfdriver_mA": 50.032
+      },
+      {
+        "vin": 0.06,
+        "out_re": -0.007446365350806654,
+        "out_im": -0.008772585473294561,
+        "out_vpk": 0.011507,
+        "pout_dBm": -28.781,
+        "phase_deg": -130.325,
+        "idd_rfdriver_mA": 50.553
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.029181528956323994,
+        "out_im": -0.0467587381942802,
+        "out_vpk": 0.055118,
+        "pout_dBm": -15.174,
+        "phase_deg": -121.968,
+        "idd_rfdriver_mA": 50.631
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.051350594830140164,
+        "out_im": -0.08537861124547716,
+        "out_vpk": 0.099631,
+        "pout_dBm": -10.032,
+        "phase_deg": -121.025,
+        "idd_rfdriver_mA": 50.684
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.07706133086781415,
+        "out_im": -0.09547939933930297,
+        "out_vpk": 0.122698,
+        "pout_dBm": -8.223,
+        "phase_deg": -128.907,
+        "idd_rfdriver_mA": 50.867
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.07776885708567317,
+        "out_im": -0.08520956766494571,
+        "out_vpk": 0.115363,
+        "pout_dBm": -8.759,
+        "phase_deg": -132.386,
+        "idd_rfdriver_mA": 50.905
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.07802867015557549,
+        "out_im": -0.08123365058132571,
+        "out_vpk": 0.112638,
+        "pout_dBm": -8.966,
+        "phase_deg": -133.847,
+        "idd_rfdriver_mA": 50.964
+      }
+    ],
+    "high_ss_32C_3.50V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.0231554030501656,
+        "out_im": -0.02193102949904689,
+        "out_vpk": 0.031893,
+        "pout_dBm": -19.926,
+        "phase_deg": -43.444,
+        "idd_rfdriver_mA": 50.215
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.008022006428489534,
+        "out_im": -0.01471597745838107,
+        "out_vpk": 0.01676,
+        "pout_dBm": -25.514,
+        "phase_deg": -61.404,
+        "idd_rfdriver_mA": 49.941
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.03225913175267381,
+        "out_im": -0.00427812190632616,
+        "out_vpk": 0.032542,
+        "pout_dBm": -19.751,
+        "phase_deg": -172.446,
+        "idd_rfdriver_mA": 50.678
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.004778142742302327,
+        "out_im": -1.0674870769195146e-05,
+        "out_vpk": 0.004778,
+        "pout_dBm": -36.415,
+        "phase_deg": -179.872,
+        "idd_rfdriver_mA": 53.089
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.0004835941462706741,
+        "out_im": 0.0009233478825524476,
+        "out_vpk": 0.001042,
+        "pout_dBm": -49.64,
+        "phase_deg": 117.643,
+        "idd_rfdriver_mA": 54.452
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.00018056896136027945,
+        "out_im": 0.0004764165381979958,
+        "out_vpk": 0.000509,
+        "pout_dBm": -55.857,
+        "phase_deg": 110.757,
+        "idd_rfdriver_mA": 54.912
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.00015408033946341516,
+        "out_im": 0.0002190468823430539,
+        "out_vpk": 0.000268,
+        "pout_dBm": -61.443,
+        "phase_deg": 125.123,
+        "idd_rfdriver_mA": 55.068
+      }
+    ],
+    "pess2dB_Q20_37C_ff_37C_3.35V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.006370338964186,
+        "out_im": 0.016227384376566588,
+        "out_vpk": 0.017433,
+        "pout_dBm": -25.173,
+        "phase_deg": 111.433,
+        "idd_rfdriver_mA": 53.212
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.02102797354577344,
+        "out_im": 0.0023205152737279904,
+        "out_vpk": 0.021156,
+        "pout_dBm": -23.491,
+        "phase_deg": 6.297,
+        "idd_rfdriver_mA": 53.191
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.07645710504418587,
+        "out_im": -0.015722741785700226,
+        "out_vpk": 0.078057,
+        "pout_dBm": -12.152,
+        "phase_deg": -11.62,
+        "idd_rfdriver_mA": 53.185
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.14255902871155576,
+        "out_im": -0.039661275713178255,
+        "out_vpk": 0.147973,
+        "pout_dBm": -6.596,
+        "phase_deg": -15.547,
+        "idd_rfdriver_mA": 53.273
+      },
+      {
+        "vin": 0.68,
+        "out_re": 0.16704963643743936,
+        "out_im": -0.07103883570010969,
+        "out_vpk": 0.181527,
+        "pout_dBm": -4.821,
+        "phase_deg": -23.038,
+        "idd_rfdriver_mA": 53.369
+      },
+      {
+        "vin": 1.0,
+        "out_re": 0.16574052370837064,
+        "out_im": -0.08133569538723417,
+        "out_vpk": 0.184622,
+        "pout_dBm": -4.674,
+        "phase_deg": -26.139,
+        "idd_rfdriver_mA": 53.414
+      },
+      {
+        "vin": 1.4,
+        "out_re": 0.16536683420926587,
+        "out_im": -0.08712594033471331,
+        "out_vpk": 0.186915,
+        "pout_dBm": -4.567,
+        "phase_deg": -27.783,
+        "idd_rfdriver_mA": 53.422
+      }
+    ],
+    "high_ss_22C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.026548750647479438,
+        "out_im": -0.03646173691072466,
+        "out_vpk": 0.045103,
+        "pout_dBm": -16.916,
+        "phase_deg": -53.941,
+        "idd_rfdriver_mA": 41.456
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.02208675513300517,
+        "out_im": -0.02469014605439616,
+        "out_vpk": 0.033127,
+        "pout_dBm": -19.596,
+        "phase_deg": -48.186,
+        "idd_rfdriver_mA": 41.307
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.00425720149576547,
+        "out_im": -0.0013099888881837587,
+        "out_vpk": 0.004454,
+        "pout_dBm": -37.025,
+        "phase_deg": -162.896,
+        "idd_rfdriver_mA": 46.63
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.000582259762203912,
+        "out_im": 0.001157511828335502,
+        "out_vpk": 0.001296,
+        "pout_dBm": -47.75,
+        "phase_deg": 63.296,
+        "idd_rfdriver_mA": 50.077
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.00012293630118285635,
+        "out_im": 0.0002964304037122602,
+        "out_vpk": 0.000321,
+        "pout_dBm": -59.872,
+        "phase_deg": 112.525,
+        "idd_rfdriver_mA": 50.834
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.0001251971706299993,
+        "out_im": 0.00011465800392461043,
+        "out_vpk": 0.00017,
+        "pout_dBm": -65.403,
+        "phase_deg": 137.516,
+        "idd_rfdriver_mA": 51.241
+      },
+      {
+        "vin": 1.4,
+        "out_re": -8.726023066085584e-05,
+        "out_im": 5.280390354463853e-05,
+        "out_vpk": 0.000102,
+        "pout_dBm": -69.829,
+        "phase_deg": 148.821,
+        "idd_rfdriver_mA": 51.449
+      }
+    ],
+    "high_ff_32C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.009536860775195537,
+        "out_im": 0.026307714779488806,
+        "out_vpk": 0.027983,
+        "pout_dBm": -21.062,
+        "phase_deg": 109.926,
+        "idd_rfdriver_mA": 52.803
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.02464798733164109,
+        "out_im": 0.007610557320354899,
+        "out_vpk": 0.025796,
+        "pout_dBm": -21.769,
+        "phase_deg": 17.159,
+        "idd_rfdriver_mA": 52.778
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.10262318212822436,
+        "out_im": -0.012448719761854302,
+        "out_vpk": 0.103375,
+        "pout_dBm": -9.712,
+        "phase_deg": -6.916,
+        "idd_rfdriver_mA": 52.712
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.19668233765511617,
+        "out_im": -0.038363437979255434,
+        "out_vpk": 0.200389,
+        "pout_dBm": -3.963,
+        "phase_deg": -11.037,
+        "idd_rfdriver_mA": 52.809
+      },
+      {
+        "vin": 0.68,
+        "out_re": 0.2348062973193153,
+        "out_im": -0.0779180959003502,
+        "out_vpk": 0.247397,
+        "pout_dBm": -2.132,
+        "phase_deg": -18.358,
+        "idd_rfdriver_mA": 52.907
+      },
+      {
+        "vin": 1.0,
+        "out_re": 0.2345318762609788,
+        "out_im": -0.09580688319169386,
+        "out_vpk": 0.253346,
+        "pout_dBm": -1.926,
+        "phase_deg": -22.22,
+        "idd_rfdriver_mA": 52.958
+      },
+      {
+        "vin": 1.4,
+        "out_re": 0.2304076870336775,
+        "out_im": -0.10229148869650137,
+        "out_vpk": 0.252094,
+        "pout_dBm": -1.969,
+        "phase_deg": -23.939,
+        "idd_rfdriver_mA": 52.958
+      }
+    ],
+    "high_fs_22C_3.15V": [
+      {
+        "vin": 0.0,
+        "out_re": -0.0009198173313051819,
+        "out_im": 0.03987807537754893,
+        "out_vpk": 0.039889,
+        "pout_dBm": -17.983,
+        "phase_deg": 91.321,
+        "idd_rfdriver_mA": 51.728
+      },
+      {
+        "vin": 0.06,
+        "out_re": 0.009554199913628717,
+        "out_im": -0.023035439194863106,
+        "out_vpk": 0.024938,
+        "pout_dBm": -22.063,
+        "phase_deg": -67.473,
+        "idd_rfdriver_mA": 52.288
+      },
+      {
+        "vin": 0.18,
+        "out_re": 0.014476885707516424,
+        "out_im": -0.10960316950010014,
+        "out_vpk": 0.110555,
+        "pout_dBm": -9.128,
+        "phase_deg": -82.476,
+        "idd_rfdriver_mA": 52.407
+      },
+      {
+        "vin": 0.38,
+        "out_re": 0.011721199414894044,
+        "out_im": -0.1743400204166103,
+        "out_vpk": 0.174734,
+        "pout_dBm": -5.152,
+        "phase_deg": -86.154,
+        "idd_rfdriver_mA": 52.589
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.01946856581229162,
+        "out_im": -0.1817790198433279,
+        "out_vpk": 0.182819,
+        "pout_dBm": -4.76,
+        "phase_deg": -96.113,
+        "idd_rfdriver_mA": 52.685
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.023527558555640704,
+        "out_im": -0.14937525902716187,
+        "out_vpk": 0.151217,
+        "pout_dBm": -6.408,
+        "phase_deg": -98.951,
+        "idd_rfdriver_mA": 52.796
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.02500534743667363,
+        "out_im": -0.13113387839103388,
+        "out_vpk": 0.133497,
+        "pout_dBm": -7.491,
+        "phase_deg": -100.796,
+        "idd_rfdriver_mA": 52.875
+      }
+    ],
+    "typ_typical_27C_3.30V": [
+      {
+        "vin": 0.0,
+        "out_re": 0.0001337284600379869,
+        "out_im": 0.036807693555701335,
+        "out_vpk": 0.036808,
+        "pout_dBm": -18.681,
+        "phase_deg": 89.792,
+        "idd_rfdriver_mA": 51.517
+      },
+      {
+        "vin": 0.06,
+        "out_re": -0.00044952518705322284,
+        "out_im": -0.017210284891586946,
+        "out_vpk": 0.017216,
+        "pout_dBm": -25.281,
+        "phase_deg": -91.496,
+        "idd_rfdriver_mA": 52.142
+      },
+      {
+        "vin": 0.18,
+        "out_re": -0.011469131243591021,
+        "out_im": -0.08262895230200623,
+        "out_vpk": 0.083421,
+        "pout_dBm": -11.574,
+        "phase_deg": -97.902,
+        "idd_rfdriver_mA": 52.193
+      },
+      {
+        "vin": 0.38,
+        "out_re": -0.024347406973792327,
+        "out_im": -0.14419790231374235,
+        "out_vpk": 0.146239,
+        "pout_dBm": -6.699,
+        "phase_deg": -99.584,
+        "idd_rfdriver_mA": 52.337
+      },
+      {
+        "vin": 0.68,
+        "out_re": -0.0528949995181955,
+        "out_im": -0.1602026557174478,
+        "out_vpk": 0.168709,
+        "pout_dBm": -5.457,
+        "phase_deg": -108.272,
+        "idd_rfdriver_mA": 52.434
+      },
+      {
+        "vin": 1.0,
+        "out_re": -0.05742663595541239,
+        "out_im": -0.1461776723999541,
+        "out_vpk": 0.157053,
+        "pout_dBm": -6.079,
+        "phase_deg": -111.448,
+        "idd_rfdriver_mA": 52.479
+      },
+      {
+        "vin": 1.4,
+        "out_re": -0.06013601391484046,
+        "out_im": -0.13769221339049373,
+        "out_vpk": 0.150251,
+        "pout_dBm": -6.464,
+        "phase_deg": -113.593,
+        "idd_rfdriver_mA": 52.532
+      }
+    ]
+  }
+}

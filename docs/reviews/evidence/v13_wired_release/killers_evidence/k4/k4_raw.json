@@ -1,0 +1,500 @@
+{
+  "provenance": {
+    "pt_wired": {
+      "run_dir": "/var/tmp/v12-work-wired-s1jfNm/run_wired",
+      "hashes": {
+        "chip/pt_chip_top.gds": {
+          "actual": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331",
+          "expected": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331",
+          "match": true
+        },
+        "route/routed.def": {
+          "actual": "b0fad6a041bc3a6995842c000c44b24773fde2904c728c39f809aeb66317faa3",
+          "expected": "b0fad6a041bc3a6995842c000c44b24773fde2904c728c39f809aeb66317faa3",
+          "match": true
+        },
+        "chip/manifest.json": {
+          "actual": "39e46ed7b81f0bf063ff2122bab75b99366f0f263972a754b8343515de8ba636",
+          "expected": "39e46ed7b81f0bf063ff2122bab75b99366f0f263972a754b8343515de8ba636",
+          "match": true
+        }
+      },
+      "all_hashes_match": true,
+      "padsup_por_bypass": [],
+      "spef_top_max_sha256": "a97753ce6e7509b44073bcf37d20b1bd3135130d0f99c020f3c469497cf25626",
+      "spef_top_min_sha256": "5b880ade8493d9bc9153a1665f248f60b108d4898c96599ddcbe656d9997ea0c"
+    }
+  },
+  "int34_float": {
+    "pt_wired_ff": {
+      "pass": true,
+      "pass_por_bypass_lt_0p2v": true,
+      "pass_por_release": true,
+      "pass_rst_and_island": true,
+      "pb_pad_max_v": 0.16538,
+      "pb_macro_pin_max_v": 0.00793,
+      "pb_recv_max_v": 0.03109,
+      "por_low_at_1v": true,
+      "por_release_ms": [
+        35.229
+      ],
+      "por_release_after_vdd90_ms": 35.129,
+      "por_reasserts": 0,
+      "rst_n_max_before_60ms_v": 0.0,
+      "rst_n_min_after_61ms_v": 3.45,
+      "island_en_max_v": 0.0
+    },
+    "pt_wired_ss": {
+      "pass": true,
+      "pass_por_bypass_lt_0p2v": true,
+      "pass_por_release": true,
+      "pass_rst_and_island": true,
+      "pb_pad_max_v": 0.25059,
+      "pb_macro_pin_max_v": 0.01079,
+      "pb_recv_max_v": 0.0595,
+      "por_low_at_1v": true,
+      "por_release_ms": [
+        46.292
+      ],
+      "por_release_after_vdd90_ms": 46.201,
+      "por_reasserts": 0,
+      "rst_n_max_before_60ms_v": 0.0,
+      "rst_n_min_after_61ms_v": 3.15,
+      "island_en_max_v": 0.0
+    },
+    "pt_wired_tt": {
+      "pass": true,
+      "pass_por_bypass_lt_0p2v": true,
+      "pass_por_release": true,
+      "pass_rst_and_island": true,
+      "pb_pad_max_v": 0.21627,
+      "pb_macro_pin_max_v": 0.00874,
+      "pb_recv_max_v": 0.03909,
+      "por_low_at_1v": true,
+      "por_release_ms": [
+        41.277
+      ],
+      "por_release_after_vdd90_ms": 41.177,
+      "por_reasserts": 0,
+      "rst_n_max_before_60ms_v": 0.0,
+      "rst_n_min_after_61ms_v": 3.3,
+      "island_en_max_v": 0.0
+    }
+  },
+  "int34_drive": {
+    "pt_wired_ff": {
+      "pass": true,
+      "pb_macro_pin_v": 3.45,
+      "pb_recv_v": 3.45,
+      "por_n_during_bypass_v": 0.0,
+      "rst_n_while_reset_low_v": 0.0,
+      "rst_n_after_reset_release_v": 3.45,
+      "pulldown_dc_current_uA": 32.85
+    },
+    "pt_wired_ss": {
+      "pass": true,
+      "pb_macro_pin_v": 3.15,
+      "pb_recv_v": 3.15,
+      "por_n_during_bypass_v": 0.0,
+      "rst_n_while_reset_low_v": 0.0,
+      "rst_n_after_reset_release_v": 3.15,
+      "pulldown_dc_current_uA": 20.07
+    },
+    "pt_wired_tt": {
+      "pass": true,
+      "pb_macro_pin_v": 3.3,
+      "pb_recv_v": 3.3,
+      "por_n_during_bypass_v": 0.0,
+      "rst_n_while_reset_low_v": 0.0,
+      "rst_n_after_reset_release_v": 3.3,
+      "pulldown_dc_current_uA": 25.21
+    }
+  },
+  "pwr13_normal": {
+    "pt_wired_ff": {
+      "pass": true,
+      "mode": "normal",
+      "rst_n_max_before_1p1ms_v": 0.0001,
+      "island_en_max_before_1p1ms_v": 0.0,
+      "rst_n_after_1p5ms_v": 0.0,
+      "island_en_final_v": 0.0,
+      "por_n_max_v": 0.0
+    },
+    "pt_wired_ss": {
+      "pass": true,
+      "mode": "normal",
+      "rst_n_max_before_1p1ms_v": 0.0001,
+      "island_en_max_before_1p1ms_v": 0.0,
+      "rst_n_after_1p5ms_v": 0.0,
+      "island_en_final_v": 0.0,
+      "por_n_max_v": 0.0
+    },
+    "pt_wired_tt": {
+      "pass": true,
+      "mode": "normal",
+      "rst_n_max_before_1p1ms_v": 0.0003,
+      "island_en_max_before_1p1ms_v": 0.0,
+      "rst_n_after_1p5ms_v": 0.0,
+      "island_en_final_v": 0.0,
+      "por_n_max_v": 0.0
+    }
+  },
+  "pwr13_hazard": {
+    "pt_wired_ff": {
+      "pass": true,
+      "mode": "hazard",
+      "rst_n_max_before_1p1ms_v": 3.4501,
+      "island_en_max_before_1p1ms_v": 3.45,
+      "rst_n_after_1p5ms_v": 3.45,
+      "island_en_final_v": 3.45,
+      "por_n_max_v": 0.0
+    },
+    "pt_wired_ss": {
+      "pass": true,
+      "mode": "hazard",
+      "rst_n_max_before_1p1ms_v": 3.1504,
+      "island_en_max_before_1p1ms_v": 3.15,
+      "rst_n_after_1p5ms_v": 3.15,
+      "island_en_final_v": 0.0,
+      "por_n_max_v": 0.0
+    },
+    "pt_wired_tt": {
+      "pass": true,
+      "mode": "hazard",
+      "rst_n_max_before_1p1ms_v": 3.3003,
+      "island_en_max_before_1p1ms_v": 3.3,
+      "rst_n_after_1p5ms_v": 3.3,
+      "island_en_final_v": 3.3,
+      "por_n_max_v": 0.0
+    }
+  },
+  "pwr13_safe_byp": {
+    "pt_wired_ff": {
+      "pass": true,
+      "mode": "safe_byp",
+      "rst_n_max_before_1p1ms_v": 0.0001,
+      "island_en_max_before_1p1ms_v": 0.0,
+      "rst_n_after_1p5ms_v": 3.45,
+      "island_en_final_v": 0.0,
+      "por_n_max_v": 0.0
+    },
+    "pt_wired_ss": {
+      "pass": true,
+      "mode": "safe_byp",
+      "rst_n_max_before_1p1ms_v": 0.0002,
+      "island_en_max_before_1p1ms_v": 0.0,
+      "rst_n_after_1p5ms_v": 3.15,
+      "island_en_final_v": 0.0,
+      "por_n_max_v": 0.0
+    },
+    "pt_wired_tt": {
+      "pass": true,
+      "mode": "safe_byp",
+      "rst_n_max_before_1p1ms_v": 0.0003,
+      "island_en_max_before_1p1ms_v": 0.0,
+      "rst_n_after_1p5ms_v": 3.3,
+      "island_en_final_v": 0.0,
+      "por_n_max_v": 0.0
+    }
+  },
+  "spi_e2e": {
+    "pt_wired_ff": {
+      "pass": true,
+      "expected_bits": "1011",
+      "readback_bits": "1011",
+      "miso_board_sampled_v": [
+        3.45,
+        0.0,
+        3.45,
+        3.45
+      ],
+      "sr3_internal_sampled_v": [
+        3.45,
+        0.0,
+        3.45,
+        3.45
+      ],
+      "sample_times_ns": [
+        1050.0,
+        1250.0,
+        1450.0,
+        1650.0
+      ]
+    },
+    "pt_wired_ss": {
+      "pass": true,
+      "expected_bits": "1011",
+      "readback_bits": "1011",
+      "miso_board_sampled_v": [
+        3.15,
+        0.0,
+        3.15,
+        3.15
+      ],
+      "sr3_internal_sampled_v": [
+        3.15,
+        0.0,
+        3.15,
+        3.15
+      ],
+      "sample_times_ns": [
+        1050.0,
+        1250.0,
+        1450.0,
+        1650.0
+      ]
+    },
+    "pt_wired_tt": {
+      "pass": true,
+      "expected_bits": "1011",
+      "readback_bits": "1011",
+      "miso_board_sampled_v": [
+        3.3,
+        0.0,
+        3.3,
+        3.3
+      ],
+      "sr3_internal_sampled_v": [
+        3.3,
+        0.0,
+        3.3,
+        3.3
+      ],
+      "sample_times_ns": [
+        1050.0,
+        1250.0,
+        1450.0,
+        1650.0
+      ]
+    }
+  },
+  "negative_controls": {
+    "neg_int34_open_pd_wired_tt": {
+      "pass": false,
+      "pass_por_bypass_lt_0p2v": false,
+      "pass_por_release": true,
+      "pass_rst_and_island": true,
+      "pb_pad_max_v": 3.27733,
+      "pb_macro_pin_max_v": 3.3,
+      "pb_recv_max_v": 3.30046,
+      "por_low_at_1v": true,
+      "por_release_ms": [
+        41.276
+      ],
+      "por_release_after_vdd90_ms": 41.176,
+      "por_reasserts": 0,
+      "rst_n_max_before_60ms_v": 0.0,
+      "rst_n_min_after_61ms_v": 3.3,
+      "island_en_max_v": 0.0,
+      "defect_caught": true
+    },
+    "neg_miso_broken_wired_tt": {
+      "pass": false,
+      "expected_bits": "1011",
+      "readback_bits": "XXXX",
+      "miso_board_sampled_v": [
+        2.0689,
+        2.0689,
+        2.0689,
+        2.0689
+      ],
+      "sr3_internal_sampled_v": [
+        3.3,
+        0.0,
+        3.3,
+        3.3
+      ],
+      "sample_times_ns": [
+        1050.0,
+        1250.0,
+        1450.0,
+        1650.0
+      ],
+      "defect_caught": true
+    },
+    "neg_por_stuck_wired_tt": {
+      "pass": false,
+      "pass_por_bypass_lt_0p2v": true,
+      "pass_por_release": false,
+      "pass_rst_and_island": false,
+      "pb_pad_max_v": 0.20064,
+      "pb_macro_pin_max_v": 0.00856,
+      "pb_recv_max_v": 0.04508,
+      "por_low_at_1v": true,
+      "por_release_ms": [],
+      "por_release_after_vdd90_ms": null,
+      "por_reasserts": 0,
+      "rst_n_max_before_60ms_v": 0.0,
+      "rst_n_min_after_61ms_v": 0.0,
+      "island_en_max_v": 0.0,
+      "defect_caught": true
+    },
+    "neg_bootpath_dead_sclk_wired_tt": {
+      "defect_caught": true,
+      "analyze_returncode": 1,
+      "analyze_tail": [
+        "    chk(f'{case} {pad} delay', bool(dl) and max(dr) < 20e-9,",
+        "                                            ~~~^^^^",
+        "ValueError: max() iterable argument is empty"
+      ]
+    }
+  },
+  "sim_status": {
+    "int34_drive_wired_tt": {
+      "ok": true,
+      "seconds": 6.67,
+      "kind": "int34_drive",
+      "chip": "wired",
+      "corner": "tt"
+    },
+    "int34_drive_wired_ss": {
+      "ok": true,
+      "seconds": 7.88,
+      "kind": "int34_drive",
+      "chip": "wired",
+      "corner": "ss"
+    },
+    "int34_float_wired_ss": {
+      "ok": true,
+      "seconds": 33.12,
+      "kind": "int34_float",
+      "chip": "wired",
+      "corner": "ss"
+    },
+    "int34_float_wired_tt": {
+      "ok": true,
+      "seconds": 33.64,
+      "kind": "int34_float",
+      "chip": "wired",
+      "corner": "tt"
+    },
+    "spi_e2e_wired_ss": {
+      "ok": true,
+      "seconds": 38.17,
+      "kind": "spi_e2e",
+      "chip": "wired",
+      "corner": "ss"
+    },
+    "pwr13_safe_byp_wired_ss": {
+      "ok": true,
+      "seconds": 64.21,
+      "kind": "pwr13_safe_byp",
+      "chip": "wired",
+      "corner": "ss"
+    },
+    "pwr13_hazard_wired_ss": {
+      "ok": true,
+      "seconds": 65.9,
+      "kind": "pwr13_hazard",
+      "chip": "wired",
+      "corner": "ss"
+    },
+    "int34_float_wired_ff": {
+      "ok": true,
+      "seconds": 28.22,
+      "kind": "int34_float",
+      "chip": "wired",
+      "corner": "ff"
+    },
+    "pwr13_normal_wired_ss": {
+      "ok": true,
+      "seconds": 68.8,
+      "kind": "pwr13_normal",
+      "chip": "wired",
+      "corner": "ss"
+    },
+    "pwr13_hazard_wired_tt": {
+      "ok": true,
+      "seconds": 61.93,
+      "kind": "pwr13_hazard",
+      "chip": "wired",
+      "corner": "tt"
+    },
+    "int34_drive_wired_ff": {
+      "ok": true,
+      "seconds": 7.54,
+      "kind": "int34_drive",
+      "chip": "wired",
+      "corner": "ff"
+    },
+    "spi_e2e_wired_tt": {
+      "ok": true,
+      "seconds": 38.27,
+      "kind": "spi_e2e",
+      "chip": "wired",
+      "corner": "tt"
+    },
+    "pwr13_normal_wired_tt": {
+      "ok": true,
+      "seconds": 65.46,
+      "kind": "pwr13_normal",
+      "chip": "wired",
+      "corner": "tt"
+    },
+    "pwr13_safe_byp_wired_tt": {
+      "ok": true,
+      "seconds": 71.13,
+      "kind": "pwr13_safe_byp",
+      "chip": "wired",
+      "corner": "tt"
+    },
+    "neg_por_stuck_wired_tt": {
+      "ok": true,
+      "seconds": 33.64,
+      "kind": "neg_por_stuck",
+      "chip": "wired",
+      "corner": "tt"
+    },
+    "neg_int34_open_pd_wired_tt": {
+      "ok": true,
+      "seconds": 34.1,
+      "kind": "neg_int34_open_pd",
+      "chip": "wired",
+      "corner": "tt"
+    },
+    "neg_miso_broken_wired_tt": {
+      "ok": true,
+      "seconds": 36.61,
+      "kind": "neg_miso_broken",
+      "chip": "wired",
+      "corner": "tt"
+    },
+    "spi_e2e_wired_ff": {
+      "ok": true,
+      "seconds": 40.34,
+      "kind": "spi_e2e",
+      "chip": "wired",
+      "corner": "ff"
+    },
+    "pwr13_hazard_wired_ff": {
+      "ok": true,
+      "seconds": 47.65,
+      "kind": "pwr13_hazard",
+      "chip": "wired",
+      "corner": "ff"
+    },
+    "pwr13_normal_wired_ff": {
+      "ok": true,
+      "seconds": 48.46,
+      "kind": "pwr13_normal",
+      "chip": "wired",
+      "corner": "ff"
+    },
+    "pwr13_safe_byp_wired_ff": {
+      "ok": true,
+      "seconds": 47.71,
+      "kind": "pwr13_safe_byp",
+      "chip": "wired",
+      "corner": "ff"
+    }
+  },
+  "bootpath_9case_fails_none": true,
+  "overall": {
+    "k4_pass": true,
+    "all_hashes_match": true,
+    "all_positive_checks_pass": true,
+    "all_negative_controls_caught": true,
+    "positive_decks_run": 27,
+    "negative_controls_caught": 4
+  }
+}

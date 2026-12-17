@@ -1,0 +1,27 @@
+{
+  "case": "v12_kp5_v9max_fe_2k",
+  "bench": "v6/v9/v11 wired_match.py loop bench (FL_tt_slrc.cir.gz structure, VCM=0.4 V, settle=675 ns)",
+  "slicer_kind": "v12",
+  "ring_mode": "v11_b0_kp5",
+  "c_pll_cdr_band": 0,
+  "c_pll_cdr_kp": 5,
+  "all_80_trim_pins_zero": true,
+  "swap_inputs": false,
+  "front_end_key": "v9max_fe",
+  "front_end_npz": "scratch/v9/cross-verification/wired-front-end/max-FE_tt/sl_FE_tt.npz",
+  "front_end_npz_sha256": "cabb1e5add2c092f2ebad174cfcc0afd14eb0a96c8312041ce32bc709ebbb77e",
+  "ring_gds_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+  "ring_conly_spice": "scratch/v11/ring/rcx-vf/rcx/pt_pll_ring.conly.spice",
+  "ring_conly_spice_sha256": "cafc950d1b1cffec8b31cff5ee372e6e926d7f78642ef73d21fdf65e1c821e97",
+  "calibration_V": 1.3937,
+  "limit_bits": 2092,
+  "tstop_s": 1.549e-06,
+  "maxstep_s": 4e-12,
+  "sha256": {
+    "cdr.rcfix.spice": "94f0adfa79b08433b9f1dfcd648116bd4fd7e9201f9a26368641ec3fafff7910",
+    "pt_pll_ring.conly.spice": "cafc950d1b1cffec8b31cff5ee372e6e926d7f78642ef73d21fdf65e1c821e97",
+    "ptrim.ext.spice": "b9db34f5d30f7c848828206700a9b1ad7a762647533164d46676c51e11840796",
+    "slicer_v12.rc.spice": "683fb29499534c63c9305e884ff69b98973ec9d86699d328c2b1449c5369fadb",
+    "tb.cir": "85a9c11973c934ea4430b90cbbe99455bd6d4b9ae281df4c5660766b08f48a79"
+  }
+}

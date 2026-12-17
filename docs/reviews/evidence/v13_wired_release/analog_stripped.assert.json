@@ -1,0 +1,8 @@
+{
+"input": "fill/analog_filled.gds",
+"stripped": true,
+"removed_instances": 5293,
+"boxes": 53,
+"total": 0,
+"per_box": {}
+}

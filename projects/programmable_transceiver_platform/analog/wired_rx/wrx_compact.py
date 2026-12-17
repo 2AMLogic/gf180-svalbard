@@ -39,13 +39,23 @@ def s(v):
 
 
 class Row:
-    def __init__(self, name, cols, rail_n='VSS', rail_p='VDD', tap_n='VSS', tap_p='VDD', ports=(), wn=2.0, wp=4.0):
+    def __init__(self, name, cols, rail_n='VSS', rail_p='VDD', tap_n='VSS', tap_p='VDD', ports=(), wn=2.0, wp=4.0,
+                 segment_taps=False, gate_pc_dy=None, symmetric_left_ext=(), v11_pin_x=None):
         """cols: list of dicts {k:'c', n:net|None|'-', p:net|None|'-'} or
         {k:'g', net:..., n:bool, p:bool, wn:float, wp:float}.
-        rail_n/rail_p: source rails (may differ from the tap nets)."""
+        rail_n/rail_p: source rails (may differ from the tap nets).
+        V12 opt-in symmetry/substrate-resistance options:
+          segment_taps: cut psubdiffcont/nsubdiffcont into 5.80 um slots on 6.50 um pitch for distributed extresist taps
+          gate_pc_dy: optional {net: dy_um} vertical offset for gate poly-contacts to equalize R_gate
+          symmetric_left_ext: nets whose M2 track extends left to x=1.5 um to balance left-pin sibling cells
+          v11_pin_x: optional {port: x_um} pin landing map for drop-in ECO subcell replacement"""
         self.name, self.cols, self.ports = name, cols, list(ports)
         self.rail_n, self.rail_p, self.tap_n, self.tap_p = rail_n, rail_p, tap_n, tap_p
         self.wn, self.wp = wn, wp
+        self.segment_taps = segment_taps
+        self.gate_pc_dy = dict(gate_pc_dy or {})
+        self.symmetric_left_ext = set(symmetric_left_ext or ())
+        self.v11_pin_x = dict(v11_pin_x or {})
         self.cmds = []
 
     def rect(self, layer, x1, y1, x2, y2):
@@ -185,13 +195,29 @@ class Row:
         self.rect('metal1', 0, y_tapn - RAIL_W / 2, width, y_tapn + RAIL_W / 2)
         self.rect('psubdiff', 0.45, y_tapn - 0.25, width - 0.45, y_tapn + 0.25)
         self.rect('metal1', 0, y_tapn - RAIL_W / 2, width, y_tapn + RAIL_W / 2)
-        self.rect('psubdiffcont', 0.55, y_tapn - 0.115, width - 0.55, y_tapn + 0.115)
+        if self.segment_taps:
+            cx_cut = 0.55
+            while cx_cut + 5.80 <= width - 0.55:
+                self.rect('psubdiffcont', cx_cut, y_tapn - 0.115, cx_cut + 5.80, y_tapn + 0.115)
+                cx_cut = s(cx_cut + 6.50)
+            if cx_cut + 0.23 <= width - 0.55:
+                self.rect('psubdiffcont', cx_cut, y_tapn - 0.115, width - 0.55, y_tapn + 0.115)
+        else:
+            self.rect('psubdiffcont', 0.55, y_tapn - 0.115, width - 0.55, y_tapn + 0.115)
         if sep_rail_n:
             self.rect('metal1', 0, y_railn - RAIL_W / 2, width, y_railn + RAIL_W / 2)
         self.rect('nwell', -0.3, ynw, width + 0.3, top + 0.6)
         self.rect('metal1', 0, y_tapp - RAIL_W / 2, width, y_tapp + RAIL_W / 2)
         self.rect('nsubdiff', 0.45, y_tapp - 0.25, width - 0.45, y_tapp + 0.25)
-        self.rect('nsubdiffcont', 0.55, y_tapp - 0.115, width - 0.55, y_tapp + 0.115)
+        if self.segment_taps:
+            cx_cut = 0.55
+            while cx_cut + 5.80 <= width - 0.55:
+                self.rect('nsubdiffcont', cx_cut, y_tapp - 0.115, cx_cut + 5.80, y_tapp + 0.115)
+                cx_cut = s(cx_cut + 6.50)
+            if cx_cut + 0.23 <= width - 0.55:
+                self.rect('nsubdiffcont', cx_cut, y_tapp - 0.115, width - 0.55, y_tapp + 0.115)
+        else:
+            self.rect('nsubdiffcont', 0.55, y_tapp - 0.115, width - 0.55, y_tapp + 0.115)
         if sep_rail_p:
             self.rect('metal1', 0, y_railp - RAIL_W / 2, width, y_railp + RAIL_W / 2)
         # diffusion islands: consecutive columns that are not '-'
@@ -272,64 +298,94 @@ class Row:
             segs = []
             nn = c.get('netn', c.get('net') if c.get('n', True) else None)
             pn = c.get('netp', c.get('net') if c.get('p', True) else None)
+            if pn == self.tap_p and not nn:
+                # Tied-off PMOS dummy gate strapped directly to top tap_p rail via M2 jumper over rail_p
+                yj = s(yp0 + wp[i] + 1.05)
+                outer_j = i - 1 if (i > 0 and cols[i - 1]['k'] == 'c' and wp[i - 1] <= wp[i]) else i + 1
+                self.spots.append(outer_j)
+                xc = x[outer_j]
+                self.rect('polysilicon', x[i] - L / 2, yp0 - 0.22, x[i] + L / 2, yj + 0.18)
+                self.rect('polysilicon', min(x[i], xc) - 0.18, yj - 0.18, max(x[i], xc) + 0.18, yj + 0.18)
+                self.rect('polycontact', xc - 0.115, yj - 0.115, xc + 0.115, yj + 0.115)
+                self.via1(xc, yj)
+                self.rect('metal2', xc - 0.2, yj, xc + 0.2, y_tapp)
+                self.via1(xc, y_tapp)
+                continue
             if nn and pn and nn == pn:
                 segs.append((nn, yn0 - 0.22, yp0 + wp[i] + 0.22))
             else:
                 if nn:
                     segs.append((nn, yn0 - 0.22, track[nn] + 0.2))
                 if pn:
-                    segs.append((pn, track[pn] - 0.2, yp0 + wp[i] + 0.22))
+                    ty_p = track[pn] + self.gate_pc_dy.get(pn, 0.0)
+                    segs.append((pn, min(track[pn], ty_p) - 0.2, yp0 + wp[i] + 0.22))
                 if nn and pn and not track[nn] + 0.65 < track[pn]:
                     raise ValueError(f'{self.name}: split gate column {i}: N net {nn} must sit on a lower track than P net {pn}')
             for net, yb, yt in segs:
-                self.rect('polysilicon', x[i] - L / 2, yb, x[i] + L / 2, yt)
                 ty = track[net]
+                dy_pc = self.gate_pc_dy.get(net, 0.0)
+                ty_pc = s(ty + dy_pc)
+                self.rect('polysilicon', x[i] - L / 2, min(yb, ty_pc - 0.2) if dy_pc else yb, x[i] + L / 2, yt)
                 spot = None
                 reuse = False
                 for j in (i - 1, i + 1):
-                    if 0 <= j < len(cols) and cols[j]['k'] == 'c' and (net, ty) in used.get(('pcn', j), []):
+                    if 0 <= j < len(cols) and cols[j]['k'] == 'c' and (net, ty_pc) in used.get(('pcn', j), []):
                         spot, reuse = j, True
                         break
                 if spot is None:
                     for j in (i + 1, i - 1):
                         if 0 <= j < len(cols) and cols[j]['k'] == 'c':
-                            if all(ty + 0.45 < a or ty - 0.45 > b for a, b in used.get(j, [])) and \
-                                    all(abs(ty - yy) > 0.6 for yy in used.get(('pc', j), [])):
+                            ylo_m1, yhi_m1 = min(ty, ty_pc), max(ty, ty_pc)
+                            if all(yhi_m1 + 0.45 < a or ylo_m1 - 0.45 > b for a, b in used.get(j, [])) and \
+                                    all(abs(ty_pc - yy) > 0.6 and abs(ty - yy) > 0.6 for yy in used.get(('pc', j), [])):
                                 spot = j
                                 break
                 if spot is None:
                     raise ValueError(f'{self.name}: no free poly-contact spot for gate column {i} ({net})')
                 xc = x[spot]
                 self.spots.append(spot)
-                self.rect('polysilicon', min(x[i], xc) - 0.18, ty - 0.18, max(x[i], xc) + 0.18, ty + 0.18)
+                self.rect('polysilicon', min(x[i], xc) - 0.18, ty_pc - 0.18, max(x[i], xc) + 0.18, ty_pc + 0.18)
                 if reuse:
                     continue
-                used.setdefault(('pc', spot), []).append(ty)
-                used.setdefault(('pcn', spot), []).append((net, ty))
-                self.rect('polycontact', xc - 0.115, ty - 0.115, xc + 0.115, ty + 0.115)
-                self.rect('metal1', xc - 0.19, ty - 0.19, xc + 0.19, ty + 0.19)
+                used.setdefault(('pc', spot), []).append(ty_pc)
+                if dy_pc:
+                    used.setdefault(('pc', spot), []).append(ty)
+                used.setdefault(('pcn', spot), []).append((net, ty_pc))
+                self.rect('polycontact', xc - 0.115, ty_pc - 0.115, xc + 0.115, ty_pc + 0.115)
+                self.rect('metal1', xc - 0.19, min(ty, ty_pc) - 0.19, xc + 0.19, max(ty, ty_pc) + 0.19)
                 self.rect('via1', xc - 0.13, ty - 0.13, xc + 0.13, ty + 0.13)
                 self.rect('metal2', xc - 0.2, ty - 0.2, xc + 0.2, ty + 0.2)
                 vias.setdefault(net, []).append(xc)
         # tracks and ports (ports extended to the right edge, staggered)
         pins = {}
+        max_pin_hi = width
         for k, n in enumerate(nets):
             xs = vias.get(n, [])
             lo, hi = (min(xs), max(xs)) if xs else (width, width)
+            if n in self.symmetric_left_ext:
+                lo = min(lo, 1.5)
             left = getattr(self, 'left_ports', ())
             if n in left:     # r7 (slicer SLI7, default off): port brought to the LEFT row edge (x0 margin reserved)
                 lo = 0.6 + 0.9 * left.index(n)
                 hi = max(xs) if xs else lo
                 pins[n] = (s(lo), track[n])
             elif n in self.ports:
-                hi = width + 0.6 + 0.9 * self.ports.index(n)
+                if n in self.v11_pin_x:
+                    hi = max(hi, width + 0.6, self.v11_pin_x[n])
+                else:
+                    hi = width + 0.6 + 0.9 * self.ports.index(n)
                 pins[n] = (s(hi), track[n])
+                max_pin_hi = max(max_pin_hi, hi)
             if hi > lo:
                 self.rect('metal2', lo - 0.2, track[n] - TRACK_W / 2, hi + 0.2, track[n] + TRACK_W / 2)
             if xs:
                 self.track_starts = getattr(self, 'track_starts', {})
                 self.track_starts[n] = (lo, track[n])
-        self.width = width + (0.9 * len(self.ports) + 0.9 if self.ports else 0)
+        self.active_width = s(width)
+        if self.v11_pin_x:
+            self.width = s(max(width, max_pin_hi + 0.2))
+        else:
+            self.width = width + (0.9 * len(self.ports) + 0.9 if self.ports else 0)
         self.top = top
         self.pins = pins
         self.rails = dict(tap_n=(self.tap_n, y_tapn), rail_n=(self.rail_n, y_railn),

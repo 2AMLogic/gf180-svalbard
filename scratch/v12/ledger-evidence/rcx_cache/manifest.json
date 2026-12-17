@@ -1,0 +1,14 @@
+{
+  "pt_lo_txbuf.rc.spice": {
+    "uncompressed_bytes": 987333,
+    "uncompressed_sha256": "bbf33ce9a2fcc89666ad8930e307b133bdeda3283e8a530ea470cfdf5cdc43ef",
+    "gzip_bytes": 191087,
+    "gzip_sha256": "860c17d078b2b90eae9441265f815ed07c54395523d07db3c940e42e892e14a5"
+  },
+  "pt_rfdriver.rc_gf.spice": {
+    "uncompressed_bytes": 901760,
+    "uncompressed_sha256": "c09aa4152be8a09c56a7491b4b615e1c20a6ca2f86f009d91a40bfd5f148b9e5",
+    "gzip_bytes": 180816,
+    "gzip_sha256": "61b0143b788b98dd79b51163855ea3ed812805b305354d5970e23dc821dad029"
+  }
+}

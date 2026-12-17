@@ -1,0 +1,39 @@
+{
+  "chip": "pt_wired",
+  "gds_sha256": "91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331",
+  "mitigated_ids_verified": [
+    "INT-32",
+    "INT-33",
+    "INT-34",
+    "INT-36",
+    "INT-37",
+    "INT-38",
+    "PDN-12"
+  ],
+  "errors": [],
+  "negative_controls": {
+    "neg_reopened_mitigation": {
+      "caught": true,
+      "errors": [
+        "INT-34 status is 'open', expected 'mitigated'",
+        "open register row INT-34 (open) missing from ERRATA.md"
+      ]
+    },
+    "neg_stale_gds_sha": {
+      "caught": true,
+      "errors": [
+        "k1.gds_sha256='0000000000000000000000000000000000000000000000000000000000000000' != '91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331'",
+        "signoff.gds_sha256='0000000000000000000000000000000000000000000000000000000000000000' != '91ce0954b0f760fbbddbb9c80f6721cf4102296082023ff70a0c2e6b05b9e331'"
+      ]
+    },
+    "neg_dropped_open_erratum": {
+      "dropped_id": "INT-39",
+      "caught": true,
+      "errors": [
+        "open register row INT-39 (open) missing from ERRATA.md"
+      ]
+    }
+  },
+  "all_negative_controls_caught": true,
+  "verdict": "PASS"
+}

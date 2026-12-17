@@ -1,0 +1,21 @@
+{
+  "block": "pt_rxselect",
+  "gds_sha256": "199aaedbc78dd85627daa41c459a7b5a5fe4502348a108360fa08673218d1f84",
+  "gds_path": "projects/programmable_transceiver_platform/analog/wired_rx/generated/rxselect.gds",
+  "ext_netlist_path": "projects/programmable_transceiver_platform/analog/wired_rx/generated/rxselect.ext.spice",
+  "ext_netlist_sha256": "2f2a18388da89a2cad2d18097fcd466d10d3b13dac44cf4468bd412198061161",
+  "requirements_verified": [
+    "WR-DP-RL",
+    "WR-DPHBR-RL",
+    "WR-GBE-RL"
+  ],
+  "unchanged_in_v12": true,
+  "role_in_bench": "Extracted pt_rxselect off-state switch load on CTLE_P/N (SL_P/N) across all 138 RX return-loss sweeps.",
+  "summary": {
+    "wr_dp_rl_min_1_to_270MHz_dB": 23.34,
+    "wr_dp_rl_min_1_to_810MHz_dB": 14.829,
+    "wr_gbe_rl_rx_min_1_to_625MHz_dB": 16.949,
+    "pass": true
+  },
+  "verification_script_sha256": "1a02e94cdbd74a41bb0168d99f4d5f1adab1e514d21217704d66ea66058b64a7"
+}
