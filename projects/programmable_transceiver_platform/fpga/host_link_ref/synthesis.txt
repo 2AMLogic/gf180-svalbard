@@ -1,0 +1,37 @@
+Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
+fpga_host_phy (generic)
+Found and reported 0 problems.
+0 objects.
+fpga_quad_framer (generic)
+Found and reported 0 problems.
+0 objects.
+fpga_cdr_4x (generic)
+Found and reported 0 problems.
+0 objects.
+fpga_iq10_pack (generic)
+Found and reported 0 problems.
+0 objects.
+fpga_iq10_unpack (generic)
+Found and reported 0 problems.
+0 objects.
+fpga_host_phy (xc7, 10 IDDR, 11 ODDR)
+Found and reported 0 problems.
+0 objects.
+mmcm_idelay_wrapper_template.sv:28: Warning: Replacing floating point parameter mmcm.CLKIN1_PERIOD = 6.400000 with string.
+mmcm_idelay_wrapper_template.sv:28: Warning: Replacing floating point parameter mmcm.CLKFBOUT_MULT_F = 6.000000 with string.
+mmcm_idelay_wrapper_template.sv:28: Warning: Replacing floating point parameter mmcm.CLKOUT0_DIVIDE_F = 6.000000 with string.
+mmcm_idelay_wrapper_template.sv:28: Warning: Replacing floating point parameter mmcm.CLKOUT0_PHASE = 90.000000 with string.
+mmcm_idelay_wrapper_template.sv:28: Warning: Replacing floating point parameter mmcm.CLKOUT1_PHASE = 180.000000 with string.
+mmcm_idelay_wrapper_template.sv:45: Warning: Replacing floating point parameter deskew[0].delay_line.REFCLK_FREQUENCY = 200.000000 with string.
+mmcm_idelay_wrapper_template.sv:45: Warning: Replacing floating point parameter deskew[1].delay_line.REFCLK_FREQUENCY = 200.000000 with string.
+mmcm_idelay_wrapper_template.sv:45: Warning: Replacing floating point parameter deskew[2].delay_line.REFCLK_FREQUENCY = 200.000000 with string.
+mmcm_idelay_wrapper_template.sv:45: Warning: Replacing floating point parameter deskew[3].delay_line.REFCLK_FREQUENCY = 200.000000 with string.
+mmcm_idelay_wrapper_template.sv:45: Warning: Replacing floating point parameter deskew[4].delay_line.REFCLK_FREQUENCY = 200.000000 with string.
+mmcm_idelay_wrapper_template.sv:45: Warning: Replacing floating point parameter deskew[5].delay_line.REFCLK_FREQUENCY = 200.000000 with string.
+mmcm_idelay_wrapper_template.sv:45: Warning: Replacing floating point parameter deskew[6].delay_line.REFCLK_FREQUENCY = 200.000000 with string.
+mmcm_idelay_wrapper_template.sv:45: Warning: Replacing floating point parameter deskew[7].delay_line.REFCLK_FREQUENCY = 200.000000 with string.
+mmcm_idelay_wrapper_template.sv:45: Warning: Replacing floating point parameter deskew[8].delay_line.REFCLK_FREQUENCY = 200.000000 with string.
+mmcm_idelay_wrapper_template.sv:45: Warning: Replacing floating point parameter deskew[9].delay_line.REFCLK_FREQUENCY = 200.000000 with string.
+mmcm_idelay_wrapper_template (xc7, MMCM, IDELAYCTRL, 10 IDELAYE2)
+Found and reported 0 problems.
+0 objects.
