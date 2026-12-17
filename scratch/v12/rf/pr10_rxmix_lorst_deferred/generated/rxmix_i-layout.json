@@ -1,0 +1,124 @@
+{
+ "drc_count": 0,
+ "drc_raw": "0",
+ "bbox_um": [
+  1.1,
+  -17.16,
+  201.48,
+  394.81
+ ],
+ "area_um2": 82551.0,
+ "lvs": {
+  "unique_match": true,
+  "final_result": "Circuits match uniquely.",
+  "top_level_match": true
+ },
+ "layout_generator": "lna_layout.py (compact flat, MIMs over active)",
+ "compact": {
+  "rw": 188.0,
+  "width": 203.3,
+  "height": 398.9,
+  "area_est": 81080,
+  "rows": [
+   [
+    23,
+    25,
+    8.2,
+    184.3
+   ],
+   [
+    18,
+    22,
+    8.2,
+    174.0
+   ],
+   [
+    17,
+    23,
+    23.6,
+    173.5
+   ],
+   [
+    5,
+    10,
+    23.2,
+    182.7
+   ],
+   [
+    6,
+    10,
+    23.2,
+    180.3
+   ],
+   [
+    1,
+    4,
+    23.2,
+    187.4
+   ],
+   [
+    1,
+    4,
+    23.2,
+    187.4
+   ],
+   [
+    1,
+    4,
+    23.2,
+    187.4
+   ],
+   [
+    1,
+    4,
+    23.2,
+    187.4
+   ],
+   [
+    0,
+    6,
+    52.2,
+    176.3
+   ],
+   [
+    0,
+    6,
+    35.8,
+    94.4
+   ]
+  ],
+  "ncaps": 7,
+  "ntrunks": 39,
+  "antenna_diodes_placed": 9,
+  "antenna_diodes_failed": 0
+ },
+ "cells": {},
+ "klayout_drc": {
+  "ran": true,
+  "violations": 0,
+  "by_rule": {},
+  "deck": "gf180mcuD klayout (sak-drc.sh -k)"
+ },
+ "klayout_precheck": {
+  "clean": true,
+  "main": 0,
+  "antenna": 0
+ },
+ "block": "rxmix_i",
+ "top_cell": "pt_rxmix_i",
+ "digital_image": "svalbard/librelane-gf180-guarded:2026.11",
+ "digital_tag": "svalbard/librelane-gf180-guarded:2026.11",
+ "drc_details": "",
+ "sources": {
+  "rxmix_i.spice": "sha256:a1411edb204410f524c0fe86615ffc0c080dce2e93203c67cc10deb6eb4acee9",
+  "netlists.py": "sha256:8c789481699ef515bdbe1292845cb989c16e7b07afe736b8dcbc1860fe39e724",
+  "rfrx_flow.py": "sha256:806993077016ee15dd3bcbeace0080c24a52b210ba73d84864abace060481072",
+  "lna_layout.py": "sha256:e03c25e4cf0c37f04088c2c701d712231563ac7983b83c561f5eea91e4ed9156"
+ },
+ "artifacts": {
+  "rxmix_i.gds": "sha256:603d83e550eb5af8d3607893c54be751dcc8d6e4ec1327a6160828108215d094",
+  "rxmix_i.mag": "sha256:1f0cd41a8b3cab027cff1b11f2df815d6a044571f8cd3505f5ff1595a1aeb05c",
+  "rxmix_i.ext.spice": "sha256:dd14f11bbe138404d6376d4abb2efc9a089e3eedd88ac8ad923696de471b55e6",
+  "rxmix_i-lvs.txt": "sha256:862051da26f0c23ae2966fbb658202a64246f6b28dd7aac3e84119ccc11bccf3"
+ }
+}
