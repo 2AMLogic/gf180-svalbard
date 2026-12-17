@@ -6,8 +6,10 @@ Full documentation, scripts, GDS, extracted R+C netlists, and all 10 JSON signof
 
 ## Key Deliverables & SHA-256 Digests
 
-- **`scratch/v14/ring/eco/pll_ring_v14.gds`**: `a9692f18117bc1f3fbb4a80e6ea493bef9ea57a33582df758271b4a583bc2ca2`
+- **`scratch/v14/ring/eco/pll_ring_v14.gds`** (`pt_wired-v14` `pll_cdr`): `a9692f18117bc1f3fbb4a80e6ea493bef9ea57a33582df758271b4a583bc2ca2`
 - **`scratch/v14/ring/eco/pll_ring_v14.rc.spice.gz`**: `abf3cf85a852ad8728ae34055047cc1a38c629dc873121f55fe18d005f41b673`
+- **`scratch/v14/ring/eco/pll_ring_v14_rf.gds`** (`pt_rf-v14` `pll_cdr`, 1-wire `6.72 µm` M5 shift in `pt_lock2w` for `>6.55 µm` over-macro `VSS` M5 strap clearance): `f244bb8373b59b2b9e02eacbd7049af010237c6cd5b9679aeb1da0b84e0f67e0`
+- **`scratch/v14/ring/eco/pll_ring_v14_rf.rc.spice.gz`**: `9e602e1498769f709c4fd642a7faaa34c6c79060354b247829e3a4c3e401d0df`
 - **`scratch/v14/ring/eco/pll_ring_v14.lvs.spice`**: `f6733be9b88d01c7a1ab52648ec3194048f136d7653e319b673698c4cbfd0f82`
 - **`scratch/v14/ring/eco/pll_ring_v14_hier.spice`**: `56482c48112651898946dc18b27a7b2004195c4755988fd18c90ccbd6698df6c`
 
