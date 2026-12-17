@@ -1,0 +1,13 @@
+gen_bench rf: 263 instances, 65 stub masters, 2175 monitored bits, 0 structural findings
+island rails: 52 pins on island rails checked against their switch output, 0 off it
+built in 10 s
+== 1 power up
+== 5 pads
+pads: 16 input pads checked (IE = 1, OE = 0), 15 output / analog pads
+== 2 reset values
+== 3 field walk
+rejected: rfpll.config.band_min=15: ERROR_INFO=0x31 CONFIG_ERROR=0x08
+== 4 host link
+host link: {'samples': 400, 'sample_ns': 2, 'mismatches': 0, 'toggles': {'D2H_CLK': 62, 'D2H[9]': 10, 'D2H[8]': 6, 'D2H[7]': 10, 'D2H[5]': 6, 'D2H[2]': 6, 'D2H[0]': 10, 'D2H[6]': 8, 'D2H[4]': 6, 'D2H[3]': 6, 'D2H[1]': 6}}
+== reset pulse
+CHIP_SMOKE rf PASS: 0 faults, 0 warnings, 127/127 c_* ports toggled at every consumer, 140 s -> /var/tmp/v12-work-rf-EifQRl/run_rf/signoff/chip_smoke/test/summary.json

@@ -1,0 +1,22 @@
+{
+ "cell": "pt_adc_i",
+ "mos": 3725,
+ "float": [],
+ "ports": 40,
+ "gate_only_ports": [
+  "ACQ0",
+  "ACQ1",
+  "CLK",
+  "EN",
+  "ILEN",
+  "TEST0",
+  "TEST1"
+ ],
+ "diode_protected_gate_ports": [
+  "ACQ0",
+  "ACQ1",
+  "CLK",
+  "EN",
+  "ILEN"
+ ]
+}

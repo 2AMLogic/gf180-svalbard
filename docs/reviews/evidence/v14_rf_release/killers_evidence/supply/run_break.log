@@ -1,0 +1,6 @@
+{"gds_block_instances_matched": 201, "gds_instances_unmatched": 565, "supply_pads": 29, "hook_pins": {"label": 316, "NOINST": 166}, "supply_net_pins": 58, "supply_nets": 8, "custom_pad_supply_pins": 11, "island_switches": 8, "extracted_supply_nets": 12}
+CONT VDD__HK0 por.vdd3v3 not on pad VDD (pin nets [('pt_chip_top', 18446744073709549947)]; via label)
+CONT VDD__HK1 por.ena not on pad VDD (pin nets [('por', 104)]; via label)
+warn 173
+K2 rf break FAIL 2
+NEG break DETECTED

@@ -1,0 +1,1054 @@
+{
+  "audit": "Independent Clean-Room Full-Chip KLayout LayoutDiff(0, 0) & 0-DBU XOR Verification of pt_rf-v14 vs pt_rf-v12 & pt_rf-v11",
+  "status": "PASS",
+  "gds_sha256": {
+    "pt_rf_v14_unfilled_chip_top_gds": "5b72c9cb379936a4aa27fd344b6d62dbc8a9ef233a6b2405a08905fdaefee7e8",
+    "pt_rf_v12_cnv09_unfilled_chip_top_gds": "841d0635dd8799a1898252620b9751a77b76e8351de4723143d44a43d9f2bab8",
+    "pt_rf_v12_filled_chip_top_gds": "ba307cffe39b40f5cf56d7d08beb63613fa2596aac1815b7d46bee99e5340a73",
+    "pt_rf_v11_unfilled_chip_top_gds": "1ba20e2d37bfd8088f9a03a974ebfc84a730ddf175f35648cacd3d5185ff46a7",
+    "published_cnv09_bbfilter_i_gds": "157c104431f9ba221012f63616a532f409d84ac1ccee8f9e592ae0f39e514d31",
+    "published_cnv09_bbfilter_q_gds": "6a613b53ea113cadd7ee4345bae5b90021203bde9cf08554b110f5d56be99bd3",
+    "published_pll_ring_v14_rf_gds": "f244bb8373b59b2b9e02eacbd7049af010237c6cd5b9679aeb1da0b84e0f67e0",
+    "pt_rf_v14_filled_chip_top_gds": "36467d2bfd755b690744032375860d232cf9583343177e1b714a2256995e69ef",
+    "pt_rf_v14_pre_art_filled_reference_sha256": "f7138225e7142e38314e99431033c18d09d839ba3730d6ead3bd19d3b7082e08"
+  },
+  "dbu_um": 0.001,
+  "die_bbox_dbu": [
+    0,
+    0,
+    3932000,
+    5122000
+  ],
+  "top_direct_child_cell_count": 78,
+  "changed_top_child_cells_v14_vs_v12": [
+    "pt_direct_land",
+    "pt_island_bar",
+    "pt_pll_ring"
+  ],
+  "identical_top_child_cells_count": 75,
+  "identical_top_child_cells": [
+    "atb_grp",
+    "atb_leaf_f",
+    "atb_leaf_s",
+    "atb_pad",
+    "gf180mcu_ws_ip__marker",
+    "gf180mcu_ws_ip__project_id",
+    "gf180mcu_ws_ip__qrcode_id",
+    "gf180mcu_ws_ip__shuttle_id",
+    "iso_clamp_x4",
+    "iso_pd",
+    "isw_conv",
+    "isw_debug",
+    "isw_rf",
+    "isw_wired",
+    "pad_refpad",
+    "pad_rf_pair",
+    "pad_rftxpad",
+    "por",
+    "pt_adc_i",
+    "pt_adc_q",
+    "pt_antdiode",
+    "pt_antdiode_s",
+    "pt_aosc",
+    "pt_bb_tap",
+    "pt_bbfilter_i",
+    "pt_bbfilter_q",
+    "pt_cdr",
+    "pt_char_atb",
+    "pt_char_rffet",
+    "pt_char_rffet_open",
+    "pt_char_rffet_short",
+    "pt_clk_obs16",
+    "pt_clockmux",
+    "pt_core_bias_rf",
+    "pt_dac_i",
+    "pt_dac_q",
+    "pt_decap_120x125",
+    "pt_decap_120x80",
+    "pt_decap_125x120",
+    "pt_decap_160x318",
+    "pt_decap_455x387",
+    "pt_decap_80x80",
+    "pt_diff_clk_rx",
+    "pt_digital_macro",
+    "pt_lc_qvco5",
+    "pt_lna",
+    "pt_lna_deg",
+    "pt_lna_ind",
+    "pt_lo_ext",
+    "pt_lo_lf",
+    "pt_lo_mmd",
+    "pt_lo_mmd_qdum",
+    "pt_lo_obs",
+    "pt_lo_pfdcp",
+    "pt_lo_txbuf",
+    "pt_lo_vreg",
+    "pt_lo_vtdet",
+    "pt_obs_pre4",
+    "pt_pdn",
+    "pt_pll_ring_core",
+    "pt_pll_vreg2",
+    "pt_prescale",
+    "pt_refbuf",
+    "pt_refvcm",
+    "pt_rfdriver",
+    "pt_ring_osc",
+    "pt_rxmix_i",
+    "pt_rxmix_q",
+    "pt_top_wiring",
+    "pt_txmix_i",
+    "pt_txmix_q",
+    "pt_txsum",
+    "pt_vco_replica",
+    "retained_provider_ring",
+    "sealring"
+  ],
+  "full_chip_layoutdiff_0_0_outside_3_changed_cells": true,
+  "pt_chip_top_direct_shapes_xor_v14_vs_v12": [],
+  "required_untouched_groups_0dbu_proof": {
+    "top_routing_and_pdn": {
+      "pt_top_wiring": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_pdn": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      }
+    },
+    "tx_pll": {
+      "pt_pll_ring_core": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_pll_vreg2": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_clockmux": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_prescale": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 3,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_cdr": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      }
+    },
+    "rf_rx_chain": {
+      "pt_lna": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_lna_ind": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 2,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_lna_deg": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 2,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_rxmix_i": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_rxmix_q": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_bbfilter_i": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_bbfilter_q": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_bb_tap": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 2,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      }
+    },
+    "rf_tx_and_lo_chain": {
+      "pt_rfdriver": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_txmix_i": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_txmix_q": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_txsum": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_lo_txbuf": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_lo_ext": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_lc_qvco5": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_lo_vreg": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_lo_mmd": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_lo_pfdcp": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_lo_lf": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      }
+    },
+    "converters": {
+      "pt_adc_i": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_adc_q": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_dac_i": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_dac_q": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_refbuf": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_refvcm": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      }
+    },
+    "digital_and_bias": {
+      "pt_digital_macro": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pt_core_bias_rf": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "isw_rf": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "isw_wired": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 3,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "isw_conv": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 2,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "isw_debug": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 2,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      }
+    },
+    "pads_and_sealring": {
+      "pad_rf_pair": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 3,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pad_rftxpad": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "pad_refpad": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 2,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "atb_pad": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 2,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "retained_provider_ring": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "sealring": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "por": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      }
+    },
+    "corner_art_and_ws_ip": {
+      "gf180mcu_ws_ip__marker": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "gf180mcu_ws_ip__project_id": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "gf180mcu_ws_ip__qrcode_id": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      },
+      "gf180mcu_ws_ip__shuttle_id": {
+        "layoutdiff_0_0_identical": true,
+        "instance_count": 1,
+        "transforms_0dbu_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0
+      }
+    }
+  },
+  "corner_art_0dbu_preservation": {
+    "gf180mcu_ws_ip__marker": {
+      "transforms_in_chip_top_v14": [
+        "r0 *1 3651000,4841000"
+      ],
+      "xor_v12_vs_v11_polygons": 0,
+      "xor_v12_vs_v11_area_dbu2": 0,
+      "xor_v14_vs_v12_polygons": 0
+    },
+    "gf180mcu_ws_ip__project_id": {
+      "transforms_in_chip_top_v14": [
+        "r0 *1 175600,26000"
+      ],
+      "xor_v12_vs_v11_polygons": 0,
+      "xor_v12_vs_v11_area_dbu2": 0,
+      "xor_v14_vs_v12_polygons": 0
+    },
+    "gf180mcu_ws_ip__qrcode_id": {
+      "transforms_in_chip_top_v14": [
+        "r0 *1 26000,26000"
+      ],
+      "xor_v12_vs_v11_polygons": 0,
+      "xor_v12_vs_v11_area_dbu2": 0,
+      "xor_v14_vs_v12_polygons": 0
+    },
+    "gf180mcu_ws_ip__shuttle_id": {
+      "transforms_in_chip_top_v14": [
+        "r270 *1 26000,371100"
+      ],
+      "xor_v12_vs_v11_polygons": 0,
+      "xor_v12_vs_v11_area_dbu2": 0,
+      "xor_v14_vs_v12_polygons": 0
+    },
+    "sealring": {
+      "transforms_in_chip_top_v14": [
+        "r0 *1 0,0"
+      ],
+      "xor_v12_vs_v11_polygons": 0,
+      "xor_v12_vs_v11_area_dbu2": 0,
+      "xor_v14_vs_v12_polygons": 0
+    }
+  },
+  "macro_lineage_0dbu_cross_checks": {
+    "pt_pll_ring_vs_published_pll_ring_v14_rf_gds": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "pt_bbfilter_i_vs_cnv09_published_gds": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "pt_bbfilter_q_vs_cnv09_published_gds": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "pt_rxmix_i_vs_v11_chip_gds": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "pt_rxmix_q_vs_v11_chip_gds": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    }
+  },
+  "changed_cells_v14_vs_v12_detail": {
+    "pt_pll_ring": {
+      "instance_name": "pll_cdr",
+      "local_bbox_dbu": [
+        -11920,
+        -128980,
+        208850,
+        664550
+      ],
+      "bbox_0dbu_identical_vs_v12": true,
+      "instance_transforms_in_chip_top": [
+        "r0 *1 3270920,3984980"
+      ],
+      "instance_transform_0dbu_identical_vs_v12": true,
+      "pin_dt10_xor_vs_v12": {
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "m5_81_0_xor_vs_v12": {
+        "total_xor_polygons": 21,
+        "total_xor_area_dbu2": 1369526400,
+        "layers": [
+          {
+            "layer": "81/0",
+            "xor_polygons": 21,
+            "xor_area_dbu2": 1369526400,
+            "xor_area_um2": 1369.5264,
+            "added_area_um2": 1096.0972,
+            "removed_area_um2": 273.4292
+          }
+        ]
+      },
+      "internal_all_layers_xor_vs_v12": {
+        "total_xor_polygons": 5232,
+        "total_xor_area_dbu2": 11003361200,
+        "layers": [
+          {
+            "layer": "0/0",
+            "xor_polygons": 77,
+            "xor_area_dbu2": 1320846600,
+            "xor_area_um2": 1320.8466,
+            "added_area_um2": 1022.5718,
+            "removed_area_um2": 298.2748
+          },
+          {
+            "layer": "21/0",
+            "xor_polygons": 27,
+            "xor_area_dbu2": 460641000,
+            "xor_area_um2": 460.641,
+            "added_area_um2": 308.0342,
+            "removed_area_um2": 152.6068
+          },
+          {
+            "layer": "22/0",
+            "xor_polygons": 244,
+            "xor_area_dbu2": 1019875100,
+            "xor_area_um2": 1019.8751,
+            "added_area_um2": 769.34035,
+            "removed_area_um2": 250.53475
+          },
+          {
+            "layer": "30/0",
+            "xor_polygons": 79,
+            "xor_area_dbu2": 563042400,
+            "xor_area_um2": 563.0424,
+            "added_area_um2": 444.3512,
+            "removed_area_um2": 118.6912
+          },
+          {
+            "layer": "31/0",
+            "xor_polygons": 183,
+            "xor_area_dbu2": 580873000,
+            "xor_area_um2": 580.873,
+            "added_area_um2": 341.5948,
+            "removed_area_um2": 239.2782
+          },
+          {
+            "layer": "32/0",
+            "xor_polygons": 77,
+            "xor_area_dbu2": 826153400,
+            "xor_area_um2": 826.1534,
+            "added_area_um2": 649.7426,
+            "removed_area_um2": 176.4108
+          },
+          {
+            "layer": "33/0",
+            "xor_polygons": 2391,
+            "xor_area_dbu2": 115264850,
+            "xor_area_um2": 115.26485,
+            "added_area_um2": 85.389825,
+            "removed_area_um2": 29.875025
+          },
+          {
+            "layer": "34/0",
+            "xor_polygons": 317,
+            "xor_area_dbu2": 417192850,
+            "xor_area_um2": 417.19285,
+            "added_area_um2": 308.376125,
+            "removed_area_um2": 108.816725
+          },
+          {
+            "layer": "35/0",
+            "xor_polygons": 320,
+            "xor_area_dbu2": 21632000,
+            "xor_area_um2": 21.632,
+            "added_area_um2": 15.9536,
+            "removed_area_um2": 5.6784
+          },
+          {
+            "layer": "36/0",
+            "xor_polygons": 318,
+            "xor_area_dbu2": 332868000,
+            "xor_area_um2": 332.868,
+            "added_area_um2": 246.382,
+            "removed_area_um2": 86.486
+          },
+          {
+            "layer": "38/0",
+            "xor_polygons": 320,
+            "xor_area_dbu2": 21632000,
+            "xor_area_um2": 21.632,
+            "added_area_um2": 15.9536,
+            "removed_area_um2": 5.6784
+          },
+          {
+            "layer": "40/0",
+            "xor_polygons": 320,
+            "xor_area_dbu2": 21626800,
+            "xor_area_um2": 21.6268,
+            "added_area_um2": 16.0186,
+            "removed_area_um2": 5.6082
+          },
+          {
+            "layer": "41/0",
+            "xor_polygons": 84,
+            "xor_area_dbu2": 5678400,
+            "xor_area_um2": 5.6784,
+            "added_area_um2": 5.07,
+            "removed_area_um2": 0.6084
+          },
+          {
+            "layer": "42/0",
+            "xor_polygons": 315,
+            "xor_area_dbu2": 1127824400,
+            "xor_area_um2": 1127.8244,
+            "added_area_um2": 790.6642,
+            "removed_area_um2": 337.1602
+          },
+          {
+            "layer": "46/0",
+            "xor_polygons": 89,
+            "xor_area_dbu2": 1568968400,
+            "xor_area_um2": 1568.9684,
+            "added_area_um2": 1372.5344,
+            "removed_area_um2": 196.434
+          },
+          {
+            "layer": "81/0",
+            "xor_polygons": 21,
+            "xor_area_dbu2": 1369526400,
+            "xor_area_um2": 1369.5264,
+            "added_area_um2": 1096.0972,
+            "removed_area_um2": 273.4292
+          },
+          {
+            "layer": "204/0",
+            "xor_polygons": 50,
+            "xor_area_dbu2": 1229715600,
+            "xor_area_um2": 1229.7156,
+            "added_area_um2": 996.7116,
+            "removed_area_um2": 233.004
+          }
+        ]
+      },
+      "v14_lock_and_vfloor_subcells": [
+        "pt_pll_ring__lock2c__p_nfet_03v3_w10_l10",
+        "pt_pll_ring__lock2c__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2c__p_nfet_03v3_w4_l10",
+        "pt_pll_ring__lock2c__p_pfet_03v3_w0p75_l4",
+        "pt_pll_ring__lock2la__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2la__p_nfet_03v3_w1p5_l0p28",
+        "pt_pll_ring__lock2la__p_pfet_03v3_w3_l0p28",
+        "pt_pll_ring__lock2la__p_pfet_03v3_w4_l0p28",
+        "pt_pll_ring__lock2lb__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2lb__p_nfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2lb__p_pfet_03v3_w1p5_l0p28",
+        "pt_pll_ring__lock2lb__p_pfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2lb__p_pfet_03v3_w4_l0p28",
+        "pt_pll_ring__lock2ld__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2ld__p_pfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2s__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2s__p_nfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2s__p_pfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2s__p_pfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2w__p_nfet_03v3_w1_l0p28",
+        "pt_pll_ring__lock2w__p_nfet_03v3_w1p5_l1",
+        "pt_pll_ring__lock2w__p_nfet_03v3_w2_l0p28",
+        "pt_pll_ring__lock2w__p_pfet_03v3_w2_l0p28",
+        "pt_pll_ring__pt_lock2c",
+        "pt_pll_ring__pt_lock2la",
+        "pt_pll_ring__pt_lock2lb",
+        "pt_pll_ring__pt_lock2ld",
+        "pt_pll_ring__pt_lock2s",
+        "pt_pll_ring__pt_lock2w",
+        "pt_pll_ring__pt_vfloor",
+        "pt_pll_ring__vfloor__p_nfet_03v3_w2_l2",
+        "pt_pll_ring__vfloor__p_nfet_03v3_w4_l4",
+        "pt_pll_ring__vfloor__p_nfet_03v3_w8_l1",
+        "pt_pll_ring__vfloor__p_pfet_03v3_w1p2_l8p5",
+        "pt_pll_ring__vfloor__p_pfet_03v3_w2_l0p28"
+      ],
+      "total_called_subcells_v14": 74
+    },
+    "pt_direct_land": {
+      "instance_transforms_in_chip_top": [
+        "r0 *1 0,0"
+      ],
+      "feol_xor_polygons": 0,
+      "removed_area_um2": 0.0,
+      "beol_added_layers_vs_v12": {
+        "total_xor_polygons": 6637,
+        "total_xor_area_dbu2": 9107397125,
+        "layers": [
+          {
+            "layer": "40/0",
+            "xor_polygons": 2276,
+            "xor_area_dbu2": 153857600,
+            "xor_area_um2": 153.8576,
+            "added_area_um2": 153.8576,
+            "removed_area_um2": 0.0
+          },
+          {
+            "layer": "41/0",
+            "xor_polygons": 3589,
+            "xor_area_dbu2": 242616400,
+            "xor_area_um2": 242.6164,
+            "added_area_um2": 242.6164,
+            "removed_area_um2": 0.0
+          },
+          {
+            "layer": "42/0",
+            "xor_polygons": 9,
+            "xor_area_dbu2": 1566960075,
+            "xor_area_um2": 1566.960075,
+            "added_area_um2": 1566.960075,
+            "removed_area_um2": 0.0
+          },
+          {
+            "layer": "46/0",
+            "xor_polygons": 10,
+            "xor_area_dbu2": 3531037800,
+            "xor_area_um2": 3531.0378,
+            "added_area_um2": 3531.0378,
+            "removed_area_um2": 0.0
+          },
+          {
+            "layer": "81/0",
+            "xor_polygons": 753,
+            "xor_area_dbu2": 3612925250,
+            "xor_area_um2": 3612.92525,
+            "added_area_um2": 3612.92525,
+            "removed_area_um2": 0.0
+          }
+        ]
+      }
+    },
+    "pt_island_bar": {
+      "instance_transforms_in_chip_top": [
+        "r0 *1 0,0"
+      ],
+      "feol_xor_polygons": 0,
+      "removed_area_um2": 0.0,
+      "beol_added_layers_vs_v12": {
+        "total_xor_polygons": 695450,
+        "total_xor_area_dbu2": 1343781721500,
+        "layers": [
+          {
+            "layer": "36/0",
+            "xor_polygons": 9083,
+            "xor_area_dbu2": 148401479325,
+            "xor_area_um2": 148401.479325,
+            "added_area_um2": 148401.479325,
+            "removed_area_um2": 0.0
+          },
+          {
+            "layer": "38/0",
+            "xor_polygons": 84844,
+            "xor_area_dbu2": 5735454400,
+            "xor_area_um2": 5735.4544,
+            "added_area_um2": 5735.4544,
+            "removed_area_um2": 0.0
+          },
+          {
+            "layer": "40/0",
+            "xor_polygons": 260422,
+            "xor_area_dbu2": 17604527200,
+            "xor_area_um2": 17604.5272,
+            "added_area_um2": 17604.5272,
+            "removed_area_um2": 0.0
+          },
+          {
+            "layer": "41/0",
+            "xor_polygons": 308249,
+            "xor_area_dbu2": 20837632400,
+            "xor_area_um2": 20837.6324,
+            "added_area_um2": 20837.6324,
+            "removed_area_um2": 0.0
+          },
+          {
+            "layer": "42/0",
+            "xor_polygons": 31694,
+            "xor_area_dbu2": 438620729025,
+            "xor_area_um2": 438620.729025,
+            "added_area_um2": 438620.729025,
+            "removed_area_um2": 0.0
+          },
+          {
+            "layer": "46/0",
+            "xor_polygons": 848,
+            "xor_area_dbu2": 390712064550,
+            "xor_area_um2": 390712.06455,
+            "added_area_um2": 390712.06455,
+            "removed_area_um2": 0.0
+          },
+          {
+            "layer": "81/0",
+            "xor_polygons": 310,
+            "xor_area_dbu2": 321869834600,
+            "xor_area_um2": 321869.8346,
+            "added_area_um2": 321869.8346,
+            "removed_area_um2": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "post_eco_vs_pre_eco_v14_delta_audit": {
+    "status": "PASS_0DBU_OUTSIDE_PT_PLL_RING_AND_M5_V4_JUMPER_ONLY_INSIDE_PT_PLL_RING",
+    "pre_eco_unfilled_ref_sha256": "e44f0f1d384d0b75320f4601d51bd6516babe94833d96958554ad614caee4bd5",
+    "pre_eco_filled_gds_compared_sha256": "7a45d186894c88a7246bdd7a47808b66023f90ac1af6f3e8c726a8beece423bd",
+    "non_pll_rf_and_trunk_cells_0dbu_identical_count": 20,
+    "pt_pll_ring_eco_delta_vs_pre_eco": {
+      "total_xor_polygons": 7,
+      "total_xor_area_dbu2": 11945600,
+      "layers": [
+        {
+          "layer": "41/0",
+          "xor_polygons": 4,
+          "xor_area_dbu2": 270400,
+          "xor_area_um2": 0.2704,
+          "added_area_um2": 0.1352,
+          "removed_area_um2": 0.1352
+        },
+        {
+          "layer": "46/0",
+          "xor_polygons": 1,
+          "xor_area_dbu2": 112000,
+          "xor_area_um2": 0.112,
+          "added_area_um2": 0.112,
+          "removed_area_um2": 0.0
+        },
+        {
+          "layer": "81/0",
+          "xor_polygons": 2,
+          "xor_area_dbu2": 11563200,
+          "xor_area_um2": 11.5632,
+          "added_area_um2": 5.7816,
+          "removed_area_um2": 5.7816
+        }
+      ]
+    }
+  },
+  "filled_vs_unfilled_v14_macro_and_trunk_0dbu_audit": {
+    "status": "PASS_0DBU_XOR",
+    "full_die_active_layer_dt_ne_4_outside_corner_art_0dbu_parity": true,
+    "checked_cell_count": 21,
+    "checked_cells": {
+      "pt_pll_ring": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_pll_ring_core": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_direct_land": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_island_bar": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_top_wiring": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_pdn": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_lna": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_rxmix_i": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_rxmix_q": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_bbfilter_i": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_bbfilter_q": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_rfdriver": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_txmix_i": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_txmix_q": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_txsum": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_lo_txbuf": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_lc_qvco5": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_adc_i": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_adc_q": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_dac_i": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      },
+      "pt_dac_q": {
+        "layoutdiff_0_0_identical": true,
+        "total_xor_polygons": 0,
+        "total_xor_area_dbu2": 0,
+        "layers": []
+      }
+    },
+    "filled_v14_vs_filled_v12_nw_waferspace_v2_corner_art_xor": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    },
+    "filled_v14_vs_filled_v12_se_deepai_corner_art_xor": {
+      "total_xor_polygons": 0,
+      "total_xor_area_dbu2": 0,
+      "layers": []
+    }
+  }
+}

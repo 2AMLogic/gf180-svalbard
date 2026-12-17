@@ -1,0 +1,66 @@
+{
+ "ok": true,
+ "errors": [],
+ "chip": "pt_rf",
+ "version": "v14",
+ "path": "/private/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/_local_merge_rf14-merge/work/release/pt_rf/v14",
+ "sha256": "36467d2bfd755b690744032375860d232cf9583343177e1b714a2256995e69ef",
+ "errata_rows": 165,
+ "lyrdb_items": {
+  "07-klayout-density-density.klayout.lyrdb.gz": 0,
+  "09-klayout-zeroareapolygons-density.klayout.lyrdb.gz": 0,
+  "11-klayout-antenna-antenna.klayout.lyrdb.gz": 0,
+  "13-magic-drc-drc.magic.lyrdb.gz": 0,
+  "15-klayout-drc-drc.klayout.lyrdb.gz": 0
+ },
+ "chip_smoke": {
+  "present": true,
+  "state": "pass",
+  "mode": "layout",
+  "passed": true,
+  "selftest": true,
+  "faults_by_check": {},
+  "gds_sha256": "5b72c9cb379936a4aa27fd344b6d62dbc8a9ef233a6b2405a08905fdaefee7e8",
+  "macro_sha": "2953ee1be62ed3df",
+  "detail": "gds=5b72c9cb3799 macro=2953ee1be62e selftest=pass faults=0"
+ },
+ "gds_info": {
+  "top": "pt_chip_top",
+  "w_um": 3932.0,
+  "h_um": 5122.0,
+  "cells": 2540,
+  "oas_ok": true
+ },
+ "ledger": {
+  "total": 100,
+  "pass": 0,
+  "erratum": 100,
+  "retired": 0,
+  "fail": 0,
+  "block_checks": 188,
+  "written": true
+ },
+ "baseline_check": {
+  "baseline": "/private/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/_local_merge_rf14-merge/work/release/pt_rf/v11",
+  "baseline_ledger_source": "LEDGER.md",
+  "baseline_chip_smoke": "pass",
+  "chip_smoke_regression": null,
+  "route_regress": {
+   "errors": [],
+   "alarms": [],
+   "waived": [],
+   "missing": [],
+   "reported": [],
+   "ok": true
+  },
+  "uncommitted_patches": [],
+  "missing_steps": [],
+  "dropped_errata_ids": [],
+  "added_errata_ids": [],
+  "unmitigated_drops": [],
+  "missing_reqs": [],
+  "req_regressions": [],
+  "block_check_regressions": []
+ }
+}
+READY: pt_rf v14 /private/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/_local_merge_rf14-merge/work/release/pt_rf/v14 36467d2bfd755b690744032375860d232cf9583343177e1b714a2256995e69ef

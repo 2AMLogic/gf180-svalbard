@@ -1,0 +1,12 @@
+{
+ "cell": "pt_lo_mmd_qdum",
+ "mos": 31,
+ "float": [],
+ "ports": 5,
+ "gate_only_ports": [
+  "EN"
+ ],
+ "diode_protected_gate_ports": [
+  "EN"
+ ]
+}

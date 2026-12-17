@@ -1,0 +1,263 @@
+{
+  "pass": true,
+  "sole_top_cell": "pt_chip_top",
+  "pre_art_filled_gds": "/var/tmp/v12-work-rf-RQJiWG/run_rf/fill/analog_filled_pre_art.gds",
+  "pre_art_filled_sha256": "f7138225e7142e38314e99431033c18d09d839ba3730d6ead3bd19d3b7082e08",
+  "post_art_filled_gds": "/var/tmp/v12-work-rf-RQJiWG/run_rf/fill/analog_filled.gds",
+  "post_art_filled_sha256": "36467d2bfd755b690744032375860d232cf9583343177e1b714a2256995e69ef",
+  "die_bbox_um": [
+    0.0,
+    0.0,
+    3932.0,
+    5122.0
+  ],
+  "pre_art_cells": 2538,
+  "post_art_cells": 2540,
+  "verified_0dbu_identical_existing_cells": 2531,
+  "added_art_cells": [
+    "gf180_chip_art__deepai_166",
+    "gf180_chip_art__wafer_space_v2_171"
+  ],
+  "added_private_pocket_fill_cells": 0,
+  "pockets": [
+    {
+      "macro": "gf180_chip_art__wafer_space_v2_171",
+      "macro_sha256": "78fa86bffd2868f499018f0588a05ac3f98e1efbea523b67ed688343f6863e8e",
+      "origin_um": [
+        28.0,
+        4952.0
+      ],
+      "macro_bbox_um": [
+        28.0,
+        4952.0,
+        199.0,
+        5094.0
+      ],
+      "pocket_bbox_um": [
+        13.8,
+        4937.8,
+        213.2,
+        5108.2
+      ]
+    },
+    {
+      "macro": "gf180_chip_art__deepai_166",
+      "macro_sha256": "0229a2b8c057c0f732e934c7ef119a8009a30cb3107da7ba069a8c612b88f20b",
+      "origin_um": [
+        3737.0,
+        29.0
+      ],
+      "macro_bbox_um": [
+        3737.0,
+        29.0,
+        3903.0,
+        171.0
+      ],
+      "pocket_bbox_um": [
+        3722.8,
+        14.8,
+        3917.2,
+        185.2
+      ]
+    }
+  ],
+  "layers_checked": 58,
+  "layers_with_inside_pocket_xor": 10,
+  "outside_pocket_xor_polygons_total": 0,
+  "outside_pocket_xor_area_dbu2_total": 0,
+  "outside_pocket_text_diffs_total": 0,
+  "comp_fill_22_4_untouched": true,
+  "per_layer_xor": [
+    {
+      "layer": 30,
+      "datatype": 4,
+      "lp": "30/4",
+      "inside_pocket_xor_polygons": 832,
+      "inside_pocket_xor_area_um2": 26091.52,
+      "outside_pocket_xor_polygons": 0,
+      "outside_pocket_xor_area_dbu2": 0,
+      "by_pocket": {
+        "gf180_chip_art__wafer_space_v2_171": {
+          "polygons": 418,
+          "area_um2": 13108.48
+        },
+        "gf180_chip_art__deepai_166": {
+          "polygons": 414,
+          "area_um2": 12983.04
+        }
+      }
+    },
+    {
+      "layer": 34,
+      "datatype": 0,
+      "lp": "34/0",
+      "inside_pocket_xor_polygons": 2358,
+      "inside_pocket_xor_area_um2": 5748.2269,
+      "outside_pocket_xor_polygons": 0,
+      "outside_pocket_xor_area_dbu2": 0,
+      "by_pocket": {
+        "gf180_chip_art__wafer_space_v2_171": {
+          "polygons": 1661,
+          "area_um2": 3005.313
+        },
+        "gf180_chip_art__deepai_166": {
+          "polygons": 697,
+          "area_um2": 2742.9139
+        }
+      }
+    },
+    {
+      "layer": 34,
+      "datatype": 4,
+      "lp": "34/4",
+      "inside_pocket_xor_polygons": 3009,
+      "inside_pocket_xor_area_um2": 26610.0,
+      "outside_pocket_xor_polygons": 0,
+      "outside_pocket_xor_area_dbu2": 0,
+      "by_pocket": {
+        "gf180_chip_art__wafer_space_v2_171": {
+          "polygons": 1513,
+          "area_um2": 13369.0
+        },
+        "gf180_chip_art__deepai_166": {
+          "polygons": 1496,
+          "area_um2": 13241.0
+        }
+      }
+    },
+    {
+      "layer": 36,
+      "datatype": 0,
+      "lp": "36/0",
+      "inside_pocket_xor_polygons": 2980,
+      "inside_pocket_xor_area_um2": 3659.995675,
+      "outside_pocket_xor_polygons": 0,
+      "outside_pocket_xor_area_dbu2": 0,
+      "by_pocket": {
+        "gf180_chip_art__wafer_space_v2_171": {
+          "polygons": 2059,
+          "area_um2": 2575.109325
+        },
+        "gf180_chip_art__deepai_166": {
+          "polygons": 921,
+          "area_um2": 1084.88635
+        }
+      }
+    },
+    {
+      "layer": 36,
+      "datatype": 4,
+      "lp": "36/4",
+      "inside_pocket_xor_polygons": 3071,
+      "inside_pocket_xor_area_um2": 27196.0,
+      "outside_pocket_xor_polygons": 0,
+      "outside_pocket_xor_area_dbu2": 0,
+      "by_pocket": {
+        "gf180_chip_art__wafer_space_v2_171": {
+          "polygons": 1545,
+          "area_um2": 13687.0
+        },
+        "gf180_chip_art__deepai_166": {
+          "polygons": 1526,
+          "area_um2": 13509.0
+        }
+      }
+    },
+    {
+      "layer": 42,
+      "datatype": 4,
+      "lp": "42/4",
+      "inside_pocket_xor_polygons": 5227,
+      "inside_pocket_xor_area_um2": 20908.0,
+      "outside_pocket_xor_polygons": 0,
+      "outside_pocket_xor_area_dbu2": 0,
+      "by_pocket": {
+        "gf180_chip_art__wafer_space_v2_171": {
+          "polygons": 2628,
+          "area_um2": 10512.0
+        },
+        "gf180_chip_art__deepai_166": {
+          "polygons": 2599,
+          "area_um2": 10396.0
+        }
+      }
+    },
+    {
+      "layer": 46,
+      "datatype": 4,
+      "lp": "46/4",
+      "inside_pocket_xor_polygons": 5227,
+      "inside_pocket_xor_area_um2": 20908.0,
+      "outside_pocket_xor_polygons": 0,
+      "outside_pocket_xor_area_dbu2": 0,
+      "by_pocket": {
+        "gf180_chip_art__wafer_space_v2_171": {
+          "polygons": 2628,
+          "area_um2": 10512.0
+        },
+        "gf180_chip_art__deepai_166": {
+          "polygons": 2599,
+          "area_um2": 10396.0
+        }
+      }
+    },
+    {
+      "layer": 81,
+      "datatype": 0,
+      "lp": "81/0",
+      "inside_pocket_xor_polygons": 2,
+      "inside_pocket_xor_area_um2": 216.25,
+      "outside_pocket_xor_polygons": 0,
+      "outside_pocket_xor_area_dbu2": 0,
+      "by_pocket": {
+        "gf180_chip_art__wafer_space_v2_171": {
+          "polygons": 1,
+          "area_um2": 89.75
+        },
+        "gf180_chip_art__deepai_166": {
+          "polygons": 1,
+          "area_um2": 126.5
+        }
+      }
+    },
+    {
+      "layer": 81,
+      "datatype": 4,
+      "lp": "81/4",
+      "inside_pocket_xor_polygons": 3322,
+      "inside_pocket_xor_area_um2": 13288.0,
+      "outside_pocket_xor_polygons": 0,
+      "outside_pocket_xor_area_dbu2": 0,
+      "by_pocket": {
+        "gf180_chip_art__wafer_space_v2_171": {
+          "polygons": 1673,
+          "area_um2": 6692.0
+        },
+        "gf180_chip_art__deepai_166": {
+          "polygons": 1649,
+          "area_um2": 6596.0
+        }
+      }
+    },
+    {
+      "layer": 152,
+      "datatype": 5,
+      "lp": "152/5",
+      "inside_pocket_xor_polygons": 2,
+      "inside_pocket_xor_area_um2": 46893.0,
+      "outside_pocket_xor_polygons": 0,
+      "outside_pocket_xor_area_dbu2": 0,
+      "by_pocket": {
+        "gf180_chip_art__wafer_space_v2_171": {
+          "polygons": 1,
+          "area_um2": 23771.0
+        },
+        "gf180_chip_art__deepai_166": {
+          "polygons": 1,
+          "area_um2": 23122.0
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 360.1
+}

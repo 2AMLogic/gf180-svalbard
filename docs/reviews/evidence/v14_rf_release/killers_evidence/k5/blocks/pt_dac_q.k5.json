@@ -1,0 +1,35 @@
+{
+ "cell": "pt_dac_q",
+ "mos": 7493,
+ "float": [],
+ "ports": 23,
+ "gate_only_ports": [
+  "CLK",
+  "CODE0",
+  "CODE1",
+  "CODE2",
+  "CODE3",
+  "CODE4",
+  "CODE5",
+  "CODE6",
+  "CODE7",
+  "CODE8",
+  "CODE9",
+  "EN",
+  "HOLD_ZERO"
+ ],
+ "diode_protected_gate_ports": [
+  "CODE0",
+  "CODE1",
+  "CODE2",
+  "CODE3",
+  "CODE4",
+  "CODE5",
+  "CODE6",
+  "CODE7",
+  "CODE8",
+  "CODE9",
+  "EN",
+  "HOLD_ZERO"
+ ]
+}

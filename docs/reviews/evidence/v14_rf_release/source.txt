@@ -1,0 +1,9 @@
+chip pt_rf
+tree /var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/_local_merge_rf14-merge/src commit e60ed027d51c660465478fad2e51d70c7fc8f56d branch HEAD uncommitted 
+errata, register, notes from tree /var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/_local_merge_rf14-merge/src commit e60ed027d51c660465478fad2e51d70c7fc8f56d
+run /var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/_local_merge_rf14-merge/work/run_rf
+run:chip/pt_chip_top.gds 5b72c9cb379936a4aa27fd344b6d62dbc8a9ef233a6b2405a08905fdaefee7e8
+run:route/routed.def 7de6a92082175b10971d2442a080213d111af5d4bc71cf50f646d97c8b9d77ec
+run:chip/manifest.json 08a7af5f8fc6f47b155a01cee02e3bfcc90b5ab14ff21777689a9dd737fd9f1e
+precheck gf180mcu-precheck 1.8.3 (f4fd988) PDK 18519922 LibreLane 3.1.0rc1 PDK_COMMIT ?= 18519922fbe66f4bb44388c662ab9bb1daa19f53
+date 2026-12-17T04:50:05Z

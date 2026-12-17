@@ -1,0 +1,14 @@
+{"gds_block_instances_matched": 201, "gds_instances_unmatched": 565, "supply_pads": 29, "hook_pins": {"label": 316, "NOINST": 166}, "supply_net_pins": 58, "supply_nets": 8, "custom_pad_supply_pins": 11, "island_switches": 8, "extracted_supply_nets": 5}
+PAD pad VDD/VSS nets {'VDD': ('pt_chip_top', 18446744073709549819), 'VSS': ('pt_chip_top', 18446744073709549819)}
+ISLAND switch isw_rf_rx VISL is on VDD (switch bypassed)
+ISLAND switch isw_pll VISL is on VDD (switch bypassed)
+ISLAND switch isw_debug VISL is on VDD (switch bypassed)
+ISLAND switch isw_lo VISL is on VDD (switch bypassed)
+ISLAND RAIL_pll is on pad VDD (not behind its switch)
+ISLAND RAIL_debug is on pad VDD (not behind its switch)
+ISLAND RAIL_rf_rx is on pad VDD (not behind its switch)
+ISLAND RAIL_lo is on pad VDD (not behind its switch)
+SHORT one extracted net carries ['RAIL_debug', 'RAIL_lo', 'RAIL_pll', 'RAIL_rf_rx', 'VDD', 'VSS']: RAIL_debug@atb1_leaf12.NODE,bb_tap_i.VDD,bb_tap_q.VDD; RAIL_lo@isw_lo.VISL,core_bias.RAIL_lo; RAIL_pll@isw_pll.VISL,atb1_leaf9.NODE,cdr.VDD_PLL_SW; RAIL_rf_rx@atb1_leaf8.NODE,bbfilter_i.VDD,bbfilter_q.VDD; VDD@dvdd_pads[2].pad,vdd_pads[0].pad,bidir[25].pad; VSS@dvss_pads[0].pad,dvss_pads[4].pad,dvss_pads[3].pad
+warn 173
+K2 rf short FAIL 10
+NEG short DETECTED
