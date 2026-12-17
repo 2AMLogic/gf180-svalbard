@@ -1,0 +1,26 @@
+{
+ "cell": "pt_rfdriver",
+ "mos": 835,
+ "float": [],
+ "ports": 18,
+ "gate_only_ports": [
+  "bypass",
+  "en",
+  "g0",
+  "g1",
+  "g2",
+  "g3",
+  "mute",
+  "se"
+ ],
+ "diode_protected_gate_ports": [
+  "bypass",
+  "en",
+  "g0",
+  "g1",
+  "g2",
+  "g3",
+  "mute",
+  "se"
+ ]
+}

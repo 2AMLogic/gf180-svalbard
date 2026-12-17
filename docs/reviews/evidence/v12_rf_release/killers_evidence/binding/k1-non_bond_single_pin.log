@@ -1,0 +1,4 @@
+K1-EXTRACT rf (seed=non_bond_single_pin): FAIL | bound=263/263 (prov=62) | nets=675 multi + 31 port + 2 non-port | pins=2465 | c_*=279/279 s_*=35/35 | P0=3 errata=0 | 89.3s
+  P0: {"kind": "short", "nets": ["SEED_SINGLE_PIN_NET", "c_aosc_en"], "pins": {"c_aosc_en": [1, ["aosc.EN"]], "SEED_SINGLE_PIN_NET": [1, ["digital.c_aosc_en"]]}, "bbox_um": [1215.01, 3103.74, 2387.5, 4024.91]}
+  P0: {"kind": "non_bond_single_pin_net", "net": "SEED_SINGLE_PIN_NET", "pin": "digital.c_aosc_en"}
+  P0: {"kind": "non_bond_single_pin_net", "net": "c_aosc_en", "pin": "aosc.EN"}

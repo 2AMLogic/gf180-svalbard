@@ -1,9 +1,10 @@
 {
  "block": "rxmix_q",
- "gds_sha256": "c65011c0206f6aa95e6f2507c7e7d5899f2d8f77f3720eacbdc4b839e78fa669",
+ "gds_sha256": "ef37c5d46d3583dd3ba9a5391185ace50c9b7732f8502ea2f0cb8528e404e821",
  "top": "pt_rxmix_q",
- "klayout": "KLayout 0.30.12",
- "variant": "gf180mcuD",
+ "klayout": "KLayout 0.30.9",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
+ "variant": "D",
  "run_mode": "deep",
  "clean": true,
  "gds": "rxmix_q.gds",

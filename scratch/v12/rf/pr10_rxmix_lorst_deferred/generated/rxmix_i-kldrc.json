@@ -1,0 +1,23 @@
+{
+ "block": "rxmix_i",
+ "gds_sha256": "603d83e550eb5af8d3607893c54be751dcc8d6e4ec1327a6160828108215d094",
+ "top": "pt_rxmix_i",
+ "klayout": "KLayout 0.30.12",
+ "variant": "gf180mcuD",
+ "run_mode": "deep",
+ "clean": true,
+ "gds": "rxmix_i.gds",
+ "deck": "gf180mcu.drc (precheck decks: main=all,-antenna,-density,-cup; antenna=antenna)",
+ "decks": {
+  "main": {
+   "total": 0,
+   "rules": {},
+   "error": null
+  },
+  "antenna": {
+   "total": 0,
+   "rules": {},
+   "error": null
+  }
+ }
+}

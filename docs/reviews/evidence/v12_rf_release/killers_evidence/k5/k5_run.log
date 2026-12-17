@@ -1,0 +1,13 @@
+K5TOP dumped 1915 instances 1907 subcircuits 
+NEGCUT erased 12 shapes
+K5TOP dumped 1915 instances 1907 subcircuits 
+K5 /var/tmp/v12-work-rf-jxHoJt/run_rf
+top: GDS subckts 1907, ref instances 263, bound 263, UNBOUND 0 (unwaived 0), UNKNOWN 0, PIN_OPEN 0, SPLIT 0, SINGLE 0 (NC_ 466), antenna diodes 565, UNDRIVEN 0, FLOAT_INPUT 0
+blocks: 77 cells, 806239 MOS, FLOAT in 0 cells, errors [], skipped []
+  KLAYOUT_ONLY (Magic on the same bytes: driven; not a finding) por [{"net": "\\$163", "gates": 12, "models": ["nfet_03v3"]}]
+  KLAYOUT_ONLY (Magic on the same bytes: driven; not a finding) pt_core_bias_rf [{"net": "\\$99", "gates": 20, "models": ["nfet_03v3", "nfet_05v0", "pfet_03v3"]}, {"net": "\\$98", "gates": 6, "models": ["nfet_03v3", "nfet_05v0", "pfet_03v3"]}, {"net": "\\$90", "gates": 6, "models": ["nfet_03v3", "nfet_05v0", "pfet_03v3"]}, {"net": "\\$95", "gates": 6, "models": ["nfet_03v3", "nfet_05v0", "pfet_03v3"]}, {"net": "\\$89", "gates": 6, "models": ["nfet_03v3", "nfet_05v0", "pfet_03v3"]}]
+  KLAYOUT_ONLY (Magic on the same bytes: driven; not a finding) pt_lna [{"net": "\\$11", "gates": 8, "models": ["pfet_03v3"]}, {"net": "\\$10435", "gates": 103, "models": ["nfet_03v3"]}, {"net": "\\$13", "gates": 2, "models": ["nfet_03v3"]}, {"net": "\\$7510", "gates": 101, "models": ["nfet_03v3"]}, {"net": "\\$11182", "gates": 12, "models": ["nfet_06v0"]}]
+neg top (cut c_aosc_en aosc.EN): DETECTED
+neg block (seeded floating gate): DETECTED
+neg diode input (seeded undriven adc_i.ACQ0 on pt_adc_i): DETECTED
+verdict: PASS (unwaived findings 0)
