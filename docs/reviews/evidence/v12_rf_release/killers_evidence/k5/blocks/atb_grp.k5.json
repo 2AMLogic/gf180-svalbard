@@ -1,0 +1,8 @@
+{
+ "cell": "atb_grp",
+ "mos": 20,
+ "float": [],
+ "ports": 5,
+ "gate_only_ports": [],
+ "diode_protected_gate_ports": []
+}

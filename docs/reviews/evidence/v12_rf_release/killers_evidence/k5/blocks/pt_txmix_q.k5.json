@@ -1,0 +1,18 @@
+{
+ "cell": "pt_txmix_q",
+ "mos": 59,
+ "float": [],
+ "ports": 16,
+ "gate_only_ports": [
+  "en",
+  "lo_n",
+  "lo_p",
+  "sat",
+  "sel_dac"
+ ],
+ "diode_protected_gate_ports": [
+  "en",
+  "sat",
+  "sel_dac"
+ ]
+}

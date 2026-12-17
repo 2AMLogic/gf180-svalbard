@@ -1,0 +1,426 @@
+{
+  "chip": "pt_rf",
+  "target_release": "pt_rf-v12 (CNV-09-only)",
+  "version": "v12",
+  "pass": true,
+  "v11_unfilled_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_rf_v11_unfilled/chip/pt_chip_top.gds",
+  "v11_unfilled_sha256": "d18467c63650eb33b0c956d12c0dd2f54a4fef5f876d1295dd54c835b0f762bf",
+  "target_unfilled_gds": "/var/folders/0h/l9gwswj97wb82mh27zyw305r0000gn/T/v12-chip-stage-bxVrPq/pt_rf_v12_cnv09_unfilled/chip/pt_chip_top.gds",
+  "target_unfilled_sha256": "841d0635dd8799a1898252620b9751a77b76e8351de4723143d44a43d9f2bab8",
+  "target_total_cells": 2491,
+  "untouched_v11_macros_0dbu_verified": {
+    "pt_pll_ring": {
+      "v11_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+      "v11_0dbu_untouched": true
+    },
+    "pt_rxmix_i": {
+      "v11_sha256": "98476703f7dd56e9330b1aa373080576199c6dbad97c8e8efb73df7c351b542c",
+      "v11_0dbu_untouched": true
+    },
+    "pt_rxmix_q": {
+      "v11_sha256": "ef37c5d46d3583dd3ba9a5391185ace50c9b7732f8502ea2f0cb8528e404e821",
+      "v11_0dbu_untouched": true
+    }
+  },
+  "pt_top_wiring_0dbu_identical": true,
+  "m4_m5_xor_um2": 0.0,
+  "swapped_macro_count": 2,
+  "swapped_macros": {
+    "pt_bbfilter_i": {
+      "source_gds": "/Users/rwalters/2am/gf180-svalbard/projects/programmable_transceiver_platform/analog/rf_rx/generated/bbfilter_i.gds",
+      "source_sha256": "157c104431f9ba221012f63616a532f409d84ac1ccee8f9e592ae0f39e514d31",
+      "renamed_subcells": [],
+      "local_bbox_um": [
+        1.5,
+        -67.32,
+        674.75,
+        686.64
+      ],
+      "bbox_delta_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "instance_trans": "m0 1552500,1631640",
+      "die_bbox_um": [
+        1554.0,
+        945.0,
+        2227.25,
+        1698.96
+      ],
+      "v11_child_cells": 5,
+      "new_child_cells": 5,
+      "top_pin_labels_verified": 54,
+      "port_pin_25um_window_exact_match": true
+    },
+    "pt_bbfilter_q": {
+      "source_gds": "/Users/rwalters/2am/gf180-svalbard/projects/programmable_transceiver_platform/analog/rf_rx/generated/bbfilter_q.gds",
+      "source_sha256": "6a613b53ea113cadd7ee4345bae5b90021203bde9cf08554b110f5d56be99bd3",
+      "renamed_subcells": [],
+      "local_bbox_um": [
+        1.5,
+        -67.32,
+        674.75,
+        686.64
+      ],
+      "bbox_delta_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "instance_trans": "m45 1599320,2168500",
+      "die_bbox_um": [
+        1532.0,
+        2170.0,
+        2285.96,
+        2843.25
+      ],
+      "v11_child_cells": 5,
+      "new_child_cells": 5,
+      "top_pin_labels_verified": 54,
+      "port_pin_25um_window_exact_match": true
+    }
+  },
+  "disjoint_subcell_namespaces_verified": true,
+  "non_target_layout_diff_0dbu_identical": true,
+  "layers_checked": 51,
+  "layers_with_internal_macro_xor": 12,
+  "total_internal_xor_polygons": 1558,
+  "xor_polygons_outside_swapped_macros": 0,
+  "xor_area_dbu2_outside_swapped_macros": 0,
+  "per_macro_xor_summary": {
+    "pt_bbfilter_i": {
+      "21/0": {
+        "polygons": 1,
+        "area_um2": 131.6952
+      },
+      "22/0": {
+        "polygons": 20,
+        "area_um2": 105.6912
+      },
+      "30/0": {
+        "polygons": 18,
+        "area_um2": 19.5024
+      },
+      "31/0": {
+        "polygons": 10,
+        "area_um2": 78.8786
+      },
+      "32/0": {
+        "polygons": 10,
+        "area_um2": 69.2004
+      },
+      "33/0": {
+        "polygons": 342,
+        "area_um2": 16.5528
+      },
+      "34/0": {
+        "polygons": 56,
+        "area_um2": 62.0576
+      },
+      "35/0": {
+        "polygons": 56,
+        "area_um2": 3.7856
+      },
+      "36/0": {
+        "polygons": 74,
+        "area_um2": 243.5344
+      },
+      "38/0": {
+        "polygons": 126,
+        "area_um2": 8.5176
+      },
+      "42/0": {
+        "polygons": 65,
+        "area_um2": 437.1114
+      },
+      "204/0": {
+        "polygons": 1,
+        "area_um2": 84.1152
+      }
+    },
+    "pt_bbfilter_q": {
+      "21/0": {
+        "polygons": 1,
+        "area_um2": 131.6952
+      },
+      "22/0": {
+        "polygons": 20,
+        "area_um2": 105.6912
+      },
+      "30/0": {
+        "polygons": 18,
+        "area_um2": 19.5024
+      },
+      "31/0": {
+        "polygons": 10,
+        "area_um2": 78.8786
+      },
+      "32/0": {
+        "polygons": 10,
+        "area_um2": 69.2004
+      },
+      "33/0": {
+        "polygons": 342,
+        "area_um2": 16.5528
+      },
+      "34/0": {
+        "polygons": 56,
+        "area_um2": 62.0576
+      },
+      "35/0": {
+        "polygons": 56,
+        "area_um2": 3.7856
+      },
+      "36/0": {
+        "polygons": 74,
+        "area_um2": 243.5344
+      },
+      "38/0": {
+        "polygons": 126,
+        "area_um2": 8.5176
+      },
+      "42/0": {
+        "polygons": 65,
+        "area_um2": 437.1114
+      },
+      "204/0": {
+        "polygons": 1,
+        "area_um2": 84.1152
+      }
+    }
+  },
+  "per_layer_xor": [
+    {
+      "layer": 21,
+      "datatype": 0,
+      "lp": "21/0",
+      "xor_polygons_total": 2,
+      "xor_area_um2_total": 263.3904,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 1,
+          "area_um2": 131.6952
+        },
+        "pt_bbfilter_q": {
+          "polygons": 1,
+          "area_um2": 131.6952
+        }
+      }
+    },
+    {
+      "layer": 22,
+      "datatype": 0,
+      "lp": "22/0",
+      "xor_polygons_total": 40,
+      "xor_area_um2_total": 211.3824,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 20,
+          "area_um2": 105.6912
+        },
+        "pt_bbfilter_q": {
+          "polygons": 20,
+          "area_um2": 105.6912
+        }
+      }
+    },
+    {
+      "layer": 30,
+      "datatype": 0,
+      "lp": "30/0",
+      "xor_polygons_total": 36,
+      "xor_area_um2_total": 39.0048,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 18,
+          "area_um2": 19.5024
+        },
+        "pt_bbfilter_q": {
+          "polygons": 18,
+          "area_um2": 19.5024
+        }
+      }
+    },
+    {
+      "layer": 31,
+      "datatype": 0,
+      "lp": "31/0",
+      "xor_polygons_total": 20,
+      "xor_area_um2_total": 157.7572,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 10,
+          "area_um2": 78.8786
+        },
+        "pt_bbfilter_q": {
+          "polygons": 10,
+          "area_um2": 78.8786
+        }
+      }
+    },
+    {
+      "layer": 32,
+      "datatype": 0,
+      "lp": "32/0",
+      "xor_polygons_total": 20,
+      "xor_area_um2_total": 138.4008,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 10,
+          "area_um2": 69.2004
+        },
+        "pt_bbfilter_q": {
+          "polygons": 10,
+          "area_um2": 69.2004
+        }
+      }
+    },
+    {
+      "layer": 33,
+      "datatype": 0,
+      "lp": "33/0",
+      "xor_polygons_total": 684,
+      "xor_area_um2_total": 33.1056,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 342,
+          "area_um2": 16.5528
+        },
+        "pt_bbfilter_q": {
+          "polygons": 342,
+          "area_um2": 16.5528
+        }
+      }
+    },
+    {
+      "layer": 34,
+      "datatype": 0,
+      "lp": "34/0",
+      "xor_polygons_total": 112,
+      "xor_area_um2_total": 124.1152,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 56,
+          "area_um2": 62.0576
+        },
+        "pt_bbfilter_q": {
+          "polygons": 56,
+          "area_um2": 62.0576
+        }
+      }
+    },
+    {
+      "layer": 35,
+      "datatype": 0,
+      "lp": "35/0",
+      "xor_polygons_total": 112,
+      "xor_area_um2_total": 7.5712,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 56,
+          "area_um2": 3.7856
+        },
+        "pt_bbfilter_q": {
+          "polygons": 56,
+          "area_um2": 3.7856
+        }
+      }
+    },
+    {
+      "layer": 36,
+      "datatype": 0,
+      "lp": "36/0",
+      "xor_polygons_total": 148,
+      "xor_area_um2_total": 487.0688,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 74,
+          "area_um2": 243.5344
+        },
+        "pt_bbfilter_q": {
+          "polygons": 74,
+          "area_um2": 243.5344
+        }
+      }
+    },
+    {
+      "layer": 38,
+      "datatype": 0,
+      "lp": "38/0",
+      "xor_polygons_total": 252,
+      "xor_area_um2_total": 17.0352,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 126,
+          "area_um2": 8.5176
+        },
+        "pt_bbfilter_q": {
+          "polygons": 126,
+          "area_um2": 8.5176
+        }
+      }
+    },
+    {
+      "layer": 42,
+      "datatype": 0,
+      "lp": "42/0",
+      "xor_polygons_total": 130,
+      "xor_area_um2_total": 874.2228,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 65,
+          "area_um2": 437.1114
+        },
+        "pt_bbfilter_q": {
+          "polygons": 65,
+          "area_um2": 437.1114
+        }
+      }
+    },
+    {
+      "layer": 204,
+      "datatype": 0,
+      "lp": "204/0",
+      "xor_polygons_total": 2,
+      "xor_area_um2_total": 168.2304,
+      "xor_polygons_outside_target_macros": 0,
+      "xor_area_dbu2_outside_target_macros": 0,
+      "by_macro": {
+        "pt_bbfilter_i": {
+          "polygons": 1,
+          "area_um2": 84.1152
+        },
+        "pt_bbfilter_q": {
+          "polygons": 1,
+          "area_um2": 84.1152
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 158.45
+}

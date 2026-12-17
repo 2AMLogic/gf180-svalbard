@@ -1,0 +1,19 @@
+{
+ "cell": "pt_bb_tap",
+ "mos": 138,
+ "float": [],
+ "ports": 13,
+ "gate_only_ports": [
+  "in_n",
+  "in_p",
+  "inj_en",
+  "island_off",
+  "obs_en"
+ ],
+ "diode_protected_gate_ports": [
+  "in_n",
+  "in_p",
+  "island_off",
+  "obs_en"
+ ]
+}

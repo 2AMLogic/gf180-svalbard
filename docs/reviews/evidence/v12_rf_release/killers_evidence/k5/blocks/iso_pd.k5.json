@@ -1,0 +1,10 @@
+{
+ "cell": "iso_pd",
+ "mos": 1,
+ "float": [],
+ "ports": 3,
+ "gate_only_ports": [
+  "ISO"
+ ],
+ "diode_protected_gate_ports": []
+}

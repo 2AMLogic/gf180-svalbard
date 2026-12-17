@@ -1,0 +1,5 @@
+K1-EXTRACT rf (seed=unbind_provider_pad): FAIL | bound=262/263 (prov=62) | nets=676 multi + 31 port + 0 non-port | pins=2460 | c_*=279/279 s_*=35/35 | P0=4 errata=0 | 88.0s
+  P0: {"kind": "open_missing_pin", "net": "VDD", "missing_pins": ["io_bidir_16.DVDD", "io_bidir_16.PD", "io_bidir_16.VDD"], "connected_count": 289, "expected_count": 292}
+  P0: {"kind": "open_missing_pin", "net": "VSS", "missing_pins": ["io_bidir_16.DVSS", "io_bidir_16.PU", "io_bidir_16.VSS"], "connected_count": 528, "expected_count": 531}
+  P0: {"kind": "open_missing_pin", "net": "por_bypass", "missing_pins": ["io_bidir_16.Y"], "connected_count": 1, "expected_count": 2}
+  P0: {"kind": "unbound_ref_instances", "count": 1, "instances": ["io_bidir_16"]}

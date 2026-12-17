@@ -1,0 +1,7 @@
+
+unlocated 166
+K2IR rf real PASS 0 of 497
+OVER rx_ref_in.VDD (VDD) 4.6 mA, 1 cuts, direct 0.0 um2
+unlocated 166
+K2IR rf onecut FAIL 1 of 497
+NEG onecut DETECTED

@@ -1,0 +1,10 @@
+{
+ "cell": "pt_char_rffet",
+ "mos": 5,
+ "float": [],
+ "ports": 3,
+ "gate_only_ports": [
+  "G"
+ ],
+ "diode_protected_gate_ports": []
+}
