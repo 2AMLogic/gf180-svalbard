@@ -1,0 +1,2493 @@
+[
+  {
+    "tag": "rx_max_rx_full_lna_hib1_cut8_nom_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 23.067,
+    "currents_mA": {
+      "lna": 11.328,
+      "rxmix_i": 1.669,
+      "rxmix_q": 1.908,
+      "bbfilter_i": 3.858,
+      "bbfilter_q": 4.304
+    },
+    "headroom_V": {
+      "lna": 1.9,
+      "rxmix_i": 1.7749,
+      "rxmix_q": 1.8537,
+      "bbfilter_i": 1.8471,
+      "bbfilter_q": 2.0231
+    },
+    "drop_bbf_i_q_mV": [
+      1452.9,
+      1276.9
+    ],
+    "bbf_f3db_i_q_MHz": [
+      14.27,
+      14.4
+    ],
+    "gain_5MHz_i_q_dB": [
+      4.54,
+      3.94
+    ],
+    "gain_mismatch_5MHz_dB": -0.6,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 1.49,
+      "2.5MHz": 3.82,
+      "5MHz": 8.77,
+      "8.5MHz": 39.73,
+      "10MHz": 64.82
+    },
+    "mixer_only_skew_5MHz_deg": 1.04,
+    "sec": 30.57
+  },
+  {
+    "tag": "rx_max_rx_full_lna_hib1_cut8_nom_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 20.06,
+    "currents_mA": {
+      "lna": 9.426,
+      "rxmix_i": 1.383,
+      "rxmix_q": 1.558,
+      "bbfilter_i": 3.654,
+      "bbfilter_q": 4.038
+    },
+    "headroom_V": {
+      "lna": 1.9532,
+      "rxmix_i": 1.8125,
+      "rxmix_q": 1.8808,
+      "bbfilter_i": 1.8603,
+      "bbfilter_q": 2.0201
+    },
+    "drop_bbf_i_q_mV": [
+      1289.7,
+      1129.9
+    ],
+    "bbf_f3db_i_q_MHz": [
+      10.97,
+      11.44
+    ],
+    "gain_5MHz_i_q_dB": [
+      10.31,
+      8.07
+    ],
+    "gain_mismatch_5MHz_dB": -2.24,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 2.96,
+      "2.5MHz": 7.8,
+      "5MHz": 21.91,
+      "8.5MHz": 59.13,
+      "10MHz": 79.22
+    },
+    "mixer_only_skew_5MHz_deg": 5.14,
+    "sec": 29.6
+  },
+  {
+    "tag": "rx_max_rx_full_lna_hib1_cut8_nom_tlef_ss_3.5V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.5V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 22.951,
+    "currents_mA": {
+      "lna": 10.995,
+      "rxmix_i": 1.762,
+      "rxmix_q": 1.986,
+      "bbfilter_i": 3.901,
+      "bbfilter_q": 4.306
+    },
+    "headroom_V": {
+      "lna": 2.1204,
+      "rxmix_i": 1.9575,
+      "rxmix_q": 2.0417,
+      "bbfilter_i": 2.0382,
+      "bbfilter_q": 2.219
+    },
+    "drop_bbf_i_q_mV": [
+      1461.8,
+      1281.0
+    ],
+    "bbf_f3db_i_q_MHz": [
+      11.34,
+      11.4
+    ],
+    "gain_5MHz_i_q_dB": [
+      6.93,
+      5.86
+    ],
+    "gain_mismatch_5MHz_dB": -1.07,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 1.52,
+      "2.5MHz": 3.98,
+      "5MHz": 10.16,
+      "8.5MHz": 49.82,
+      "10MHz": 44.3
+    },
+    "mixer_only_skew_5MHz_deg": 1.68,
+    "sec": 31.01
+  },
+  {
+    "tag": "rx_max_rx_full_lna_hib1_cut8_max_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 20.096,
+    "currents_mA": {
+      "lna": 9.722,
+      "rxmix_i": 1.249,
+      "rxmix_q": 1.488,
+      "bbfilter_i": 3.575,
+      "bbfilter_q": 4.062
+    },
+    "headroom_V": {
+      "lna": 1.7494,
+      "rxmix_i": 1.6285,
+      "rxmix_q": 1.7141,
+      "bbfilter_i": 1.6724,
+      "bbfilter_q": 1.8729
+    },
+    "drop_bbf_i_q_mV": [
+      1627.6,
+      1427.1
+    ],
+    "bbf_f3db_i_q_MHz": [
+      12.84,
+      14.44
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.06,
+      5.2
+    ],
+    "gain_mismatch_5MHz_dB": -1.86,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 4.8,
+      "2.5MHz": 12.43,
+      "5MHz": 29.66,
+      "8.5MHz": 111.99,
+      "10MHz": 111.97
+    },
+    "mixer_only_skew_5MHz_deg": 4.01,
+    "sec": 34.52
+  },
+  {
+    "tag": "rx_max_rx_full_lna_hib1_cut8_max_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 17.427,
+    "currents_mA": {
+      "lna": 8.053,
+      "rxmix_i": 1.053,
+      "rxmix_q": 1.248,
+      "bbfilter_i": 3.251,
+      "bbfilter_q": 3.821
+    },
+    "headroom_V": {
+      "lna": 1.8288,
+      "rxmix_i": 1.6875,
+      "rxmix_q": 1.7613,
+      "bbfilter_i": 1.7138,
+      "bbfilter_q": 1.8898
+    },
+    "drop_bbf_i_q_mV": [
+      1436.2,
+      1260.2
+    ],
+    "bbf_f3db_i_q_MHz": [
+      9.56,
+      11.39
+    ],
+    "gain_5MHz_i_q_dB": [
+      18.81,
+      12.25
+    ],
+    "gain_mismatch_5MHz_dB": -6.56,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 7.37,
+      "2.5MHz": 19.72,
+      "5MHz": 84.27,
+      "8.5MHz": 177.93,
+      "10MHz": 177.74
+    },
+    "mixer_only_skew_5MHz_deg": 40.32,
+    "sec": 46.28
+  },
+  {
+    "tag": "rx_max_rx_full_lna_hib1_cut8_max_tlef_ss_3.5V_85C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "ss/3.5V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 20.127,
+    "currents_mA": {
+      "lna": 9.507,
+      "rxmix_i": 1.344,
+      "rxmix_q": 1.581,
+      "bbfilter_i": 3.617,
+      "bbfilter_q": 4.078
+    },
+    "headroom_V": {
+      "lna": 1.9611,
+      "rxmix_i": 1.7964,
+      "rxmix_q": 1.8893,
+      "bbfilter_i": 1.8539,
+      "bbfilter_q": 2.0606
+    },
+    "drop_bbf_i_q_mV": [
+      1646.1,
+      1439.4
+    ],
+    "bbf_f3db_i_q_MHz": [
+      10.7,
+      11.43
+    ],
+    "gain_5MHz_i_q_dB": [
+      11.06,
+      7.88
+    ],
+    "gain_mismatch_5MHz_dB": -3.18,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 4.16,
+      "2.5MHz": 10.99,
+      "5MHz": 31.31,
+      "8.5MHz": 85.28,
+      "10MHz": 109.69
+    },
+    "mixer_only_skew_5MHz_deg": 7.74,
+    "sec": 80.32
+  },
+  {
+    "tag": "rx_max_rx_full_lna_hib1_cut0_nom_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 23.067,
+    "currents_mA": {
+      "lna": 11.328,
+      "rxmix_i": 1.669,
+      "rxmix_q": 1.908,
+      "bbfilter_i": 3.858,
+      "bbfilter_q": 4.304
+    },
+    "headroom_V": {
+      "lna": 1.9,
+      "rxmix_i": 1.7749,
+      "rxmix_q": 1.8537,
+      "bbfilter_i": 1.8471,
+      "bbfilter_q": 2.0231
+    },
+    "drop_bbf_i_q_mV": [
+      1452.9,
+      1276.9
+    ],
+    "bbf_f3db_i_q_MHz": [
+      ">30.0",
+      ">30.0"
+    ],
+    "gain_5MHz_i_q_dB": [
+      3.99,
+      3.63
+    ],
+    "gain_mismatch_5MHz_dB": -0.36,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 1.48,
+      "2.5MHz": 3.73,
+      "5MHz": 8.01,
+      "8.5MHz": 34.81,
+      "10MHz": 54.84
+    },
+    "mixer_only_skew_5MHz_deg": 1.05,
+    "sec": 66.61
+  },
+  {
+    "tag": "rx_max_rx_full_lna_hib1_cut0_nom_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 20.06,
+    "currents_mA": {
+      "lna": 9.426,
+      "rxmix_i": 1.383,
+      "rxmix_q": 1.558,
+      "bbfilter_i": 3.654,
+      "bbfilter_q": 4.038
+    },
+    "headroom_V": {
+      "lna": 1.9532,
+      "rxmix_i": 1.8125,
+      "rxmix_q": 1.8808,
+      "bbfilter_i": 1.8603,
+      "bbfilter_q": 2.0201
+    },
+    "drop_bbf_i_q_mV": [
+      1289.7,
+      1129.9
+    ],
+    "bbf_f3db_i_q_MHz": [
+      21.81,
+      27.66
+    ],
+    "gain_5MHz_i_q_dB": [
+      9.15,
+      7.49
+    ],
+    "gain_mismatch_5MHz_dB": -1.66,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 2.94,
+      "2.5MHz": 7.53,
+      "5MHz": 19.47,
+      "8.5MHz": 34.82,
+      "10MHz": 37.46
+    },
+    "mixer_only_skew_5MHz_deg": 5.23,
+    "sec": 208.21
+  },
+  {
+    "tag": "rx_max_rx_full_lna_hib1_cut0_max_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 20.096,
+    "currents_mA": {
+      "lna": 9.722,
+      "rxmix_i": 1.249,
+      "rxmix_q": 1.488,
+      "bbfilter_i": 3.575,
+      "bbfilter_q": 4.062
+    },
+    "headroom_V": {
+      "lna": 1.7494,
+      "rxmix_i": 1.6285,
+      "rxmix_q": 1.7141,
+      "bbfilter_i": 1.6724,
+      "bbfilter_q": 1.873
+    },
+    "drop_bbf_i_q_mV": [
+      1627.6,
+      1427.0
+    ],
+    "bbf_f3db_i_q_MHz": [
+      22.6,
+      ">30.0"
+    ],
+    "gain_5MHz_i_q_dB": [
+      5.96,
+      4.82
+    ],
+    "gain_mismatch_5MHz_dB": -1.14,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 4.77,
+      "2.5MHz": 12.13,
+      "5MHz": 27.17,
+      "8.5MHz": 93.67,
+      "10MHz": 65.53
+    },
+    "mixer_only_skew_5MHz_deg": 4.04,
+    "sec": 52.58
+  },
+  {
+    "tag": "rx_reduced_rx_lnalo1_hib0_cut8_nom_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 21.052,
+    "currents_mA": {
+      "lna": 9.512,
+      "rxmix_i": 1.51,
+      "rxmix_q": 1.647,
+      "bbfilter_i": 3.98,
+      "bbfilter_q": 4.402
+    },
+    "headroom_V": {
+      "lna": 2.0647,
+      "rxmix_i": 1.8745,
+      "rxmix_q": 1.9523,
+      "bbfilter_i": 1.9269,
+      "bbfilter_q": 2.1003
+    },
+    "drop_bbf_i_q_mV": [
+      1373.1,
+      1199.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      14.39,
+      14.38
+    ],
+    "gain_5MHz_i_q_dB": [
+      4.89,
+      4.38
+    ],
+    "gain_mismatch_5MHz_dB": -0.51,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 0.96,
+      "2.5MHz": 2.46,
+      "5MHz": 5.79,
+      "8.5MHz": 40.27,
+      "10MHz": 33.92
+    },
+    "mixer_only_skew_5MHz_deg": 0.95,
+    "sec": 94.65
+  },
+  {
+    "tag": "rx_reduced_rx_lnalo1_hib0_cut8_nom_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 18.926,
+    "currents_mA": {
+      "lna": 8.474,
+      "rxmix_i": 1.258,
+      "rxmix_q": 1.362,
+      "bbfilter_i": 3.735,
+      "bbfilter_q": 4.097
+    },
+    "headroom_V": {
+      "lna": 2.0424,
+      "rxmix_i": 1.8758,
+      "rxmix_q": 1.9426,
+      "bbfilter_i": 1.9084,
+      "bbfilter_q": 2.0659
+    },
+    "drop_bbf_i_q_mV": [
+      1241.6,
+      1084.1
+    ],
+    "bbf_f3db_i_q_MHz": [
+      11.16,
+      11.43
+    ],
+    "gain_5MHz_i_q_dB": [
+      11.87,
+      9.68
+    ],
+    "gain_mismatch_5MHz_dB": -2.19,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 2.28,
+      "2.5MHz": 6.05,
+      "5MHz": 20.15,
+      "8.5MHz": 41.88,
+      "10MHz": 59.0
+    },
+    "mixer_only_skew_5MHz_deg": 7.5,
+    "sec": 34.02
+  },
+  {
+    "tag": "rx_reduced_rx_lnalo1_hib0_cut8_nom_tlef_ss_3.5V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.5V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 20.953,
+    "currents_mA": {
+      "lna": 9.299,
+      "rxmix_i": 1.557,
+      "rxmix_q": 1.681,
+      "bbfilter_i": 4.018,
+      "bbfilter_q": 4.397
+    },
+    "headroom_V": {
+      "lna": 2.2783,
+      "rxmix_i": 2.0663,
+      "rxmix_q": 2.1472,
+      "bbfilter_i": 2.1226,
+      "bbfilter_q": 2.2991
+    },
+    "drop_bbf_i_q_mV": [
+      1377.4,
+      1200.9
+    ],
+    "bbf_f3db_i_q_MHz": [
+      11.4,
+      11.39
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.68,
+      6.72
+    ],
+    "gain_mismatch_5MHz_dB": -0.96,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 1.03,
+      "2.5MHz": 2.7,
+      "5MHz": 7.44,
+      "8.5MHz": 27.01,
+      "10MHz": 28.91
+    },
+    "mixer_only_skew_5MHz_deg": 1.83,
+    "sec": 30.37
+  },
+  {
+    "tag": "rx_reduced_rx_lnalo1_hib0_cut8_max_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      13.52,
+      14.44
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.48,
+      5.84
+    ],
+    "gain_mismatch_5MHz_dB": -1.64,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 3.42,
+      "2.5MHz": 8.89,
+      "5MHz": 22.06,
+      "8.5MHz": 65.73,
+      "10MHz": 70.04
+    },
+    "mixer_only_skew_5MHz_deg": 4.27,
+    "sec": 38.01
+  },
+  {
+    "tag": "rx_reduced_rx_lnalo1_hib0_cut8_max_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 16.949,
+    "currents_mA": {
+      "lna": 7.631,
+      "rxmix_i": 0.994,
+      "rxmix_q": 1.13,
+      "bbfilter_i": 3.335,
+      "bbfilter_q": 3.859
+    },
+    "headroom_V": {
+      "lna": 1.878,
+      "rxmix_i": 1.7228,
+      "rxmix_q": 1.7981,
+      "bbfilter_i": 1.7356,
+      "bbfilter_q": 1.913
+    },
+    "drop_bbf_i_q_mV": [
+      1414.4,
+      1237.0
+    ],
+    "bbf_f3db_i_q_MHz": [
+      9.91,
+      11.4
+    ],
+    "gain_5MHz_i_q_dB": [
+      16.85,
+      14.99
+    ],
+    "gain_mismatch_5MHz_dB": -1.86,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 6.37,
+      "2.5MHz": 17.2,
+      "5MHz": 95.02,
+      "8.5MHz": 145.51,
+      "10MHz": 157.0
+    },
+    "mixer_only_skew_5MHz_deg": 58.15,
+    "sec": 32.36
+  },
+  {
+    "tag": "rx_reduced_rx_lnalo1_hib0_cut8_max_tlef_ss_3.5V_85C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "ss/3.5V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 19.078,
+    "currents_mA": {
+      "lna": 8.582,
+      "rxmix_i": 1.248,
+      "rxmix_q": 1.395,
+      "bbfilter_i": 3.707,
+      "bbfilter_q": 4.146
+    },
+    "headroom_V": {
+      "lna": 2.0691,
+      "rxmix_i": 1.8687,
+      "rxmix_q": 1.9632,
+      "bbfilter_i": 1.9063,
+      "bbfilter_q": 2.1122
+    },
+    "drop_bbf_i_q_mV": [
+      1593.7,
+      1387.8
+    ],
+    "bbf_f3db_i_q_MHz": [
+      11.01,
+      11.43
+    ],
+    "gain_5MHz_i_q_dB": [
+      12.21,
+      9.22
+    ],
+    "gain_mismatch_5MHz_dB": -2.99,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 3.09,
+      "2.5MHz": 8.22,
+      "5MHz": 27.43,
+      "8.5MHz": 57.39,
+      "10MHz": 79.29
+    },
+    "mixer_only_skew_5MHz_deg": 10.42,
+    "sec": 33.12
+  },
+  {
+    "tag": "rx_reduced_rx_lnalo1_hib0_cut0_nom_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 21.051,
+    "currents_mA": {
+      "lna": 9.512,
+      "rxmix_i": 1.51,
+      "rxmix_q": 1.647,
+      "bbfilter_i": 3.98,
+      "bbfilter_q": 4.402
+    },
+    "headroom_V": {
+      "lna": 2.0647,
+      "rxmix_i": 1.8745,
+      "rxmix_q": 1.9523,
+      "bbfilter_i": 1.9269,
+      "bbfilter_q": 2.1003
+    },
+    "drop_bbf_i_q_mV": [
+      1373.1,
+      1199.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      ">30.0",
+      ">30.0"
+    ],
+    "gain_5MHz_i_q_dB": [
+      4.43,
+      4.09
+    ],
+    "gain_mismatch_5MHz_dB": -0.34,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 0.95,
+      "2.5MHz": 2.39,
+      "5MHz": 5.28,
+      "8.5MHz": 36.63,
+      "10MHz": 27.79
+    },
+    "mixer_only_skew_5MHz_deg": 0.96,
+    "sec": 34.53
+  },
+  {
+    "tag": "rx_reduced_rx_lnalo1_hib0_cut0_nom_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 18.926,
+    "currents_mA": {
+      "lna": 8.474,
+      "rxmix_i": 1.258,
+      "rxmix_q": 1.362,
+      "bbfilter_i": 3.735,
+      "bbfilter_q": 4.097
+    },
+    "headroom_V": {
+      "lna": 2.0424,
+      "rxmix_i": 1.8758,
+      "rxmix_q": 1.9426,
+      "bbfilter_i": 1.9084,
+      "bbfilter_q": 2.0659
+    },
+    "drop_bbf_i_q_mV": [
+      1241.6,
+      1084.1
+    ],
+    "bbf_f3db_i_q_MHz": [
+      23.24,
+      28.01
+    ],
+    "gain_5MHz_i_q_dB": [
+      10.86,
+      9.12
+    ],
+    "gain_mismatch_5MHz_dB": -1.74,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 2.27,
+      "2.5MHz": 5.84,
+      "5MHz": 18.3,
+      "8.5MHz": 24.76,
+      "10MHz": 27.79
+    },
+    "mixer_only_skew_5MHz_deg": 7.57,
+    "sec": 28.98
+  },
+  {
+    "tag": "rx_reduced_rx_lnalo1_hib0_cut0_max_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      25.56,
+      ">30.0"
+    ],
+    "gain_5MHz_i_q_dB": [
+      6.62,
+      5.48
+    ],
+    "gain_mismatch_5MHz_dB": -1.14,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 3.41,
+      "2.5MHz": 8.69,
+      "5MHz": 20.39,
+      "8.5MHz": 54.41,
+      "10MHz": 44.3
+    },
+    "mixer_only_skew_5MHz_deg": 4.31,
+    "sec": 35.46
+  },
+  {
+    "tag": "rx_reduced_rx_lnalo1_hib0_cut0_max_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 16.949,
+    "currents_mA": {
+      "lna": 7.631,
+      "rxmix_i": 0.994,
+      "rxmix_q": 1.13,
+      "bbfilter_i": 3.335,
+      "bbfilter_q": 3.859
+    },
+    "headroom_V": {
+      "lna": 1.878,
+      "rxmix_i": 1.7228,
+      "rxmix_q": 1.7981,
+      "bbfilter_i": 1.7356,
+      "bbfilter_q": 1.9131
+    },
+    "drop_bbf_i_q_mV": [
+      1414.4,
+      1236.9
+    ],
+    "bbf_f3db_i_q_MHz": [
+      16.99,
+      26.12
+    ],
+    "gain_5MHz_i_q_dB": [
+      14.74,
+      14.24
+    ],
+    "gain_mismatch_5MHz_dB": -0.5,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 6.32,
+      "2.5MHz": 16.57,
+      "5MHz": 88.14,
+      "8.5MHz": 63.86,
+      "10MHz": 78.95
+    },
+    "mixer_only_skew_5MHz_deg": 57.35,
+    "sec": 45.18
+  },
+  {
+    "tag": "rx_ext_lna_byp_hib0_cut8_nom_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 12.833,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.852,
+      "rxmix_q": 2.005,
+      "bbfilter_i": 4.274,
+      "bbfilter_q": 4.698
+    },
+    "headroom_V": {
+      "lna": 2.8438,
+      "rxmix_i": 2.0698,
+      "rxmix_q": 2.1638,
+      "bbfilter_i": 2.15,
+      "bbfilter_q": 2.3443
+    },
+    "drop_bbf_i_q_mV": [
+      1150.0,
+      955.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      14.41,
+      14.3
+    ],
+    "gain_5MHz_i_q_dB": [
+      27.24,
+      27.77
+    ],
+    "gain_mismatch_5MHz_dB": 0.53,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 2.48,
+      "2.5MHz": 3.6,
+      "5MHz": 4.15,
+      "8.5MHz": 6.6,
+      "10MHz": 8.76
+    },
+    "mixer_only_skew_5MHz_deg": 2.27,
+    "sec": 46.97
+  },
+  {
+    "tag": "rx_ext_lna_byp_hib0_cut8_nom_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 11.587,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.539,
+      "rxmix_q": 1.661,
+      "bbfilter_i": 4.002,
+      "bbfilter_q": 4.38
+    },
+    "headroom_V": {
+      "lna": 2.7375,
+      "rxmix_i": 2.0545,
+      "rxmix_q": 2.1345,
+      "bbfilter_i": 2.1093,
+      "bbfilter_q": 2.2846
+    },
+    "drop_bbf_i_q_mV": [
+      1040.7,
+      865.4
+    ],
+    "bbf_f3db_i_q_MHz": [
+      11.4,
+      11.4
+    ],
+    "gain_5MHz_i_q_dB": [
+      23.58,
+      24.11
+    ],
+    "gain_mismatch_5MHz_dB": 0.53,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 3.96,
+      "2.5MHz": 5.16,
+      "5MHz": 7.97,
+      "8.5MHz": 18.81,
+      "10MHz": 27.95
+    },
+    "mixer_only_skew_5MHz_deg": 2.12,
+    "sec": 41.81
+  },
+  {
+    "tag": "rx_ext_lna_byp_hib0_cut8_nom_tlef_ss_3.5V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.5V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 12.828,
+    "currents_mA": {
+      "lna": 0.005,
+      "rxmix_i": 1.865,
+      "rxmix_q": 2.002,
+      "bbfilter_i": 4.288,
+      "bbfilter_q": 4.669
+    },
+    "headroom_V": {
+      "lna": 3.0435,
+      "rxmix_i": 2.2679,
+      "rxmix_q": 2.3636,
+      "bbfilter_i": 2.349,
+      "bbfilter_q": 2.5445
+    },
+    "drop_bbf_i_q_mV": [
+      1151.0,
+      955.5
+    ],
+    "bbf_f3db_i_q_MHz": [
+      11.4,
+      11.33
+    ],
+    "gain_5MHz_i_q_dB": [
+      25.4,
+      25.84
+    ],
+    "gain_mismatch_5MHz_dB": 0.44,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 2.66,
+      "2.5MHz": 3.41,
+      "5MHz": 4.52,
+      "8.5MHz": 9.69,
+      "10MHz": 14.19
+    },
+    "mixer_only_skew_5MHz_deg": 1.9,
+    "sec": 42.11
+  },
+  {
+    "tag": "rx_ext_lna_byp_hib0_cut8_max_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 11.762,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.538,
+      "rxmix_q": 1.734,
+      "bbfilter_i": 3.985,
+      "bbfilter_q": 4.5
+    },
+    "headroom_V": {
+      "lna": 2.76,
+      "rxmix_i": 1.8889,
+      "rxmix_q": 2.0017,
+      "bbfilter_i": 1.9616,
+      "bbfilter_q": 2.1903
+    },
+    "drop_bbf_i_q_mV": [
+      1338.4,
+      1109.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      14.38,
+      14.36
+    ],
+    "gain_5MHz_i_q_dB": [
+      25.54,
+      26.54
+    ],
+    "gain_mismatch_5MHz_dB": 1.0,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 5.24,
+      "2.5MHz": 7.1,
+      "5MHz": 9.21,
+      "8.5MHz": 16.15,
+      "10MHz": 21.91
+    },
+    "mixer_only_skew_5MHz_deg": 3.45,
+    "sec": 32.25
+  },
+  {
+    "tag": "rx_ext_lna_byp_hib0_cut8_max_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 10.652,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.284,
+      "rxmix_q": 1.435,
+      "bbfilter_i": 3.744,
+      "bbfilter_q": 4.186
+    },
+    "headroom_V": {
+      "lna": 2.6604,
+      "rxmix_i": 1.8912,
+      "rxmix_q": 1.9882,
+      "bbfilter_i": 1.933,
+      "bbfilter_q": 2.1419
+    },
+    "drop_bbf_i_q_mV": [
+      1217.0,
+      1008.1
+    ],
+    "bbf_f3db_i_q_MHz": [
+      11.1,
+      11.43
+    ],
+    "gain_5MHz_i_q_dB": [
+      21.7,
+      22.54
+    ],
+    "gain_mismatch_5MHz_dB": 0.84,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 7.65,
+      "2.5MHz": 10.31,
+      "5MHz": 18.16,
+      "8.5MHz": 47.99,
+      "10MHz": 70.59
+    },
+    "mixer_only_skew_5MHz_deg": 3.01,
+    "sec": 29.83
+  },
+  {
+    "tag": "rx_ext_lna_byp_hib0_cut8_max_tlef_ss_3.5V_85C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "ss/3.5V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 11.829,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.573,
+      "rxmix_q": 1.751,
+      "bbfilter_i": 4.018,
+      "bbfilter_q": 4.482
+    },
+    "headroom_V": {
+      "lna": 2.9565,
+      "rxmix_i": 2.0752,
+      "rxmix_q": 2.1924,
+      "bbfilter_i": 2.1522,
+      "bbfilter_q": 2.3845
+    },
+    "drop_bbf_i_q_mV": [
+      1347.8,
+      1115.5
+    ],
+    "bbf_f3db_i_q_MHz": [
+      11.39,
+      11.37
+    ],
+    "gain_5MHz_i_q_dB": [
+      23.88,
+      24.64
+    ],
+    "gain_mismatch_5MHz_dB": 0.76,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 5.2,
+      "2.5MHz": 6.48,
+      "5MHz": 9.61,
+      "8.5MHz": 22.09,
+      "10MHz": 32.61
+    },
+    "mixer_only_skew_5MHz_deg": 2.83,
+    "sec": 26.95
+  },
+  {
+    "tag": "rx_ext_lna_byp_hib0_cut0_nom_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 12.833,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.852,
+      "rxmix_q": 2.005,
+      "bbfilter_i": 4.274,
+      "bbfilter_q": 4.697
+    },
+    "headroom_V": {
+      "lna": 2.8438,
+      "rxmix_i": 2.0699,
+      "rxmix_q": 2.1638,
+      "bbfilter_i": 2.15,
+      "bbfilter_q": 2.3443
+    },
+    "drop_bbf_i_q_mV": [
+      1150.0,
+      955.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      ">30.0",
+      ">30.0"
+    ],
+    "gain_5MHz_i_q_dB": [
+      26.9,
+      27.51
+    ],
+    "gain_mismatch_5MHz_dB": 0.61,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 2.48,
+      "2.5MHz": 3.57,
+      "5MHz": 3.88,
+      "8.5MHz": 5.02,
+      "10MHz": 5.74
+    },
+    "mixer_only_skew_5MHz_deg": 2.27,
+    "sec": 28.13
+  },
+  {
+    "tag": "rx_ext_lna_byp_hib0_cut0_nom_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 11.587,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.539,
+      "rxmix_q": 1.661,
+      "bbfilter_i": 4.002,
+      "bbfilter_q": 4.38
+    },
+    "headroom_V": {
+      "lna": 2.7375,
+      "rxmix_i": 2.0545,
+      "rxmix_q": 2.1345,
+      "bbfilter_i": 2.1093,
+      "bbfilter_q": 2.2846
+    },
+    "drop_bbf_i_q_mV": [
+      1040.7,
+      865.4
+    ],
+    "bbf_f3db_i_q_MHz": [
+      26.66,
+      29.25
+    ],
+    "gain_5MHz_i_q_dB": [
+      22.91,
+      23.66
+    ],
+    "gain_mismatch_5MHz_dB": 0.75,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 3.95,
+      "2.5MHz": 5.06,
+      "5MHz": 7.02,
+      "8.5MHz": 11.34,
+      "10MHz": 13.7
+    },
+    "mixer_only_skew_5MHz_deg": 2.11,
+    "sec": 47.56
+  },
+  {
+    "tag": "rx_ext_lna_byp_hib0_cut0_max_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 11.762,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.538,
+      "rxmix_q": 1.734,
+      "bbfilter_i": 3.985,
+      "bbfilter_q": 4.5
+    },
+    "headroom_V": {
+      "lna": 2.76,
+      "rxmix_i": 1.8889,
+      "rxmix_q": 2.0017,
+      "bbfilter_i": 1.9616,
+      "bbfilter_q": 2.1903
+    },
+    "drop_bbf_i_q_mV": [
+      1338.4,
+      1109.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      ">30.0",
+      ">30.0"
+    ],
+    "gain_5MHz_i_q_dB": [
+      25.07,
+      26.25
+    ],
+    "gain_mismatch_5MHz_dB": 1.18,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 5.24,
+      "2.5MHz": 7.03,
+      "5MHz": 8.6,
+      "8.5MHz": 12.47,
+      "10MHz": 14.59
+    },
+    "mixer_only_skew_5MHz_deg": 3.44,
+    "sec": 28.97
+  },
+  {
+    "tag": "rx_ext_lna_byp_hib0_cut0_max_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      0,
+      0
+    ],
+    "i_total_5macros_mA": 10.652,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.284,
+      "rxmix_q": 1.435,
+      "bbfilter_i": 3.744,
+      "bbfilter_q": 4.186
+    },
+    "headroom_V": {
+      "lna": 2.6604,
+      "rxmix_i": 1.8912,
+      "rxmix_q": 1.9883,
+      "bbfilter_i": 1.933,
+      "bbfilter_q": 2.1419
+    },
+    "drop_bbf_i_q_mV": [
+      1217.0,
+      1008.1
+    ],
+    "bbf_f3db_i_q_MHz": [
+      22.81,
+      28.45
+    ],
+    "gain_5MHz_i_q_dB": [
+      20.66,
+      22.02
+    ],
+    "gain_mismatch_5MHz_dB": 1.36,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 7.64,
+      "2.5MHz": 10.06,
+      "5MHz": 15.88,
+      "8.5MHz": 27.32,
+      "10MHz": 33.44
+    },
+    "mixer_only_skew_5MHz_deg": 2.99,
+    "sec": 27.8
+  },
+  {
+    "tag": "rx_ext_lna_byp_s23_cut8_nom_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 7.82,
+    "currents_mA": {
+      "lna": 0.005,
+      "rxmix_i": 2.357,
+      "rxmix_q": 2.49,
+      "bbfilter_i": 1.46,
+      "bbfilter_q": 1.509
+    },
+    "headroom_V": {
+      "lna": 3.0219,
+      "rxmix_i": 2.4019,
+      "rxmix_q": 2.5115,
+      "bbfilter_i": 2.6091,
+      "bbfilter_q": 2.7352
+    },
+    "drop_bbf_i_q_mV": [
+      690.9,
+      564.8
+    ],
+    "bbf_f3db_i_q_MHz": [
+      13.04,
+      13.0
+    ],
+    "gain_5MHz_i_q_dB": [
+      27.76,
+      28.11
+    ],
+    "gain_mismatch_5MHz_dB": 0.35,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 0.73,
+      "2.5MHz": 1.22,
+      "5MHz": 0.9,
+      "8.5MHz": 0.4,
+      "10MHz": 0.25
+    },
+    "mixer_only_skew_5MHz_deg": 1.5,
+    "sec": 22.56
+  },
+  {
+    "tag": "rx_ext_lna_byp_s23_cut8_nom_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 6.966,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 2.0,
+      "rxmix_q": 2.127,
+      "bbfilter_i": 1.391,
+      "bbfilter_q": 1.443
+    },
+    "headroom_V": {
+      "lna": 2.9018,
+      "rxmix_i": 2.3613,
+      "rxmix_q": 2.4542,
+      "bbfilter_i": 2.5333,
+      "bbfilter_q": 2.6452
+    },
+    "drop_bbf_i_q_mV": [
+      616.7,
+      504.8
+    ],
+    "bbf_f3db_i_q_MHz": [
+      9.97,
+      10.03
+    ],
+    "gain_5MHz_i_q_dB": [
+      23.88,
+      24.45
+    ],
+    "gain_mismatch_5MHz_dB": 0.57,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 1.52,
+      "2.5MHz": 2.01,
+      "5MHz": 1.91,
+      "8.5MHz": 2.06,
+      "10MHz": 2.17
+    },
+    "mixer_only_skew_5MHz_deg": 1.71,
+    "sec": 26.03
+  },
+  {
+    "tag": "rx_ext_lna_byp_s23_cut8_nom_tlef_ss_3.5V_85C",
+    "rail_ver": "v12",
+    "tlef": "nom_tlef",
+    "corner": "ss/3.5V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 7.746,
+    "currents_mA": {
+      "lna": 0.005,
+      "rxmix_i": 2.328,
+      "rxmix_q": 2.45,
+      "bbfilter_i": 1.458,
+      "bbfilter_q": 1.505
+    },
+    "headroom_V": {
+      "lna": 3.2242,
+      "rxmix_i": 2.6109,
+      "rxmix_q": 2.7199,
+      "bbfilter_i": 2.8152,
+      "bbfilter_q": 2.9401
+    },
+    "drop_bbf_i_q_mV": [
+      684.8,
+      559.9
+    ],
+    "bbf_f3db_i_q_MHz": [
+      10.3,
+      10.28
+    ],
+    "gain_5MHz_i_q_dB": [
+      25.33,
+      25.72
+    ],
+    "gain_mismatch_5MHz_dB": 0.39,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 0.92,
+      "2.5MHz": 1.22,
+      "5MHz": 0.92,
+      "8.5MHz": 0.66,
+      "10MHz": 0.59
+    },
+    "mixer_only_skew_5MHz_deg": 1.38,
+    "sec": 14.58
+  },
+  {
+    "tag": "rx_ext_lna_byp_s23_cut8_max_tlef_tt_3.3V_27C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 7.298,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 2.089,
+      "rxmix_q": 2.295,
+      "bbfilter_i": 1.421,
+      "bbfilter_q": 1.488
+    },
+    "headroom_V": {
+      "lna": 2.9648,
+      "rxmix_i": 2.2143,
+      "rxmix_q": 2.3571,
+      "bbfilter_i": 2.4944,
+      "bbfilter_q": 2.6407
+    },
+    "drop_bbf_i_q_mV": [
+      805.6,
+      659.3
+    ],
+    "bbf_f3db_i_q_MHz": [
+      12.9,
+      12.91
+    ],
+    "gain_5MHz_i_q_dB": [
+      26.87,
+      27.57
+    ],
+    "gain_mismatch_5MHz_dB": 0.7,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 1.85,
+      "2.5MHz": 2.78,
+      "5MHz": 2.47,
+      "8.5MHz": 2.18,
+      "10MHz": 2.16
+    },
+    "mixer_only_skew_5MHz_deg": 2.6,
+    "sec": 29.74
+  },
+  {
+    "tag": "rx_ext_lna_byp_s23_cut8_max_tlef_ss_3.15V_85C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 6.489,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.766,
+      "rxmix_q": 1.943,
+      "bbfilter_i": 1.355,
+      "bbfilter_q": 1.42
+    },
+    "headroom_V": {
+      "lna": 2.8515,
+      "rxmix_i": 2.2008,
+      "rxmix_q": 2.322,
+      "bbfilter_i": 2.4308,
+      "bbfilter_q": 2.5612
+    },
+    "drop_bbf_i_q_mV": [
+      719.2,
+      588.8
+    ],
+    "bbf_f3db_i_q_MHz": [
+      9.74,
+      9.93
+    ],
+    "gain_5MHz_i_q_dB": [
+      22.63,
+      23.64
+    ],
+    "gain_mismatch_5MHz_dB": 1.01,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 3.04,
+      "2.5MHz": 3.76,
+      "5MHz": 3.88,
+      "8.5MHz": 4.67,
+      "10MHz": 5.09
+    },
+    "mixer_only_skew_5MHz_deg": 2.66,
+    "sec": 26.89
+  },
+  {
+    "tag": "rx_ext_lna_byp_s23_cut8_max_tlef_ss_3.5V_85C",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "ss/3.5V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 7.262,
+    "currents_mA": {
+      "lna": 0.005,
+      "rxmix_i": 2.083,
+      "rxmix_q": 2.268,
+      "bbfilter_i": 1.421,
+      "bbfilter_q": 1.484
+    },
+    "headroom_V": {
+      "lna": 3.1661,
+      "rxmix_i": 2.4188,
+      "rxmix_q": 2.563,
+      "bbfilter_i": 2.6978,
+      "bbfilter_q": 2.8436
+    },
+    "drop_bbf_i_q_mV": [
+      802.2,
+      656.4
+    ],
+    "bbf_f3db_i_q_MHz": [
+      10.17,
+      10.22
+    ],
+    "gain_5MHz_i_q_dB": [
+      24.4,
+      25.13
+    ],
+    "gain_mismatch_5MHz_dB": 0.73,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 2.07,
+      "2.5MHz": 2.61,
+      "5MHz": 2.37,
+      "8.5MHz": 2.45,
+      "10MHz": 2.56
+    },
+    "mixer_only_skew_5MHz_deg": 2.27,
+    "sec": 24.47
+  },
+  {
+    "tag": "v14_negctrl_max_rx_cut8_max_tlef_tt_3.3V_27C",
+    "rail_ver": "v14",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 37.17,
+    "currents_mA": {
+      "lna": 16.974,
+      "rxmix_i": 4.841,
+      "rxmix_q": 4.84,
+      "bbfilter_i": 5.254,
+      "bbfilter_q": 5.262
+    },
+    "headroom_V": {
+      "lna": 3.2586,
+      "rxmix_i": 3.2419,
+      "rxmix_q": 3.2392,
+      "bbfilter_i": 3.2493,
+      "bbfilter_q": 3.2674
+    },
+    "drop_bbf_i_q_mV": [
+      50.7,
+      32.6
+    ],
+    "bbf_f3db_i_q_MHz": [
+      14.11,
+      14.09
+    ],
+    "gain_5MHz_i_q_dB": [
+      2.08,
+      2.2
+    ],
+    "gain_mismatch_5MHz_dB": 0.12,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -0.24,
+      "2.5MHz": -0.63,
+      "5MHz": -1.42,
+      "8.5MHz": -2.81,
+      "10MHz": -3.51
+    },
+    "mixer_only_skew_5MHz_deg": -0.28,
+    "sec": 16.45
+  },
+  {
+    "tag": "v14_negctrl_max_rx_cut8_max_tlef_ss_3.15V_85C",
+    "rail_ver": "v14",
+    "tlef": "max_tlef",
+    "corner": "ss/3.15V/85C",
+    "cut_i_q": [
+      8,
+      8
+    ],
+    "i_total_5macros_mA": 34.597,
+    "currents_mA": {
+      "lna": 15.59,
+      "rxmix_i": 4.429,
+      "rxmix_q": 4.426,
+      "bbfilter_i": 5.069,
+      "bbfilter_q": 5.083
+    },
+    "headroom_V": {
+      "lna": 3.1096,
+      "rxmix_i": 3.0944,
+      "rxmix_q": 3.0919,
+      "bbfilter_i": 3.1006,
+      "bbfilter_q": 3.1177
+    },
+    "drop_bbf_i_q_mV": [
+      49.4,
+      32.3
+    ],
+    "bbf_f3db_i_q_MHz": [
+      11.18,
+      11.17
+    ],
+    "gain_5MHz_i_q_dB": [
+      2.98,
+      3.12
+    ],
+    "gain_mismatch_5MHz_dB": 0.14,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -0.22,
+      "2.5MHz": -0.62,
+      "5MHz": -1.47,
+      "8.5MHz": -3.14,
+      "10MHz": -3.88
+    },
+    "mixer_only_skew_5MHz_deg": -0.4,
+    "sec": 18.2
+  },
+  {
+    "tag": "cal_rx_lnalo1_cuti0_vs_q8_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      0,
+      8
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      25.56,
+      14.44
+    ],
+    "gain_5MHz_i_q_dB": [
+      6.62,
+      5.84
+    ],
+    "gain_mismatch_5MHz_dB": -0.78,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -4.13,
+      "2.5MHz": -10.39,
+      "5MHz": -19.49,
+      "8.5MHz": -23.31,
+      "10MHz": -55.08
+    },
+    "mixer_only_skew_5MHz_deg": 4.34,
+    "sec": 37.68
+  },
+  {
+    "tag": "cal_rx_lnalo1_cuti2_vs_q8_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      2,
+      8
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      21.12,
+      14.44
+    ],
+    "gain_5MHz_i_q_dB": [
+      6.82,
+      5.84
+    ],
+    "gain_mismatch_5MHz_dB": -0.98,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -2.09,
+      "2.5MHz": -5.23,
+      "5MHz": -8.73,
+      "8.5MHz": -2.67,
+      "10MHz": -29.23
+    },
+    "mixer_only_skew_5MHz_deg": 4.32,
+    "sec": 34.87
+  },
+  {
+    "tag": "cal_rx_lnalo1_cuti4_vs_q8_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      4,
+      8
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      18.01,
+      14.44
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.02,
+      5.84
+    ],
+    "gain_mismatch_5MHz_dB": -1.18,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -0.29,
+      "2.5MHz": -0.65,
+      "5MHz": 1.0,
+      "8.5MHz": 17.14,
+      "10MHz": -3.36
+    },
+    "mixer_only_skew_5MHz_deg": 4.3,
+    "sec": 38.91
+  },
+  {
+    "tag": "cal_rx_lnalo1_cuti6_vs_q8_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      6,
+      8
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      15.46,
+      14.44
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.27,
+      5.84
+    ],
+    "gain_mismatch_5MHz_dB": -1.43,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 1.68,
+      "2.5MHz": 4.4,
+      "5MHz": 11.95,
+      "8.5MHz": 40.86,
+      "10MHz": 29.83
+    },
+    "mixer_only_skew_5MHz_deg": 4.28,
+    "sec": 32.38
+  },
+  {
+    "tag": "cal_rx_lnalo1_cut8_vs_q10_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      10
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      13.52,
+      12.48
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.48,
+      5.95
+    ],
+    "gain_mismatch_5MHz_dB": -1.53,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 1.38,
+      "2.5MHz": 3.66,
+      "5MHz": 10.65,
+      "8.5MHz": 39.92,
+      "10MHz": 34.3
+    },
+    "mixer_only_skew_5MHz_deg": 4.28,
+    "sec": 31.6
+  },
+  {
+    "tag": "cal_rx_lnalo1_cut8_vs_q12_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      12
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      13.52,
+      11.08
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.48,
+      6.08
+    ],
+    "gain_mismatch_5MHz_dB": -1.4,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -0.43,
+      "2.5MHz": -1.01,
+      "5MHz": 0.07,
+      "8.5MHz": 13.3,
+      "10MHz": -0.51
+    },
+    "mixer_only_skew_5MHz_deg": 4.28,
+    "sec": 33.4
+  },
+  {
+    "tag": "cal_rx_lnalo1_cut8_vs_q14_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      14
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      13.52,
+      9.9
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.48,
+      6.21
+    ],
+    "gain_mismatch_5MHz_dB": -1.27,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -2.41,
+      "2.5MHz": -6.16,
+      "5MHz": -11.91,
+      "8.5MHz": -17.89,
+      "10MHz": -33.65
+    },
+    "mixer_only_skew_5MHz_deg": 4.29,
+    "sec": 34.4
+  },
+  {
+    "tag": "cal_rx_lnalo1_cut8_vs_q16_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      16
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      13.52,
+      9.0
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.48,
+      6.2
+    ],
+    "gain_mismatch_5MHz_dB": -1.28,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -4.11,
+      "2.5MHz": -10.58,
+      "5MHz": -22.46,
+      "8.5MHz": -41.95,
+      "10MHz": -52.83
+    },
+    "mixer_only_skew_5MHz_deg": 4.29,
+    "sec": 41.22
+  },
+  {
+    "tag": "cal_rx_lnalo1_cut8_vs_q20_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      20
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      13.52,
+      7.58
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.48,
+      6.35
+    ],
+    "gain_mismatch_5MHz_dB": -1.13,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -7.98,
+      "2.5MHz": -20.86,
+      "5MHz": -48.89,
+      "8.5MHz": -89.01,
+      "10MHz": -87.57
+    },
+    "mixer_only_skew_5MHz_deg": 4.29,
+    "sec": 30.08
+  },
+  {
+    "tag": "cal_rx_lnalo1_cut8_vs_q24_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      24
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      13.52,
+      6.54
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.48,
+      6.18
+    ],
+    "gain_mismatch_5MHz_dB": -1.3,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -11.72,
+      "2.5MHz": -31.07,
+      "5MHz": -78.53,
+      "8.5MHz": -117.65,
+      "10MHz": -107.57
+    },
+    "mixer_only_skew_5MHz_deg": 4.28,
+    "sec": 33.24
+  },
+  {
+    "tag": "cal_rx_lnalo1_cut8_vs_q32_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      32
+    ],
+    "i_total_5macros_mA": 19.058,
+    "currents_mA": {
+      "lna": 8.742,
+      "rxmix_i": 1.184,
+      "rxmix_q": 1.34,
+      "bbfilter_i": 3.658,
+      "bbfilter_q": 4.133
+    },
+    "headroom_V": {
+      "lna": 1.8603,
+      "rxmix_i": 1.6912,
+      "rxmix_q": 1.7801,
+      "bbfilter_i": 1.7207,
+      "bbfilter_q": 1.9213
+    },
+    "drop_bbf_i_q_mV": [
+      1579.3,
+      1378.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      13.52,
+      5.16
+    ],
+    "gain_5MHz_i_q_dB": [
+      7.48,
+      3.16
+    ],
+    "gain_mismatch_5MHz_dB": -4.32,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -19.1,
+      "2.5MHz": -52.03,
+      "5MHz": -142.89,
+      "8.5MHz": -149.7,
+      "10MHz": -130.57
+    },
+    "mixer_only_skew_5MHz_deg": 4.24,
+    "sec": 48.46
+  },
+  {
+    "tag": "cal_rx_extlna_cut8_vs_q10_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      10
+    ],
+    "i_total_5macros_mA": 11.762,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.538,
+      "rxmix_q": 1.734,
+      "bbfilter_i": 3.985,
+      "bbfilter_q": 4.501
+    },
+    "headroom_V": {
+      "lna": 2.76,
+      "rxmix_i": 1.8889,
+      "rxmix_q": 2.0017,
+      "bbfilter_i": 1.9616,
+      "bbfilter_q": 2.1902
+    },
+    "drop_bbf_i_q_mV": [
+      1338.4,
+      1109.8
+    ],
+    "bbf_f3db_i_q_MHz": [
+      14.38,
+      12.4
+    ],
+    "gain_5MHz_i_q_dB": [
+      25.54,
+      26.63
+    ],
+    "gain_mismatch_5MHz_dB": 1.09,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 3.19,
+      "2.5MHz": 1.88,
+      "5MHz": -2.12,
+      "8.5MHz": -8.58,
+      "10MHz": -12.0
+    },
+    "mixer_only_skew_5MHz_deg": 3.43,
+    "sec": 54.27
+  },
+  {
+    "tag": "cal_rx_extlna_cut8_vs_q12_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      12
+    ],
+    "i_total_5macros_mA": 11.762,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.538,
+      "rxmix_q": 1.734,
+      "bbfilter_i": 3.985,
+      "bbfilter_q": 4.5
+    },
+    "headroom_V": {
+      "lna": 2.76,
+      "rxmix_i": 1.8889,
+      "rxmix_q": 2.0017,
+      "bbfilter_i": 1.9616,
+      "bbfilter_q": 2.1903
+    },
+    "drop_bbf_i_q_mV": [
+      1338.4,
+      1109.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      14.38,
+      11.02
+    ],
+    "gain_5MHz_i_q_dB": [
+      25.54,
+      26.74
+    ],
+    "gain_mismatch_5MHz_dB": 1.2,
+    "phase_skew_deg_by_freq": {
+      "1MHz": 1.39,
+      "2.5MHz": -2.78,
+      "5MHz": -12.62,
+      "8.5MHz": -33.96,
+      "10MHz": -45.36
+    },
+    "mixer_only_skew_5MHz_deg": 3.41,
+    "sec": 29.77
+  },
+  {
+    "tag": "cal_rx_extlna_cut8_vs_q14_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      14
+    ],
+    "i_total_5macros_mA": 11.762,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.538,
+      "rxmix_q": 1.734,
+      "bbfilter_i": 3.985,
+      "bbfilter_q": 4.501
+    },
+    "headroom_V": {
+      "lna": 2.76,
+      "rxmix_i": 1.8889,
+      "rxmix_q": 2.0017,
+      "bbfilter_i": 1.9616,
+      "bbfilter_q": 2.1902
+    },
+    "drop_bbf_i_q_mV": [
+      1338.4,
+      1109.8
+    ],
+    "bbf_f3db_i_q_MHz": [
+      14.38,
+      9.85
+    ],
+    "gain_5MHz_i_q_dB": [
+      25.54,
+      26.85
+    ],
+    "gain_mismatch_5MHz_dB": 1.31,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -0.59,
+      "2.5MHz": -7.91,
+      "5MHz": -24.47,
+      "8.5MHz": -63.77,
+      "10MHz": -78.24
+    },
+    "mixer_only_skew_5MHz_deg": 3.39,
+    "sec": 48.48
+  },
+  {
+    "tag": "cal_rx_extlna_cut8_vs_q16_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      16
+    ],
+    "i_total_5macros_mA": 11.762,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.538,
+      "rxmix_q": 1.734,
+      "bbfilter_i": 3.985,
+      "bbfilter_q": 4.5
+    },
+    "headroom_V": {
+      "lna": 2.76,
+      "rxmix_i": 1.8889,
+      "rxmix_q": 2.0017,
+      "bbfilter_i": 1.9616,
+      "bbfilter_q": 2.1903
+    },
+    "drop_bbf_i_q_mV": [
+      1338.4,
+      1109.7
+    ],
+    "bbf_f3db_i_q_MHz": [
+      14.38,
+      8.95
+    ],
+    "gain_5MHz_i_q_dB": [
+      25.54,
+      26.83
+    ],
+    "gain_mismatch_5MHz_dB": 1.29,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -2.28,
+      "2.5MHz": -12.33,
+      "5MHz": -34.92,
+      "8.5MHz": -87.49,
+      "10MHz": -98.22
+    },
+    "mixer_only_skew_5MHz_deg": 3.37,
+    "sec": 29.91
+  },
+  {
+    "tag": "cal_rx_extlna_cut8_vs_q20_max_tlef_tt",
+    "rail_ver": "v12",
+    "tlef": "max_tlef",
+    "corner": "tt/3.3V/27C",
+    "cut_i_q": [
+      8,
+      20
+    ],
+    "i_total_5macros_mA": 11.762,
+    "currents_mA": {
+      "lna": 0.004,
+      "rxmix_i": 1.538,
+      "rxmix_q": 1.734,
+      "bbfilter_i": 3.985,
+      "bbfilter_q": 4.5
+    },
+    "headroom_V": {
+      "lna": 2.76,
+      "rxmix_i": 1.8889,
+      "rxmix_q": 2.0017,
+      "bbfilter_i": 1.9616,
+      "bbfilter_q": 2.1902
+    },
+    "drop_bbf_i_q_mV": [
+      1338.4,
+      1109.8
+    ],
+    "bbf_f3db_i_q_MHz": [
+      14.38,
+      7.55
+    ],
+    "gain_5MHz_i_q_dB": [
+      25.54,
+      26.94
+    ],
+    "gain_mismatch_5MHz_dB": 1.4,
+    "phase_skew_deg_by_freq": {
+      "1MHz": -6.16,
+      "2.5MHz": -22.57,
+      "5MHz": -60.96,
+      "8.5MHz": -135.06,
+      "10MHz": -134.36
+    },
+    "mixer_only_skew_5MHz_deg": 3.33,
+    "sec": 30.54
+  }
+]

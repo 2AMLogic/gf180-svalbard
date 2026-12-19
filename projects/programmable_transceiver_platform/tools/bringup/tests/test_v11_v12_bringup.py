@@ -22,6 +22,7 @@ A_COMMIT, A_ERRINFO, A_CFGERR, A_ID = 0x06, 0x0C, 0x05, 0x00
 A_CLKSEL, A_PRESCALE, A_ATB1, A_CLKOBS, A_DBGOBS = 0x42, 0x69, 0x4A, 0x4C, 0x4D
 A_ISLAND_PWR = 0x40
 A_WRXLOOP, A_CDRSTATE, A_OTR, A_FCB = 0xB2, 0x68, 0xE5, 0xEB
+A_RINGL, A_RINGC, A_PLLVREG, A_FCA, A_FCACNT = 0xAA, 0xAB, 0xE7, 0xE8, 0xF4
 A_RXFLAGS, A_RXFLLERR = 0xF9, 0xFA
 DIRECT_ADDRS = {f['chunks'][0]['addr'] for f in MAP['fields'] if f['direct']}
 TRIM_ADDR = {s: FIELDS[b.TRIM_FIELD[s]]['chunks'][0]['addr'] for s in b.SAMPLERS}
@@ -183,6 +184,15 @@ class TestCodesFromMap(unittest.TestCase):
         self.assertEqual([b.TRIM_FIELD[('e', k)] for k in range(4)], [f'slicer.offset.trim_e{k}' for k in range(4)])
         self.assertEqual((b.OTR_FIELD, addr_of(b.OTR_FIELD), FIELDS[b.OTR_FIELD]['bits']), ('cdr.ac3.otr', 0xE5, 6))
         self.assertEqual(b.SAMPLERS, tuple((kind, k) for kind in 'de' for k in range(4)))
+        self.assertEqual((b.RING_C_BAND_FIELD, addr_of(b.RING_C_BAND_FIELD)), ('ring_c.config.band', A_RINGC))
+        self.assertEqual((b.RING_C_LINE_PLL_FIELD, addr_of(b.RING_C_LINE_PLL_FIELD)), ('ring_c.config.line_pll', A_RINGC))
+        self.assertEqual(b.RING_C_MODULUS_VALUES, [16, 8, 4, 10, 5])
+        self.assertEqual((b.RING_L_BAND_FIELD, addr_of(b.RING_L_BAND_FIELD)), ('ring_l.config.band', A_RINGL))
+        self.assertEqual((FIELDS[b.RING_C_BAND_FIELD]['default'], FIELDS[b.RING_L_BAND_FIELD]['default']), (1, 1))
+        self.assertEqual((b.FCA_TX_FBCK, b.FCA_CDR_FBCK), (1, 2))
+        self.assertEqual(b.FCA_WINDOW_VALUES, [256, 1024, 2048, 4096])
+        self.assertEqual((b.ATB1_CDR_VCTRL, b.ATB1_PLL_RAIL, b.CDR_WARM), (41, 9, 1))
+        self.assertEqual((b.CDR_BAND0_MAX_HZ, b.CDR_VCTRL_MARGIN_V), (625e6, 0.40))
 
 
 class TestBiasInterlock(unittest.TestCase):
@@ -1290,6 +1300,252 @@ class TestGuardedRegsIsRegs(unittest.TestCase):
         with self.assertRaises(CommitError):
             r.commit()
         self.assertEqual(field_in(spi.active[addr_of('core.biasgen.ref_sel_vbg')], 'core.biasgen.ref_sel_fine'), 0)
+
+
+# Piecewise-linear VCO f(VCTRL) points from the Full-R+C post-layout sweeps of V11 pt_pll_ring (3b2023c9, vf.rc + 65 fF,
+# section 5.2 table). Used only to drive the fake SPI / ATB board below so each chip, mode and corner of section 5.3 is
+# exercised end-to-end through the real register map.
+CORNER_RING_CURVES = {
+    'ff': dict(
+        vdd=3.35, vreg=2.99,
+        band0=((1.01, 313.6e6), (1.16, 506.7e6), (1.25, 603.6e6), (1.37, 716.7e6), (2.99, 860.0e6)),
+        band1=((1.01, 535.8e6), (1.06, 600.0e6), (1.16, 743.8e6), (1.25, 843.8e6), (2.99, 1050.0e6)),
+    ),
+    'tt': dict(
+        vdd=3.30, vreg=2.95,
+        band0=((1.21, 325.7e6), (1.37, 488.7e6), (1.40, 600.0e6), (2.95, 635.0e6)),
+        band1=((1.21, 540.2e6), (1.207, 600.0e6), (1.37, 703.5e6), (1.50, 775.7e6), (2.95, 920.0e6)),
+    ),
+    'ss_315': dict(
+        vdd=3.15, vreg=2.82,
+        band0=((1.60, 424.3e6), (2.00, 542.8e6), (2.40, 580.2e6), (2.82, 599.2e6)),
+        band1=((1.60, 558.5e6), (1.90, 600.0e6), (2.00, 614.2e6), (2.40, 635.3e6), (2.82, 645.5e6)),
+    ),
+    'ss_350': dict(
+        vdd=3.50, vreg=3.10,
+        band0=((1.50, 406.6e6), (1.90, 620.9e6), (2.40, 691.8e6), (3.10, 724.2e6)),
+        band1=((1.50, 600.6e6), (1.90, 715.3e6), (2.40, 754.8e6), (3.10, 771.6e6)),
+    ),
+}
+
+
+class RingBandBoard(CdrBoard):
+    """Fake board driving `freq_count_a` (`cdr_ring_fbck`), `status.wired.rx_flags` and ATB1 (`VREG_TX` / `RAIL_pll` /
+    `CDR_VCTRL`) from a corner's VCO curve (`CORNER_RING_CURVES`). When `target_hz` exceeds the active band's ceiling at
+    `VCTRL = VREG`, the loop rails `VCTRL = VREG` at the saturated frequency; if the shortfall exceeds FLL tolerance,
+    `fll_lost` is asserted."""
+
+    def __init__(self, spi, corner='tt', target_hz=600e6, f_ref=50e6, fll_tol_frac=0.015, **kw):
+        c = CORNER_RING_CURVES[corner]
+        super().__init__(spi, **kw)
+        self.vdd = c['vdd']
+        self.vreg = c['vreg']
+        self.curves = {0: sorted(c['band0'], key=lambda x: x[1]), 1: sorted(c['band1'], key=lambda x: x[1])}
+        self.target_hz = target_hz
+        self.f_ref = f_ref
+        self.fll_tol_frac = fll_tol_frac
+        self.latched_vctrl = self.vreg
+        self.latched_hz = 0.0
+
+    def _solve_band(self, band):
+        pts = self.curves[band]
+        f_max = pts[-1][1]
+        if self.target_hz >= f_max:
+            return self.vreg, f_max
+        if self.target_hz <= pts[0][1]:
+            return pts[0][0], self.target_hz
+        for (v0, f0), (v1, f1) in zip(pts, pts[1:]):
+            if f0 <= self.target_hz <= f1:
+                t = (self.target_hz - f0) / (f1 - f0) if f1 != f0 else 0.0
+                return v0 + t * (v1 - v0), self.target_hz
+        return self.vreg, f_max
+
+    def _update_ring_state(self):
+        ring_word = self.spi.active[A_RINGC]
+        band = field_in(ring_word, b.RING_C_BAND_FIELD)
+        line_pll = field_in(ring_word, b.RING_C_LINE_PLL_FIELD)
+        cdr_state = field_in(self.spi.active[A_CDRSTATE], b.CDR_STATE_FIELD)
+        pll_on = field_in(self.spi.active[A_ISLAND_PWR], 'debug.island_power.pll')
+        if pll_on and (line_pll or cdr_state == b.CDR_ACTIVE):
+            self.latched_vctrl, self.latched_hz = self._solve_band(band)
+            self.lost = abs(self.latched_hz / self.target_hz - 1.0) > self.fll_tol_frac
+        elif not pll_on:
+            self.latched_hz = 0.0
+        byp = field_in(self.spi.active[A_PLLVREG], b.PLLVREG_RX_BYPASS_FIELD)
+        vreg_eff = self.vdd - 0.02 if byp else self.vreg
+        self.atb[6] = self.vreg
+        self.atb[9] = self.vdd - 0.02
+        self.atb[41] = min(self.latched_vctrl, vreg_eff)
+
+    def _tick(self, t):
+        self._update_ring_state()
+        super()._tick(t)
+
+    def _on_read(self, addr):
+        self._update_ring_state()
+        if addr == A_FCACNT:
+            fca_word = self.spi.active[A_FCA]
+            src = field_in(fca_word, b.FCA_SOURCE_FIELD)
+            win = b.FCA_WINDOW_VALUES[field_in(fca_word, b.FCA_WINDOW_FIELD)]
+            mod = b.RING_C_MODULUS_VALUES[field_in(self.spi.active[A_RINGC], b.RING_C_MODULUS_FIELD)]
+            if src == b.FCA_CDR_FBCK and self.latched_hz > 0:
+                return int(round((self.latched_hz / mod) * win / self.f_ref))
+            return 0
+        return super()._on_read(addr)
+
+
+def band_setup(chip='wired', corner='tt', target_hz=600e6, f_ref=50e6, regulated=True, **kw):
+    r, board, spi = make(chip, RingBandBoard, corner=corner, target_hz=target_hz, f_ref=f_ref, **kw)
+    islands_on(r, 'pll')
+    if regulated:
+        r.set(**{'pllvreg.config.tx_bypass': 0, 'pllvreg.config.rx_bypass': 0}); r.commit()
+    return r, board, spi
+
+
+# Section 5.3 bring-up matrix: every (chip, revision, mode, target_hz, f_ref, corner, expected_band, expected_fallback).
+SECTION_5_3_CASES = (
+    # Row 1: pt_rf-v11 & pt_rf-v12, 640 MHz Integer-N Line PLL (pfd_mode=1, HOLD=0) -> BAND=1 across FF, TT, SS
+    ('rf', 'v11', 'line_pll', 640e6, 40e6, 'ff', 1, False),
+    ('rf', 'v11', 'line_pll', 640e6, 40e6, 'tt', 1, False),
+    ('rf', 'v11', 'line_pll', 640e6, 40e6, 'ss_315', 1, False),
+    ('rf', 'v12', 'line_pll', 640e6, 40e6, 'ff', 1, False),
+    ('rf', 'v12', 'line_pll', 640e6, 40e6, 'tt', 1, False),
+    ('rf', 'v12', 'line_pll', 640e6, 40e6, 'ss_315', 1, False),
+    ('rf', 'v12', 'line_pll', 640e6, 40e6, 'ss_350', 1, False),
+    # Row 2: pt_wired-v11 & pt_wired-v13, Data CDR <= 2.4 Gb/s (600 MHz, pfd_mode=0, HOLD=1) -> FF/TT BAND=0, SS BAND=1
+    ('wired', 'v11', 'data_cdr', 600e6, 50e6, 'ff', 0, False),
+    ('wired', 'v11', 'data_cdr', 600e6, 50e6, 'tt', 0, False),
+    ('wired', 'v11', 'data_cdr', 600e6, 50e6, 'ss_315', 1, True),
+    ('wired', 'v13', 'data_cdr', 600e6, 50e6, 'ff', 0, False),
+    ('wired', 'v13', 'data_cdr', 600e6, 50e6, 'tt', 0, False),
+    ('wired', 'v13', 'data_cdr', 600e6, 50e6, 'ss_315', 1, True),
+    # Row 3: pt_wired-v11 & pt_wired-v13, High-Rate CDR 3.0-3.24 Gb/s (750 MHz, pfd_mode=0, HOLD=1) -> BAND=1 across all
+    ('wired', 'v11', 'high_rate_cdr', 750e6, 50e6, 'ff', 1, False),
+    ('wired', 'v11', 'high_rate_cdr', 750e6, 50e6, 'tt', 1, False),
+    ('wired', 'v11', 'high_rate_cdr', 750e6, 50e6, 'ss_350', 1, False),
+    ('wired', 'v13', 'high_rate_cdr', 750e6, 50e6, 'ff', 1, False),
+    ('wired', 'v13', 'high_rate_cdr', 750e6, 50e6, 'tt', 1, False),
+    ('wired', 'v13', 'high_rate_cdr', 750e6, 50e6, 'ss_350', 1, False),
+)
+
+
+class TestCdrBandSelection(unittest.TestCase):
+    def test_section_5_3_table_across_all_chips_modes_and_corners(self):
+        for chip, rev, mode, target_hz, f_ref, corner, want_band, want_fb in SECTION_5_3_CASES:
+            with self.subTest(chip=chip, rev=rev, mode=mode, corner=corner):
+                r, board, spi = band_setup(chip=chip, corner=corner, target_hz=target_hz, f_ref=f_ref)
+                if chip == 'rf':
+                    r.set(**{'ring_c.config.line_pll': 1}); r.commit()
+                out = b.select_cdr_band(r, board, target_hz, f_ref)
+                self.assertEqual(out['band'], want_band)
+                self.assertEqual(out['mode'], mode)
+                self.assertEqual(out['fallback'], want_fb)
+                self.assertEqual(field_in(spi.active[A_RINGC], b.RING_C_BAND_FIELD), want_band)
+                self.assertLessEqual(abs(out['hz'] / target_hz - 1.0), 0.01)
+                if chip == 'wired':
+                    self.assertGreaterEqual(out['vctrl_margin'], b.CDR_VCTRL_MARGIN_V)
+
+    def test_ss_315_600mhz_falls_back_on_vctrl_margin_even_within_1pct_frequency_window(self):
+        # At SS 3.15 V / 85 C, band 0 saturates at 599.2 MHz (-0.133 % vs 600 MHz, inside +-1 % counter tolerance!),
+        # but VCTRL rails at VREG = 2.82 V (0.000 V margin < 0.40 V). The VCTRL margin check forces fallback to band 1.
+        r, board, spi = band_setup('wired', corner='ss_315', target_hz=600e6, f_ref=50e6)
+        out = b.select_cdr_band(r, board, 600e6, 50e6, tol=0.01)
+        self.assertEqual((out['band'], out['fallback'], len(out['tried'])), (1, True, 2))
+        t0, t1 = out['tried']
+        self.assertEqual((t0['band'], t0['freq_ok'], t0['margin_ok'], t0['ok']), (0, True, False, False))
+        self.assertAlmostEqual(t0['vctrl_margin'], 0.0, places=3)
+        self.assertEqual((t1['band'], t1['freq_ok'], t1['margin_ok'], t1['ok']), (1, True, True, True))
+        self.assertGreaterEqual(t1['vctrl_margin'], 0.90)
+        self.assertEqual(field_in(spi.active[A_RINGC], b.RING_C_BAND_FIELD), 1)
+
+    def test_counter_shortfall_triggers_band1_fallback_without_atb_meter(self):
+        class CounterOnlyBoard:
+            def __init__(self, spi):
+                self.spi = spi
+                self.waited_us = 0
+                spi.on_read = self._on_read
+
+            def wait_us(self, t):
+                self.waited_us += t
+
+            def _on_read(self, addr):
+                if addr == A_RXFLAGS:
+                    return (1 << b.FLL_DONE_BIT) << 8
+                if addr == A_FCACNT:
+                    band = field_in(self.spi.active[A_RINGC], b.RING_C_BAND_FIELD)
+                    hz = 560e6 if band == 0 else 600e6
+                    return int(round((hz / 16) * 1024 / 50e6))
+                return None
+
+        spi = FakeSpi()
+        board = CounterOnlyBoard(spi)
+        r = b.GuardedRegs(spi, 'wired')
+        islands_on(r, 'pll')
+        out = b.select_cdr_band(r, board, 600e6, 50e6)
+        self.assertEqual((out['band'], out['fallback']), (1, True))
+        self.assertIsNone(out['vctrl_margin'])
+        self.assertFalse(out['tried'][0]['freq_ok'])
+        self.assertTrue(out['tried'][1]['freq_ok'])
+
+    def test_band_written_while_stopped_and_atb1_41_never_selected_while_cdr_active(self):
+        r, board, spi = band_setup('wired', corner='tt', target_hz=600e6, f_ref=50e6)
+        r.set(**{'cdr.state.state': b.CDR_ACTIVE}); r.commit()
+        start = len(spi.log)
+        out = b.select_cdr_band(r, board, 600e6, 50e6)
+        self.assertEqual(out['band'], 0)
+        for i, e in enumerate(spi.log[start:], start=start):
+            if len(e) == 3 and e[0] == 0x80 and e[1] == A_RINGC:
+                act = spi.active_at(i)
+                if field_in(e[2], b.RING_C_BAND_FIELD) != field_in(act[A_RINGC], b.RING_C_BAND_FIELD):
+                    self.assertEqual(field_in(act[A_CDRSTATE], b.CDR_STATE_FIELD), 0)
+                    self.assertEqual(field_in(act[A_RINGC], b.RING_C_LINE_PLL_FIELD), 0)
+            if e == ('atb_read', 41):
+                self.assertNotEqual(field_in(spi.active_at(i)[A_CDRSTATE], b.CDR_STATE_FIELD), b.CDR_ACTIVE)
+        # Started active -> restored active and FLL re-locked after the unbuffered ATB1 probe.
+        self.assertEqual(field_in(spi.active[A_CDRSTATE], b.CDR_STATE_FIELD), b.CDR_ACTIVE)
+
+    def test_pt_rf_host_follow_on_ring_c_recovers_band_1_through_consumer_deselect(self):
+        for corner in ('ff', 'tt', 'ss_315'):
+            with self.subTest(corner=corner):
+                r, board, spi = band_setup('rf', corner=corner, target_hz=640e6, f_ref=40e6)
+                islands_on(r, 'conv')
+                r.set(**{'ring_c.config.band': 0}); r.commit()
+                r.set(**{'ring_c.config.line_pll': 1}); r.commit()
+                r.set(**{'debug.clk_select.host_clk': 5, 'debug.clk_select.conv_sample': 5}); r.commit()
+                out = b.select_cdr_band(r, board, 640e6, 40e6)
+                self.assertEqual((out['band'], out['mode'], out['fallback']), (1, 'line_pll', False))
+                self.assertEqual(field_in(spi.active[A_RINGC], b.RING_C_BAND_FIELD), 1)
+                self.assertEqual(field_in(spi.active[A_RINGC], b.RING_C_LINE_PLL_FIELD), 1)
+                self.assertEqual(field_in(spi.active[A_CLKSEL], 'debug.clk_select.host_clk'), 5)
+                self.assertEqual(field_in(spi.active[A_CLKSEL], 'debug.clk_select.conv_sample'), 5)
+                # And TX-ring D-HF host-follow (`ring_l`) stays at its reset band = 1 across all corners.
+                self.assertEqual(field_in(spi.active[A_RINGL], b.RING_L_BAND_FIELD), 1)
+
+    def test_untrimmed_ss_315_high_rate_750mhz_raises_when_even_band_1_saturates(self):
+        r, board, spi = band_setup('wired', corner='ss_315', target_hz=750e6, f_ref=50e6)
+        with self.assertRaises(b.CdrLockError):
+            b.select_cdr_band(r, board, 750e6, 50e6)
+        self.assertEqual(field_in(spi.active[A_CDRSTATE], b.CDR_STATE_FIELD), 0)
+        self.assertEqual(field_in(spi.active[A_RINGC], b.RING_C_BAND_FIELD), 1)
+
+    def test_pll_island_off_or_bad_arguments_refused_before_any_spi_write(self):
+        r, board, spi = make('wired', RingBandBoard)
+        with self.assertRaises(b.BringupError):
+            b.select_cdr_band(r, board, 600e6, 50e6)
+        self.assertEqual(spi.log, [])
+        islands_on(r, 'pll')
+        spi.log.clear()
+        for kwargs in (
+            dict(target_hz=0, f_ref=50e6),
+            dict(target_hz=-600e6, f_ref=50e6),
+            dict(target_hz=600e6, f_ref=0),
+            dict(target_hz=600e6, f_ref=50e6, window_code=4),
+            dict(target_hz=600e6, f_ref=50e6, tol=0),
+            dict(target_hz=600e6, f_ref=50e6, vctrl_margin=-0.1),
+        ):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                b.select_cdr_band(r, board, **kwargs)
+        self.assertEqual(spi.log, [])
 
 
 if __name__ == '__main__':

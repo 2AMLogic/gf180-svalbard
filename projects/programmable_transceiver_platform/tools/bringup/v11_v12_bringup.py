@@ -36,6 +36,16 @@ Guardrails, each a software refusal raised before the first SPI write, on top of
   Use `wrx.loop.freq_source` = counter_lock (2, the pt_freq_count lock on PLL_CDR_FBCK) for hand-over and
   CLK_OBS 14 for recovered frequency. DBG_OBS 48 reports the raw analog LOCK level for diagnostics.
   pt_rf has no `wrx.*` field: the register part is pt_wired only, CLK_OBS 14 is on both chips.
+- CDR / line-PLL ring band (`ring_c.config.band`, `ring_l.config.band`; docs/reviews/evidence/v13_wired_verification/
+  pll_ring_band0_and_vfloor_audit.json): on `pt_rf` (both `ring_c` line-PLL / `host_follow` with `line_pll` = 1 and
+  `ring_l` TX-ring `D-HF` host-follow) and in `pt_wired` high-rate CDR modes (> 625 MHz, 3.0-3.24 Gb/s), keep `band` = 1
+  across FF, TT and SS (the internal uA PFD + charge pump drives VCTRL in line-PLL mode, and > 625 MHz already locks
+  above `pt_vfloor`'s 1.16 V knee, while `band` = 0 saturates at 599.2 MHz at SS 3.15 V / 85 C). In `pt_wired` data CDR
+  at <= 625 MHz (`line_pll` = 0, HOLD = 1), `select_cdr_band` tries `band` = 0 first during FLL pre-lock (lifting TT/FF
+  600 MHz VCTRL from 1.06-1.21 V to 1.25-1.51 V, clear of `pt_vfloor` leakage against `pt_cdr`'s nA OTA), verifies both
+  the `freq_count_a` `cdr_ring_fbck` counter and `VREG - VCTRL >= 0.40 V` on ATB1 (code 41 vs code 6 / 9 while parked in
+  `cdr.state` = warm so DBG-04 (4) is respected), and falls back to `band` = 1 on slow SS dies where `band` = 0 runs out
+  of VCO ceiling or VCTRL headroom.
 - WRX-01 calibration at the operating common mode (spec/risk-register.md WRX-01, WRX-02, WRX-03): the eight samplers of
   `pt_slicer` r7 (`ws_sa` D0..3, `ws_sae` E0..3) are trimmed one register each (`slicer.offset.trim_d0..d3` / `trim_e0..e3`,
   direct live fields, 10 bits) by a 2-phase search for the 50 % toggle point; a uniform code on both kinds is what
@@ -79,7 +89,27 @@ ISLAND_POWER = 'debug.island_power'
 ISLAND_FIELD = {f['field']: f['name'] for f in MAP['fields'] if f['group'] == ISLAND_POWER}    # conv -> debug.island_power.conv
 VREG_TX_ISLANDS = {'wired': ('pll',), 'rf': ('pll', 'conv')}                                   # pll_vreg2 on RAIL_pll; conv: [BUG-3]
 CDR_STATE_FIELD = 'cdr.state.state'
+CDR_WARM = FIELDS[CDR_STATE_FIELD]['values'].index('warm')
 CDR_ACTIVE = FIELDS[CDR_STATE_FIELD]['values'].index('active')
+CONV_SAMPLE_FIELD = 'debug.clk_select.conv_sample'
+HOST_CLK_HOST_FOLLOW = HOST_CLK_VALUES.index('host_follow')                                   # 5
+CONV_SAMPLE_HOST_FOLLOW = FIELDS[CONV_SAMPLE_FIELD]['values'].index('host_follow')             # 5
+RING_C_BAND_FIELD = 'ring_c.config.band'
+RING_C_LINE_PLL_FIELD = 'ring_c.config.line_pll'
+RING_C_MODULUS_FIELD = 'ring_c.config.modulus'
+RING_C_MODULUS_VALUES = FIELDS[RING_C_MODULUS_FIELD]['values']                                 # 16, 8, 4, 10, 5
+RING_L_BAND_FIELD = 'ring_l.config.band'
+PLLVREG_RX_BYPASS_FIELD = 'pllvreg.config.rx_bypass'
+FCA_SOURCE_FIELD, FCA_WINDOW_FIELD = 'debug.freq_count_a.source', 'debug.freq_count_a.window'
+FCA_SOURCE_VALUES = FIELDS[FCA_SOURCE_FIELD]['values']
+FCA_TX_FBCK = FCA_SOURCE_VALUES.index('tx_ring_fbck')                                          # 1
+FCA_CDR_FBCK = FCA_SOURCE_VALUES.index('cdr_ring_fbck')                                        # 2
+FCA_WINDOW_VALUES = FIELDS[FCA_WINDOW_FIELD]['values']                                         # 256, 1024, 2048, 4096
+FCA_COUNT_STATUS = 'status.freq_count_a.count'
+ATB1_CDR_VCTRL = ATB1['lo_vtune_cdr_vctrl']                                                    # 41 (pt_wired CDR_VCTRL)
+ATB1_PLL_RAIL = ATB1['pll_vdd_sw_sense']                                                       # 9  (RAIL_pll when rx_bypass=1)
+CDR_BAND0_MAX_HZ = 625e6                                                                       # > 625 MHz modes use band 1
+CDR_VCTRL_MARGIN_V = 0.40                                                                      # VCTRL <= VREG - 0.40 V
 CONV_ACTIVE = {n: FIELDS[n]['values'].index('active') for n in CONV_ACTIVE_FIELDS}
 CLK_OBS_SOURCE_FIELD, CLK_OBS_DIV_FIELD = 'debug.clk_obs.source', 'debug.clk_obs.divider_log2'
 CLK_OBS_VALUES = FIELDS[CLK_OBS_SOURCE_FIELD]['values']
@@ -422,6 +452,169 @@ def observe_cdr_lock(r, board, rev, expect_hz=None, tol=0.01, log=print):
     if expect_hz is not None and failure is not None:
         raise CdrLockError(f'CLK_OBS {CLK_OBS_CDR}: {hz} Hz, expected {expect_hz} within {tol:.0%}')
     return out
+
+
+def _wait_wired_fll(r, board, poll_us, timeout_us):
+    """Toggle `wrx.loop.restart` and poll `status.wired.rx_flags` one poll_us later (clearing stale fll_done)."""
+    r.set(**{RESTART_FIELD: 1 - r.get(RESTART_FIELD)}); r.commit()
+    waited = 0
+    while True:
+        board.wait_us(poll_us)
+        waited += poll_us
+        flags = r.status(RX_FLAGS_STATUS)
+        if flags >> FLL_LOST_BIT & 1:
+            return dict(fll_done=False, fll_lost=True, waited_us=waited)
+        if flags >> FLL_DONE_BIT & 1:
+            return dict(fll_done=True, fll_lost=False, waited_us=waited)
+        if waited >= timeout_us:
+            return dict(fll_done=False, fll_lost=False, waited_us=waited)
+
+
+def _measure_ring_c_hz(r, board, f_ref, window_code):
+    """Measure `ring_c` VCO Hz from `freq_count_a` on `cdr_ring_fbck` (`count * f_ref / window * modulus`)."""
+    window = FCA_WINDOW_VALUES[window_code]
+    modulus = RING_C_MODULUS_VALUES[r.get(RING_C_MODULUS_FIELD)]
+    prev_src, prev_win = r.get(FCA_SOURCE_FIELD), r.get(FCA_WINDOW_FIELD)
+    if prev_src != 0:
+        r.set(**{FCA_SOURCE_FIELD: 0}); r.commit()
+    r.set(**{FCA_SOURCE_FIELD: FCA_CDR_FBCK, FCA_WINDOW_FIELD: window_code}); r.commit()
+    board.wait_us(math.ceil(3.2 * window / f_ref * 1e6))
+    count = r.status(FCA_COUNT_STATUS)
+    r.set(**{FCA_SOURCE_FIELD: 0}); r.commit()
+    if prev_src != 0:
+        r.set(**{FCA_SOURCE_FIELD: prev_src, FCA_WINDOW_FIELD: prev_win}); r.commit()
+    return count * f_ref / window * modulus
+
+
+def select_cdr_band(r, board, target_hz, f_ref, *, window_code=1, tol=0.01,
+                    vctrl_margin=CDR_VCTRL_MARGIN_V, settle_us=20, poll_us=50, timeout_us=5000, log=print):
+    """Choose and verify `ring_c.config.band` across chips, modes and corners:
+    - `pt_rf` (always line-PLL / `host_follow`: `pfd_mode` = 1, `HOLD` = 0; `ring_l` `D-HF` host-follow likewise keeps
+      `ring_l.config.band` = 1) and any `ring_c.config.line_pll` = 1 configuration use `band` = 1 at FF, TT and SS.
+    - `pt_wired` high-rate CDR (`target_hz` > 625 MHz, 3.0-3.24 Gb/s) uses `band` = 1 at FF, TT and SS (`band` = 1
+      already locks above `pt_vfloor`'s 1.16 V knee while `band` = 0 halves ring tail current and lacks ceiling).
+    - `pt_wired` data CDR at `target_hz` <= 625 MHz (`line_pll` = 0, `HOLD` = 1) tries `band` = 0 first during FLL
+      pre-lock, checks both the `freq_count_a` `cdr_ring_fbck` counter and `VREG - VCTRL >= vctrl_margin` (0.40 V, read
+      on ATB1 code 41 vs code 6 / 9 while parked in `cdr.state` = warm so DBG-04 (4) is respected), keeps `band` = 0
+      when both pass (TT and FF), and falls back to `band` = 1 when `band` = 0 saturates VCO ceiling or VCTRL headroom
+      (SS). Raises `CdrLockError` if the selected band still misses `target_hz`."""
+    if isinstance(target_hz, bool) or not isinstance(target_hz, (int, float)) or not math.isfinite(target_hz) or target_hz <= 0:
+        raise ValueError(f'target_hz {target_hz!r}: expected positive finite Hz')
+    if isinstance(f_ref, bool) or not isinstance(f_ref, (int, float)) or not math.isfinite(f_ref) or f_ref <= 0:
+        raise ValueError(f'f_ref {f_ref!r}: expected positive finite Hz')
+    if isinstance(window_code, bool) or not isinstance(window_code, int) or not (0 <= window_code < len(FCA_WINDOW_VALUES)):
+        raise ValueError(f'window_code {window_code!r}: expected 0..{len(FCA_WINDOW_VALUES) - 1}')
+    if isinstance(tol, bool) or not isinstance(tol, (int, float)) or not math.isfinite(tol) or tol <= 0:
+        raise ValueError(f'tol {tol!r}: expected positive finite fraction')
+    if isinstance(vctrl_margin, bool) or not isinstance(vctrl_margin, (int, float)) or not math.isfinite(vctrl_margin) or vctrl_margin < 0:
+        raise ValueError(f'vctrl_margin {vctrl_margin!r}: expected non-negative finite Volts')
+    if not r.get(ISLAND_FIELD['pll']):
+        raise BringupError(f'{ISLAND_FIELD["pll"]} = 0 on pt_{r.chip}: power the pll island before selecting {RING_C_BAND_FIELD}')
+
+    line_pll = (r.chip == 'rf') or bool(r.get(RING_C_LINE_PLL_FIELD))
+    if line_pll:
+        was_line = r.get(RING_C_LINE_PLL_FIELD)
+        was_cdr = r.get(CDR_STATE_FIELD)
+        was_host = r.get(HOST_CLK_FIELD)
+        was_conv = r.get(CONV_SAMPLE_FIELD) if r.chip == 'rf' else 0
+        dropped = {}
+        if r.get(RING_C_BAND_FIELD) != 1:
+            if was_host == HOST_CLK_HOST_FOLLOW:
+                dropped[HOST_CLK_FIELD] = 0
+            if r.chip == 'rf' and was_conv == CONV_SAMPLE_HOST_FOLLOW:
+                dropped[CONV_SAMPLE_FIELD] = 0
+            if dropped:
+                r.set(**dropped); r.commit()
+            if r.get(RING_C_LINE_PLL_FIELD) or r.get(CDR_STATE_FIELD):
+                r.set(**{RING_C_LINE_PLL_FIELD: 0, CDR_STATE_FIELD: 0}); r.commit()
+            r.set(**{RING_C_BAND_FIELD: 1}); r.commit()
+        if not r.get(RING_C_LINE_PLL_FIELD):
+            r.set(**{RING_C_LINE_PLL_FIELD: 1}); r.commit()
+        board.wait_us(settle_us)
+        hz = _measure_ring_c_hz(r, board, f_ref, window_code)
+        if was_line:
+            if dropped:
+                restore = {k: (was_host if k == HOST_CLK_FIELD else was_conv) for k in dropped}
+                r.set(**restore); r.commit()
+            if r.get(CDR_STATE_FIELD) != was_cdr:
+                r.set(**{CDR_STATE_FIELD: was_cdr}); r.commit()
+        else:
+            r.set(**{RING_C_LINE_PLL_FIELD: 0, CDR_STATE_FIELD: was_cdr}); r.commit()
+        freq_ok = math.isfinite(hz) and hz > 0 and (abs(hz / target_hz - 1) <= tol)
+        trial = dict(band=1, hz=hz, freq_ok=freq_ok, vctrl=None, vreg=None, vctrl_margin=None, margin_ok=True, ok=freq_ok)
+        log(f'CDR band (pt_{r.chip} line_pll): band 1 -> {hz / 1e6:.2f} MHz (target {target_hz / 1e6:.2f} MHz) '
+            f'{"ok" if freq_ok else "FAIL"}')
+        if not freq_ok:
+            raise CdrLockError(f'{RING_C_BAND_FIELD} = 1 (line_pll): {hz} Hz, expected {target_hz} within {tol:.0%}')
+        return dict(chip=r.chip, mode='line_pll', band=1, target_hz=target_hz, hz=hz,
+                    vctrl=None, vreg=None, vctrl_margin=None, tried=[trial], fallback=False)
+
+    was_cdr = r.get(CDR_STATE_FIELD)
+    was_atb1 = r.get(ATB1_FIELD)
+    if was_atb1 in ATB1_UNBUFFERED_WIRED:
+        deselect_atb1(r)
+    mode = 'high_rate_cdr' if target_hz > CDR_BAND0_MAX_HZ else 'data_cdr'
+    candidates = (1,) if target_hz > CDR_BAND0_MAX_HZ else (0, 1)
+    has_atb = hasattr(board, 'atb_read')
+    tried = []
+    chosen = None
+
+    for band in candidates:
+        if r.get(CDR_STATE_FIELD):
+            r.set(**{CDR_STATE_FIELD: 0}); r.commit()
+        r.set(**{RING_C_BAND_FIELD: band}); r.commit()
+        r.set(**{CDR_STATE_FIELD: CDR_ACTIVE}); r.commit()
+        fll = _wait_wired_fll(r, board, poll_us, timeout_us)
+        hz = _measure_ring_c_hz(r, board, f_ref, window_code)
+        freq_ok = fll['fll_done'] and (not fll['fll_lost']) and math.isfinite(hz) and hz > 0 and (abs(hz / target_hz - 1) <= tol)
+        vctrl = vreg = margin = None
+        margin_ok = True
+        if has_atb:
+            r.set(**{CDR_STATE_FIELD: CDR_WARM}); r.commit()
+            vreg = read_atb1(r, board, ATB1_PLL_RAIL) if r.get(PLLVREG_RX_BYPASS_FIELD) else read_vreg_tx(r, board)
+            vctrl = read_atb1(r, board, ATB1_CDR_VCTRL)
+            if vreg is not None and vctrl is not None and math.isfinite(vreg) and math.isfinite(vctrl):
+                margin = vreg - vctrl
+                margin_ok = margin >= vctrl_margin
+            else:
+                margin_ok = False
+        ok = freq_ok and margin_ok
+        trial = dict(band=band, fll_done=fll['fll_done'], fll_lost=fll['fll_lost'], waited_us=fll['waited_us'],
+                     hz=hz, freq_ok=freq_ok, vctrl=vctrl, vreg=vreg, vctrl_margin=margin, margin_ok=margin_ok, ok=ok)
+        tried.append(trial)
+        v_txt = '' if margin is None else f', VCTRL {vctrl:.3f} V / VREG {vreg:.3f} V (margin {margin:.3f} V)'
+        log(f'CDR band trial (pt_{r.chip} {mode}): band {band} -> {hz / 1e6:.2f} MHz{v_txt} {"ok" if ok else "fallback"}')
+        if ok:
+            chosen = trial
+            break
+
+    if chosen is None:
+        if r.get(CDR_STATE_FIELD):
+            r.set(**{CDR_STATE_FIELD: 0}); r.commit()
+        if r.get(RING_C_BAND_FIELD) != 1:
+            r.set(**{RING_C_BAND_FIELD: 1}); r.commit()
+        last = tried[-1]
+        v_err = '' if last['vctrl_margin'] is None else f', VCTRL margin {last["vctrl_margin"]:.3f} V < {vctrl_margin:.2f} V'
+        raise CdrLockError(f'{RING_C_BAND_FIELD}: failed at target {target_hz} Hz (band {last["band"]} read {last["hz"]} Hz'
+                           f', fll_done={last["fll_done"]}, fll_lost={last["fll_lost"]}{v_err})')
+
+    if was_cdr == CDR_ACTIVE:
+        if r.get(CDR_STATE_FIELD) != CDR_ACTIVE:
+            r.set(**{CDR_STATE_FIELD: CDR_ACTIVE}); r.commit()
+            relock = _wait_wired_fll(r, board, poll_us, timeout_us)
+            if not relock['fll_done'] or relock['fll_lost']:
+                raise CdrLockError(f'{RING_C_BAND_FIELD} = {chosen["band"]}: FLL did not re-lock after ATB1 VCTRL check')
+        if was_atb1 and was_atb1 not in ATB1_UNBUFFERED_WIRED:
+            select_atb1(r, was_atb1)
+    else:
+        if r.get(CDR_STATE_FIELD) != was_cdr:
+            r.set(**{CDR_STATE_FIELD: was_cdr}); r.commit()
+        if was_atb1:
+            select_atb1(r, was_atb1)
+
+    return dict(chip=r.chip, mode=mode, band=chosen['band'], target_hz=target_hz, hz=chosen['hz'],
+                vctrl=chosen['vctrl'], vreg=chosen['vreg'], vctrl_margin=chosen['vctrl_margin'],
+                tried=tried, fallback=len(tried) > 1)
 
 
 def find_toggle_point(program, measure, lo=0, hi=None, coarse=256, fine=4096, width=4, tol=0.1):
