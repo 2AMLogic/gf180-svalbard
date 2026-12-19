@@ -27,3 +27,8 @@ The staged signoff provenance artifacts from the manufactured Shuttle `G803` rel
 
 - **Script:** [`scripts/verify_v12_normal_rx_iq_skew.py`](scripts/verify_v12_normal_rx_iq_skew.py)
 - **Results:** [`v12_normal_rx_iq_skew_and_cal.json`](v12_normal_rx_iq_skew_and_cal.json) (53 transistor-level `ngspice` operating-point + `0.5..30 MHz` AC runs on the 3D physical `RAIL_rf_rx` + `VSS__HK235..238` Schur network with chip-extracted Magic `8.3.678` R+C `pt_rxmix_{i,q}`, `pt_bbfilter_{i,q}`, `pt_lna`, `isw_rf`, and `rx_baseband_routes`, cross-checked against the monolithic `110k`-element `2.4 GHz` R5 transient runs in [`../v14_rf_verification/final_chip_rf_v14_r3_r5_second_person_rerun.json`](../v14_rf_verification/final_chip_rf_v14_r3_r5_second_person_rerun.json)).
+
+## 4. Follow-Up Engineering Q&A & Release Ledger PDF Report
+
+- **Report PDF:** [`../../svalbard-v12-v13-followup-qa-and-release-ledger.pdf`](../../svalbard-v12-v13-followup-qa-and-release-ledger.pdf) (`sha256: 318504cee8e20a7f3086ba4aa9ec55523a917fa5e37c44d4a5c7b022c8504dcd`, 7 pages)
+- **Generator:** [`scripts/build_followup_pdf.py`](scripts/build_followup_pdf.py) (builds the HTML + vector SVGs directly from [`v12_normal_rx_iq_skew_and_cal.json`](v12_normal_rx_iq_skew_and_cal.json) and renders the PDF via WeasyPrint).
