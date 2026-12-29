@@ -1,0 +1,37 @@
+Icarus Verilog version 13.0 (stable) (v13_0)
+PASS mode=0 div=1 iq=0 damage=0 echoed=1027 frames=76 corrected=0 rejected=0
+PASS stopped rate/mode change to mode=2 div=4
+tb_fpga_to_pt_host_link.sv:243: $finish called at 17017600 (1ps)
+PASS mode=0 div=1 iq=1 damage=1 echoed=1027 frames=76 corrected=1 rejected=0
+PASS stopped rate/mode change to mode=2 div=4
+tb_fpga_to_pt_host_link.sv:243: $finish called at 17017600 (1ps)
+PASS mode=0 div=2 iq=0 damage=1 echoed=1027 frames=76 corrected=1 rejected=0
+PASS stopped rate/mode change to mode=2 div=4
+tb_fpga_to_pt_host_link.sv:243: $finish called at 32915200 (1ps)
+PASS mode=0 div=4 iq=1 damage=0 echoed=1027 frames=76 corrected=0 rejected=0
+PASS stopped rate/mode change to mode=2 div=4
+tb_fpga_to_pt_host_link.sv:243: $finish called at 64659200 (1ps)
+PASS mode=1 div=2 iq=0 damage=0 echoed=1027 frames=75 corrected=0 rejected=0
+PASS stopped rate/mode change to mode=0 div=1
+tb_fpga_to_pt_host_link.sv:243: $finish called at 32691200 (1ps)
+PASS mode=2 div=4 iq=1 damage=1 echoed=1027 frames=75 corrected=1 rejected=0
+PASS stopped rate/mode change to mode=0 div=1
+tb_fpga_to_pt_host_link.sv:243: $finish called at 64352000 (1ps)
+PASS mode=2 div=4 iq=0 damage=2 echoed=70 frames=8 corrected=0 rejected=1
+PASS stopped rate/mode change to mode=0 div=1
+tb_fpga_to_pt_host_link.sv:243: $finish called at 11360000 (1ps)
+PASS SECDED 40 single-bit corrections and 780 double-bit rejections
+PASS signed IQ10 20 pairs across 12 native quads with stalls
+PASS rotation=0 RF gain status and malformed frame rejection
+PASS 4x CDR offset=0 slip=-1 recovered=270
+PASS 4x CDR offset=0 slip=1 recovered=270
+PASS rotation=1 RF gain status and malformed frame rejection
+PASS 4x CDR offset=1 slip=-1 recovered=270
+PASS 4x CDR offset=1 slip=1 recovered=270
+PASS rotation=2 RF gain status and malformed frame rejection
+PASS 4x CDR offset=2 slip=-1 recovered=270
+PASS 4x CDR offset=2 slip=1 recovered=270
+PASS rotation=3 RF gain status and malformed frame rejection
+PASS 4x CDR offset=3 slip=-1 recovered=270
+PASS 4x CDR offset=3 slip=1 recovered=270
+tb_fpga_payload.sv:192: $finish called at 7890000 (1ps)
