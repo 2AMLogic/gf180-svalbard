@@ -10,8 +10,24 @@ _None yet._
 
 ## Entries
 
+### 2026-12-17
+
+- **PR #40**: feat(v14-rf): pt_rf-v14 5-gate release signoff, 2nd-person verification & final Svalbard engineering report
+- **PR #39**: Bump Repo Skills 0.29.15 -> 0.29.20
+- **PR #38**: feat(v14-wired): pt_wired-v14 5-gate release signoff & 2nd-person final-layout verification
+- **PR #32**: docs(v14-rf-rxmix): archive deferred low-power pt_rxmix_{i,q}_v14 candidate & post-RCX evidence
+- **PR #36**: fix(bringup): refuse analog ring lock on V11 and V12 silicon
+- **PR #34**: feat(v14): deterministic pre-drawn top-level power and WTX-08 trunks (pt_rf-v14 & pt_wired-v14)
+- **PR #31**: feat(v14-ring): static-latched pt_pll_ring ECO (pll_ring_v14.gds) + multi-corner R+C signoff
+- **PR #14**: feat(v13/wired_rx): drop-in pt_slicer layout, dual LVS, R+C, and 2,092b/10,000b PRBS7 evidence
+- **PR #35**: release(pt_rf-v12): CNV-09 calibration loopback 5-gate signoff & release closure
+- **Issue #9** (closed): pt_lock2: hold LK statically through HOLD (or prove hot-corner retention) before publishing the V12 pll_ring ECO
+
 ### 2026-12-16
 
+- **PR #33**: docs(evidence): independent second-person final-chip verification for pt_wired-v13
+- **PR #29**: docs: clarify Guide and Judge rules for root documentation
+- **Issue #12** (closed): Guide docs-maintenance root paths vs upstream-owned README.md (fork policy decision)
 - **PR #27**: docs: refresh chip isolation audits and the RX-select port entry
 - **PR #25**: fix: widen boundary bench ATB bus, expect CTLE rxselect interlock
 - **PR #24**: fix(bringup): refuse island-off under a selected VREG_TX code
